@@ -47,6 +47,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import eyekb_core as core  # noqa: E402
+import eyekb_states as states  # noqa: E402  disease-state layer: own file, never MARKER_LIBS
 import calllog  # call-tracing layer: logging only, no change in behaviour (see mcp_server/calllog.py)
 import corpus_stats  # bundled-corpus numbers for the description below (see mcp_server/corpus_stats.py;
                      # machine gate G11 tests/gate_mcpdesc_corpus.py pins it to the bundled build_stats.json
@@ -722,6 +723,103 @@ def get_release_identity() -> dict:
                     "match the release you intend to cite means the checkout moved: re-run "
                     "`python3 scripts/release_identity.py` to see the current value.")
     calllog.trace("get_release_identity", {}, resp)
+    return resp
+
+
+@app.tool(annotations=_read_only("Look up disease / pathological state markers"))
+def query_cell_state(state: str = "", applies_to: str = "", genes: str = "",
+                     disease: str = "", tissue: str = "", species: str = "",
+                     tier: str = "") -> dict:
+    """Disease / pathological STATE markers: not "what cell is this" but "what state is this
+    cell in". Off-the-shelf annotators (CellTypist, scType and friends) answer only the first
+    question, because their reference atlases are healthy tissue.
+
+    No arguments -> the state inventory (7 states and 4 contamination flags, each with the
+    parent identity it hangs off).
+    state        : an id or name, e.g. "EYEKBC-0004", "heme stress", "lipid_laden",
+                   "pathological endothelial", "myofibroblast transition", "reactive glia"
+    applies_to   : an identity concept id or name, e.g. "EYEKBC-0001", "macrophage",
+                   "endothelial" - returns the states that can annotate that identity
+    genes        : comma or space separated gene list, human or mouse symbols - reverse lookup
+                   of which states those genes hit
+    disease / tissue / species / tier : scope filters; tier is one of
+                   disease_specific | disease_enriched | disease_associated
+
+    HARD RULE: a state annotates an identity and never replaces one. Every entry carries
+    not_a_standalone_identity=true; these results must not be used as a cell-type call and must
+    not enter any identity score, ranking or label decision. Each entry also carries its claim
+    record (what the evidence supports, under which condition, against which comparator, and
+    what it cannot support) and a specificity tier assigned from that claim's own limits. No
+    state here reaches disease_specific: nothing may be described as a disease-specific marker.
+    """
+    genes_list = None
+    if genes:
+        genes_list = [g for g in genes.replace(",", " ").split() if g]
+    if not any([state, applies_to, genes_list, disease, tissue, species, tier]):
+        resp = states.inventory()
+    else:
+        resp = states.query_state(state=state or None, applies_to=applies_to or None,
+                                  genes=genes_list, disease=disease or None,
+                                  tissue=tissue or None, species=species or None,
+                                  tier=tier or None)
+    calllog.trace("query_cell_state",
+                  {"state": state, "applies_to": applies_to, "genes": genes,
+                   "disease": disease, "tissue": tissue, "species": species, "tier": tier},
+                  resp)
+    return resp
+
+
+@app.tool(annotations=_read_only("Look up disease x state x identity markers"))
+def query_disease_state(disease: str = "", state: str = "", identity: str = "",
+                        genes: str = "", tier: str = "", specificity: str = "",
+                        limit: int = 10) -> dict:
+    """Disease-state markers mined from the literature corpus: disease x state x parent
+    identity, every gene carrying the papers that support it.
+
+    No arguments -> library inventory: 34 entries over 9 diseases and 13 state programs, 243
+    genes, with provenance (corpus version and verified sha, mining script sha, thresholds).
+
+    disease      : AMD / DR_PDR / GLAUCOMA / UVEITIS / PVR / ERM / RD / MACULAR_HOLE /
+                   CATARACT / ROP / KERATOCONUS, or an alias (nAMD, PDR, diabetic retinopathy)
+    state        : state program or alias - microglia, gliosis, EMT, endothelial, fibrosis,
+                   pericyte, astrocyte, tcell, macrophage, complement, senescence, hypoxia,
+                   epithelial_stress
+    identity     : parent identity, e.g. RPE, MG, Micro, Endo, Fibroblast, Pericyte
+    genes        : gene list - reverse lookup: which disease-state programs those genes hit
+    tier         : A (>= 3 supporting papers) or B (exactly 2)
+    specificity  : state_restricted | state_shared | pan_disease_generic
+
+    HOW TO READ THE RESULT, which matters more than the genes. evidence_type is
+    literature_curated_not_independently_validated: every panel was mined from what papers
+    report, and none was shown to discriminate a disease state in an independent cohort (our
+    own three-cohort test failed: one cohort untestable, one age-confounded, one sign-reversed).
+    Genes labelled pan_disease_generic (TNF, C3, NLRP3 and friends) appear in dozens of entries
+    and must not be used to claim disease specificity - read state_restricted genes for that.
+
+    Each entry is graded twice and both gradings are returned. core_status grades on the
+    faithful eligible pool: every paper that names the disease, the state and the parent
+    identity counts, whether or not it names a gene. core_status_gene_gated repeats the grading
+    on an older pool that additionally required a named gene; a gene whose support appears only
+    there is labelled gated_only in the per-gene records and is excluded from
+    core_genes_enriched, because a claim that moves when the denominator is corrected is not one
+    to lean on.
+
+    HARD RULE: a state annotates an identity and never replaces one. These results must not be
+    used as a cell-type call and must not enter any identity score, ranking or label decision.
+    """
+    genes_list = None
+    if genes:
+        genes_list = [g for g in genes.replace(",", " ").split() if g]
+    if not any([disease, state, identity, genes_list, tier, specificity]):
+        resp = states.inventory_disease_states()
+    else:
+        resp = states.query_disease_state(
+            disease=disease or None, state=state or None, identity=identity or None,
+            genes=genes_list, tier=tier or None, specificity=specificity or None,
+            limit=limit)
+    calllog.trace("query_disease_state",
+                  {"disease": disease, "state": state, "identity": identity, "genes": genes,
+                   "tier": tier, "specificity": specificity, "limit": limit}, resp)
     return resp
 
 

@@ -1,0 +1,200 @@
+{
+ "$id": "eyekb-annotation-report-input/v1",
+ "title": "EyeKB annotation evidence report - input contract",
+ "version": "1.1.0",
+ "description": "Machine-readable contract between an EyeKB result directory and render_eyekb_report.py. Two report modes share one renderer: `evidence` reports what the annotation stage recorded and needs no reference annotation; `evaluation` additionally compares against a supplied reference table. Required entries are fatal in --strict mode for the mode in force; optional entries render as 'Not available' and raise a warning.",
+ "files": {
+  "annotation_evidence_report.json": {
+   "required": true,
+   "role": "cluster evidence records produced by the annotation stage"
+  },
+  "comparison_table.csv": {
+   "required": false,
+   "required_in_mode": "evaluation",
+   "role": "reference comparison and annotation-family mapping, one row per cluster; absent means the report is an evidence report, not an evaluation report"
+  },
+  "figures/umap_compare.png|jpg|jpeg": {
+   "required_asset": true,
+   "role": "two stacked UMAP panels; split at the blank band nearest the vertical centre"
+  },
+  "figures/cluster_composition.png|jpg|jpeg": {
+   "required_asset": true,
+   "role": "supplied cluster-composition figure, embedded unchanged"
+  },
+  "run_summary.json": {
+   "required": false,
+   "role": "run duration, grade distribution and next step"
+  }
+ },
+ "json_required": [
+  "schema",
+  "generated_at",
+  "inputs.species",
+  "inputs.tissue",
+  "clusters"
+ ],
+ "json_optional": [
+  "inputs.processed_h5ad",
+  "inputs.group_col_enabled",
+  "inputs.disease_queried",
+  "inputs.top_genes_n",
+  "redlines",
+  "baseline_entry",
+  "llm_assist",
+  "mcp_calls"
+ ],
+ "cluster_required": [
+  "cluster",
+  "n_cells",
+  "confidence"
+ ],
+ "cluster_optional": [
+  "fraction_pct",
+  "top_genes",
+  "kb_marker",
+  "tissue_composition",
+  "disease_prior",
+  "literature",
+  "confidence_rules_fired"
+ ],
+ "cluster_optional_notes": {
+  "fraction_pct": "derived from n_cells / total cells when absent, and flagged as derived",
+  "kb_marker.celltype_ranking": "candidate labels, n_shared and shared genes; an empty list is a legal value",
+  "tissue_composition.observed_vs_baseline": "observed_pct + donor_iqr_pct + donor_median_pct + donor_range_pct; absent values block the proportion check only",
+  "literature.per_celltype": "PMID snippets keyed by candidate label; literature.gene_query is kept as a separate gene-level retrieval block"
+ },
+ "csv_required_columns": [
+  "cluster",
+  "n_cells",
+  "verdict",
+  "ref_cell_type"
+ ],
+ "csv_optional_columns": [
+  "ref_cell_type_top3",
+  "ref_author",
+  "pred_top1",
+  "pred_n_shared",
+  "pred_top3",
+  "grade",
+  "ref_family",
+  "pred_family",
+  "tissue_scope_status",
+  "tissue_scope_mode",
+  "antseg_guard_status",
+  "antseg_demoted",
+  "antseg_demoted_n"
+ ],
+ "csv_optional_notes": {
+  "pred_top1": "empty cell means 'no named candidate', which is a legal value and not a missing field",
+  "verdict": "mapped through verdict_tokens; an unmapped token is reported and treated as M"
+ },
+ "verdict_tokens": {
+  "✅一致": {
+   "code": "C",
+   "label": "Concordance"
+  },
+  "❓混合/低信息": {
+   "code": "M",
+   "label": "Mixed or insufficient evidence"
+  },
+  "🔄相关": {
+   "code": "R",
+   "label": "Related annotation"
+  },
+  "❌不一致": {
+   "code": "D",
+   "label": "Discordance"
+  },
+  "concordant": {
+   "code": "C",
+   "label": "Concordance"
+  },
+  "related": {
+   "code": "R",
+   "label": "Related annotation"
+  },
+  "discordant": {
+   "code": "D",
+   "label": "Discordance"
+  },
+  "mixed_or_insufficient": {
+   "code": "M",
+   "label": "Mixed or insufficient evidence"
+  },
+  "C": {
+   "code": "C",
+   "label": "Concordance"
+  },
+  "R": {
+   "code": "R",
+   "label": "Related annotation"
+  },
+  "D": {
+   "code": "D",
+   "label": "Discordance"
+  },
+  "M": {
+   "code": "M",
+   "label": "Mixed or insufficient evidence"
+  }
+ },
+ "derived_measures": {
+  "candidate_coverage": "clusters with a non-empty pred_top1 / all clusters; cells coverage = their n_cells / total n_cells",
+  "review_trigger_count_U": "one point each for: no_named_marker_candidates, no_literature_results, weak_marker_match, candidate_tie, one composition flag among within_range_outside_iqr/outside_range/no_baseline_row, one comparison flag among R/D",
+  "curation_priority": "n_cells x U; ties broken by descending n_cells then ascending cluster id",
+  "comparison_concordance_pct": "sum of n_cells where verdict == C / total n_cells, one decimal; the displayed name is 'Cell-count-weighted cluster-level concordance with the modal reference annotation'. Only defined in evaluation mode; in evidence mode the statistic does not exist."
+ },
+ "cjk_policy": {
+  "scan": "U+2E80-U+2EFF, U+3000-U+303F, U+3040-U+30FF, U+3400-U+4DBF, U+4E00-U+9FFF, U+F900-U+FAFF, U+FE30-U+FE4F, U+FF00-U+FFEF, U+20000-U+2FFFF",
+  "strict": "any hit exits with code 3; non-strict prints the count and keeps the file"
+ },
+ "disallowed_patterns": [
+  "\\bcard\\b",
+  "\\bcards\\b",
+  "\\bqueue\\b",
+  "\\bqueues\\b",
+  "first[- ]screen",
+  "semantic colou?rs?",
+  "\\btraceability\\b",
+  "\\bworkflows?\\b",
+  "\\bpipelines?\\b",
+  "\\bhandoffs?\\b",
+  "\\bactionable\\b",
+  "deep[- ]dives?"
+ ],
+ "allowed_phrases": [
+  "JCI Insight"
+ ],
+ "modes": {
+  "evidence": {
+   "summary": "annotation evidence only: no reference annotation is supplied, so no agreement statistic exists",
+   "requires": [
+    "annotation_evidence_report.json",
+    "figures/umap_compare",
+    "figures/cluster_composition"
+   ],
+   "does_not_require": [
+    "comparison_table.csv",
+    "run_summary.json"
+   ],
+   "comparison_fields": "rendered as Not applicable; never defaulted to any comparison category"
+  },
+  "evaluation": {
+   "summary": "annotation evidence plus a reference comparison table",
+   "requires": [
+    "annotation_evidence_report.json",
+    "comparison_table.csv",
+    "figures/umap_compare",
+    "figures/cluster_composition"
+   ],
+   "does_not_require": [
+    "run_summary.json"
+   ]
+  },
+  "auto": "evaluation when comparison_table.csv is present, otherwise evidence"
+ },
+ "metric_names": {
+  "comparison_concordance_pct": "Cell-count-weighted cluster-level concordance with the modal reference annotation",
+  "candidate_coverage": "Candidate coverage: clusters with a named top-1 candidate"
+ }
+}

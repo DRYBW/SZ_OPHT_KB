@@ -1,0 +1,23 @@
+{
+  "library": "markers_states_v2.5_disease.json",
+  "library_sha256": "aa9ee1bf2835a6d056215e5f80f6da2c8f6a8a31664c5783490400f10c0d1bec",
+  "derived_from": {
+    "file": "markers_states_v2.4_disease.json",
+    "sha256": "17302270097e925830d54401bf80a34dba40a0326ea1d6ccd42b2fa40716cf20"
+  },
+  "gene_membership_from": {
+    "file": "markers_states_v2.1_disease.json",
+    "sha256": "e905457864767ef518778a548216d7ef95ca8618fd15fb58e269314f9a6aa38d"
+  },
+  "enrichment": {
+    "faithful": {
+      "file": "STATE_ENRICHMENT_v7.json",
+      "sha256": "4c76aee548d06f1d577dc1b9f33ea12f03113bcf66764c1a7f2258ff0bf1041b"
+    },
+    "gene_gated": {
+      "file": "STATE_ENRICHMENT_v6.json",
+      "sha256": "6564e3efb0dd95c537d2364a8cc92281857b6e1eb367a754e0c1931d7ae98f1a"
+    }
+  },
+  "note": "no self-sha inside the artifact; verify with this sidecar"
+}

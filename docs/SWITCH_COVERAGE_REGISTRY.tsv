@@ -31,6 +31,8 @@ EYEKB_MCP_TRACE_TAG	no	no	no	declared benign: trace tag on the tool response
 EYEKB_S0_ENFORCE	yes	yes	no	cleared by the frozen harness before each arm; a before-arm setting cannot leak
 EYEKB_S0_GATE	yes	no	yes	NOT cleared by the frozen harness -- any arm that sets it must set it in every arm of the comparison, or the two arms collapse into a self-comparison
 EYEKB_SPECIES_ROUTE	yes	no	yes	NOT cleared by the frozen harness -- any arm that sets it must set it in every arm of the comparison, or the two arms collapse into a self-comparison
+EYEKB_STATES_FILE	yes	no	yes	NOT cleared by the frozen harness -- any arm that sets it must set it in every arm of the comparison, or the two arms collapse into a self-comparison
+EYEKB_STATES_V2_FILE	yes	no	yes	NOT cleared by the frozen harness -- any arm that sets it must set it in every arm of the comparison, or the two arms collapse into a self-comparison
 EYEKB_STATE_GUARD	yes	yes	no	cleared by the frozen harness before each arm; a before-arm setting cannot leak
 EYEKB_TISSUE_SCOPE	yes	yes	no	cleared by the frozen harness before each arm; a before-arm setting cannot leak
 EYEKB_TRACE_DIR	no	no	no	declared benign: directory that trace output is written to

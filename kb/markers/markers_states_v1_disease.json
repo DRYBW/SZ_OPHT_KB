@@ -1,0 +1,719 @@
+{
+ "schema": "eyekb-states/1.0",
+ "version": "v1.0-disease-states-20261116",
+ "created": "2026-11-16",
+ "status": "staging only; NOT registered in MARKER_LIBS and NOT merged into the default `all` set. Identity and state are separate query surfaces by design.",
+ "purpose": "queryable disease/pathological STATE markers. The off-the-shelf tools (CellTypist, scType) return healthy-tissue cell types only; this layer is the part of EyeKB that answers a question those tools do not ask.",
+ "hard_rule": "not_a_standalone_identity = true on every entry. A state annotates an identity and never replaces one.",
+ "tiers_defined": {
+  "disease_specific": "discriminative against the same cell in non-disease tissue",
+  "disease_enriched": "more prominent in pathological tissue; not exclusive to one disease",
+  "disease_associated": "occurs in disease but also in healthy or stressed tissue"
+ },
+ "tier_count": {
+  "disease_specific": 0,
+  "disease_enriched": 0,
+  "disease_associated": 7
+ },
+ "entry_status_count": {
+  "executable": 4,
+  "candidate": 3
+ },
+ "entry_status_rule": "executable = may be counted as resolved coverage; candidate = literature support exists but the panel has not been shown to identify the program in the target data type. Candidates are never counted together with resolved entries.",
+ "source_files": {
+  "concepts": "/mnt/D/EyeKB/kb/priors/concepts.tsv",
+  "membrane_library": "/mnt/D/EyeKB/kb/markers/markers_membrane_v1.json",
+  "retina_v7_library": "/mnt/D/EyeKB/kb/markers/markers_v7_panel_increment.json",
+  "pdr_prior": "/mnt/D/EyeKB/kb/priors/disease/PDR__fibrovascular_membrane.json"
+ },
+ "source_sha256": {
+  "/mnt/D/EyeKB/kb/priors/concepts.tsv": "4b4aedbdd99adffed1cc753d6051484c24ae02794e2d72654516a560b87938ef",
+  "/mnt/D/EyeKB/kb/markers/markers_membrane_v1.json": "c4268a6e0655f6d89f913289766f3edc062f116a82a983abbfccd7cee54198d1",
+  "/mnt/D/EyeKB/kb/markers/markers_v7_panel_increment.json": "12686b05d1a6047b5df3dc6a62d0d206ac444d42994302c3c9d6dbb99fa5053c",
+  "/mnt/D/EyeKB/kb/priors/disease/PDR__fibrovascular_membrane.json": "9e432948adb34a32fa8fec106cf94e95739165d3a427a12681883019a6dd9100"
+ },
+ "builder": "built by build_states_v1.py from the four files above; no gene was typed by hand",
+ "n_states": 7,
+ "n_flags": 4,
+ "states": [
+  {
+   "state_id": "EYEKBC-0003",
+   "canonical": "macrophage_lipid_laden",
+   "display_cn": "泡沫样/DAM-LAM 巨噬 (状态轴)",
+   "synonyms": [
+    "foamy macrophage",
+    "lipid-associated macrophage (LAM)",
+    "disease-associated macrophage"
+   ],
+   "level": "state_on_macrophage",
+   "applies_to": [
+    "EYEKBC-0001",
+    "EYEKBC-0002"
+   ],
+   "applies_to_note": "",
+   "axis": "lipid_laden/foam (GPNMB/TREM2/SPP1)",
+   "axis_properties": {},
+   "markers": [
+    "GPNMB",
+    "LIPA",
+    "CTSD",
+    "LGMN",
+    "PLD3",
+    "TREM2",
+    "SPP1",
+    "APOE",
+    "MMP9",
+    "ASAH1",
+    "FTL",
+    "FTH1",
+    "CD9",
+    "OLR1",
+    "CCL3",
+    "CCL4",
+    "HMOX1",
+    "ADAMDEC1",
+    "APOL1",
+    "CLEC7A"
+   ],
+   "n_markers": 20,
+   "gene_source": {
+    "GPNMB": "concepts.tsv:source_namings",
+    "LIPA": "concepts.tsv:source_namings",
+    "CTSD": "concepts.tsv:source_namings",
+    "LGMN": "concepts.tsv:source_namings",
+    "PLD3": "concepts.tsv:source_namings",
+    "TREM2": "concepts.tsv:source_namings",
+    "SPP1": "concepts.tsv:source_namings",
+    "APOE": "concepts.tsv:source_namings",
+    "MMP9": "concepts.tsv:source_namings",
+    "ASAH1": "markers_membrane_v1",
+    "FTL": "markers_membrane_v1",
+    "FTH1": "markers_membrane_v1",
+    "CD9": "markers_membrane_v1",
+    "OLR1": "markers_membrane_v1",
+    "CCL3": "markers_membrane_v1",
+    "CCL4": "markers_membrane_v1",
+    "HMOX1": "markers_membrane_v1",
+    "ADAMDEC1": "markers_v7",
+    "APOL1": "markers_v7",
+    "CLEC7A": "markers_v7"
+   },
+   "library_extra_genes": {
+    "markers_membrane_v1": [
+     "ASAH1",
+     "FTL",
+     "FTH1",
+     "CD9",
+     "OLR1",
+     "CCL3",
+     "CCL4",
+     "HMOX1"
+    ],
+    "markers_v7": [
+     "ADAMDEC1",
+     "APOL1",
+     "CLEC7A"
+    ]
+   },
+   "mouse_symbols": {
+    "SPP1": "Spp1",
+    "MMP9": "Mmp9",
+    "CD9": "Cd9",
+    "OLR1": "Olr1",
+    "CCL3": "Ccl3",
+    "CCL4": "Ccl4",
+    "APOL1": "Apol1"
+   },
+   "mouse_note": "human symbols; mouse_symbols gives the differing ones. Genes not listed match by upper-cased symbol, which is an ortholog proxy, not a verified ortholog map.",
+   "specificity_tier": "disease_associated",
+   "specificity_reason": "LAM signature is shared across diseases (atherosclerosis etc.), not PDR-specific",
+   "entry_status": "executable",
+   "entry_status_reason": "",
+   "claim": {
+    "claim_type": "state",
+    "relation": "支持",
+    "condition": "human PDR membrane; 亦见于动脉粥样硬化 LAM (跨病)",
+    "comparator": "vs 稳态巨噬",
+    "locator": "Hu2022 GPNMB+ 亚群节",
+    "limits": "LAM 签名非 PDR 特异; '泡沫样'形态学佐证需 OCT/组织学"
+   },
+   "scope": {
+    "disease": "proliferative diabetic retinopathy (PDR), 增殖期",
+    "tissue": "fibrovascular membrane",
+    "species": "human",
+    "organism_stage": "adult"
+   },
+   "role": "state_program",
+   "not_a_standalone_identity": true,
+   "usage": "annotates a parent identity; never competes with identity classes and never enters the identity panel scorer",
+   "validation_status": "not_validated_as_discriminator",
+   "evidence_layer_only": true
+  },
+  {
+   "state_id": "EYEKBC-0004",
+   "canonical": "macrophage_heme_stress",
+   "display_cn": "血红素应激巨噬 (状态轴)",
+   "synonyms": [
+    "erythrophagocytic macro",
+    "iron-handling mac"
+   ],
+   "level": "state_on_macrophage",
+   "applies_to": [
+    "EYEKBC-0001",
+    "EYEKBC-0002"
+   ],
+   "applies_to_note": "",
+   "axis": "heme_stress (HMOX1/FTL)",
+   "axis_properties": {
+    "tech_confound": "出血+解离"
+   },
+   "markers": [
+    "HMOX1",
+    "FTL",
+    "FTH1",
+    "CD163"
+   ],
+   "n_markers": 4,
+   "gene_source": {
+    "HMOX1": "concepts.tsv:source_namings",
+    "FTL": "concepts.tsv:source_namings",
+    "FTH1": "concepts.tsv:source_namings",
+    "CD163": "PDR_prior:signatures.heme_stress_mac"
+   },
+   "library_extra_genes": {},
+   "mouse_symbols": {},
+   "mouse_note": "symbols match a mouse assay by upper-cased symbol (ortholog proxy)",
+   "specificity_tier": "disease_associated",
+   "specificity_reason": "HMOX1/FTL also driven by dissociation stress and blood presence",
+   "entry_status": "candidate",
+   "entry_status_reason": "four genes only (HMOX1 FTL FTH1 CD163); not shown to distinguish heme stress from general stress or from macrophage identity",
+   "claim": {
+    "claim_type": "state",
+    "relation": "限定",
+    "condition": "PDR 膜 (出血背景)",
+    "comparator": "vs 非应激巨噬",
+    "locator": "GSE165784 v2 sub14 (A 级实测)",
+    "limits": "HMOX1/FTL 亦被解离应激与血液存在驱动 —— 先排技术"
+   },
+   "scope": {
+    "disease": "proliferative diabetic retinopathy (PDR), 增殖期",
+    "tissue": "fibrovascular membrane",
+    "species": "human",
+    "organism_stage": "adult"
+   },
+   "role": "state_program",
+   "not_a_standalone_identity": true,
+   "usage": "annotates a parent identity; never competes with identity classes and never enters the identity panel scorer",
+   "validation_status": "not_validated_as_discriminator",
+   "evidence_layer_only": true
+  },
+  {
+   "state_id": "EYEKBC-0005",
+   "canonical": "mhcii_high_apc",
+   "display_cn": "MHC-II 高抗原提呈态 (状态轴)",
+   "synonyms": [
+    "APC-like",
+    "migratory dc-like"
+   ],
+   "level": "state_on_macrophage_or_dc",
+   "applies_to": [
+    "EYEKBC-0001",
+    "EYEKBC-0002"
+   ],
+   "applies_to_note": "",
+   "axis": "MHC-II antigen presentation",
+   "axis_properties": {},
+   "markers": [
+    "HLA-DRA",
+    "HLA-DRB1",
+    "CD74",
+    "HLA-DQA1",
+    "HLA-DPB1",
+    "HLA-DPA1",
+    "HLA-DQB1",
+    "HLA-DMB",
+    "FCGR1A",
+    "RGS1"
+   ],
+   "n_markers": 10,
+   "gene_source": {
+    "HLA-DRA": "concepts.tsv:source_namings",
+    "HLA-DRB1": "concepts.tsv:source_namings",
+    "CD74": "concepts.tsv:source_namings",
+    "HLA-DQA1": "concepts.tsv:source_namings",
+    "HLA-DPB1": "concepts.tsv:source_namings",
+    "HLA-DPA1": "markers_membrane_v1",
+    "HLA-DQB1": "markers_membrane_v1",
+    "HLA-DMB": "markers_membrane_v1",
+    "FCGR1A": "markers_membrane_v1",
+    "RGS1": "markers_membrane_v1"
+   },
+   "library_extra_genes": {
+    "markers_membrane_v1": [
+     "HLA-DPA1",
+     "HLA-DQB1",
+     "HLA-DMB",
+     "FCGR1A",
+     "RGS1"
+    ]
+   },
+   "mouse_symbols": {
+    "HLA-DRA": "H2-Aa",
+    "HLA-DRB1": "H2-Ab1",
+    "CD74": "Cd74",
+    "HLA-DQA1": "H2-Aa",
+    "HLA-DPB1": "H2-Eb1",
+    "HLA-DPA1": "H2-Ea-ps",
+    "HLA-DQB1": "H2-Ab1",
+    "HLA-DMB": "H2-DMb1",
+    "FCGR1A": "Fcgr1",
+    "RGS1": "Rgs1"
+   },
+   "mouse_note": "human symbols; mouse_symbols gives the differing ones. Genes not listed match by upper-cased symbol, which is an ortholog proxy, not a verified ortholog map.",
+   "specificity_tier": "disease_associated",
+   "specificity_reason": "MHC-II-high macrophages occur in healthy tissue too",
+   "entry_status": "candidate",
+   "entry_status_reason": "human HLA to mouse H2 mapping is a many-to-one proxy; the cross-species resolution of this panel is unverified",
+   "claim": {
+    "claim_type": "state",
+    "relation": "支持",
+    "condition": "human PDR membrane",
+    "comparator": "vs MHCII-low mac",
+    "locator": "JCI Insight 2023 (PMID 37917183) APC 亚群",
+    "limits": "HLA-DR 高≠树突状细胞身份; 单基因 CD74 受双细胞影响"
+   },
+   "scope": {
+    "disease": "proliferative diabetic retinopathy (PDR), 增殖期",
+    "tissue": "fibrovascular membrane",
+    "species": "human",
+    "organism_stage": "adult"
+   },
+   "role": "state_program",
+   "not_a_standalone_identity": true,
+   "usage": "annotates a parent identity; never competes with identity classes and never enters the identity panel scorer",
+   "validation_status": "not_validated_as_discriminator",
+   "evidence_layer_only": true
+  },
+  {
+   "state_id": "EYEKBC-0007",
+   "canonical": "endothelial_pathological",
+   "display_cn": "病理态内皮 (状态轴)",
+   "synonyms": [
+    "tip-like EC",
+    "activated EC",
+    "hypoxic EC"
+   ],
+   "level": "state_on_endothelial",
+   "applies_to": [
+    "EYEKBC-0006"
+   ],
+   "applies_to_note": "",
+   "axis": "hypoxia/patho-activation (HIF1A/PLVAP/NDUFA4L2)",
+   "axis_properties": {},
+   "markers": [
+    "PLVAP",
+    "NDUFA4L2",
+    "HIF1A",
+    "ICAM1",
+    "VCAM1",
+    "ESM1",
+    "DLL4",
+    "EDN1",
+    "SERPINE1"
+   ],
+   "n_markers": 9,
+   "gene_source": {
+    "PLVAP": "concepts.tsv:source_namings",
+    "NDUFA4L2": "concepts.tsv:source_namings",
+    "HIF1A": "concepts.tsv:source_namings",
+    "ICAM1": "concepts.tsv:source_namings",
+    "VCAM1": "concepts.tsv:source_namings",
+    "ESM1": "concepts.tsv:source_namings",
+    "DLL4": "concepts.tsv:source_namings",
+    "EDN1": "markers_v7",
+    "SERPINE1": "markers_v7"
+   },
+   "library_extra_genes": {
+    "markers_v7": [
+     "EDN1",
+     "SERPINE1"
+    ]
+   },
+   "mouse_symbols": {},
+   "mouse_note": "symbols match a mouse assay by upper-cased symbol (ortholog proxy)",
+   "specificity_tier": "disease_associated",
+   "specificity_reason": "no matched-normal endothelium comparison exists; reported in pathological tissue only, and a fenestrated normal endothelium can express PLVAP without being pathological -- downgraded from disease_enriched 2026-11-16",
+   "entry_status": "executable",
+   "entry_status_reason": "",
+   "claim": {
+    "claim_type": "state",
+    "relation": "支持",
+    "condition": "human PDR membrane + 模型",
+    "comparator": "vs 静止内皮",
+    "locator": "PLVAP/NDUFA4L2 低氧-血管通透性轴 (多文献)",
+    "limits": "DLL4 tip 亚态人膜直接证据不足 (C 级, 发育外推)"
+   },
+   "scope": {
+    "disease": "proliferative diabetic retinopathy (PDR), 增殖期",
+    "tissue": "fibrovascular membrane",
+    "species": "human",
+    "organism_stage": "adult"
+   },
+   "role": "state_program",
+   "not_a_standalone_identity": true,
+   "usage": "annotates a parent identity; never competes with identity classes and never enters the identity panel scorer",
+   "validation_status": "not_validated_as_discriminator",
+   "evidence_layer_only": true
+  },
+  {
+   "state_id": "EYEKBC-0009",
+   "canonical": "myofibroblast_transition",
+   "display_cn": "周细胞→肌成纤维转变 (连续轴)",
+   "synonyms": [
+    "myofibroblast",
+    "activated pericyte",
+    "PRRX1+ stromal"
+   ],
+   "level": "state_axis_continuous",
+   "applies_to": [
+    "EYEKBC-0008",
+    "EYEKBC-0010"
+   ],
+   "applies_to_note": "",
+   "axis": "ECM remodeling / PMT transition (PRRX1/ACTA2/POSTN/CTHRC1)",
+   "axis_properties": {
+    "continuous": true
+   },
+   "markers": [
+    "PRRX1",
+    "ACTA2",
+    "TAGLN",
+    "POSTN",
+    "CTHRC1",
+    "SOX15",
+    "COL1A1",
+    "COL1A2",
+    "TIMP1",
+    "MYL9",
+    "TPM1",
+    "TPM2",
+    "FN1"
+   ],
+   "n_markers": 13,
+   "gene_source": {
+    "PRRX1": "concepts.tsv:source_namings",
+    "ACTA2": "concepts.tsv:source_namings",
+    "TAGLN": "concepts.tsv:source_namings",
+    "POSTN": "concepts.tsv:source_namings",
+    "CTHRC1": "concepts.tsv:source_namings",
+    "SOX15": "concepts.tsv:source_namings",
+    "COL1A1": "PDR_prior:signatures.pericyte_to_myofibro",
+    "COL1A2": "PDR_prior:signatures.pericyte_to_myofibro",
+    "TIMP1": "PDR_prior:signatures.pericyte_to_myofibro",
+    "MYL9": "markers_membrane_v1",
+    "TPM1": "markers_membrane_v1",
+    "TPM2": "markers_membrane_v1",
+    "FN1": "markers_membrane_v1"
+   },
+   "library_extra_genes": {
+    "markers_membrane_v1": [
+     "MYL9",
+     "TPM1",
+     "TPM2",
+     "FN1"
+    ]
+   },
+   "mouse_symbols": {},
+   "mouse_note": "symbols match a mouse assay by upper-cased symbol (ortholog proxy)",
+   "specificity_tier": "disease_associated",
+   "specificity_reason": "no matched-normal comparison; static co-expression of matrix and contractile programs cannot establish direction of transition -- downgraded from disease_enriched 2026-11-16",
+   "entry_status": "executable",
+   "entry_status_reason": "",
+   "claim": {
+    "claim_type": "identity+mechanism",
+    "relation": "支持",
+    "condition": "视网膜纤维化病理 (含 PDR 膜)",
+    "comparator": "vs 静止周细胞/静止纤维母",
+    "locator": "PMID 41230906 (PRRX1-IOVS2025) 主图",
+    "limits": "连续转变谱 —— 强制二分会制造假亚型 (T4); '周细胞来源'与'纤维母来源'肌成纤维的区分需要谱系追踪, 转录混合不可判"
+   },
+   "scope": {
+    "disease": "proliferative diabetic retinopathy (PDR), 增殖期",
+    "tissue": "fibrovascular membrane",
+    "species": "human",
+    "organism_stage": "adult"
+   },
+   "role": "state_program",
+   "not_a_standalone_identity": true,
+   "usage": "annotates a parent identity; never competes with identity classes and never enters the identity panel scorer",
+   "validation_status": "not_validated_as_discriminator",
+   "evidence_layer_only": true
+  },
+  {
+   "state_id": "EYEKBC-0011",
+   "canonical": "muller_glia_reactive",
+   "display_cn": "反应性 Müller 胶质 (状态轴)",
+   "synonyms": [
+    "reactive gliosis",
+    "gliotic scar"
+   ],
+   "level": "state_on_muller_glia",
+   "applies_to": [
+    "EYEKBC-0023"
+   ],
+   "applies_to_note": "",
+   "axis": "reactive gliosis (GFAP/CRYAB/CLU)",
+   "axis_properties": {},
+   "markers": [
+    "GFAP",
+    "CRYAB",
+    "CLU",
+    "VIM",
+    "TIMP1"
+   ],
+   "n_markers": 5,
+   "gene_source": {
+    "GFAP": "concepts.tsv:source_namings",
+    "CRYAB": "concepts.tsv:source_namings",
+    "CLU": "concepts.tsv:source_namings",
+    "VIM": "concepts.tsv:source_namings",
+    "TIMP1": "concepts.tsv:source_namings"
+   },
+   "library_extra_genes": {},
+   "mouse_symbols": {},
+   "mouse_note": "symbols match a mouse assay by upper-cased symbol (ortholog proxy)",
+   "specificity_tier": "disease_associated",
+   "specificity_reason": "GFAP upregulation is non-specific (injury/stress/development)",
+   "entry_status": "executable",
+   "entry_status_reason": "",
+   "claim": {
+    "claim_type": "state",
+    "relation": "限定",
+    "condition": "human retina/degeneration contexts",
+    "comparator": "vs 稳态 MG/Astro",
+    "locator": "PMID 32069977 + 35167652",
+    "limits": "GFAP 上调非特异 (创伤/应激/发育皆有); 膜标本胶质成分与 glial scar 预期一致"
+   },
+   "scope": {
+    "disease": "proliferative diabetic retinopathy (PDR), 增殖期",
+    "tissue": "fibrovascular membrane",
+    "species": "human",
+    "organism_stage": "adult"
+   },
+   "role": "state_program",
+   "not_a_standalone_identity": true,
+   "usage": "annotates a parent identity; never competes with identity classes and never enters the identity panel scorer",
+   "validation_status": "not_validated_as_discriminator",
+   "evidence_layer_only": true
+  },
+  {
+   "state_id": "EYEKBC-0013",
+   "canonical": "t_cell_activated",
+   "display_cn": "活化 T 细胞 (状态轴)",
+   "synonyms": [
+    "CD69+ T"
+   ],
+   "level": "state_on_t_cell",
+   "applies_to": [],
+   "applies_to_note": "no parent identity concept exists yet: the state is defined but the identity it should hang off has not been registered",
+   "axis": null,
+   "axis_properties": {},
+   "markers": [
+    "CD3D",
+    "CD69"
+   ],
+   "n_markers": 2,
+   "gene_source": {
+    "CD3D": "concepts.tsv:source_namings",
+    "CD69": "concepts.tsv:source_namings"
+   },
+   "library_extra_genes": {},
+   "mouse_symbols": {},
+   "mouse_note": "symbols match a mouse assay by upper-cased symbol (ortholog proxy)",
+   "specificity_tier": "disease_associated",
+   "specificity_reason": "CD69 marks generic activation, not a disease",
+   "entry_status": "candidate",
+   "entry_status_reason": "no parent identity concept exists and the panel is two genes (CD3D, CD69); CD3D supports T-cell identity, not activation",
+   "claim": {
+    "claim_type": "state",
+    "relation": "未登记",
+    "locator": "concepts.tsv only — no dedicated claim record exists for this state",
+    "limits": "no claim record: treat as a query hint, not as evidence"
+   },
+   "scope": {
+    "disease": "not disease-scoped yet",
+    "tissue": "not tissue-scoped yet",
+    "species": "any",
+    "organism_stage": "any"
+   },
+   "role": "state_program",
+   "not_a_standalone_identity": true,
+   "usage": "annotates a parent identity; never competes with identity classes and never enters the identity panel scorer",
+   "validation_status": "not_validated_as_discriminator",
+   "evidence_layer_only": true
+  }
+ ],
+ "contamination_flags": [
+  {
+   "flag_id": "EYEKBC-0014",
+   "canonical": "platelet_signal",
+   "display_cn": "血小板信号 (污染/混入旗)",
+   "level": "contamination_flag",
+   "markers": [
+    "PPBP",
+    "PF4"
+   ],
+   "gene_source": {
+    "PPBP": "concepts.tsv:source_namings",
+    "PF4": "concepts.tsv:source_namings"
+   },
+   "note": "",
+   "role": "contamination_flag",
+   "not_a_standalone_identity": true
+  },
+  {
+   "flag_id": "EYEKBC-0015",
+   "canonical": "neutrophil_signal",
+   "display_cn": "中性粒细胞信号 (污染旗为主)",
+   "level": "contamination_flag",
+   "markers": [
+    "FCGR3B",
+    "CSF3R",
+    "ELANE"
+   ],
+   "gene_source": {
+    "FCGR3B": "concepts.tsv:source_namings",
+    "CSF3R": "concepts.tsv:source_namings",
+    "ELANE": "concepts.tsv:source_namings"
+   },
+   "note": "PDR 膜内 'neutrophil extracellular trap' 类疾病声明证据弱 → 默认按血污旗处置, 除有独立证据",
+   "role": "contamination_flag",
+   "not_a_standalone_identity": true
+  },
+  {
+   "flag_id": "EYEKBC-0016",
+   "canonical": "erythrocyte_signal",
+   "display_cn": "红细胞信号 (污染旗)",
+   "level": "contamination_flag",
+   "markers": [
+    "HBA1",
+    "HBB"
+   ],
+   "gene_source": {
+    "HBA1": "concepts.tsv:source_namings",
+    "HBB": "concepts.tsv:source_namings"
+   },
+   "note": "",
+   "role": "contamination_flag",
+   "not_a_standalone_identity": true
+  },
+  {
+   "flag_id": "EYEKBC-0017",
+   "canonical": "rpe_contamination",
+   "display_cn": "RPE/色素上皮混入 (污染旗)",
+   "level": "contamination_flag",
+   "markers": [
+    "BEST1",
+    "RPE65",
+    "TYR",
+    "MLANA"
+   ],
+   "gene_source": {
+    "BEST1": "concepts.tsv:source_namings",
+    "RPE65": "concepts.tsv:source_namings",
+    "TYR": "concepts.tsv:source_namings",
+    "MLANA": "concepts.tsv:source_namings"
+   },
+   "note": "穿透取材/合并孔源性脱离操作相关",
+   "role": "contamination_flag",
+   "not_a_standalone_identity": true
+  }
+ ],
+ "rejected_tokens": [
+  {
+   "state_id": "EYEKBC-0003",
+   "canonical": "macrophage_lipid_laden",
+   "token": "Hu2022",
+   "source": "concepts.tsv:source_namings",
+   "reason": "not shaped like a gene symbol"
+  },
+  {
+   "state_id": "EYEKBC-0004",
+   "canonical": "macrophage_heme_stress",
+   "token": "GSE165784",
+   "source": "concepts.tsv:source_namings",
+   "reason": "accession/database id, not a gene symbol"
+  },
+  {
+   "state_id": "EYEKBC-0011",
+   "canonical": "muller_glia_reactive",
+   "token": "MULLER_REDD1",
+   "source": "concepts.tsv:source_namings",
+   "reason": "not shaped like a gene symbol"
+  },
+  {
+   "state_id": "EYEKBC-0013",
+   "canonical": "t_cell_activated",
+   "token": "E",
+   "source": "concepts.tsv:source_namings",
+   "reason": "too short to be a gene symbol"
+  },
+  {
+   "state_id": "EYEKBC-0016",
+   "canonical": "erythrocyte_signal",
+   "token": "2",
+   "source": "concepts.tsv:source_namings",
+   "reason": "too short to be a gene symbol"
+  }
+ ],
+ "rejected_tokens_note": "Tokens present in the source fields that were refused as panel genes, with the reason. Recorded rather than silently dropped: the first build of this library counted GSE165784 (a GEO series accession sitting in concepts.tsv source_namings) as a heme-stress marker gene. The upstream concepts.tsv defect is not fixed here; EYEKBC-0002 carries the same token and is an identity concept.",
+ "gaps_exposed": [
+  "EYEKBC-0013 (activated T) has no parent identity concept: there is no T-cell identity in the 24-concept table, so the state has nothing to hang off.",
+  "EYEKBC-0004 (heme stress) had a concept and a prior signature but no marker panel anywhere in the library before this file.",
+  "EYEKBC-0011 (reactive glia) same: concept + prior signature, no panel.",
+  "Mac_DAM_LAM and Endo_Patho existed in two libraries with different gene lists (17 vs 20; 6 vs 8). This file takes the union and records which source gave which gene; unifying or dropping the difference is a separate decision.",
+  "No state reaches disease_specific. Nothing in this library may be described as a disease-specific marker."
+ ],
+ "layer_role": "evidence_layer",
+ "layer_role_note": "This layer answers \"which documented state programs exist for this identity, and where does normal tissue sit\" — it does NOT answer \"does this cell carry a validated disease program\". It must never be used to adjust, re-rank or veto an identity call.",
+ "validation": {
+  "date": "2026-11-16",
+  "status": "NOT_VALIDATED_AS_DISEASE_DISCRIMINATOR",
+  "cohort_used": "drsc human retina: 6 nonDM, 3 DM (no retinopathy), 4 DR donors",
+  "unit_of_analysis": "donor (pseudobulk per donor per identity), never cell",
+  "findings": [
+   {
+    "id": "V1",
+    "claim": "donor-level p floor",
+    "detail": "2/C(10,4)=0.0095 is the smallest attainable two-sided Wilcoxon p with 4 vs 6 donors; the derived panels land exactly on it, so \"significant\" carries no degree information."
+   },
+   {
+    "id": "V2",
+    "claim": "derived genes are not identity-coherent",
+    "detail": "After annotation/expression/effect filters the Microglia panel still contains HCN1, USH2A, PCDH15, BBS9, AHI1, RIMS2 (retinal/neuronal) and SNHG6/SNHG8, HIST1H2AC, EEF1B2 (housekeeping), i.e. ambient and background signal."
+   },
+   {
+    "id": "V3",
+    "claim": "panel score tracks ambient RNA load",
+    "detail": "Spearman(panel score, photoreceptor ambient CP10K) = 0.588 (p=0.035) in Microglia, 0.538 (p=0.058) in Mueller cells; ambient load itself does not differ by group (46.5 vs 62.8 CP10K, p=0.76)."
+   },
+   {
+    "id": "V4",
+    "claim": "the existing panels are directionally wrong in this cohort",
+    "detail": "Of 41 genes across the three macrophage families, 0 are up in DR; GFAP is DOWN in DR (donor-level p=0.0095, diff=-1.06, rank 168/32,358)."
+   },
+   {
+    "id": "V5",
+    "claim": "pure data-driven derivation collapses our own programs",
+    "detail": "All three macrophage states received the same 506-gene up-set and the same AUC; a panel that cannot separate our own programs has replaced one failure with another."
+   }
+  ],
+  "validated_where": "nothing in this layer is validated as a disease discriminator on any cohort",
+  "what_it_can_still_do": [
+   "retrieve which genes a documented state program uses (with per-gene source rows)",
+   "compare a cluster against the normal expression boundary of its parent identity",
+   "return an explicit abstention when the evidence is insufficient"
+  ],
+  "permission_rule": "No downstream consumer may raise, lower or veto an identity score using this layer."
+ }
+}

@@ -1,0 +1,22 @@
+{
+  "library": "markers_states_v2.1_disease.json",
+  "library_sha256": "e905457864767ef518778a548216d7ef95ca8618fd15fb58e269314f9a6aa38d",
+  "derived_from": {
+    "file": "markers_states_v2_disease.json",
+    "sha256": "385dc81cef853010da695f3e8026cc5f5b76b9c9e28f386418bd00a2661474d9"
+  },
+  "revision_script": {
+    "path": "/mnt/D/EyeKB/plans/crosstool_20261117/build_v21.py",
+    "sha256": "a8c0d434983b957a95c0ba9521face773a9eaf7453b3968a52772444c7e1069c"
+  },
+  "audit": {
+    "script": "audit_gene_mentions.py",
+    "rule": "family_frac>=0.50 and mentions>=3",
+    "flagged": [
+      "SRY"
+    ]
+  },
+  "corpus_version": "v3.0_2026-10",
+  "corpus": "/mnt/D/OcularKB/ocularkb/rag/literature_db/v3.0_2026-10/chunks.parquet",
+  "note": "no self-sha is embedded in the artifact; verify with this sidecar (sha256sum -c)"
+}

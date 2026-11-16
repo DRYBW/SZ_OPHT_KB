@@ -1,0 +1,51 @@
+{
+  "library": "markers_states_v2.2_disease.json",
+  "library_sha256": "3abd3e0e5392c741dbd8d69a89bfbe387cd691c9075e3844d42728863cc98811",
+  "derived_from": {
+    "file": "markers_states_v2.1_disease.json",
+    "sha256": "e905457864767ef518778a548216d7ef95ca8618fd15fb58e269314f9a6aa38d"
+  },
+  "mining": {
+    "file": "STATE_MINING_v4_paper.json",
+    "sha256": "271c7d1e7791b3897f9dcaf325a6feb3dbb906c94ec933f2b8311ef9c98f60af",
+    "scope": "paper"
+  },
+  "assembly_script": {
+    "path": "nb24",
+    "sha256": null
+  },
+  "acceptance": {
+    "rule": "A1-A5 pre-registered in nb23_state_mining_v4.py header",
+    "thin_entries_before": 17,
+    "thin_entries_after": 21,
+    "thin_entries_gained": [
+      "AMD__senescence",
+      "DR_PDR__epithelial_stress",
+      "GLAUCOMA__muller_gliosis"
+    ],
+    "A3_gained_count": 3,
+    "A3_threshold": 8,
+    "A3_pass": false,
+    "A4_entries_losing_core": [
+      "AMD__complement_activation",
+      "AMD__epithelial_stress",
+      "AMD__hypoxia_response",
+      "GLAUCOMA__astrocyte_reactivity",
+      "GLAUCOMA__microglia_activation"
+    ],
+    "A4_pass": false,
+    "entries_added": [
+      "CATARACT__senescence",
+      "ERM__myofibroblast",
+      "GLAUCOMA__senescence",
+      "RD__myofibroblast",
+      "ROP__endothelial_activation",
+      "UVEITIS__complement_activation",
+      "UVEITIS__myofibroblast"
+    ],
+    "entries_removed": [],
+    "A5_gene_growth": 1.136,
+    "A5_pass": true
+  },
+  "note": "no self-sha inside the artifact; verify with this sidecar"
+}

@@ -1,0 +1,190 @@
+{
+ "schema": "eyekb-annotation-evidence/1.0",
+ "generated_at": "2026-11-16T00:00:00",
+ "inputs": {
+  "species": "human",
+  "tissue": "retina"
+ },
+ "clusters": [
+  {
+   "cluster": "0",
+   "n_cells": 1200,
+   "fraction_pct": 40.0,
+   "top_genes": [
+    "RHO",
+    "GNAT1",
+    "NRL",
+    "PDE6A"
+   ],
+   "kb_marker": {
+    "celltype_ranking": [
+     {
+      "cell_type": "Rod",
+      "n_shared": 3,
+      "shared_genes": [
+       "RHO",
+       "GNAT1",
+       "NRL"
+      ],
+      "library": "/kb/markers/markers_v4.1_clean.json"
+     },
+     {
+      "cell_type": "retina_interneuron::Rod",
+      "n_shared": 3,
+      "shared_genes": [
+       "RHO",
+       "GNAT1",
+       "NRL"
+      ],
+      "library": "/kb/markers/markers_v5_retina_interneuron.json"
+     },
+     {
+      "cell_type": "retina_v6::Rod",
+      "n_shared": 3,
+      "shared_genes": [
+       "RHO",
+       "GNAT1",
+       "NRL"
+      ],
+      "library": "/kb/markers/markers_v6_retina_repair.json"
+     }
+    ],
+    "unranked_candidates": []
+   },
+   "tissue_composition": {
+    "baseline_entry_id": "baseline_human_retina",
+    "observed_vs_baseline": {
+     "flag": "within_iqr",
+     "observed_pct": 40.0,
+     "donor_iqr_pct": [
+      30.0,
+      55.0
+     ],
+     "donor_median_pct": 42.0,
+     "donor_range_pct": [
+      20.0,
+      70.0
+     ],
+     "candidate": "Rod"
+    }
+   },
+   "literature": {
+    "per_celltype": {
+     "Rod": {
+      "results": [
+       {
+        "pmid": "31712411",
+        "journal": "PNAS",
+        "year": "2019",
+        "snippet": "RHO and GNAT1 mark rod photoreceptors in the human retina."
+       }
+      ]
+     }
+    }
+   },
+   "confidence": "evidence_consistent",
+   "confidence_rules_fired": [
+    "marker_candidate+within_baseline+literature_present",
+    "same_concept_multiple_sources: Rod is carried by 3 libraries (markers_v4.1_clean, markers_v5_retina_interneuron, markers_v6_retina_repair); provenance, not a competing candidate"
+   ]
+  },
+  {
+   "cluster": "1",
+   "n_cells": 900,
+   "fraction_pct": 30.0,
+   "top_genes": [
+    "BC",
+    "HC",
+    "GRIK1",
+    "ONECUT1"
+   ],
+   "kb_marker": {
+    "celltype_ranking": [
+     {
+      "cell_type": "BC",
+      "n_shared": 2,
+      "shared_genes": [
+       "GRIK1",
+       "WFDC1"
+      ],
+      "library": "/kb/markers/markers_v4.1_clean.json"
+     },
+     {
+      "cell_type": "HC",
+      "n_shared": 2,
+      "shared_genes": [
+       "ONECUT1",
+       "CALB1"
+      ],
+      "library": "/kb/markers/markers_v4.1_clean.json"
+     }
+    ],
+    "unranked_candidates": []
+   },
+   "tissue_composition": {
+    "baseline_entry_id": "baseline_human_retina",
+    "observed_vs_baseline": {
+     "flag": "within_range_outside_iqr",
+     "observed_pct": 30.0,
+     "donor_iqr_pct": [
+      8.0,
+      14.0
+     ],
+     "donor_median_pct": 11.0,
+     "donor_range_pct": [
+      4.0,
+      35.0
+     ],
+     "candidate": "BC"
+    }
+   },
+   "literature": {
+    "per_celltype": {
+     "BC": {
+      "results": [
+       {
+        "pmid": "34006945",
+        "journal": "Sci Rep",
+        "year": "2021",
+        "snippet": "Bipolar cells were annotated using GRIK1 and WFDC1."
+       }
+      ]
+     }
+    }
+   },
+   "confidence": "mixed_or_insufficient",
+   "confidence_rules_fired": [
+    "candidate_tie: top1/top2 tied on shared-gene count"
+   ]
+  },
+  {
+   "cluster": "2",
+   "n_cells": 900,
+   "fraction_pct": 30.0,
+   "top_genes": [
+    "PECAM1",
+    "VWF"
+   ],
+   "kb_marker": {
+    "celltype_ranking": [],
+    "unranked_candidates": [
+     "Endo"
+    ]
+   },
+   "tissue_composition": {
+    "baseline_entry_id": "baseline_human_retina",
+    "observed_vs_baseline": {
+     "flag": "no_baseline_row"
+    }
+   },
+   "literature": {
+    "per_celltype": {}
+   },
+   "confidence": "needs_review",
+   "confidence_rules_fired": [
+    "no_named_marker_candidates",
+    "no_literature_results"
+   ]
+  }
+ ]
+}

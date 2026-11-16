@@ -206,7 +206,7 @@ A closer look at the same dataset's myeloid compartment — knowledge-base entri
 ## Install as a Python package (no checkout needed)
 
 The server, the knowledge base (`kb/`) and the retrieval kernel ship together as one Python
-package, so the four data tools work immediately after installation:
+package, so the six data tools work immediately after installation:
 
 ```bash
 uvx --from git+https://github.com/DRYBW/SZ_OPHT_KB.git eyekb-mcp
@@ -230,7 +230,7 @@ An MCP client configuration for the same installation:
 separately because of its size (see the download section below); point `EYEKB_DB_DIR` at the
 unpacked directory to enable it.
 
-The default installation is deliberately light and carries no model stack, so the four data tools
+The default installation is deliberately light and carries no model stack, so the six data tools
 work immediately. Add the retrieval extra when you want dense retrieval rather than the lexical
 fallback:
 
@@ -286,7 +286,7 @@ python clients/ocularkb/rag/scripts/stage3_retrieve.py \
    export HF_ENDPOINT=https://hf-mirror.com   # mainland-China networks may find the mirror faster
    huggingface-cli download BAAI/bge-large-en-v1.5 --local-dir models/bge-large-en-v1.5
    ```
-3. **No model at all**: retrieval degrades automatically to **lexical mode** and labels it (`retrieval_mode: lexical_fallback`). The other four tools — marker dictionary, composition baselines, disease priors, entry pages — never depended on a model and are unaffected.
+3. **No model at all**: retrieval degrades automatically to **lexical mode** and labels it (`retrieval_mode: lexical_fallback`). The other six tools — marker dictionary, composition baselines, disease priors, entry pages, cell-state markers, disease-state markers — never depended on a model and are unaffected.
 
 You may also set `EYEKB_MODEL_DIR=/path` to point at the model explicitly. If step 3 prints retrieval results (in either mode), the environment is fully wired.
 
@@ -305,7 +305,7 @@ This repository ships a standard [MCP](https://modelcontextprotocol.io) server t
 }
 ```
 
-The server runs over local stdio only and opens no network port. The literature-database location for `search_literature` resolves in order: environment variable `EYEKB_DB_DIR` → an entry with `role: default` in the pointer file `kb/literature_db/EYEKB_DB_POINTER.yaml` that actually exists → **the single unpacked corpus inside this repository** (after step 2 above, auto-discovered with zero configuration). The other four tools read only the repository's own `kb/` and work straight after clone.
+The server runs over local stdio only and opens no network port. The literature-database location for `search_literature` resolves in order: environment variable `EYEKB_DB_DIR` → an entry with `role: default` in the pointer file `kb/literature_db/EYEKB_DB_POINTER.yaml` that actually exists → **the single unpacked corpus inside this repository** (after step 2 above, auto-discovered with zero configuration). The other six tools read only the repository's own `kb/` and work straight after clone.
 
 ### Ready-made configurations for the agent frameworks you already use
 
@@ -326,7 +326,7 @@ Two placeholders appear in every file and must be replaced with your own paths: 
 
 One boundary travels with the service into every client: the evidence returned is meant for a human to read and judge, and must never be consumed as a training or scoring signal by an automatic classifier. It is part of the server's own handshake instructions, so an agent that reads them sees the constraint without extra setup on your side.
 
-### The seven things you can ask it
+### The nine things you can ask it
 
 | Tool | One-line description | Example query |
 |---|---|---|
@@ -337,6 +337,8 @@ One boundary travels with the service into every client: the evidence returned i
 | `get_kb_page` | Read knowledge-base pages as-is (index / topic / tissue page types) | "Show me the retina tissue page" |
 | `explain_annotation` | The evidence trail behind one label: markers, source library, pages, textbook page, and the papers that back it — each checked against the paper's own text | "Where did 'MG' come from, and which papers actually name its marker genes?" |
 | `get_release_identity` | Which release is answering: the identity of the shipped bytes, the protocol generation label, and how to recompute it | "Is this the same service release I cited last week?" |
+| `query_cell_state` | Disease / pathological **state** markers — not "what cell is this" but "what state is this cell in"; a state annotates an identity and never replaces one | "These macrophages look lipid-laden — which states can annotate a macrophage, and what backs them?" |
+| `query_disease_state` | Disease × state × parent-identity markers mined from the literature, each gene carrying the papers behind it, each entry graded twice (see the section below) | "What does the literature report for complement activation in AMD RPE, and how strong is each gene?" |
 
 Those are natural-language questions, not literal argument names. Below are the exact signatures,
 including which arguments are required and what values they accept — an agent calling a tool needs
@@ -350,6 +352,8 @@ this list, because a missing required argument is rejected before the tool runs.
 | `get_disease_prior` | `disease` | `tissue` (e.g. `fibrovascular_membrane`, `vitreous`, `retina_adjacent`) |
 | `get_kb_page` | `scope` | `name` (required for `scope=topic` and `scope=tissue`) · `summary` (bool, default `false`) |
 | `explain_annotation` | `cell_type` | `tissue` (filter over the attached citations) · `top_k` (int, default 5) |
+| `query_cell_state` | none | `state` · `applies_to` · `genes` (comma or space separated) · `disease` · `tissue` · `species` · `tier` (`disease_specific`/`disease_enriched`/`disease_associated`) |
+| `query_disease_state` | none | `disease` (or an alias such as `nAMD`, `PDR`) · `state` · `identity` · `genes` · `tier` (`A`/`B`) · `specificity` (`state_restricted`/`state_shared`/`pan_disease_generic`) · `limit` (int, default 10) |
 
 `scope` accepts exactly three values: `index` (the master catalogue), `topic` (then `name`, e.g.
 `vascular`), `tissue` (then `name`, e.g. `retina`, `cornea`, `RPE`, `trabecular_meshwork`).
@@ -392,9 +396,29 @@ cell`. The response states which name was used in `matched_by` (`library name`, 
 label`, or `partial name`), so a caller who used the standard ontology term is not told the cell
 type is unknown. The ontology used is the release pinned in `kb/markers/markers_cl_alignment_v2_unified.json`.
 
+### Disease state, which healthy-tissue atlases do not cover
+
+A cluster's identity and its state are separate questions. The identity libraries answer the first;
+`query_cell_state` and `query_disease_state` answer the second from a literature-curated layer of 34
+disease × state × parent-identity entries over 9 diseases and 13 state programs, 243 genes, each gene
+carrying the papers that support it and each entry graded against a binomial enrichment test.
+
+The layer is kept out of the identity path on purpose: a state annotates an identity and never
+replaces one, and no result from it enters a marker score, ranking or label decision. Every answer
+carries its own limits — `evidence_type` is `literature_curated_not_independently_validated`, ten of
+the 34 entries have no core gene in this corpus, and genes flagged `pan_disease_generic` (`TNF`, `C3`,
+`NLRP3`) appear across most entries and cannot support a disease-specific claim.
+
+Each entry is graded twice and both gradings are returned: once on the faithful eligible pool (every
+paper naming disease, state and parent identity counts, gene naming not required) and once on an older
+pool that additionally required a named gene. A gene that passes only the older pool is labelled
+`gated_only` and excluded from the core list, so the sensitivity of a claim to its denominator is
+always visible rather than hidden in a footnote. Full method, grading legend, known gaps and the
+commands to verify the shipped digests: `docs/DISEASE_STATE_LAYER.md`.
+
 ### The Cell Ontology as an explanation layer (registered, off by default)
 
-Six of the tools above are always available. A seventh capability exists that is **registered and
+All nine tools above are always available. A tenth capability exists that is **registered and
 switched off**: a read-only explanation layer over one fixed Cell Ontology release, which answers
 what the ontology actually says about a term or a pair of terms instead of matching labels to a
 curated list.
