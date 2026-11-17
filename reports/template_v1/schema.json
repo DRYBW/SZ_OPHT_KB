@@ -54,12 +54,15 @@
   "kb_marker",
   "tissue_composition",
   "disease_prior",
+  "cell_state",
   "literature",
   "confidence_rules_fired"
  ],
  "cluster_optional_notes": {
   "fraction_pct": "derived from n_cells / total cells when absent, and flagged as derived",
   "kb_marker.celltype_ranking": "candidate labels, n_shared and shared genes; an empty list is a legal value",
+  "disease_prior": "one line: applied / not applied plus the recorded reason",
+  "cell_state": "disease or pathological STATE annotation for this cluster, which is a different question from the cell-type call. Shape: {layer, applies_to, programs:[{state_id, canonical, verdict, mean_z, genes, specificity_tier, tier_reason, claim}], disclosure}. A state annotates the identity and never replaces it, so this block must not be read as a competing label. verdict is DETECTED / NOT_DETECTED / INSUFFICIENT, and INSUFFICIENT explicitly means the panel was not measurable here, not that the state is absent. When cell_state carries a disclosure, the renderer prints it verbatim.",
   "tissue_composition.observed_vs_baseline": "observed_pct + donor_iqr_pct + donor_median_pct + donor_range_pct; absent values block the proportion check only",
   "literature.per_celltype": "PMID snippets keyed by candidate label; literature.gene_query is kept as a separate gene-level retrieval block"
  },

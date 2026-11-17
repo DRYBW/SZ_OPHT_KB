@@ -706,6 +706,69 @@ def build_literature(raw, candidate_order, warnings, where):
     return lit
 
 
+DECISION_KINDS = ("accept", "modify", "abstain")
+
+
+def load_decisions(path, clusters, warnings, errors):
+    """Read the manual curation file. Nothing is inferred when it is absent.
+
+    Header: cluster,decision,label,reason,reviewer,date
+    Decision is one of accept / modify / abstain. A blank decision cell means the
+    cluster is still pending. "modify" must carry a label; a file that does not line
+    up with the evidence is an error, not a warning.
+    """
+    import csv
+
+    known = {str(c["id"]) for c in clusters}
+    decisions = {}
+    with open(path, encoding="utf-8-sig", newline="") as fh:
+        reader = csv.DictReader(fh)
+        header = [h.strip().lower() for h in (reader.fieldnames or [])]
+        missing = [c for c in ("cluster", "decision") if c not in header]
+        if missing:
+            errors.append(f"decisions file {path}: missing column(s) {', '.join(missing)}")
+            return decisions
+        for lineno, row in enumerate(reader, 2):
+            row = {(k or "").strip().lower(): (v or "").strip() for k, v in row.items()}
+            cid = row.get("cluster", "")
+            if not cid:
+                continue
+            if cid not in known:
+                errors.append(f"decisions file {path} line {lineno}: cluster {cid} is not in the evidence file")
+                continue
+            kind = row.get("decision", "").lower()
+            if not kind:
+                continue  # undecided row: stays pending, never inferred
+            if kind not in DECISION_KINDS:
+                errors.append(f"decisions file {path} line {lineno}: decision {kind!r} is not one of "
+                              + " / ".join(DECISION_KINDS))
+                continue
+            label = row.get("label", "") or row.get("label_if_modify", "")
+            if kind == "modify" and not label:
+                errors.append(f"decisions file {path} line {lineno}: modify without a label")
+                continue
+            if kind in ("accept", "abstain") and label:
+                warnings.append(f"decisions file {path} line {lineno}: label given for {kind} -> ignored")
+                label = ""
+            decisions[cid] = {"kind": kind, "label": label, "reason": row.get("reason", ""),
+                              "reviewer": row.get("reviewer", ""), "date": row.get("date", "")}
+    return decisions
+
+
+def decision_text_for(c, decision):
+    """One footer sentence. Absent file stays an explicit gap, never a default."""
+    if not decision:
+        return "Manual curation decision not supplied"
+    tail = [x for x in (decision.get("reviewer"), decision.get("date"), decision.get("reason")) if x]
+    suffix = f" ({'; '.join(tail)})" if tail else ""
+    kind = decision["kind"]
+    if kind == "accept":
+        return f"Manual curation decision: accept — {c['pred_top1'] or 'top-1 candidate'} retained{suffix}"
+    if kind == "modify":
+        return f"Manual curation decision: modify — {decision['label']}{suffix}"
+    return f"Manual curation decision: abstain{suffix}"
+
+
 def build_cluster(jc, row, idx, tokens, warnings, errors):
     """Merge one JSON evidence record with its CSV evaluation row."""
     cid = str(jc.get("cluster")).strip() if jc.get("cluster") is not None else None
@@ -819,6 +882,7 @@ def build_cluster(jc, row, idx, tokens, warnings, errors):
             "demoted_n": row.get("antseg_demoted_n"),
         },
         "disease": jc.get("disease_prior") or {},
+        "state": jc.get("cell_state") or {},
         "source_index": idx,
         "baseline_entry": dig(jc, "tissue_composition.baseline_entry_id"),
     }
@@ -984,6 +1048,45 @@ def _disease_text(raw) -> str:
     return "Not applied (no reason recorded)."
 
 
+def _state_text(raw) -> str:
+    """One readable line for the state layer, or an honest 'not supplied'.
+
+    A state is not a cell type. The wording here keeps that separation visible in the report:
+    the cluster already has a cell-type call, and this line says what state those cells are in,
+    or that the state panel was not measurable here.
+    """
+    if not isinstance(raw, dict) or not raw:
+        return "Not available: no state-layer record was supplied for this cluster."
+    progs = raw.get("programs") or []
+    if not progs:
+        ident = raw.get("identity") or "this identity"
+        return f"None scored: no state program is defined for {ident}."
+    det = [p for p in progs if p.get("verdict") == "DETECTED"]
+    ins = [p for p in progs if p.get("verdict") == "INSUFFICIENT"]
+    neg = [p for p in progs if p.get("verdict") == "NOT_DETECTED"]
+    bits = []
+    for p in det:
+        z = p.get("mean_z")
+        zs = f", z={z}" if z not in (None, "") else ""
+        tier = p.get("specificity_tier") or ""
+        bs = f" ({tier})" if tier else ""
+        bits.append(f"{p.get('canonical')}{bs}{zs}")
+    if bits:
+        head = "Detected: " + "; ".join(bits) + "."
+    else:
+        head = "No state program was detected."
+    if neg:
+        head += " Not detected: " + "; ".join(str(p.get("canonical")) for p in neg) + "."
+    if ins:
+        head += (" Not assessable here (panel not measurable at this cluster's detection floor, "
+                 "which is not a negative result): "
+                 + "; ".join(str(p.get("canonical")) for p in ins) + ".")
+    disc = raw.get("disclosure")
+    if disc:
+        head += " " + str(disc)
+    return head
+
+
 def _scope_text(c) -> str:
     parts = [
         f"tissue_scope_status={c['scope']['status'] or NA}",
@@ -1006,7 +1109,7 @@ def truncate(text, limit: int = 240) -> str:
     return cut + "..."
 
 
-def build_model(result_dir: Path, schema, dataset_id=None, region=None, mode="auto"):
+def build_model(result_dir: Path, schema, dataset_id=None, region=None, mode="auto", decisions_path=None):
     warnings, errors = [], []
     rd = result_dir
     if not rd.is_dir():
@@ -1074,6 +1177,17 @@ def build_model(result_dir: Path, schema, dataset_id=None, region=None, mode="au
             warnings.append(f"cluster {key}: no comparison_table.csv row -> reference comparison Not available")
         clusters.append(build_cluster(jc, row, idx, tokens, warnings, errors))
 
+    decisions, decision_errors = {}, []
+    if decisions_path:
+        if not Path(decisions_path).is_file():
+            decision_errors.append(f"decisions file not found: {decisions_path}")
+        else:
+            decisions = load_decisions(decisions_path, clusters, warnings, decision_errors)
+        errors.extend(decision_errors)
+    for c in clusters:
+        c["decision"] = decisions.get(c["id"])
+        c["decision_text"] = decision_text_for(c, c["decision"])
+
     total_cells = sum(c["n_cells"] or 0 for c in clusters)
     for c in clusters:
         if c["fraction_pct"] is None and total_cells:
@@ -1094,6 +1208,7 @@ def build_model(result_dir: Path, schema, dataset_id=None, region=None, mode="au
         )
         c["tc_record_text"] = _tc_record_text(c)
         c["disease_text"] = _disease_text(c["disease"])
+        c["state_text"] = _state_text(c["state"])
         c["scope_text"] = _scope_text(c)
         c["lit"]["limit_items"] = c["lit"]["items"][:6]
 
@@ -1289,6 +1404,13 @@ def build_model(result_dir: Path, schema, dataset_id=None, region=None, mode="au
             "evidence_schema": dig(evidence, "schema"),
         },
         "run": run_summary,
+        "decision_errors": decision_errors,
+        "decisions": {
+            "supplied": bool(decisions_path),
+            "file": Path(decisions_path).name if decisions_path else None,
+            "n_recorded": len(decisions),
+            "n_clusters": len(clusters),
+        },
         "csv_present": csv_present,
         "warnings": warnings,
         "errors": errors,
@@ -1363,6 +1485,8 @@ def main(argv=None) -> int:
                         help="fail when a required field is missing or the output contains CJK/full-width characters")
     parser.add_argument("--dataset-id", default=None, help="display name for the dataset (default: directory name)")
     parser.add_argument("--region", default=None, help="optional region label shown on the cover")
+    parser.add_argument("--decisions", default=None,
+                        help="manual curation CSV: cluster,decision,label,reason,reviewer,date")
     parser.add_argument("--quiet", action="store_true", help="suppress the warning list")
     parser.add_argument("--mode", default="auto", choices=["auto", "evidence", "evaluation"],
                         help="auto = evaluation when comparison_table.csv is present, otherwise evidence; "
@@ -1374,9 +1498,19 @@ def main(argv=None) -> int:
     result_dir = Path(args.result_dir).resolve()
     try:
         model = build_model(result_dir, schema, dataset_id=args.dataset_id, region=args.region,
-                            mode=args.mode)
+                            mode=args.mode, decisions_path=args.decisions)
     except (FileNotFoundError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+    # A decision file that does not line up with the evidence is fatal even
+    # without --strict: rendering it would put a decision next to the wrong
+    # cluster or silently drop it.
+    if args.decisions and model.get("decision_errors"):
+        print("\ndecisions file problems:", file=sys.stderr)
+        for err in model["decision_errors"]:
+            print(f"  - {err}", file=sys.stderr)
+        print("nothing was rendered; decision errors are not warnings", file=sys.stderr)
         return 2
 
     html = render(model, schema)

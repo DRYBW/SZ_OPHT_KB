@@ -119,7 +119,7 @@
 
   <div class="decision-banner">
     Final cell-type decisions are entered by the researcher in <code>decisions_template.csv</code> as
-    <b>accept / modify / abstain</b>; abstention is allowed. {% if run and run.empty_decision_cells is defined and run.empty_decision_cells %}That file was supplied with empty decision cells, so this report contains no finalized manual cell-type annotations.{% else %}No completed decision file was supplied with this result directory, so this report contains no finalized manual cell-type annotations.{% endif %}
+    <b>accept / modify / abstain</b>; abstention is allowed. {% if decisions.supplied %}<code>{{ decisions.file }}</code> was supplied and carries a recorded decision for {{ decisions.n_recorded }} of {{ decisions.n_clusters }} clusters; clusters without a row stay pending and are not inferred.{% elif run and run.empty_decision_cells is defined and run.empty_decision_cells %}That file was supplied with empty decision cells, so this report contains no finalized manual cell-type annotations.{% else %}No completed decision file was supplied with this result directory, so this report contains no finalized manual cell-type annotations.{% endif %}
   </div>
 
   <div class="page-foot">
@@ -468,6 +468,8 @@
           <p><b>Gene-level retrieval (not candidate-specific)</b><br/>Query: <code>{{ c.lit.gene_query.query }}</code>{% if c.lit.gene_query.note %} | note: {{ c.lit.gene_query.note }}{% endif %}</p>
           {% endif %}
 
+          <p><b>Cell state</b> {{ c.state_text }}</p>
+
           <p><b>Disease prior</b> {{ c.disease_text }}</p>
 
           <p><b>Tissue scope and exclusion fields</b> {{ c.scope_text }}</p>
@@ -480,7 +482,7 @@
 
       <footer class="panel-foot">
         <span>Curation priority #{{ "%02d"|format(c.rank) }} | N x U = {{ c.priority|num }} (U = {{ c.u }})</span>
-        <span>Manual curation decision not supplied</span>
+        <span>{{ c.decision_text }}</span>
       </footer>
       <p class="print-rules"><b>QC trigger rule:</b> {% if c.rules %}<code>{{ c.rules[0] }}</code>{% if c.rules|length > 1 %} (+{{ c.rules|length - 1 }} more){% endif %}{% else %}none{% endif %}</p>
     </article>
@@ -528,7 +530,7 @@
       </tr>
       <tr>
         <td>Manual curation record</td>
-        <td>accept / modify / abstain; decision pending</td>
+        <td>accept / modify / abstain; {% if decisions.supplied %}{{ decisions.n_recorded }} of {{ decisions.n_clusters }} clusters recorded{% else %}decision pending{% endif %}</td>
         <td><code>decisions_template.csv</code> was not completed with this run; no final annotation is inferred</td>
       </tr>
     </tbody>
