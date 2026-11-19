@@ -108,3 +108,131 @@ The library records, per gene, the papers that support it (`pmids`), its tier, i
 its pool verdict, and the test statistics; per entry, the corpus version and its verified digest, the
 mining thresholds, and an append-only revision history including the alternatives that were tried and
 rejected.
+## The judged evidence layer, and why single-paper claims are marked (v2.7)
+
+Four construction rounds kept failing the same bar: a gene had to be reported as measured
+expression **in that parent identity** by **at least two independent primary papers**.
+Across 568 adjudicated sentences (30 + 20 + 13 packages) exactly **one** gene cleared it
+inside a single candidate: `C3`, optic neuritis x astrocyte reactivity x astrocyte
+(PMID 31292459 and 34487221 - two papers, direction supported by one of them).
+
+v2.7 therefore does not widen the bar. It opens a **separate, labelled layer** for the
+evidence that exists below it.
+
+| key | content | counted in published coverage |
+|---|---|---|
+| `disease_states` | the same 34 entries, byte-identical to v2.6 | yes |
+| `judged_candidates` | 18 candidates, 42 gene claims, each carrying its tier | **no** |
+| `judged_evidence` | the adjudication standard, tier definitions, counts, source digests | no |
+
+The separation is deliberate. Merging the new candidates into `disease_states` would have
+moved 34 to 52 and silently invalidated every published count on this layer, with no way
+to attribute the change. The gate `check_judged_evidence_layer.py` enforces the isolation:
+`disease_states` and `gene_index` must hash-match v2.6 exactly, and each entry is re-hashed
+individually so a failure names the entry that moved.
+
+### Two tiers, and what each one may be used for
+
+| tier | definition | candidates | genes |
+|---|---|---:|---:|
+| `dual_paper_judged` | >= 2 independent primary papers | 1 | 1 |
+| `single_paper_unreplicated` | exactly 1 paper, **not replicated** | 18 | 41 |
+
+30 of the 42 claims carry a direction (up/down). **12 carry none**: those papers proved the
+transcript was detected in that cell, not that it changed. Writing "upregulated" for those
+rows is a factual error, not a wording preference.
+
+None of the 18 candidates is one of the 34 registered entries
+(`candidates_already_registered_in_disease_states = 0`). Nothing here upgrades a published
+entry; the layer is additive.
+
+### What counts as evidence, and what does not
+
+A claim counts only when all three hold: the adjudicator classified the sentence as
+`expression_observation`; the source was an independent primary study; and the paper is
+distinct from every other paper counting toward the same candidate and gene.
+
+Never counted: `review_only`, `duplicate_of:<pmid>`, a preprint counting on its own, any
+sentence whose section is References or undeterminable. Retry fragments (`REPLY_batch*.partial-*.md`)
+are excluded - the 30-package round produced 22 duplicated rows in a retry fragment, which
+would otherwise have inflated paper counts.
+
+### Marking grammar (mandatory wherever these genes are used)
+
+```
+<TIER> | <N> independent paper(s): <PMIDS> | direction: <DIRECTION_STATUS_TEXT>
+```
+
+`DIRECTION_STATUS_TEXT` is either `reported UP|DOWN (from the counting papers)` or
+`not reported (detection only, no change claimed)`.
+
+A single-paper row must not contain `shown to be`, `consistent across studies`, `validated`,
+`replicated`, `two papers`, or `multiple studies`. It should read as
+"one paper reports ..." or "single source, not replicated".
+`check_annotation_marking.py` recomputes every marking from the library (so a hand-edited
+count or pmid fails) and scans the remaining fields for replicated-sounding wording.
+
+### Machine cautions are flags, not re-adjudication
+
+Nine rows carry `machine_cautions`; the tier does not change:
+
+- `identity_anchor_like` - CD68, TMEM119, MERTK, BEST1, TJP1, VIM, MYH9: better at saying
+  *what the cell is* than *what state it is in*
+- `symbol_alias` - CD103 is an alias; canonical symbol is ITGAE
+- `non_coding` - OIP5-AS1 is a lncRNA
+
+### Verifying
+
+```bash
+cd kb/markers && sha256sum -c markers_states_v2.7_disease.json.sha256
+python -c "
+import sys; sys.path.insert(0, 'mcp_server')
+import eyekb_states as s
+r = s.query_disease_state(disease='optic neuritis', state='astrocyte_reactivity')
+j = r['judged_evidence']
+print(r['library'], j['n_candidates'], j['candidates'][0]['evidence_tier'])
+print([(g['symbol'], g['n_independent_papers'], g['pmids']) for g in j['candidates'][0]['genes']])
+"
+```
+
+`query_disease_state` returns this layer under `judged_evidence`, always with
+`layer_role = literature_pointer_only`, `not_part_of_published_denominator = true`, and
+`not_usable_for_identity_assignment = true`. A disease that exists only in this layer
+(optic neuritis, RP, myopia, dry eye, keratitis, graft, corneal neovascularisation) resolves
+instead of returning "unknown disease", and the answer carries `resolved_note` saying so.
+
+## v2.8: judged candidates registered as entries
+
+The judged layer used to be a pointer only. As of `markers_states_v2.8_disease.json` the 18
+judged candidates are registered as 17 appended entries (34 -> 51). The published 34 entries
+are byte-identical to v2.7; the appended ones are not.
+
+What the appended entries are, and are not:
+
+- every one carries `evidence_tier = single_paper_unreplicated` (or `mixed_dual_and_single`
+  for the one entry that has a dual-paper gene), a `validation_status` line, the pmids behind
+  each gene, and the direction as reported or not reported;
+- none of them has been through the corpus enrichment test, so `core_status` is
+  `single_paper_only` and `enrichment_test` says it was not run;
+- coverage is reported in two separate blocks, `coverage` (34 enrichment-tested entries) and
+  `coverage_merged` (17 appended), because adding them into one number would imply all 51
+  passed the enrichment test.
+
+The core-evidence ratio therefore reads 18/51 = 35.3% instead of 18/34 = 52.9%. That is not a
+drop in quality; it is the denominator finally counting the entries that rest on one paper.
+
+The identity scorer still never reads this library. `check_registered_single_paper_entries.py`
+enforces all of the above, and its negative tests reject nine kinds of tampering.
+
+Querying is unchanged in shape:
+
+```bash
+python3 - <<'PY'
+import sys; sys.path.insert(0, 'mcp_server')
+import eyekb_states as s
+for q in ('dry eye', 'myopia', 'optic neuritis'):
+    r = s.query_disease_state(q)
+    print(q, r['library'], r['n_results'],
+          [e.get('evidence_tier') for e in r['entries']])
+PY
+```

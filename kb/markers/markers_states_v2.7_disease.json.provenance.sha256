@@ -1,0 +1,14 @@
+{
+ "library": "markers_states_v2.7_disease.json",
+ "library_sha256": "6969c46c88d8729f495059efeb9b846cc0cac3d5c247afb9292d700c41b4b5ae",
+ "derived_from": {
+  "file": "markers_states_v2.6_disease.json",
+  "sha256": "dad29924642ebba6e8cb45178065162e0d3607341c15983ed142ba63ba5d5b9a"
+ },
+ "change": "added judging-based evidence layer (judged_candidates + judged_evidence); disease_states and gene_index canonically identical to v2.6",
+ "input_claim_table": {
+  "file": "/mnt/D/CHOROID_CB_20261103/out/disease_scope/JUDGED_GENE_TABLE.tsv",
+  "role": "gene-level claim table rebuilt from three adjudication rounds"
+ },
+ "note": "no self-sha inside the artifact; verify with this sidecar"
+}

@@ -823,5 +823,82 @@ def query_disease_state(disease: str = "", state: str = "", identity: str = "",
     return resp
 
 
+def _two_layer_description():
+    inv = states.inventory_disease_states()
+    pf = inv['pointer_file']
+    no_core = inv['no_core_diseases']
+    with_core = inv['diseases_with_core_entries']
+    return f"""Two-layer annotation: cell identity AND disease state, as two separate keys.
+
+WHY THIS TOOL EXISTS: off-the-shelf annotators (CellTypist, scType) answer "what cell is
+this" against healthy reference atlases; none of them answer "what state is this cell in"
+for a disease. This tool answers the second question WITHOUT touching the first.
+
+    Step 1  identity  : exactly the production identity call (query_marker, unmodified).
+                        Its label, ranking and abstain rule are passed through verbatim.
+    Step 2  state     : given that decided identity + a disease context, which state
+                        programs does the literature layer support for it.
+    Step 3  response  : two keys that never merge —
+                          cell_type      string or null   (identity layer's answer)
+                          disease_state  object           (state layer's answer)
+
+SPECIES
+    species=mouse triggers the human-mouse symbol bridge before panel detection: mouse gene
+    symbols are resolved to their human counterparts through the MGI ortholog table, because
+    panel genes are human HGNC symbols. This matters for the handful of camel-case collisions
+    where a bare case-insensitive match reaches a different gene (mouse Gbp4 would otherwise
+    reach human GBP4; its true ortholog is GBP6). The bridge never runs for human input, and
+    the response says which genes it resolved under input_channels.ortholog_bridge.
+    Unresolvable symbols are passed through unchanged, never silently dropped.
+
+INPUTS — TWO SEPARATE GENE CHANNELS (do not feed the same list to both)
+    genes        the identity layer's input. Genes that characterise the cell (e.g. this
+                 cluster's top markers). Used for candidate ranking only.
+    state_genes  the state layer's input. The genes actually detected in this cell (or
+                 this cluster). Used for panel detection only. Omit it and the identity
+                 list is reused, which usually starves the state layer — the response
+                 then reports input_channels.mode = "shared" so you can see it.
+
+WHAT YOU GET BACK
+    cell_type / identity.label   the identity call; null when the identity layer abstains
+    identity.mode                production_query_marker | caller_supplied_identity
+    identity.verdict             CALL | ABSTAIN | CALLER_DECIDED
+    input_channels.mode          shared | separate  (which genes each layer saw)
+    disease_state.status         OK | NO_ENTRY_FOR_IDENTITY | NO_CORE_ENTRY |
+                                 IDENTITY_ABSTAINED | NO_IDENTITY | UNKNOWN_DISEASE
+    disease_state.annotations[]  load-bearing rows only; each carries disease, state_program,
+                                 parent_identity, evidence_tier, pmids, not_independently_validated
+    disease_state.pointer_entries_not_load_bearing[]     single-paper pointers (never load-bearing)
+    disease_state.inference_records_not_load_bearing[]   identity-inferred genes (never load-bearing)
+
+CURRENT COVERAGE (read live from {pf['file']}, version {pf['version']})
+    diseases with load-bearing entries : {len(with_core)} ({', '.join('%s %d' % (k, v) for k, v in with_core.items())})
+    diseases returning NO_CORE_ENTRY   : {len(no_core)} ({' / '.join(no_core)})
+    Never describe this as covering all {len(inv['coverage_v29'].get('diseases') or []) if inv.get('coverage_v29') else 'registered'} diseases.
+
+HARD RULES (not negotiable)
+  * state never replaces identity: cell_type comes from step 1 and is never rewritten by step 2
+  * state rows never enter any identity score, candidate ranking, tie-break or abstain rule
+  * a disease with no load-bearing entry returns NO_CORE_ENTRY — never an empty page, and
+    never a single-paper pointer dressed up as a state call
+  * every state row is literature_curated_not_independently_validated
+"""
+
+
+def annotate_disease_state(genes: str = "", disease: str = "", identity: str = "",
+                           species: str = "", tissue: str = "", state_genes: str = "") -> dict:
+    genes_list = [g for g in genes.replace(",", " ").split() if g] if genes else None
+    state_list = [g for g in state_genes.replace(",", " ").split() if g] if state_genes else None
+    resp = states.annotate_two_layer(
+        genes=genes_list, disease=disease or None, identity=identity or None,
+        species=species or None, tissue=tissue or None, state_genes=state_list)
+    calllog.trace("annotate_disease_state",
+                  {"disease": disease, "identity": identity, "genes": genes,
+                   "state_genes": state_genes, "species": species, "tissue": tissue}, resp)
+    return resp
+
+annotate_disease_state.__doc__ = _two_layer_description()
+app.tool()(annotate_disease_state)
+
 if __name__ == "__main__":
     app.run(transport="stdio")
