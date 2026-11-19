@@ -137,6 +137,18 @@ run_gate "G12 gate_cittitle_meta (citation title/doi/pmcid vs the corpus)" \
 run_gate "G13 gate_library_pin_consistency (no chain member pinned to a stale library)" \
   python3 tests/gate_library_pin_consistency.py --controls --json "$OUT/G13_RESULTS.json"
 
+# G14 was added with the two-channel state surface (2026-11-21). The state layer used to take ONE
+# gene list for two different jobs -- identity ranking and panel detection -- so one of the two was
+# always starved, and nothing in the chain noticed. It also gained a species-gated human-mouse
+# symbol bridge, where a bare case-insensitive match reaches a different gene for camel-case
+# collisions (mouse Gbp4 -> human GBP4; the true ortholog is GBP6) with no error at all. This gate
+# pins both: the two channels are independent, and the bridge is wired but inert for human input
+# (no bridge key is emitted at all, which is the machine-readable form of "that path is unchanged").
+# It needs the service module, so it follows the G3/G7 interpreter convention; the model and corpus
+# are not required.
+run_gate "G14 gate_state_layer_two_channels (two input channels + human-mouse bridge)" \
+  python3 tests/gate_state_layer_two_channels.py
+
 printf '\n=================== summary ===================\n'
 bad=0
 for i in "${!NAMES[@]}"; do

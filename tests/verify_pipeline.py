@@ -109,6 +109,30 @@ def raw_sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
+def _current_scope_exclude():
+    """The retrieval layer's scope-gate state, read without importing the engine.
+
+    This gate is deliberately standard-library-only, so the declared default is parsed
+    out of the engine source instead of imported (importing it would drag in numpy and
+    turn a probe into a dependency). The parsing is strict: if the constant cannot be
+    read, the state is reported as unknown, which keeps the comparison honest rather
+    than silently passing.
+    """
+    eng = (ROOT / "clients" / "ocularkb" / "rag" / "scripts" / "stage3_retrieve.py")
+    default = None
+    try:
+        src = eng.read_text(encoding="utf-8")
+        m = re.search(r"^DEFAULT_EXCLUDE_SCOPES\s*=\s*\(([^)]*)\)", src, re.M)
+        if m:
+            default = tuple(s.strip().strip("'\"") for s in m.group(1).split(",") if s.strip())
+    except Exception:
+        default = None
+    env = os.environ.get("EYEKB_SCOPE_EXCLUDE")
+    if env is None:
+        return default if default is not None else ("UNREADABLE",)
+    return tuple(s.strip().lower() for s in env.split(",") if s.strip())
+
+
 def norm_report_sha(p: Path) -> str:
     t = p.read_text(encoding="utf-8")
     t = re.sub(r"(?:Generated at|生成时间)[:：]?\s*[\d\- :T]+", "Generated at:=TS", t)
@@ -304,6 +328,18 @@ def main():
         print("  The pipeline did not run to completion under a substitute interpreter; that says")
         print("  nothing about the repository. Point EYEKB_G4_PY at an environment matching the")
         print("  declared floor and re-run for a verdict.")
+        return 3
+    # The report anchor cites PMIDs returned by the retrieval layer, so it is only comparable
+    # under the same scope-gate state the anchors were taken in. A different EYEKB_SCOPE_EXCLUDE
+    # is a different retrieval configuration, not a regression: say so instead of failing.
+    want_scopes = list(EXP.get("scope_exclude") or [])
+    got_scopes = list(_current_scope_exclude())
+    print("scope gate: current=%r anchors=%r" % (got_scopes, want_scopes))
+    if sorted(got_scopes) != sorted(want_scopes):
+        print("G4 NOT JUDGEABLE: the scope gate is not in the state the anchors were taken in.")
+        print("  anchors: %r   current: %r   (EYEKB_SCOPE_EXCLUDE)" % (want_scopes, got_scopes))
+        print("  The .md anchor quotes PMIDs chosen by the retrieval layer, which this gate filters.")
+        print("  Restore the recorded state (or re-anchor) before reading anything into a mismatch.")
         return 3
     checks = [
         ("stage_a/processed.h5ad", lambda p: raw_sha(p)),

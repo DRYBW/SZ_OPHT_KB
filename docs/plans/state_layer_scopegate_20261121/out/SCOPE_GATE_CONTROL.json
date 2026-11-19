@@ -1,0 +1,16 @@
+{
+ "question": "Is the G3/G4 anchor drift caused by the developmental-axis scope gate, or by corpus/model/engine drift?",
+ "control": "re-running the same 41 queries with the gate OFF reproduces the OLD anchors exactly",
+ "gate_on_scope_exclude": [
+  "fetal_only",
+  "developing_only"
+ ],
+ "gate_off_scope_exclude": [],
+ "exact_with_gate_on": 21,
+ "exact_with_gate_off": 41,
+ "n": 41,
+ "corpus_chunks_parquet_sha256": "207115be14124bcaddee592ff30afc461a81e923996909b91ea94b821799c90c",
+ "corpus_sha_matches_release_manifest": true,
+ "conclusion": "scope gate, and nothing else",
+ "trap": "EYEKB_SCOPE_EXCLUDE=fetal_developing silently disables the gate: the variable takes scope names (fetal_only / developing_only), not the developmental-axis vocabulary."
+}

@@ -37,6 +37,23 @@ def main():
     s3 = importlib.util.module_from_spec(spec); spec.loader.exec_module(s3)
 
     exp = json.load(open(a.expected, encoding="utf-8"))["results"]
+    anchors = json.load(open(a.expected, encoding="utf-8"))
+    # The anchors are only comparable under the retrieval configuration they were taken in.
+    # The developmental-axis scope gate changes which papers can be ranked at all, so a
+    # different EYEKB_SCOPE_EXCLUDE is a different configuration, not a regression. Saying
+    # which state we are in -- and refusing to call a configuration mismatch a failure --
+    # is what stops the next default flip from being read as "retrieval drifted".
+    want_scopes = list(anchors.get("scope_exclude") or [])
+    got_scopes = list(s3._exclude_scopes())
+    print("scope gate: current=%r anchors=%r" % (got_scopes, want_scopes))
+    if sorted(got_scopes) != sorted(want_scopes):
+        print("REPRO INCONCLUSIVE: the scope gate is not in the state the anchors were taken in.")
+        print("  anchors: %r   current: %r   (EYEKB_SCOPE_EXCLUDE)" % (want_scopes, got_scopes))
+        print("  Note the trap: passing this gate's own vocabulary ('fetal_developing') does not")
+        print("  match any scope name and silently behaves like an empty value. Use the scope")
+        print("  names fetal_only / developing_only, or \"\" to switch the gate off.")
+        print("  Nothing about retrieval quality can be read from this run.")
+        return 3
     mis, n, degraded = [], 0, []
     for c in exp:
         r = s3.retrieve(c["cell_type"], species=c.get("species"), top_k=5,

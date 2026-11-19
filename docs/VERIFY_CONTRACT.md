@@ -435,3 +435,51 @@ byte.
 - **Failure policy.** A replay that compares default-route bytes for a page must state which value of
   `EYEKB_DEFAULT_DETAIL` it was taken with and whether the page is above or below the 20,000-character
   threshold; a mismatch under the other value is a configuration difference, not a regression.
+
+---
+
+### §5.10 G3/G4 anchors are pinned to a scope-gate configuration (2026-11-21)
+
+**Why this section exists.** The developmental-axis scope gate (`EYEKB_SCOPE_EXCLUDE`)
+became default-ON while the G3 and G4 anchors still described the previous behaviour.
+Both gates went red and stayed red for weeks with no recorded cause: G3 at 21/41, G4 at
+2/3. Nothing had regressed. The corpus sha matched the release manifest, the model and
+interpreter were the contract ones, and the engine ran in dense mode; the anchors were
+simply frozen under a different retrieval configuration. Reading that as "retrieval
+drifted" is precisely the false lead §4's triage order is meant to prevent, so the
+configuration itself now has to be on the record.
+
+**Precondition (machine-readable).** `tests/REPRO_EXPECTED.json` and
+`tests/G4_EXPECTED.json` each carry a `scope_exclude` field naming the gate state they
+were taken in. `tests/verify_repro.py` and `tests/verify_pipeline.py` compare that field
+with the live state before scoring anything:
+
+| Live state vs anchors | Verdict |
+|---|---|
+| equal | normal scoring (PASS / FAIL as measured) |
+| different | `INCONCLUSIVE` (G3) / `NOT JUDGEABLE` (G4), both settings printed, exit 3 |
+
+Exit 3 is not a pass: the chain still reports not-green. The point is that a
+configuration difference is never reported as a byte regression.
+
+**The variable takes scope names, not stage vocabulary.** Valid values are
+`fetal_only`, `developing_only`, both, or `""` to switch the gate off. Passing
+`fetal_developing` — the name the `dev_stage` argument uses — matches no scope and
+therefore behaves exactly like the empty value. Measured on the 41 golden queries:
+unset 21/41, `fetal_developing` 41/41, `""` 41/41. Both verifiers print this warning
+when the state does not match the anchors.
+
+**What the re-anchor changed and what it did not.** `tests/REPRO_EXPECTED.json`
+(41 anchors) and the `.md` anchor of `tests/G4_EXPECTED.json` were re-taken on the
+shipped default; the previous files are kept as `*_PRE-SCOPEGATE.json`. The two byte
+anchors of G4 (`processed.h5ad`, `decisions_template.csv`) did not move, which is what
+shows the pipeline code itself is unchanged. The control arm that isolates the cause —
+gate off reproduces the old anchors 41/41 — is
+`docs/plans/state_layer_scopegate_20261121/out/SCOPE_GATE_CONTROL.json`, produced by
+`tests/scopegate_control_arm.py`.
+
+**Failure policy.** A future gate reading that disagrees with the anchors must first
+state the `EYEKB_SCOPE_EXCLUDE` value it was taken under. Re-anchoring is allowed only
+with a control arm demonstrating the new anchors come from an intended configuration
+change, and with the previous anchors kept on disk. Anchors are never re-taken to make
+a reading green.

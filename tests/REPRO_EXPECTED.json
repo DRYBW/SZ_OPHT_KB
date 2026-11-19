@@ -1,8 +1,27 @@
 {
  "db": "v2.4.2_2026-09_slim(fp16)",
  "engine": "clients/ocularkb/rag/scripts/stage3_retrieve.py 双格式分支版",
- "created_by": "REPOSYNC4 verify anchor",
+ "created_by": "G3 re-anchor 2026-11-21 on the shipped scope-gate default",
  "n": 41,
+ "scope_exclude": [
+  "fetal_only",
+  "developing_only"
+ ],
+ "scope_gate_note": "The developmental-axis scope gate is applied before ranking. These anchors were taken with scope_exclude=['fetal_only', 'developing_only'] (the shipped adult-face default). Running the gate with a different EYEKB_SCOPE_EXCLUDE is a different retrieval configuration and cannot be compared with these anchors; verify_repro.py says so instead of reporting a failure.",
+ "environment": {
+  "sentence_transformers": "5.7.0",
+  "torch": "2.13.0+cu130",
+  "model_dir": "/mnt/D/OcularKB/models/bge-large-en-v1.5"
+ },
+ "corpus_sha256": {
+  "chunks.parquet": "207115be14124bcaddee592ff30afc461a81e923996909b91ea94b821799c90c"
+ },
+ "reanchor_delta": {
+  "old_anchors_still_reproduce_when_gate_off": true,
+  "cases_changed_vs_previous_anchors": 20,
+  "cases_unchanged_vs_previous_anchors": 21,
+  "note": "Identical to the previous anchors when EYEKB_SCOPE_EXCLUDE='' (gate off), measured 41/41. The delta is entirely the scope gate, not drift."
+ },
  "results": [
   {
    "group": "golden_retina",
@@ -12,9 +31,9 @@
    "top_pmids": [
     "34006945",
     "42601615",
-    "36261438",
-    "40531615",
-    "36630901"
+    "36630901",
+    "35212809",
+    "35615708"
    ]
   },
   {
@@ -24,10 +43,10 @@
    "tissue": "retina",
    "top_pmids": [
     "34006945",
-    "40531615",
     "40660409",
-    "36261438",
-    "32023475"
+    "42601615",
+    "34341398",
+    "35212809"
    ]
   },
   {
@@ -37,10 +56,10 @@
    "tissue": "retina",
    "top_pmids": [
     "34977041",
-    "37156914",
     "37794584",
     "29249973",
-    "36231108"
+    "38334673",
+    "39804630"
    ]
   },
   {
@@ -51,9 +70,9 @@
    "top_pmids": [
     "35167652",
     "36277849",
-    "40531615",
     "42601615",
-    "36977817"
+    "35212809",
+    "34006945"
    ]
   },
   {
@@ -88,11 +107,11 @@
    "species": "human",
    "tissue": "retina",
    "top_pmids": [
-    "34946963",
     "34006945",
     "38903914",
-    "32557945",
-    "37880369"
+    "37880369",
+    "35212809",
+    "35615708"
    ]
   },
   {
@@ -116,9 +135,9 @@
    "top_pmids": [
     "35615708",
     "35212809",
-    "35325233",
     "34006945",
-    "40660409"
+    "40660409",
+    "42490430"
    ]
   },
   {
@@ -144,7 +163,7 @@
     "37443842",
     "40390022",
     "38177186",
-    "42194275"
+    "41060151"
    ]
   },
   {
@@ -157,7 +176,7 @@
     "34741068",
     "39732756",
     "34381080",
-    "42194275"
+    "42115719"
    ]
   },
   {
@@ -181,9 +200,9 @@
    "top_pmids": [
     "37443842",
     "34381080",
-    "37389178",
     "34741068",
-    "33865984"
+    "33865984",
+    "38514716"
    ]
   },
   {
@@ -192,11 +211,11 @@
    "species": "human",
    "tissue": "conjunctiva",
    "top_pmids": [
-    "37389178",
     "37443842",
     "35858321",
     "34638869",
-    "35334220"
+    "35334220",
+    "26129651"
    ]
   },
   {
@@ -205,11 +224,11 @@
    "species": "human",
    "tissue": "conjunctiva",
    "top_pmids": [
-    "37389178",
     "37443842",
     "34381080",
     "32502616",
-    "42589107"
+    "42589107",
+    "35858321"
    ]
   },
   {
@@ -231,10 +250,10 @@
    "species": "human",
    "tissue": "sclera",
    "top_pmids": [
-    "40402520",
     "40576432",
-    "40677403",
-    "42378569"
+    "42378569",
+    "35858321",
+    "28514956"
    ]
   },
   {
@@ -244,10 +263,10 @@
    "tissue": "sclera",
    "top_pmids": [
     "40576432",
-    "40402520",
-    "41803895",
-    "40677403",
-    "42378569"
+    "42378569",
+    "31712411",
+    "32439707",
+    "36645183"
    ]
   },
   {
@@ -256,11 +275,11 @@
    "species": "human",
    "tissue": "sclera",
    "top_pmids": [
-    "41803895",
     "40576432",
-    "40402520",
     "32439707",
-    "40677403"
+    "38195602",
+    "31712411",
+    "35897793"
    ]
   },
   {
@@ -322,8 +341,8 @@
     "41309590",
     "36582303",
     "38587075",
-    "38670973",
-    "35858321"
+    "35858321",
+    "36645183"
    ]
   },
   {
@@ -349,7 +368,7 @@
     "35858321",
     "42630359",
     "39273233",
-    "41805112"
+    "42256007"
    ]
   },
   {
@@ -386,9 +405,9 @@
    "top_pmids": [
     "37057399",
     "40598599",
-    "38643244",
     "28661005",
-    "41989229"
+    "35858321",
+    "40408092"
    ]
   },
   {
@@ -411,10 +430,10 @@
    "tissue": "lens",
    "top_pmids": [
     "37057399",
-    "38643244",
     "40598599",
     "28661005",
-    "41989229"
+    "35858321",
+    "41751271"
    ]
   },
   {
@@ -465,8 +484,8 @@
     "33499292",
     "41856199",
     "38903914",
-    "34946963",
-    "41601638"
+    "41601638",
+    "38195602"
    ]
   },
   {
@@ -492,7 +511,7 @@
     "42304501",
     "41254671",
     "38528525",
-    "37528478"
+    "36645183"
    ]
   },
   {
