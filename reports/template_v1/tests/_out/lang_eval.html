@@ -1,0 +1,2688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="description" content="EyeKB annotation evidence report for fixture_eval: 3 clusters, 3,000 cells, reference comparison and cluster-level curation evidence."/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"/>
+<title>EyeKB | fixture_eval annotation evidence report</title>
+<style>/* ---------------------------------------------------------------------------
+   EyeKB annotation evidence report stylesheet (template v1)
+
+   Base layer: the reviewed v3 English report stylesheet, reproduced verbatim
+   except for whitespace (verified byte-for-byte after whitespace removal) and
+   the removal of comments. Layout tokens, paper grid, panel typography, A4
+   print rules and the chart legend are therefore identical to v3.
+
+   Appended at the end, clearly separated:
+     - template additions (sparse metadata, figure frame, placeholder)
+     - compact A4 pairing rules so two evidence panels share one page
+   --------------------------------------------------------------------------- */
+
+:root {
+  --ink:#243b50;
+  --muted:#52687c;
+  --line:#dbe3e9;
+  --paper:#fff;
+  --blue:#2f6f98;
+  --warm:#bd7545;
+  --bg:#edf1f4;
+  --C:#2f6f98;
+  --R:#9c7621;
+  --D:#b34259;
+  --M:#687687;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:68px;
+}
+
+body {
+  margin:0;
+  color:var(--ink);
+  background:var(--bg);
+  font:15px/1.7 "Segoe UI",Arial,Helvetica,sans-serif;
+}
+
+a {
+  color:var(--blue);
+  text-decoration:none;
+}
+
+button,select {
+  font:inherit;
+  color:var(--ink);
+}
+
+button,a,select {
+  touch-action:manipulation;
+}
+
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible {
+  outline:3px solid var(--warm);
+  outline-offset:3px;
+}
+
+.toolbar {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#ffffffed;
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  padding:10px 22px;
+  display:flex;
+  gap:16px;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  font-size:12px;
+}
+
+.toolbar .nav {
+  display:flex;
+  gap:18px;
+}
+
+.toolbar button {
+  background:var(--ink);
+  color:#fff;
+  border:0;
+  border-radius:4px;
+  padding:6px 12px;
+  font-size:12px;
+  cursor:pointer;
+}
+
+.toolbar select {
+  border:1px solid var(--line);
+  padding:5px;
+  border-radius:4px;
+  background:#fff;
+  font-size:12px;
+}
+
+main {
+  max-width:1080px;
+  margin:26px auto 54px;
+}
+
+.paper {
+  background:var(--paper);
+  padding:45px 52px;
+  margin:0 0 24px;
+  box-shadow:0 3px 18px #263d5208;
+  overflow-wrap:anywhere;
+}
+
+.masthead {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--ink);
+  padding-bottom:14px;
+  margin-bottom:28px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:23px;
+  font-weight:750;
+  letter-spacing:-.6px;
+  color:var(--ink);
+}
+
+.brand i {
+  display:block;
+  width:26px;
+  height:16px;
+  border:2px solid var(--blue);
+  border-radius:70% 0 70% 0;
+  transform:rotate(25deg);
+}
+
+.eyebrow,.section-kicker {
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.9px;
+  color:var(--blue);
+  margin:0 0 8px;
+}
+
+.section-kicker {
+  border-bottom:1px solid var(--line);
+  padding-bottom:12px;
+  margin-bottom:18px;
+}
+
+.cover h1 {
+  font-size:46px;
+  line-height:1.25;
+  letter-spacing:1px;
+  font-weight:700;
+  margin:12px 0 15px;
+}
+
+.deck {
+  font-weight:600;
+  margin:0 0 23px;
+}
+
+.deck span {
+  font-size:13px;
+  color:var(--muted);
+  font-weight:400;
+  margin-left:16px;
+}
+
+.metrics {
+  display:grid;
+  grid-template-columns:.7fr 1.1fr 1.2fr 1.2fr;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:18px 0;
+  gap:20px;
+}
+
+.metrics>div {
+  border-left:1px solid var(--line);
+  padding-left:21px;
+}
+
+.metrics>div:first-child {
+  border:0;
+  padding:0;
+}
+
+.metrics strong {
+  font:700 34px/1.25 Arial,sans-serif;
+  display:block;
+  letter-spacing:-.8px;
+}
+
+.metrics em {
+  font-size:19px;
+  font-style:normal;
+  letter-spacing:0;
+  color:var(--muted);
+}
+
+.metrics span {
+  font-size:11px;
+  color:var(--muted);
+  display:block;
+  margin-top:7px;
+}
+
+figure {
+  margin:20px 0;
+}
+
+svg {
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+figcaption {
+  font-size:11.5px;
+  line-height:1.65;
+  color:var(--muted);
+  margin-top:12px;
+}
+
+figcaption b {
+  color:var(--ink);
+}
+
+.overview-chart {
+  padding:15px 0 0;
+  margin:15px 0;
+}
+
+.cover-bottom {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:28px;
+  padding-top:15px;
+  border-top:1px solid var(--line);
+  margin-top:20px;
+}
+
+.field-label {
+  font-size:11px;
+  letter-spacing:.25px;
+  color:var(--muted);
+  font-weight:650;
+  margin:0 0 6px;
+}
+
+.legend {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin:9px 0;
+}
+
+.badge {
+  display:inline-flex;
+  gap:4px;
+  align-items:center;
+  line-height:1.4;
+  font-size:11px;
+  border:1px solid currentColor;
+  border-radius:4px;
+  padding:4px 8px;
+  white-space:nowrap;
+  font-weight:600;
+}
+
+.C {
+  color:var(--C);
+  background:#eef5f9;
+}
+
+.R {
+  color:var(--R);
+  background:#faf6e9;
+}
+
+.D {
+  color:var(--D);
+  background:#fbf0f2;
+}
+
+.M {
+  color:var(--M);
+  background:#f1f3f5;
+}
+
+.compact {
+  font-size:12px;
+  margin:8px 0;
+}
+
+.core-note {
+  border-left:3px solid var(--blue);
+  padding-left:17px;
+  font-size:12px;
+}
+
+.core-note p {
+  margin:6px 0;
+}
+
+.decision-banner {
+  background:#f1f5f8;
+  padding:13px 16px;
+  font-size:12px;
+  margin:20px 0 0;
+  border-radius:4px;
+}
+
+.page-foot {
+  border-top:1px solid var(--line);
+  padding-top:12px;
+  margin-top:25px;
+  display:flex;
+  justify-content:space-between;
+  font-size:10px;
+  color:var(--muted);
+  gap:20px;
+}
+
+h2 {
+  font-size:27px;
+  line-height:1.4;
+  margin:0 0 14px;
+  letter-spacing:.1px;
+}
+
+h3 {
+  font-size:17px;
+  margin:24px 0 10px;
+}
+
+p {
+  margin:10px 0;
+}
+
+.lead {
+  font-size:14px;
+  color:var(--muted);
+  margin-bottom:21px;
+}
+
+.comparison-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 160px;
+  gap:28px;
+}
+
+.comparison-layout figure {
+  margin:10px 0;
+}
+
+.comparison-layout aside {
+  padding:15px 0 0;
+}
+
+.fact {
+  padding:16px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.fact span,.fact small {
+  display:block;
+  font-size:11px;
+  color:var(--muted);
+}
+
+.fact b {
+  font:700 27px/1.5 Arial,sans-serif;
+  display:block;
+}
+
+.micro {
+  font-size:10.5px;
+  line-height:1.65;
+  color:var(--muted);
+}
+
+.audit-strip {
+  margin-top:20px;
+  border-left:3px solid var(--warm);
+  padding:13px 17px;
+  background:#fbf6ef;
+  font-size:12px;
+}
+
+.audit-strip p {
+  margin:7px 0;
+}
+
+.priority-definition {
+  font-size:11.5px;
+  background:#f4f7f9;
+  padding:15px 18px;
+  border:1px solid var(--line);
+  margin-top:20px;
+}
+
+.priority-definition p {
+  margin:6px 0;
+}
+
+code {
+  font: .91em/1.5 "SFMono-Regular",Consolas,monospace;
+  background:#eef3f6;
+  padding:1px 4px;
+  border-radius:3px;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
+
+table {
+  border-collapse:collapse;
+  width:100%;
+  table-layout:fixed;
+  font-size:12px;
+  margin:20px 0;
+  overflow-wrap:anywhere;
+}
+
+th,td {
+  border-bottom:1px solid var(--line);
+  padding:12px 10px;
+  text-align:left;
+  vertical-align:top;
+}
+
+th {
+  background:#eef3f6;
+  font-size:11px;
+  font-weight:650;
+}
+
+tr:nth-child(even) td {
+  background:#fafbfd;
+}
+
+.two-col {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+}
+
+.notes {
+  font-size:12.5px;
+}
+
+.notes h3 {
+  font-size:16px;
+}
+
+.umap-page .umap-image {
+  max-height:815px;
+  width:100%;
+  object-fit:contain;
+}
+
+.umap-page figure {
+  margin-bottom:0;
+}
+
+img {
+  display:block;
+  max-width:100%;
+  height:auto;
+}
+
+.panel-page {
+  padding:30px 32px;
+}
+
+.panel-page h2 {
+  margin-left:4px;
+}
+
+.panels-intro {
+  font-size:12px;
+  color:var(--muted);
+  margin:0 4px 18px;
+}
+
+.panel-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  align-items:start;
+}
+
+.cluster-panel {
+  border:1px solid var(--line);
+  border-radius:7px;
+  overflow:hidden;
+  background:#fff;
+  min-width:0;
+  scroll-margin-top:80px;
+}
+
+.panel-head {
+  padding:17px 18px 12px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+  background:#f6f9fb;
+}
+
+.panel-head .eyebrow {
+  font-size:10px;
+  margin:0;
+  letter-spacing:1.2px;
+}
+
+.panel-head h3 {
+  font-size:23px;
+  margin:0;
+  line-height:1.45;
+}
+
+.panel-head small {
+  display:block;
+  font-size:11px;
+  font-weight:400;
+  color:var(--muted);
+}
+
+.panel-head .badge {
+  padding:4px 6px;
+  font-size:10px;
+}
+
+.grade {
+  padding:9px 18px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  font-size:10px;
+  display:flex;
+  gap:5px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+.grade b {
+  margin-right:3px;
+}
+
+.grade code {
+  font-size:10px;
+  background:#e9f0f5;
+}
+
+.grade span {
+  color:var(--muted);
+}
+
+.candidate-block {
+  padding:14px 18px 11px;
+}
+
+.candidate {
+  font:700 22px/1.5 Arial,sans-serif;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  word-break:break-word;
+}
+
+.candidate.absent {
+  font-size:18px;
+  font-family:inherit;
+}
+
+.shared {
+  font:500 11px/1.5 Arial,sans-serif;
+  color:var(--muted);
+  border:1px solid var(--line);
+  padding:3px 6px;
+  border-radius:4px;
+  white-space:nowrap;
+}
+
+.hits {
+  font-size:11.5px;
+  margin-top:5px;
+  line-height:1.75;
+}
+
+.hits b {
+  font-size:10px;
+  margin-right:7px;
+  color:var(--muted);
+}
+
+.namespace {
+  font-size:9px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.ref-line {
+  font-size:10.5px;
+  margin:0 18px;
+  padding:9px 0;
+  border-top:1px solid var(--line);
+}
+
+.ref-line b {
+  color:var(--muted);
+  margin-right:6px;
+}
+
+.ref-line span {
+  color:var(--muted);
+}
+
+.baseline {
+  margin:0 18px;
+  padding:11px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.baseline-values {
+  display:flex;
+  gap:5px 14px;
+  flex-wrap:wrap;
+  font-size:10px;
+  margin-top:7px;
+}
+
+.baseline-values b {
+  font-size:11.5px;
+  font-weight:600;
+}
+
+.baseline svg {
+  margin:6px 0 0;
+}
+
+.missing {
+  font-size:11px;
+  color:var(--muted);
+  margin:9px 0 0;
+}
+
+.review {
+  margin:12px 18px;
+  padding:11px 12px;
+  background:#faf6ee;
+  border-left:2px solid var(--warm);
+  font-size:11.5px;
+  line-height:1.8;
+}
+
+.review b {
+  font-size:11px;
+  color:#805336;
+}
+
+.review p {
+  margin:4px 0 0;
+}
+
+.literature {
+  margin:0 18px 13px;
+}
+
+.literature p {
+  font-size:11.5px;
+  margin:4px 0;
+}
+
+.literature .field-label {
+  font-size:10.5px;
+}
+
+.literature .field-label span {
+  font-weight:400;
+  font-size:9px;
+}
+
+.panel-details {
+  font-size:11px;
+  border-top:1px solid var(--line);
+}
+
+summary {
+  cursor:pointer;
+  list-style-position:inside;
+  padding:10px 18px;
+  color:var(--blue);
+  font-size:11px;
+  font-weight:600;
+}
+
+.detail-body {
+  padding:0 18px 15px;
+}
+
+.detail-body p {
+  margin:12px 0;
+}
+
+.evidence-list {
+  padding-left:17px;
+}
+
+.evidence-list li {
+  margin:10px 0;
+  word-break:break-word;
+}
+
+.panel-foot {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 18px;
+  background:#f5f8fa;
+  font-size:9.5px;
+  color:var(--muted);
+  border-top:1px solid var(--line);
+}
+
+.print-rules {
+  display:none;
+}
+
+.curation-steps {
+  font-size:12.5px;
+  padding-left:22px;
+}
+
+.curation-steps li {
+  margin:12px 0;
+}
+
+.diagnosis td {
+  padding:8px 10px;
+}
+
+.hash {
+  font:10px/1.7 Consolas,monospace;
+  word-break:break-all;
+}
+
+.hash-table td {
+  padding:9px 10px;
+}
+
+.downloads {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:20px 0;
+}
+
+.downloads a {
+  border:1px solid var(--line);
+  padding:8px 12px;
+  font-size:12px;
+  border-radius:4px;
+}
+
+.source-details {
+  border:1px solid var(--line);
+  margin:15px 0;
+}
+
+.source-details>figure,.source-details>p,.original-shadow {
+  margin:15px 20px;
+}
+
+.original-shadow table {
+  font-size:10px;
+  table-layout:fixed;
+}
+
+.original-shadow th,.original-shadow td {
+  padding:5px;
+  word-break:break-word;
+}
+
+.original-shadow ul {
+  padding-left:20px;
+}
+
+.closing {
+  margin-top:26px;
+  border-top:1px solid var(--ink);
+  padding-top:18px;
+  font-size:13px;
+}
+
+.closing p {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.selection-status {
+  display:none;
+  background:#fbf6ef;
+  border-bottom:1px solid var(--line);
+  padding:8px 20px;
+  text-align:center;
+  font-size:12px;
+}
+
+.hidden {
+  display:none!important;
+}
+
+.print-note {
+  display:none;
+}
+
+@media(max-width:800px) {
+  main {
+    margin:0;
+  }
+
+  .paper {
+    padding:28px 22px;
+    margin-bottom:12px;
+  }
+
+  .toolbar {
+    padding:8px;
+    gap:7px;
+  }
+
+  .toolbar .nav {
+    gap:10px;
+  }
+
+  .cover h1 {
+    font-size:36px;
+  }
+
+  .deck span {
+    display:block;
+    margin:7px 0 0;
+  }
+
+  .metrics {
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+  }
+
+  .metrics>div:nth-child(3) {
+    border:0;
+    padding:0;
+  }
+
+  .metrics strong {
+    font-size:29px;
+  }
+
+  .cover-bottom,.two-col,.panel-grid {
+    grid-template-columns:1fr;
+  }
+
+  .comparison-layout {
+    grid-template-columns:1fr;
+  }
+
+  .comparison-layout aside {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+
+  .comparison-layout aside .micro {
+    grid-column:1/-1;
+  }
+
+  .page-foot {
+    display:block;
+  }
+
+  .page-foot span {
+    display:block;
+  }
+
+  .panel-page {
+    padding:20px 16px;
+  }
+
+  h2 {
+    font-size:24px;
+  }
+
+  table {
+    font-size:11px;
+  }
+
+  th,td {
+    padding:8px 6px;
+  }
+
+}
+
+@page {
+  size:A4;
+  margin:12mm 13mm 13mm;
+}
+
+@media print {
+  html {
+    scroll-behavior:auto;
+  }
+
+  body {
+    background:#fff;
+    font-size:10pt;
+    line-height:1.65;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+
+  .toolbar,.no-print,.selection-status,.downloads {
+    display:none!important;
+  }
+
+  .print-note {
+    display:block;
+    font-size:8pt;
+    color:var(--muted);
+    padding-bottom:3mm;
+  }
+
+  main {
+    max-width:none;
+    margin:0;
+  }
+
+  .paper {
+    box-shadow:none;
+    padding:0;
+    margin:0;
+    break-before:page;
+    overflow:visible;
+  }
+
+  .paper:first-child {
+    break-before:auto;
+  }
+
+  h2,h3,.section-kicker {
+    break-after:avoid;
+  }
+
+  h2 {
+    font-size:20pt;
+    margin-bottom:3mm;
+  }
+
+  .section-kicker {
+    font-size:8pt;
+    padding-bottom:2mm;
+    margin-bottom:4mm;
+  }
+
+  p {
+    orphans:2;
+    widows:2;
+  }
+
+  .lead {
+    font-size:9.5pt;
+    margin:3mm 0 5mm;
+  }
+
+  .masthead {
+    padding-bottom:3mm;
+    margin-bottom:7mm;
+  }
+
+  .brand {
+    font-size:19pt;
+  }
+
+  .cover h1 {
+    font-size:33pt;
+    margin:2mm 0 3mm;
+  }
+
+  .deck {
+    font-size:10pt;
+    margin-bottom:5mm;
+  }
+
+  .deck span {
+    font-size:8.5pt;
+  }
+
+  .metrics {
+    padding:5mm 0;
+    gap:4mm;
+  }
+
+  .metrics strong {
+    font-size:26pt;
+  }
+
+  .metrics em {
+    font-size:14pt;
+  }
+
+  .metrics span {
+    font-size:8pt;
+  }
+
+  .metrics>div {
+    padding-left:4mm;
+  }
+
+  .overview-chart {
+    margin:4mm 0;
+    padding-top:2mm;
+  }
+
+  .cover-bottom {
+    gap:6mm;
+    margin-top:5mm;
+    padding-top:4mm;
+  }
+
+  .core-note,.decision-banner {
+    font-size:8.5pt;
+  }
+
+  .decision-banner {
+    margin-top:5mm;
+    padding:3mm 4mm;
+  }
+
+  .legend {
+    gap:2mm;
+  }
+
+  .badge {
+    font-size:8pt;
+    padding:1mm 2mm;
+  }
+
+  .compact,.field-label {
+    font-size:8pt;
+  }
+
+  figcaption {
+    font-size:8pt;
+    margin-top:3mm;
+  }
+
+  .page-foot {
+    margin-top:4mm;
+    padding-top:2mm;
+    font-size:7pt;
+  }
+
+  .cover>.page-foot {
+    display:none;
+  }
+
+  .cover .decision-banner {
+    font-size:8pt;
+    margin-top:3mm;
+    padding:2mm 3mm;
+  }
+
+  .metrics {
+    padding:4mm 0;
+  }
+
+  table th:first-child {
+    white-space:nowrap;
+  }
+
+  .comparison-layout {
+    grid-template-columns:minmax(0,1fr) 30mm;
+    gap:5mm;
+  }
+
+  .comparison-layout aside {
+    padding-top:3mm;
+  }
+
+  .fact {
+    padding:3.5mm 0;
+  }
+
+  .fact b {
+    font-size:21pt;
+  }
+
+  .fact span,.fact small {
+    font-size:7.5pt;
+  }
+
+  .audit-strip {
+    font-size:8.5pt;
+    padding:3mm 4mm;
+    margin-top:4mm;
+  }
+
+  .micro {
+    font-size:7.5pt;
+  }
+
+  .priority-definition {
+    font-size:8pt;
+    padding:3mm 4mm;
+    margin-top:4mm;
+  }
+
+  .two-col {
+    gap:6mm;
+  }
+
+  .notes {
+    font-size:9pt;
+  }
+
+  .notes h3 {
+    font-size:12pt;
+  }
+
+  .umap-page .umap-image {
+    max-height:207mm;
+    width:100%;
+    object-fit:contain;
+  }
+
+  .umap-page figure {
+    margin:3mm 0;
+  }
+
+  .panel-page .section-kicker {
+    margin-bottom:3mm;
+  }
+
+  .panel-page h2 {
+    font-size:18pt;
+  }
+
+  .panels-intro {
+    font-size:8pt;
+    margin:0 0 3mm;
+  }
+
+  .panel-grid {
+    display:block;
+  }
+
+  .cluster-panel {
+    break-inside:avoid;
+    margin-bottom:5mm;
+    border-radius:2mm;
+  }
+
+  .panel-head {
+    padding:3mm 4mm 2mm;
+  }
+
+  .panel-head .eyebrow {
+    font-size:7pt;
+  }
+
+  .panel-head h3 {
+    font-size:16pt;
+  }
+
+  .panel-head small {
+    display:inline;
+    margin-left:4mm;
+    font-size:8pt;
+  }
+
+  .panel-head .badge {
+    font-size:8pt;
+    padding:1mm 2mm;
+  }
+
+  .grade {
+    font-size:7pt;
+    padding:2mm 4mm;
+    gap:2mm;
+  }
+
+  .grade code {
+    font-size:7pt;
+  }
+
+  .candidate-block {
+    padding:2mm 4mm;
+  }
+
+  .candidate {
+    font-size:15pt;
+    line-height:1.3;
+  }
+
+  .candidate.absent {
+    font-size:13pt;
+  }
+
+  .shared {
+    font-size:8pt;
+  }
+
+  .hits {
+    font-size:8pt;
+    margin-top:1mm;
+    line-height:1.6;
+  }
+
+  .hits b {
+    font-size:7.5pt;
+  }
+
+  .namespace {
+    font-size:6.8pt;
+    margin-top:1mm;
+  }
+
+  .ref-line {
+    font-size:8pt;
+    padding:1.8mm 0;
+    margin:0 4mm;
+  }
+
+  .baseline {
+    padding:2mm 0;
+    margin:0 4mm;
+  }
+
+  .baseline-values {
+    font-size:7.5pt;
+    margin-top:1mm;
+    gap:4mm;
+  }
+
+  .baseline-values b {
+    font-size:8pt;
+  }
+
+  .baseline svg {
+    height:9mm;
+    margin:1mm 0 0;
+  }
+
+  .baseline .micro {
+    font-size:7pt;
+  }
+
+  .missing {
+    font-size:8pt;
+    margin:1mm 0 0;
+  }
+
+  .review {
+    margin:2mm 4mm;
+    padding:2mm 3mm;
+    font-size:8.4pt;
+    line-height:1.65;
+  }
+
+  .review b {
+    font-size:8pt;
+  }
+
+  .review p {
+    margin:1mm 0 0;
+  }
+
+  .literature {
+    margin:0 4mm 2mm;
+  }
+
+  .literature .field-label {
+    font-size:7.5pt;
+  }
+
+  .literature .field-label span {
+    font-size:7pt;
+  }
+
+  .literature p {
+    font-size:8pt;
+    margin:1mm 0;
+  }
+
+  .literature .micro {
+    font-size:7pt;
+  }
+
+  .panel-details {
+    display:none!important;
+  }
+
+  .panel-foot {
+    padding:1.5mm 4mm;
+    font-size:7pt;
+  }
+
+  .print-rules {
+    display:block;
+    font-size:7pt;
+    margin:0;
+    padding:2mm 4mm;
+    line-height:1.5;
+    border-top:1px solid var(--line);
+  }
+
+  .print-rules code {
+    background:none;
+    font-size:7pt;
+  }
+
+  .source-details {
+    display:none;
+  }
+
+  .hash {
+    font-size:7pt;
+  }
+
+  .hash-table td {
+    padding:2mm;
+  }
+
+  .curation-steps {
+    font-size:8.5pt;
+  }
+
+  .curation-steps li {
+    margin:2.5mm 0;
+  }
+
+  table {
+    font-size:8.4pt;
+    margin:4mm 0;
+  }
+
+  th {
+    font-size:8pt;
+  }
+
+  th,td {
+    padding:2.5mm;
+  }
+
+  tr {
+    break-inside:avoid;
+  }
+
+  .diagnosis td {
+    padding:1.5mm 2mm;
+  }
+
+  .closing {
+    font-size:9.5pt;
+  }
+
+  .closing p {
+    font-size:8.5pt;
+  }
+
+  #design h3,#batch h3 {
+    font-size:12pt;
+    margin:4mm 0 2mm;
+  }
+
+  #design p,#batch p,#sources p {
+    font-size:9pt;
+  }
+
+  .hidden {
+    display:block!important;
+  }
+
+  .panel-grid .hidden {
+    display:block!important;
+  }
+
+}
+
+@media screen {
+  .review {
+    font-size:13px;
+  }
+
+  .literature p,.hits {
+    font-size:12.5px;
+  }
+
+  .micro {
+    font-size:11px;
+  }
+
+  .missing {
+    font-size:12px;
+  }
+
+}
+
+@media print {
+  .panel-page .cluster-panel {
+    margin-bottom:4mm;
+  }
+
+  .panel-head {
+    padding:2mm 4mm;
+  }
+
+  .panel-head .eyebrow {
+    display:none;
+  }
+
+  .panel-head h3 {
+    font-size:15pt;
+    line-height:1.3;
+  }
+
+  .panel-head small {
+    font-size:8pt;
+  }
+
+  .grade {
+    padding:1.5mm 4mm;
+    font-size:7.5pt;
+    line-height:1.5;
+  }
+
+  .grade code {
+    font-size:7.5pt;
+  }
+
+  .panel-core {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:auto auto;
+    padding:0 4mm;
+    column-gap:4mm;
+    margin:2mm 0;
+  }
+
+  .candidate-block {
+    grid-column:1;
+    grid-row:1;
+    padding:0;
+    min-width:0;
+  }
+
+  .ref-line {
+    grid-column:1;
+    grid-row:2;
+    margin:1mm 0 0;
+    padding:1mm 0 0;
+    font-size:8pt;
+    line-height:1.5;
+  }
+
+  .baseline {
+    grid-column:2;
+    grid-row:1 / span 2;
+    margin:0;
+    padding:0 0 0 4mm;
+    border-top:0;
+    border-bottom:0;
+    border-left:1px solid var(--line);
+    min-width:0;
+  }
+
+  .cluster-panel .field-label {
+    font-size:7.3pt;
+    line-height:1.4;
+    margin-bottom:1.5mm;
+    letter-spacing:0;
+  }
+
+  .candidate {
+    font-size:15pt;
+    gap:2mm;
+    line-height:1.2;
+  }
+
+  .candidate.absent {
+    font-size:12pt;
+  }
+
+  .shared {
+    font-size:7.5pt;
+    padding:.5mm 1mm;
+  }
+
+  .hits {
+    font-size:8.5pt;
+    line-height:1.55;
+    margin-top:1mm;
+  }
+
+  .namespace {
+    font-size:6.8pt;
+    line-height:1.4;
+  }
+
+  .baseline-values {
+    font-size:7.5pt;
+    line-height:1.5;
+    gap:0 2mm;
+    margin-top:0;
+  }
+
+  .baseline-values b {
+    font-size:8.3pt;
+  }
+
+  .baseline svg {
+    height:12mm;
+    margin:0;
+  }
+
+  .baseline .micro {
+    font-size:6.8pt;
+    line-height:1.45;
+  }
+
+  .missing {
+    font-size:8pt;
+    line-height:1.5;
+    margin-top:1mm;
+  }
+
+  .review {
+    font-size:9pt;
+    line-height:1.55;
+    padding:1.8mm 3mm;
+    margin:2mm 4mm;
+  }
+
+  .review b {
+    font-size:8pt;
+  }
+
+  .review p {
+    margin-top:.8mm;
+  }
+
+  .literature {
+    margin:0 4mm 2mm;
+  }
+
+  .literature p {
+    font-size:8.5pt;
+    line-height:1.55;
+    margin:.8mm 0;
+  }
+
+  .literature .field-label {
+    font-size:7.5pt;
+    margin-bottom:.6mm;
+  }
+
+  .literature .micro {
+    font-size:7.4pt;
+    line-height:1.5;
+  }
+
+  .panel-foot {
+    padding:1.3mm 4mm;
+    line-height:1.4;
+  }
+
+  .print-rules {
+    font-size:7pt;
+    padding:1.5mm 4mm;
+    line-height:1.45;
+  }
+
+  .print-rules code {
+    font-size:7pt;
+  }
+
+}
+
+/* ---------------------------------------------------------------------------
+   Template additions: compact A4 pairing so two evidence panels share a page.
+   Appended last on purpose; these rules only apply on paper.
+   --------------------------------------------------------------------------- */
+@media print {
+  .cover h1 {
+    font-size:29pt;
+    margin:1.5mm 0 2mm;
+  }
+
+  .cover .metrics {
+    padding:4mm 0;
+  }
+
+  .cover .metrics strong {
+    font-size:23pt;
+  }
+
+  .cover .overview-chart {
+    margin:3mm 0 2mm;
+  }
+
+  #composition .umap-image {
+    max-height:112mm;
+  }
+
+  #composition figcaption {
+    font-size:7.5pt;
+  }
+
+  .panel-page .cluster-panel {
+    margin-bottom:3mm;
+  }
+
+  .panel-page .panel-head {
+    padding:1.6mm 4mm;
+  }
+
+  .panel-page .panel-head h3 {
+    font-size:13.5pt;
+  }
+
+  .panel-page .grade {
+    padding:1.1mm 4mm;
+    font-size:7.2pt;
+  }
+
+  .panel-page .candidate {
+    font-size:13.5pt;
+  }
+
+  .panel-page .hits {
+    font-size:8pt;
+    line-height:1.5;
+  }
+
+  .panel-page .review {
+    font-size:8.2pt;
+    line-height:1.45;
+    padding:1.4mm 3mm;
+    margin:1.5mm 4mm;
+  }
+
+  .panel-page .literature p {
+    font-size:8pt;
+    line-height:1.45;
+  }
+
+  .panel-page .literature {
+    margin:0 4mm 1.2mm;
+  }
+
+  .panel-page .panel-foot {
+    padding:1mm 4mm;
+  }
+
+  .panel-page .print-rules {
+    padding:1.2mm 4mm;
+  }
+
+  .panel-page .panels-intro {
+    margin:0 0 2.5mm;
+  }
+}
+
+@media print {
+  .panel-page h2 {
+    font-size:17pt;
+    margin:0 0 2mm 4px;
+  }
+
+  .panel-page .section-kicker {
+    padding-bottom:1.5mm;
+    margin-bottom:2.5mm;
+  }
+
+  #composition .umap-image {
+    max-height:104mm;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Template additions: new classes only, no rule above is redefined.
+   --------------------------------------------------------------------------- */
+.placeholder {
+  border:1px dashed var(--line);
+  border-radius:4px;
+  background:#fafbfd;
+  color:var(--muted);
+  font-size:11.5px;
+  line-height:1.6;
+  padding:22px 18px;
+  text-align:center;
+}
+
+.compact-list {
+  font-size:12px;
+  line-height:1.7;
+  padding-left:20px;
+  margin:14px 0;
+}
+
+.compact-list li {
+  margin:6px 0;
+}
+
+@media print {
+  .placeholder {
+    border:1px solid var(--line);
+    padding:4mm;
+    font-size:8pt;
+  }
+
+  .compact-list {
+    font-size:8.5pt;
+  }
+}
+
+@media print {
+  #design, #batch {
+    font-size:9.4pt;
+    line-height:1.55;
+  }
+
+  #design h2, #batch h2 {
+    font-size:18pt;
+    margin-bottom:2mm;
+  }
+
+  #design h3, #batch h3 {
+    margin:2mm 0 1mm;
+  }
+
+  #design .compact-list, #batch .compact-list {
+    font-size:8pt;
+    margin:2mm 0;
+  }
+
+  #design table, #batch table {
+    font-size:8pt;
+  }
+}
+
+/* [MODE-SPLIT 2026-11-16] evidence mode: no reference annotation supplied.
+   The comparison vocabulary is absent entirely; nothing is coloured as if it had been assessed. */
+.na {
+  color: var(--muted, #687687);
+  font-weight: 500;
+}
+.badge.absent {
+  background: #eef1f4;
+  color: #5d6b78;
+  border: 1px solid #d5dce2;
+}
+</style>
+</head>
+<body>
+
+
+<nav aria-label="Report navigation" class="toolbar">
+  <div class="nav">
+    <a href="#overview">Dataset summary</a>
+    <a href="#comparison">Reference comparison</a>
+    <a href="#priority">Curation priority</a>
+    <a href="#map">Cluster index</a>
+    <a href="#panels-0">Cluster evidence</a>
+    <a href="#sources">Sources</a>
+  </div>
+  <label>Select clusters
+    <select id="clusterSelect">
+      <option value="all">All 3 clusters</option>
+      <option value="C">Concordance (1)</option>
+      <option value="R">Related annotation (0)</option>
+      <option value="D">Discordance (1)</option>
+      <option value="M">Mixed or insufficient evidence (1)</option>
+    </select>
+  </label>
+  <button id="expandAll" type="button">Expand evidence</button>
+  <button id="printButton" type="button">Print A4</button>
+</nav>
+<div class="selection-status" id="filterStatus" role="status"></div>
+<main>
+
+<!-- ===================== COVER: DATASET-LEVEL SUMMARY ===================== -->
+<section class="paper cover" id="overview">
+  <div class="masthead">
+    <span class="brand"><i></i> EyeKB</span>
+    <span>Annotation evidence report | fixture_eval</span>
+  </div>
+  <p class="eyebrow">HUMAN / RETINA</p>
+  <h1>Annotation evidence report</h1>
+  <p class="deck">fixture_eval <span>Dataset-level summary and cluster-level manual curation</span></p>
+
+  <div class="metrics">
+    <div>
+      <strong>3</strong>
+      <span>clusters</span>
+    </div>
+    <div>
+      <strong>3,000</strong>
+      <span>cells</span>
+    </div>
+    <div>
+      <strong>2 <em>/ 3</em></strong>
+      <span>clusters with a named top-1 candidate | calculated from the comparison table</span>
+    </div>
+    <div>
+      <strong>40.0<em>%</em></strong>
+      <span>Cell-count-weighted cluster-level concordance with the modal reference annotation</span>
+    </div>
+  </div>
+
+  <figure class="overview-chart">
+    <svg aria-label="Rule-based QC grade counts" role="img" style="font-family:Arial,Helvetica,sans-serif" viewBox="0 0 900 108" xmlns="http://www.w3.org/2000/svg"><title>Rule-based QC grade counts</title><text fill="#263d52" font-size="16" font-weight="700" x="0" y="18">Rule-based QC grades</text><rect fill="#304c65" height="34" width="300.0" x="0.0" y="32"></rect><text fill="#fff" font-size="18" font-weight="700" text-anchor="middle" x="150.0" y="55">1</text><rect fill="#879db2" height="34" width="300.0" x="300.0" y="32"></rect><text fill="#fff" font-size="18" font-weight="700" text-anchor="middle" x="450.0" y="55">1</text><rect fill="#c5cfd9" height="34" width="300.0" x="600.0" y="32"></rect><text fill="#263d52" font-size="18" font-weight="700" text-anchor="middle" x="750.0" y="55">1</text><rect fill="#304c65" height="10" rx="2" width="10" x="0" y="88"></rect><text fill="#263d52" font-size="13" x="17" y="98">evidence_consistent (1)</text><rect fill="#879db2" height="10" rx="2" width="10" x="201.7" y="88"></rect><text fill="#263d52" font-size="13" x="218.7" y="98">mixed_or_insufficient (1)</text><rect fill="#c5cfd9" height="10" rx="2" width="10" x="417.2" y="88"></rect><text fill="#263d52" font-size="13" x="434.2" y="98">needs_review (1)</text></svg>
+    <svg aria-label="Named top-1 candidate coverage for 3 clusters; cluster IDs are shown in each dot" role="img" style="font-family:Arial,Helvetica,sans-serif" viewBox="0 0 900 107" xmlns="http://www.w3.org/2000/svg"><title>Named top-1 candidate coverage for 3 clusters; cluster IDs are shown in each dot</title><text fill="#263d52" font-size="16" font-weight="700" x="0" y="18">Top-1 candidate coverage</text><circle cx="17" cy="47" fill="#263d52" r="12" stroke="#263d52" stroke-width="1.5"></circle><text fill="#fff" font-size="10" font-weight="600" text-anchor="middle" x="17" y="51">0</text><circle cx="52" cy="47" fill="#263d52" r="12" stroke="#263d52" stroke-width="1.5"></circle><text fill="#fff" font-size="10" font-weight="600" text-anchor="middle" x="52" y="51">1</text><circle cx="87" cy="47" fill="#fff" r="12" stroke="#263d52" stroke-width="1.5"></circle><text fill="#263d52" font-size="10" font-weight="600" text-anchor="middle" x="87" y="51">2</text><text fill="#263d52" font-size="13" x="0" y="88">Filled = named top-1 candidate; open = no named top-1 candidate</text></svg>
+    <figcaption>
+      <b>Figure 1. Dataset-level evidence summary.</b>
+      Upper: rule-based QC grade counts are 1 evidence_consistent, 1 mixed_or_insufficient, 1 needs_review.
+      Lower: circles follow cluster ID order; a filled circle marks a cluster with a named top-1
+      candidate and an open circle a cluster without one. Candidate coverage is
+      2,100 / 3,000 cells
+      (70.0%; calculated from the comparison table).
+      Coverage is not evidence that the candidate is the correct cell type.
+    </figcaption>
+  </figure>
+
+  <div class="cover-bottom">
+    <div>
+      <p class="field-label">Top-1 candidate comparison | reference annotation: within-cluster mode of the supplied reference cell type</p>
+      <div class="legend">
+  <span class="badge C">C | Concordance</span>
+  <span class="badge R">R | Related annotation</span>
+  <span class="badge D">D | Discordance</span>
+  <span class="badge M">M | Mixed or insufficient evidence</span>
+</div>
+      <p class="compact">
+        Concordance: 1 clusters | Related annotation: 0 clusters | Discordance: 1 clusters | Mixed or insufficient evidence: 1 clusters      </p>
+    </div>
+    <div class="core-note">
+      <b>Evidence collection and manual curation</b>
+      <p>EyeKB collects annotation evidence rather than assigning final cell types. The rule-based QC
+      grade and the agreement with a reference annotation are separate measures. An empty candidate,
+      <code>needs_review</code> and <code>mixed_or_insufficient</code> are legal results; none of them
+      alone indicates an error.</p>
+    </div>
+  </div>
+
+  <div class="decision-banner">
+    Final cell-type decisions are entered by the researcher in <code>decisions_template.csv</code> as
+    <b>accept / modify / abstain</b>; abstention is allowed. No completed decision file was supplied with this result directory, so this report contains no finalized manual cell-type annotations.  </div>
+
+  <div class="page-foot">
+    <span>Evidence generated: 2026-11-16T00:00:00 | human retina</span>
+    <span>Sources: annotation evidence JSON, comparison table, supplied figures</span>
+  </div>
+</section>
+
+<!-- ===================== 01 REFERENCE COMPARISON ===================== -->
+<section class="paper" id="comparison">
+  <div class="section-kicker">01 / REFERENCE COMPARISON</div>
+  <h2>Reference comparison in the context of annotation evidence</h2>
+  <p class="lead">Concordance describes agreement between the top-1 candidate and the reference
+  annotation; it is independent of the rule-based QC grade. A cluster graded
+  <code>evidence_consistent</code> can still carry a discordant comparison result, and a cluster
+  graded <code>needs_review</code> can still agree with the reference.</p>
+
+  <div class="comparison-layout">
+    <figure>
+      <svg aria-label="Cell counts by cluster, coloured by reference comparison" role="img" style="font-family:Arial,Helvetica,sans-serif" viewBox="0 0 900 175" xmlns="http://www.w3.org/2000/svg"><title>Cell counts by cluster, coloured by reference comparison</title><text fill="#263d52" font-size="16" font-weight="700" x="0" y="18">Top-1 candidate vs reference annotation</text><text fill="#263d52" font-size="14" font-weight="600" x="0" y="53">C00 Rod</text><rect fill="#2f6f98" height="17" rx="2" width="430.0" x="365" y="39"></rect><text fill="#2f6f98" font-size="14" font-weight="600" x="803" y="53">1,200 &#183; C</text><text fill="#263d52" font-size="14" font-weight="600" x="0" y="78">C01 BC</text><rect fill="#b34259" height="17" rx="2" width="322.5" x="365" y="64"></rect><text fill="#b34259" font-size="14" font-weight="600" x="803" y="78">900 &#183; D</text><text fill="#263d52" font-size="14" font-weight="600" x="0" y="103">C02 No candidate</text><rect fill="#687687" height="17" rx="2" width="322.5" x="365" y="89"></rect><text fill="#687687" font-size="14" font-weight="600" x="803" y="103">900 &#183; M</text><text fill="#263d52" font-size="14" x="365" y="136">Cluster size (cells); bars start at zero</text></svg>
+      <figcaption>
+        <b>Figure 2. Cell counts and four-level reference comparison by cluster.</b>
+        Bars are ordered by descending cell count; both colour and letter indicate the comparison
+        category. The complete reference cell-type names appear in the cluster evidence panels.
+        Concordant clusters hold 1,200 / 3,000 cells =
+        40.0% of all cells.
+      </figcaption>
+    </figure>
+    <aside>
+            <div class="fact">
+        <span>Concordance</span>
+        <b>1,200</b>
+        <small>cells | 1 clusters</small>
+      </div>
+      <div class="fact">
+        <span>Related annotation</span>
+        <b>0</b>
+        <small>cells | 0 clusters</small>
+      </div>
+      <div class="fact">
+        <span>Discordance</span>
+        <b>900</b>
+        <small>cells | 1 clusters</small>
+      </div>
+      <div class="fact">
+        <span>Mixed or insufficient evidence</span>
+        <b>900</b>
+        <small>cells | 1 clusters</small>
+      </div>
+      <p class="micro">Cell counts are summed across clusters from the comparison table. Clusters
+      without a named top-1 candidate remain in the denominator and are not counted as errors. The
+      percentage uses all cells as the denominator.</p>
+    </aside>
+  </div>
+
+  <div class="legend">
+  <span class="badge C">C | Concordance</span>
+  <span class="badge R">R | Related annotation</span>
+  <span class="badge D">D | Discordance</span>
+  <span class="badge M">M | Mixed or insufficient evidence</span>
+</div>
+
+  <div class="audit-strip">
+    <b>Cross-checks between the recorded fields</b>
+<p>No cross-field difference between the rule-based grade and the reference comparison was detected in the supplied records.</p>  </div>
+</section>
+
+<!-- ===================== 02 CURATION PRIORITY ===================== -->
+<section class="paper" id="priority">
+  <div class="section-kicker">02 / CURATION PRIORITY</div>
+  <h2>Curation priority by cell count and review triggers</h2>
+  <p class="lead">Curation priority = cell count N x review-trigger count U. The first clusters are
+  1, 2, 0; every cluster is listed and links to its evidence panel.</p>
+
+  <figure>
+    <svg aria-label="All clusters ranked by cell count multiplied by review-trigger count" role="img" style="font-family:Arial,Helvetica,sans-serif" viewBox="0 0 900 159" xmlns="http://www.w3.org/2000/svg"><title>All clusters ranked by cell count multiplied by review-trigger count</title><text fill="#263d52" font-size="16" font-weight="700" x="0" y="19">Curation priority - cell count x review-trigger count</text><text fill="#263d52" font-size="14" text-anchor="start" x="0" y="44">Rank / Cluster / Top-1</text><text fill="#263d52" font-size="14" text-anchor="end" x="525" y="44">N</text><text fill="#263d52" font-size="14" text-anchor="end" x="567" y="44">U</text><text fill="#263d52" font-size="14" text-anchor="end" x="883" y="44">N x U</text><rect fill="#f4f7f9" height="25" width="900" x="0" y="54"></rect><a href="#cluster-1"><text fill="#263d52" font-size="14" font-weight="600" x="6" y="71">01  C01  BC</text><text fill="#263d52" font-size="14" text-anchor="end" x="525" y="71">900</text><text fill="#263d52" font-size="14" text-anchor="end" x="567" y="71">3</text><rect fill="#b34259" height="16" rx="2" width="280.0" x="587" y="58"></rect><text fill="#b34259" font-size="14" font-weight="600" text-anchor="end" x="883" y="71">2,700 &#183; D</text></a><a href="#cluster-2"><text fill="#263d52" font-size="14" font-weight="600" x="6" y="96">02  C02  No candidate</text><text fill="#263d52" font-size="14" text-anchor="end" x="525" y="96">900</text><text fill="#263d52" font-size="14" text-anchor="end" x="567" y="96">3</text><rect fill="#687687" height="16" rx="2" width="280.0" x="587" y="83"></rect><text fill="#687687" font-size="14" font-weight="600" text-anchor="end" x="883" y="96">2,700 &#183; M</text></a><rect fill="#f4f7f9" height="25" width="900" x="0" y="104"></rect><a href="#cluster-0"><text fill="#263d52" font-size="14" font-weight="600" x="6" y="121">03  C00  Rod</text><text fill="#263d52" font-size="14" text-anchor="end" x="525" y="121">1,200</text><text fill="#263d52" font-size="14" text-anchor="end" x="567" y="121">0</text><rect fill="#2f6f98" height="16" rx="2" width="0.0" x="587" y="108"></rect><text fill="#2f6f98" font-size="14" font-weight="600" text-anchor="end" x="883" y="121">0 &#183; C</text></a><text fill="#263d52" font-size="11" x="587" y="153">Curation priority (cells x review triggers); bars start at zero</text></svg>
+    <figcaption>
+      <b>Figure 3. Curation priority for all clusters.</b>
+      All 3 clusters are included. Ties are ordered by descending cell count and
+      ascending cluster ID. The value orders manual review; it is not a QC grade, a candidate score, an
+      annotation probability or a biological conclusion.
+    </figcaption>
+  </figure>
+
+  <div class="priority-definition">
+    <b>Definition of U</b>
+    <p>Count each condition once: (1) <code>no_named_marker_candidates</code>;
+    (2) <code>no_literature_results</code>; (3) <code>weak_marker_match</code>;
+    (4) <code>candidate_tie</code>; (5) one composition flag among
+    <code>within_range_outside_iqr</code>, <code>outside_range</code> and
+    <code>no_baseline_row</code>; (6) one comparison flag among R (related annotation) and
+    D (discordance). Each condition has equal weight.</p>
+    <p>Conditions observed in this dataset:
+<code>no_named_marker_candidates</code> 1; <code>no_literature_results</code> 1; <code>candidate_tie</code> 1; <code>composition:within_range_outside_iqr</code> 1; <code>composition:no_baseline_row</code> 1; <code>comparison:D</code> 1.</p>
+    <p>The conditions are not independent. U orders manual review only. Candidate labels that are
+    synonymous across source namespaces, and the original QC trigger rules, are retained as supplied.
+    A reviewer may re-order the list after reading the source records without changing any recorded
+    grade.</p>
+  </div>
+</section>
+
+<!-- ===================== 03 CLUSTER INDEX ===================== -->
+<section class="paper" id="map">
+  <div class="section-kicker">03 / CLUSTER INDEX</div>
+  <h2>Cluster index for all 3 clusters</h2>
+  <p class="lead">The index follows cluster ID. Each position shows the cluster, its top-1 candidate and
+  the comparison letter and colour. Cell counts are not encoded here; Figure 3 carries the relation
+  between cell count and review triggers.</p>
+
+  <figure>
+    <svg aria-label="Cluster reference-comparison matrix with text codes C, R, D and M" role="img" style="font-family:Arial,Helvetica,sans-serif" viewBox="0 0 890 106" xmlns="http://www.w3.org/2000/svg"><title>Cluster reference-comparison matrix with text codes C, R, D and M</title><text fill="#263d52" font-size="16" font-weight="700" x="0" y="18">Cluster reference-comparison matrix</text><a href="#cluster-0"><rect fill="#2f6f98" fill-opacity="0.08" height="56" rx="5" stroke="#2f6f98" stroke-opacity="0.35" width="165" x="0" y="33"></rect><text fill="#2f6f98" font-size="16" font-weight="700" x="12" y="56">C00  C</text><text fill="#2f6f98" font-size="12" x="12" y="76">Rod</text></a><a href="#cluster-1"><rect fill="#b34259" fill-opacity="0.08" height="56" rx="5" stroke="#b34259" stroke-opacity="0.35" width="165" x="178" y="33"></rect><text fill="#b34259" font-size="16" font-weight="700" x="190" y="56">C01  D</text><text fill="#b34259" font-size="12" x="190" y="76">BC</text></a><a href="#cluster-2"><rect fill="#687687" fill-opacity="0.08" height="56" rx="5" stroke="#687687" stroke-opacity="0.35" width="165" x="356" y="33"></rect><text fill="#687687" font-size="16" font-weight="700" x="368" y="56">C02  M</text><text fill="#687687" font-size="12" x="368" y="76">No candidate</text></a></svg>
+    <figcaption>
+      <b>Figure 4. Cluster-level index.</b>
+      C = Concordance; R = Related annotation; D = Discordance; M = Mixed or insufficient evidence.
+      Selecting a cluster opens its evidence panel.
+    </figcaption>
+  </figure>
+
+  <div class="legend">
+  <span class="badge C">C | Concordance</span>
+  <span class="badge R">R | Related annotation</span>
+  <span class="badge D">D | Discordance</span>
+  <span class="badge M">M | Mixed or insufficient evidence</span>
+</div>
+
+  <div class="two-col notes">
+    <div>
+      <h3>Three distinct annotations</h3>
+      <p><b>Candidate coverage:</b> 2 clusters carry a named top-1 candidate and
+      1 carry none. 2,100 of
+      3,000 cells (70.0%) sit in a cluster with a
+      named candidate. Coverage alone says nothing about correctness.</p>
+      <p><b>Rule-based QC grade:</b> 1 evidence_consistent, 1 mixed_or_insufficient, 1 needs_review. The supplied grade values are
+      preserved verbatim and are not re-derived here.</p>
+      <p><b>Reference comparison:</b> the within-cluster mode of the supplied reference cell type is
+      used as the comparison annotation. The four supplied categories are retained; they do not
+      establish ground truth for individual cells.</p>
+    </div>
+    <div>
+      <h3>Limits of composition and literature evidence</h3>
+      <p>The proportion check compares a cluster-level share with a donor-derived reference
+      distribution from <code>Not available</code>. Donor number, aggregation method and
+      applicability to this region were not supplied. A deviation from that distribution is not used to
+      assign a cell type.</p>
+      <p>1 clusters have <code>no_baseline_row</code> and
+      1 have <code>no_candidate</code>; the remaining records are displayed as
+      supplied. The same cell type may occur in several clusters; clusters were not merged to recompute
+      the reference distribution.</p>
+      <p>Literature excerpts are the retrieved snippets carried by the evidence file. They are not
+      re-checked against full text here. PMIDs, source namespaces and truncated excerpts stay
+      identifiable; truncated text is not completed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 COMPOSITION CONTEXT ===================== -->
+<section class="paper umap-page" id="composition">
+  <div class="section-kicker">04 / COMPOSITION CONTEXT</div>
+  <h2>Cluster composition as supplied and as recorded per cluster</h2>
+  <p class="lead">The two figures answer different questions. Figure 5 reproduces the supplied
+  composition figure without recalculation; Figure 6 plots the per-cluster share and the reference
+  distribution exactly as recorded in the evidence file.</p>
+
+  <figure>
+    <img alt="Supplied cluster composition figure" class="umap-image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAU0AAACtCAIAAAC7obqlAAABwklEQVR42u3ZQQoDIRBE0VTw/leuHMCGDIQslPeWzawaPiqTti/gam8rAJ0DOgd0Dugc+Lu1j5LYC5xr/4m2Hn4HHGE8p93bwfsc0Dmgc0DngM4BnQM6B3QOOgd0Dugc0Dmgc0DngM4BnYPOAZ0DOgd0Dugc0Dmgc0DnoHNA54DOAZ0DOgd0Dugc0DnoHNA5oHNA54DOAZ0DOgd0DjoHdA7oHNA5oHNA54DOAZ2DzgGdAzoHdA7oHNA5oHNA56Bz4DZrnCaxGrhG2toCuLcDOgd0Dugc0Dmgc0DnoHNA54DOAZ0DOgd0Dugc0Dmgc9A5oHNA54DOAZ0DOgd0DugcdA7oHNA5oHNA54DOAZ0DOgedAzoHdA7oHNA5oHPgmbWPktgLnKvt987H74AjjOe0ezt4nwM6B3QO6BzQOaBzQOeAzkHngM4BnQM6B3QO6BzQOaBz0Dmgc0DngM4BnQM6B3QO6Bx0Dugc0Dmgc0DngM4BnQM6B50DOgd0Dugc0Dmgc0DngM5B54DOAZ0DOgd0Dugc0Dmgc9A5oHNA54DOAZ0DOgd0DugcdA7cZo3TJFYD10hbWwD3dkDngM4BnQM6B37zAbs2FmFnyiY8AAAAAElFTkSuQmCC"/>
+    <figcaption>
+      <b>Figure 5. Supplied cluster composition figure.</b>
+      Reproduced unchanged, including its title, axis labels and colours. Marks and labels belong to
+      the evaluation step that wrote the file; nothing was read back out of the image.
+    </figcaption>
+  </figure>
+
+  <figure>
+    <svg aria-label="Observed cluster share against the reference donor distribution, fixed 0 to 100 percent scale" role="img" style="font-family:Arial,Helvetica,sans-serif" viewBox="0 0 900 154" xmlns="http://www.w3.org/2000/svg"><title>Observed cluster share against the reference donor distribution, fixed 0 to 100 percent scale</title><text fill="#263d52" font-size="16" font-weight="700" x="0" y="18">Observed share vs reference donor distribution</text><line stroke="#dbe3e9" x1="250.0" x2="250.0" y1="30" y2="82"></line><text fill="#52687c" font-size="11" text-anchor="middle" x="250.0" y="94">0</text><line stroke="#dbe3e9" x1="395.0" x2="395.0" y1="30" y2="82"></line><text fill="#52687c" font-size="11" text-anchor="middle" x="395.0" y="94">25</text><line stroke="#dbe3e9" x1="540.0" x2="540.0" y1="30" y2="82"></line><text fill="#52687c" font-size="11" text-anchor="middle" x="540.0" y="94">50</text><line stroke="#dbe3e9" x1="685.0" x2="685.0" y1="30" y2="82"></line><text fill="#52687c" font-size="11" text-anchor="middle" x="685.0" y="94">75</text><line stroke="#dbe3e9" x1="830.0" x2="830.0" y1="30" y2="82"></line><text fill="#52687c" font-size="11" text-anchor="middle" x="830.0" y="94">100%</text><a href="#cluster-0"><text fill="#263d52" font-size="12" font-weight="600" x="0" y="49">C00  Rod</text><rect fill="#b8c9d8" height="8" rx="1" width="145.0" x="424.0" y="39"></rect><line stroke="#304c65" stroke-width="1.5" x1="493.6" x2="493.6" y1="36" y2="50"></line><circle cx="482.0" cy="43" fill="#bd7545" r="3.6" stroke="#fff" stroke-width="1"></circle><text fill="#2f6f98" font-size="11" font-weight="600" x="860" y="48">40%</text></a><a href="#cluster-1"><text fill="#263d52" font-size="12" font-weight="600" x="0" y="73">C01  BC</text><rect fill="#b8c9d8" height="8" rx="1" width="34.8" x="296.4" y="63"></rect><line stroke="#304c65" stroke-width="1.5" x1="313.8" x2="313.8" y1="60" y2="74"></line><circle cx="424.0" cy="67" fill="#bd7545" r="3.6" stroke="#fff" stroke-width="1"></circle><text fill="#b34259" font-size="11" font-weight="600" x="860" y="72">30%</text></a><rect fill="#b8c9d8" height="8" rx="1" width="10" x="0" y="112"></rect><text fill="#52687c" font-size="11" x="16" y="120">Reference IQR</text><line stroke="#304c65" stroke-width="1.5" x1="200" x2="210" y1="112" y2="120"></line><text fill="#52687c" font-size="11" x="216" y="120">Reference median</text><rect fill="#bd7545" height="8" rx="1" width="10" x="400" y="112"></rect><text fill="#52687c" font-size="11" x="416" y="120">Observed share</text></svg>
+    <figcaption>
+      <b>Figure 6. Recorded cluster share against the reference donor distribution.</b>
+      One row per cluster with a supplied baseline row (2 of
+      3). The pale band is the donor IQR, the dark tick the donor median and the
+      circle the observed cluster share, all on a fixed 0-100% scale. The
+      1 clusters without a plotted share
+      (1 no_baseline_row) are not plotted and carry the matching flag in their panels.
+    </figcaption>
+  </figure>
+
+  <div class="page-foot">
+    <span>Composition records: Not available</span>
+    <span>3,000 cells in total</span>
+  </div>
+</section>
+
+<!-- ===================== 05 UMAP CONTEXT ===================== -->
+<section class="paper umap-page" id="umap-upper">
+  <div class="section-kicker">05 / UMAP CONTEXT</div>
+  <h2>Top-1 candidates and cluster structure</h2>
+  <p class="lead">Upper source panel: clusters and their top-1 candidate. Cell-type colours indicate
+  candidate classes and do not represent the four comparison categories.</p>
+  <figure>
+    <img alt="Upper source UMAP panel: clusters and top-1 candidates" class="umap-image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAU0AAADLCAIAAABlDFbiAAAB6ElEQVR42u3ZMQrAIBBFwfyw97/y5gBaBEKKlZlSrBYeKqa7L+BotxGAzgGdAzoHdA78rtalJOYCc62faPVyHzDC9px2bwfvc0DngM4BnQM6B3QO6BzQOegc0Dmgc0DngM4BnQM6B3QOOgd0Dugc0Dmgc0DngM4BnYPOAZ0DOgd0Dugc0Dmgc0DnoHNA54DOAZ0DOgd0Dugc0DnoHNA5oHNA54DOAZ0DOgd0DjoHdA7oHNA5oHNA54DOAZ2DzgGdAzoHdA7oHNA5oHNA56BzQOeAzgGdAzoHdA7oHNA56BzQOaBzQOeAzgGdAzoHdA46B3QO6BzQOaBzQOeAzgGdg84BnQM6B3QO6BzQOaBzQOegc0DngM4BnQM6B3QO6BzQOegc0Dmgc0DngM4BnQM6B3QOOgd0Dugc0Dmgc0DngM4BnYPOAZ0DOgd0Dugc0Dmgc0DngM5B54DOAZ0DOgd0Dugc0Dmgc9A5oHNA54DOAZ0DOgd0DugcdA7oHNA5oHNA54DOAZ0DOgedAzoHdA7oHNA5oHNA54DOQeeAzgGdAzoHdA7oHNA5oHPQOaBzQOeAzgGdAzoHdA7oHHQO6BzQOaBzQOeAzgGdAzoHnQM6B6ap7WoSo4FjpLtNAdzbAZ0DOgd0Dugc+OYBX8oNmPLUpKMAAAAASUVORK5CYII="/>
+    <figcaption>
+      <b>Figure 7. Top-1 candidate and cluster structure.</b>
+      The stacked source figure was cut at the blank band nearest its vertical centre; the two halves
+      are printed as Figure 7 and Figure 8. No UMAP coordinate, label or cell count was recalculated.
+      Read the panels together: proximity or separation alone does not establish a cell type.
+    </figcaption>
+  </figure>
+  <div class="page-foot">
+    <span>Legend abbreviations are reproduced as supplied by the source figure</span>
+    <span>3,000 cells in total</span>
+  </div>
+</section>
+
+<section class="paper umap-page" id="umap-lower">
+  <div class="section-kicker">05 / UMAP CONTEXT</div>
+  <h2>Reference annotation across the same embedding</h2>
+  <p class="lead">Lower source panel: the reference cell type. Colours indicate reference classes and
+  do not represent the four comparison categories.</p>
+  <figure>
+    <img alt="Lower source UMAP panel: reference cell type" class="umap-image" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAU0AAADLCAIAAABlDFbiAAAB6ElEQVR42u3ZMQrAIBBFwfyw97/y5gBaBEKKlZlSrBYeKqa7L+BotxGAzgGdAzoHdA78rtalJOYCc62faPVyHzDC9px2bwfvc0DngM4BnQM6B3QO6BzQOegc0Dmgc0DngM4BnQM6B3QOOgd0Dugc0Dmgc0DngM4BnYPOAZ0DOgd0Dugc0Dmgc0DnoHNA54DOAZ0DOgd0Dugc0DnoHNA5oHNA54DOAZ0DOgd0DjoHdA7oHNA5oHNA54DOAZ2DzgGdAzoHdA7oHNA5oHNA56BzQOeAzgGdAzoHdA7oHNA56BzQOaBzQOeAzgGdAzoHdA46B3QO6BzQOaBzQOeAzgGdg84BnQM6B3QO6BzQOaBzQOegc0DngM4BnQM6B3QO6BzQOegc0Dmgc0DngM4BnQM6B3QOOgd0Dugc0Dmgc0DngM4BnYPOAZ0DOgd0Dugc0Dmgc0DngM5B54DOAZ0DOgd0Dugc0Dmgc9A5oHNA54DOAZ0DOgd0DugcdA7oHNA5oHNA54DOAZ0DOgedAzoHdA7oHNA5oHNA54DOQeeAzgGdAzoHdA7oHNA5oHPQOaBzQOeAzgGdAzoHdA7oHHQO6BzQOaBzQOeAzgGdAzoHnQM6B6ap7WoSo4FjpLtNAdzbAZ0DOgd0Dugc+OYBX8oNmPLUpKMAAAAASUVORK5CYII="/>
+    <figcaption>
+      <b>Figure 8. Reference annotation in the same embedding.</b>
+      The reference labels come from the supplied comparison table, one mode per cluster. Where a
+      cluster holds more than one reference label, the mode is used for the comparison and the top three
+      reference labels are listed in the cluster panel.
+    </figcaption>
+  </figure>
+  <div class="page-foot">
+    <span>Comparison rows supplied for 3 of 3 clusters</span>
+    <span>Reference comparison is not ground truth for single cells</span>
+  </div>
+</section>
+
+<!-- ===================== 06 CLUSTER EVIDENCE PANELS ===================== -->
+<section class="paper panel-page" data-panel-page="0" id="panels-0">
+  <div class="section-kicker">06 / CLUSTER EVIDENCE | CLUSTERS 0-1</div>
+  <h2>Cluster evidence panels</h2>
+  <p class="panels-intro">Each panel carries the top-1 candidate, the observed share against the
+  reference distribution, one selected PMID and the recorded reasons for review. Further source records
+  open on demand; printing keeps the main evidence and the original QC trigger rules.</p>
+  <div class="panel-grid">
+    <article class="cluster-panel" data-cluster="0" data-grade="evidence_consistent" data-priority="0" data-verdict="C" id="cluster-0">
+      <header class="panel-head">
+        <div>
+          <span class="eyebrow">CLUSTER 00</span>
+          <h3>Cluster 0<small>1,200 cells | 40%</small></h3>
+        </div>
+        <span class="badge C">C | Concordance</span>
+      </header>
+
+      <div class="grade">
+        <b>Rule-based QC grade</b>
+        <code>evidence_consistent</code>
+        <span>Evidence consistent</span>
+      </div>
+
+      <div class="panel-core">
+        <section class="candidate-block">
+          <div class="field-label">Top-1 candidate | original candidate label retained</div>
+          <div class="candidate">Rod <span class="shared">n_shared = 3</span></div>
+          <div class="hits"><b>Marker-gene support</b> RHO, GNAT1, NRL</div>
+<div class="namespace">Source namespaces retained in the candidate list: retina_interneuron, retina_v6.</div>        </section>
+
+        <div class="ref-line">
+          <b>Reference annotation</b> rod photoreceptor cell <span>(within-cluster mode)</span>
+        </div>
+
+        <section class="baseline">
+          <div class="field-label">Cell-type proportion check | baseline_human_retina</div>
+          <div class="baseline-values">
+            <span>Observed <b>40%</b></span>
+            <span>Reference IQR <b>[30, 55]%</b></span>
+            <span>Reference median 42%</span>
+          </div>
+          <svg aria-label="Observed 40 percent; reference IQR 30 to 55 percent; fixed 0 to 100 percent scale" role="img" style="font-family:Arial,Helvetica,sans-serif" viewBox="0 0 330 46" xmlns="http://www.w3.org/2000/svg"><title>Observed 40 percent; reference IQR 30 to 55 percent; fixed 0 to 100 percent scale</title><line stroke="#d9e2e9" stroke-width="2" x1="12.0" x2="306.0" y1="18" y2="18"></line><line stroke="#b7c3cf" x1="12.0" x2="12.0" y1="15" y2="22"></line><text fill="#263d52" font-size="10" text-anchor="middle" x="12.0" y="40">0</text><line stroke="#b7c3cf" x1="85.5" x2="85.5" y1="15" y2="22"></line><text fill="#263d52" font-size="10" text-anchor="middle" x="85.5" y="40">25</text><line stroke="#b7c3cf" x1="159.0" x2="159.0" y1="15" y2="22"></line><text fill="#263d52" font-size="10" text-anchor="middle" x="159.0" y="40">50</text><line stroke="#b7c3cf" x1="232.5" x2="232.5" y1="15" y2="22"></line><text fill="#263d52" font-size="10" text-anchor="middle" x="232.5" y="40">75</text><line stroke="#b7c3cf" x1="306.0" x2="306.0" y1="15" y2="22"></line><text fill="#263d52" font-size="10" text-anchor="middle" x="306.0" y="40">100%</text><rect fill="#b8c9d8" height="14" rx="1" width="73.5" x="100.2" y="11"></rect><line stroke="#304c65" stroke-width="1.5" x1="135.48" x2="135.48" y1="9" y2="27"></line><circle cx="129.6" cy="18" fill="#bd7545" r="4" stroke="#fff" stroke-width="1"></circle></svg>
+          <div class="micro">Within the reference IQR | <code>within_iqr</code> | full reference range [20, 70]%</div>
+        </section>
+      </div>
+
+      <div class="review">
+        <b>Reason for manual curation</b>
+        <p>The top-1 candidate is <b>Rod</b> with n_shared = 3, supported by: RHO, GNAT1, NRL. The candidate list carries one cell type under more than one library: Rod is carried by 3 libraries (markers_v4.1_clean, markers_v5_retina_interneuron, markers_v6_retina_repair). That is recorded as provenance, not as a competing candidate, and it does not raise the review grade. The observed share of 40% lies inside the reference IQR [30, 55]%.</p>
+      </div>
+
+      <section class="literature">
+        <div class="field-label">Selected literature snippet | PMID 31712411 <span>[Rod]</span></div>
+        <p>RHO and GNAT1 mark rod photoreceptors in the human retina.</p>
+        <div class="micro">PNAS 2019 | Retrieved for the candidate label only; the snippet is not evidence that this cluster is that cell type.</div>
+      </section>
+
+      <details class="panel-details">
+        <summary>Expand evidence and source details</summary>
+        <div class="detail-body">
+          <p><b>Original QC trigger rules</b><br/>
+<code>marker_candidate+within_baseline+literature_present</code>; <code>same_concept_multiple_sources: Rod is carried by 3 libraries (markers_v4.1_clean, markers_v5_retina_interneuron, markers_v6_retina_repair); provenance, not a competing candidate</code></p>
+
+          <p><b>Full candidate list</b><br/>
+Rod (n_shared = 3: RHO, GNAT1, NRL); retina_interneuron::Rod (n_shared = 3: RHO, GNAT1, NRL); retina_v6::Rod (n_shared = 3: RHO, GNAT1, NRL)</p>
+
+          <p><b>Top genes</b><br/>RHO, GNAT1, NRL, PDE6A</p>
+
+          <p><b>Original cell-type proportion record</b><br/>(baseline row baseline_human_retina): flag=within_iqr; observed 40% vs donor median 42% (IQR [30, 55], range [20, 70])</p>
+
+          <p><b>Reference annotation top 3 (not a complete distribution)</b><br/>rod photoreceptor cell(1200)</p>
+
+          <p><b>Annotation-family mapping</b> rod -> rod; reference author label: Author A.</p>
+
+          <p><b>Literature snippets retained in the source record</b> (1 candidate-specific)</p>
+          <ol class="evidence-list">
+            <li><b>[Rod] PMID 31712411</b> | PNAS 2019<br/>RHO and GNAT1 mark rod photoreceptors in the human retina.</li>
+          </ol>
+
+          <p><b>Cell state</b> Not available: no state-layer record was supplied for this cluster.</p>
+
+          <p><b>Disease prior</b> Not available: no disease-prior record was supplied.</p>
+
+          <p><b>Tissue scope and exclusion fields</b> tissue_scope_status=Not available; mode=Not available; antseg_guard_status=Not available; antseg_demoted=empty; antseg_demoted_n=Not available.</p>
+
+          <p><b>Curation priority factors</b><br/>none</p>
+
+          <p><b>Source record</b> <code>annotation_evidence_report.json</code> cluster index 0; <code>comparison_table.csv</code> row 0.</p>
+        </div>
+      </details>
+
+      <footer class="panel-foot">
+        <span>Curation priority #03 | N x U = 0 (U = 0)</span>
+        <span>Manual curation decision not supplied</span>
+      </footer>
+      <p class="print-rules"><b>QC trigger rule:</b> <code>marker_candidate+within_baseline+literature_present</code> (+1 more)</p>
+    </article>
+    <article class="cluster-panel" data-cluster="1" data-grade="mixed_or_insufficient" data-priority="2700" data-verdict="D" id="cluster-1">
+      <header class="panel-head">
+        <div>
+          <span class="eyebrow">CLUSTER 01</span>
+          <h3>Cluster 1<small>900 cells | 30%</small></h3>
+        </div>
+        <span class="badge D">D | Discordance</span>
+      </header>
+
+      <div class="grade">
+        <b>Rule-based QC grade</b>
+        <code>mixed_or_insufficient</code>
+        <span>Mixed or insufficient evidence</span>
+      </div>
+
+      <div class="panel-core">
+        <section class="candidate-block">
+          <div class="field-label">Top-1 candidate | original candidate label retained</div>
+          <div class="candidate">BC <span class="shared">n_shared = 2</span></div>
+          <div class="hits"><b>Marker-gene support</b> GRIK1, WFDC1</div>
+        </section>
+
+        <div class="ref-line">
+          <b>Reference annotation</b> bipolar cell <span>(within-cluster mode)</span>
+        </div>
+
+        <section class="baseline">
+          <div class="field-label">Cell-type proportion check | baseline_human_retina</div>
+          <div class="baseline-values">
+            <span>Observed <b>30%</b></span>
+            <span>Reference IQR <b>[8, 14]%</b></span>
+            <span>Reference median 11%</span>
+          </div>
+          <svg aria-label="Observed 30 percent; reference IQR 8 to 14 percent; fixed 0 to 100 percent scale" role="img" style="font-family:Arial,Helvetica,sans-serif" viewBox="0 0 330 46" xmlns="http://www.w3.org/2000/svg"><title>Observed 30 percent; reference IQR 8 to 14 percent; fixed 0 to 100 percent scale</title><line stroke="#d9e2e9" stroke-width="2" x1="12.0" x2="306.0" y1="18" y2="18"></line><line stroke="#b7c3cf" x1="12.0" x2="12.0" y1="15" y2="22"></line><text fill="#263d52" font-size="10" text-anchor="middle" x="12.0" y="40">0</text><line stroke="#b7c3cf" x1="85.5" x2="85.5" y1="15" y2="22"></line><text fill="#263d52" font-size="10" text-anchor="middle" x="85.5" y="40">25</text><line stroke="#b7c3cf" x1="159.0" x2="159.0" y1="15" y2="22"></line><text fill="#263d52" font-size="10" text-anchor="middle" x="159.0" y="40">50</text><line stroke="#b7c3cf" x1="232.5" x2="232.5" y1="15" y2="22"></line><text fill="#263d52" font-size="10" text-anchor="middle" x="232.5" y="40">75</text><line stroke="#b7c3cf" x1="306.0" x2="306.0" y1="15" y2="22"></line><text fill="#263d52" font-size="10" text-anchor="middle" x="306.0" y="40">100%</text><rect fill="#b8c9d8" height="14" rx="1" width="17.64" x="35.52" y="11"></rect><line stroke="#304c65" stroke-width="1.5" x1="44.34" x2="44.34" y1="9" y2="27"></line><circle cx="100.2" cy="18" fill="#bd7545" r="4" stroke="#fff" stroke-width="1"></circle></svg>
+          <div class="micro">Outside IQR, within full reference range | <code>within_range_outside_iqr</code> | full reference range [4, 35]%</div>
+        </section>
+      </div>
+
+      <div class="review">
+        <b>Reason for manual curation</b>
+        <p>The top-1 candidate is <b>BC</b> with n_shared = 2, supported by: GRIK1, WFDC1. Top-1 and top-2 are tied on shared-gene count; the ordering between them is not evidence of a better label. The observed share of 30% falls outside the reference IQR [8, 14]% but inside the full donor range [4, 35]%. The reference annotation is bipolar cell; the supplied comparison records <b>D</b> (Discordance), which marks a difference to review rather than a label change.</p>
+      </div>
+
+      <section class="literature">
+        <div class="field-label">Selected literature snippet | PMID 34006945 <span>[BC]</span></div>
+        <p>Bipolar cells were annotated using GRIK1 and WFDC1.</p>
+        <div class="micro">Sci Rep 2021 | Retrieved for the candidate label only; the snippet is not evidence that this cluster is that cell type.</div>
+      </section>
+
+      <details class="panel-details">
+        <summary>Expand evidence and source details</summary>
+        <div class="detail-body">
+          <p><b>Original QC trigger rules</b><br/>
+<code>candidate_tie: top1/top2 tied on shared-gene count</code></p>
+
+          <p><b>Full candidate list</b><br/>
+BC (n_shared = 2: GRIK1, WFDC1); HC (n_shared = 2: ONECUT1, CALB1)</p>
+
+          <p><b>Top genes</b><br/>BC, HC, GRIK1, ONECUT1</p>
+
+          <p><b>Original cell-type proportion record</b><br/>(baseline row baseline_human_retina): flag=within_range_outside_iqr; observed 30% vs donor median 11% (IQR [8, 14], range [4, 35])</p>
+
+          <p><b>Reference annotation top 3 (not a complete distribution)</b><br/>bipolar cell(700);horizontal cell(200)</p>
+
+          <p><b>Annotation-family mapping</b> bipolar -> bipolar; reference author label: Author A.</p>
+
+          <p><b>Literature snippets retained in the source record</b> (1 candidate-specific)</p>
+          <ol class="evidence-list">
+            <li><b>[BC] PMID 34006945</b> | Sci Rep 2021<br/>Bipolar cells were annotated using GRIK1 and WFDC1.</li>
+          </ol>
+
+          <p><b>Cell state</b> Not available: no state-layer record was supplied for this cluster.</p>
+
+          <p><b>Disease prior</b> Not available: no disease-prior record was supplied.</p>
+
+          <p><b>Tissue scope and exclusion fields</b> tissue_scope_status=Not available; mode=Not available; antseg_guard_status=Not available; antseg_demoted=empty; antseg_demoted_n=Not available.</p>
+
+          <p><b>Curation priority factors</b><br/><code>candidate_tie</code> | <code>composition:within_range_outside_iqr</code> | <code>comparison:D</code></p>
+
+          <p><b>Source record</b> <code>annotation_evidence_report.json</code> cluster index 1; <code>comparison_table.csv</code> row 1.</p>
+        </div>
+      </details>
+
+      <footer class="panel-foot">
+        <span>Curation priority #01 | N x U = 2,700 (U = 3)</span>
+        <span>Manual curation decision not supplied</span>
+      </footer>
+      <p class="print-rules"><b>QC trigger rule:</b> <code>candidate_tie: top1/top2 tied on shared-gene count</code></p>
+    </article>
+  </div>
+</section>
+<section class="paper panel-page" data-panel-page="1" id="panels-1">
+  <div class="section-kicker">06 / CLUSTER EVIDENCE | CLUSTERS 2-2</div>
+  <h2>Cluster evidence panels</h2>
+  <p class="panels-intro">Each panel carries the top-1 candidate, the observed share against the
+  reference distribution, one selected PMID and the recorded reasons for review. Further source records
+  open on demand; printing keeps the main evidence and the original QC trigger rules.</p>
+  <div class="panel-grid">
+    <article class="cluster-panel" data-cluster="2" data-grade="needs_review" data-priority="2700" data-verdict="M" id="cluster-2">
+      <header class="panel-head">
+        <div>
+          <span class="eyebrow">CLUSTER 02</span>
+          <h3>Cluster 2<small>900 cells | 30%</small></h3>
+        </div>
+        <span class="badge M">M | Mixed or insufficient evidence</span>
+      </header>
+
+      <div class="grade">
+        <b>Rule-based QC grade</b>
+        <code>needs_review</code>
+        <span>Needs review</span>
+      </div>
+
+      <div class="panel-core">
+        <section class="candidate-block">
+          <div class="field-label">Top-1 candidate | original candidate label retained</div>
+          <div class="candidate absent">No named candidate</div>
+          <div class="hits"><b>Marker-gene support</b> Not available: no candidate reached the threshold</div>
+        </section>
+
+        <div class="ref-line">
+          <b>Reference annotation</b> endothelial cell <span>(within-cluster mode)</span>
+        </div>
+
+        <section class="baseline">
+          <div class="field-label">Cell-type proportion check | baseline_human_retina</div>
+          <svg aria-label="No reference baseline row; fixed 0 to 100 percent scale shown for reference" role="img" style="font-family:Arial,Helvetica,sans-serif" viewBox="0 0 330 46" xmlns="http://www.w3.org/2000/svg"><title>No reference baseline row; fixed 0 to 100 percent scale shown for reference</title><line stroke="#d9e2e9" stroke-width="2" x1="12" x2="306" y1="18" y2="18"></line><line stroke="#b7c3cf" x1="12.0" x2="12.0" y1="15" y2="22"></line><text fill="#263d52" font-size="10" text-anchor="middle" x="12.0" y="40">0</text><line stroke="#b7c3cf" x1="85.5" x2="85.5" y1="15" y2="22"></line><text fill="#263d52" font-size="10" text-anchor="middle" x="85.5" y="40">25</text><line stroke="#b7c3cf" x1="159.0" x2="159.0" y1="15" y2="22"></line><text fill="#263d52" font-size="10" text-anchor="middle" x="159.0" y="40">50</text><line stroke="#b7c3cf" x1="232.5" x2="232.5" y1="15" y2="22"></line><text fill="#263d52" font-size="10" text-anchor="middle" x="232.5" y="40">75</text><line stroke="#b7c3cf" x1="306.0" x2="306.0" y1="15" y2="22"></line><text fill="#263d52" font-size="10" text-anchor="middle" x="306.0" y="40">100%</text><text fill="#52687c" font-size="10" text-anchor="middle" x="159" y="15">no reference row (no_baseline_row)</text></svg>
+          <p class="missing">Not available: No reference baseline row supplied.</p>
+        </section>
+      </div>
+
+      <div class="review">
+        <b>Reason for manual curation</b>
+        <p>No candidate label reached the shared-marker threshold, so no top-1 candidate is carried forward for comparison. No reference baseline row was supplied for this candidate, so no share comparison is available. The supplied comparison records <b>M</b> (mixed or insufficient evidence); the cluster remains unresolved by this comparison. No candidate-specific literature snippet was returned for the candidate labels.</p>
+      </div>
+
+      <section class="literature">
+        <div class="field-label">Selected literature snippet</div>
+        <p class="missing">Not available: no candidate-specific snippet was returned.</p>
+      </section>
+
+      <details class="panel-details">
+        <summary>Expand evidence and source details</summary>
+        <div class="detail-body">
+          <p><b>Original QC trigger rules</b><br/>
+<code>no_named_marker_candidates</code>; <code>no_literature_results</code></p>
+
+          <p><b>Full candidate list</b><br/>
+Not available</p>
+
+          <p><b>Top genes</b><br/>PECAM1, VWF</p>
+
+          <p><b>Original cell-type proportion record</b><br/>(baseline row baseline_human_retina): flag=no_baseline_row</p>
+
+          <p><b>Reference annotation top 3 (not a complete distribution)</b><br/>endothelial cell(900)</p>
+
+          <p><b>Annotation-family mapping</b> endothelial -> Not available; reference author label: Author A.</p>
+
+          <p><b>Literature snippets retained in the source record</b> (0 candidate-specific)</p>
+          <ol class="evidence-list">
+          </ol>
+
+          <p><b>Cell state</b> Not available: no state-layer record was supplied for this cluster.</p>
+
+          <p><b>Disease prior</b> Not available: no disease-prior record was supplied.</p>
+
+          <p><b>Tissue scope and exclusion fields</b> tissue_scope_status=Not available; mode=Not available; antseg_guard_status=Not available; antseg_demoted=empty; antseg_demoted_n=Not available.</p>
+
+          <p><b>Curation priority factors</b><br/><code>no_named_marker_candidates</code> | <code>no_literature_results</code> | <code>composition:no_baseline_row</code></p>
+
+          <p><b>Source record</b> <code>annotation_evidence_report.json</code> cluster index 2; <code>comparison_table.csv</code> row 2.</p>
+        </div>
+      </details>
+
+      <footer class="panel-foot">
+        <span>Curation priority #02 | N x U = 2,700 (U = 3)</span>
+        <span>Manual curation decision not supplied</span>
+      </footer>
+      <p class="print-rules"><b>QC trigger rule:</b> <code>no_named_marker_candidates</code> (+1 more)</p>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== 07 REPORT ORGANIZATION ===================== -->
+<section class="paper" id="design">
+  <div class="section-kicker">07 / REPORT ORGANIZATION</div>
+  <h2>How this report is organized</h2>
+  <p class="lead">Read the dataset-level summary, the reference comparison, the curation priority, the
+  cluster index and then the cluster evidence panels. Every source record stays reachable in this file.</p>
+
+  <table>
+    <thead>
+      <tr><th style="width:19%">Report section</th><th style="width:38%">Shown first</th><th>Source detail behind it</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Dataset-level summary</td>
+        <td>Cell counts, rule-based QC grade distribution, candidate coverage and the four comparison categories</td>
+        <td>Cluster records of the evidence file and the comparison table</td>
+      </tr>
+      <tr>
+        <td>Reference comparison</td>
+        <td>Top-1 candidate against the reference annotation, cell-weighted concordance and the cross-checks</td>
+        <td>Comparison rows, annotation-family mapping, per-cluster cell counts</td>
+      </tr>
+      <tr>
+        <td>Curation priority</td>
+        <td>Ranking by N x U with the recorded trigger factors</td>
+        <td>QC trigger rules and composition flags as supplied; U is defined in Section 02</td>
+      </tr>
+      <tr>
+        <td>Cluster index and composition</td>
+        <td>Comparison code per cluster, then the supplied composition figure and the recorded share check</td>
+        <td>Donor distribution record and the supplied image, both unchanged</td>
+      </tr>
+      <tr>
+        <td>Cluster evidence</td>
+        <td>Top-1 candidate, n_shared, marker-gene support, share check, review reason and one PMID</td>
+        <td>Other snippets, full candidate list, top genes, reference top 3, family mapping, scope fields</td>
+      </tr>
+      <tr>
+        <td>Manual curation record</td>
+        <td>accept / modify / abstain; decision pending</td>
+        <td><code>decisions_template.csv</code> was not completed with this run; no final annotation is inferred</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Comparison colours and plot notation</h3>
+  <div class="legend">
+  <span class="badge C">C | Concordance</span>
+  <span class="badge R">R | Related annotation</span>
+  <span class="badge D">D | Discordance</span>
+  <span class="badge M">M | Mixed or insufficient evidence</span>
+</div>
+  <p>The four categories appear in charts, in the cluster index, in the priority ranking and in the
+  evidence panels: blue C (concordance), ochre R (related annotation), rose D (discordance) and
+  gray-blue M (mixed or insufficient evidence). Letters and words accompany every colour, including in
+  print.</p>
+  <p>The rule-based QC grade uses a separate blue-gray scale and keeps its original value. Filled and
+  open circles encode candidate coverage. Proportion plots use a fixed 0-100% scale: the warm circle is
+  the observed share, the pale band the reference IQR and the dark tick the reference median. A zero-width
+  IQR stays visible as a line. UMAP panels keep the colours of the source figure.</p>
+
+  <h3>How to read a cluster evidence panel</h3>
+  <ol class="curation-steps">
+    <li><b>Grade first.</b> The header carries the rule-based QC grade with its original value; the
+    trigger rules that produced it are listed under the source details and repeated in the print footer.</li>
+    <li><b>Candidate second.</b> The top-1 candidate is shown with n_shared and the shared marker genes.
+    A tie or a weak match is stated in plain words instead of being scored.</li>
+    <li><b>Reference third.</b> The reference annotation and the four-level comparison are shown next to
+    the candidate, never merged into it.</li>
+    <li><b>Share check fourth.</b> The observed share is plotted against the reference IQR on a fixed
+    scale; a missing baseline row is labelled as such rather than left blank.</li>
+    <li><b>Then the records.</b> One selected PMID supports reading; the remaining snippets, top genes,
+    reference top 3 and scope fields open on demand and print only as recorded rules.</li>
+  </ol>
+</section>
+
+<!-- ===================== 08 BATCH NOTES ===================== -->
+<section class="paper" id="batch">
+  <div class="section-kicker">08 / BATCH NOTES</div>
+  <h2>Applying this template to other datasets</h2>
+  <p class="lead">The renderer reads one result directory and writes one HTML file. Recorded, derived
+  and manually curated values stay separate, and the same missing-data rules apply to every dataset.</p>
+
+  <h3>Fields the template consumes</h3>
+  <table>
+    <thead>
+      <tr><th style="width:22%">Field group</th><th>Required and optional entries</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Dataset and versions</td>
+        <td>Required: <code>schema</code>, <code>generated_at</code>, <code>inputs.species</code>,
+        <code>inputs.tissue</code>, <code>clusters</code>. Optional: <code>redlines</code>,
+        <code>baseline_entry</code>, <code>llm_assist</code>, <code>mcp_calls</code>. A missing optional
+        entry prints Not available instead of an unspecified current value.</td>
+      </tr>
+      <tr>
+        <td>Clusters and candidates</td>
+        <td>Required per cluster: <code>cluster</code>, <code>n_cells</code>, <code>confidence</code>.
+        Optional: <code>fraction_pct</code> (derived from the cell total when absent),
+        <code>top_genes</code>, <code>kb_marker.celltype_ranking</code>,
+        <code>confidence_rules_fired</code>. Labels, namespaces and ordering are kept as supplied; an
+        empty candidate list stays empty.</td>
+      </tr>
+      <tr>
+        <td>Composition and literature</td>
+        <td>Optional: <code>tissue_composition</code> with <code>observed_pct</code>,
+        <code>donor_iqr_pct</code>, <code>donor_median_pct</code>, <code>donor_range_pct</code> and a
+        flag; <code>literature.per_celltype</code> with PMID, year, journal and snippet. A gene-level
+        retrieval block is kept separate from candidate-specific snippets.</td>
+      </tr>
+      <tr>
+        <td>Evaluation table</td>
+        <td>Required columns: <code>cluster</code>, <code>n_cells</code>, <code>verdict</code>,
+        <code>ref_cell_type</code>. Optional: <code>ref_cell_type_top3</code>,
+        <code>ref_author</code>, <code>pred_top1</code>, <code>pred_n_shared</code>,
+        <code>pred_top3</code>, <code>grade</code>, <code>ref_family</code>,
+        <code>pred_family</code> and the tissue-scope fields. An empty <code>pred_top1</code> means no
+        named candidate and is a legal value.</td>
+      </tr>
+      <tr>
+        <td>Derived measures</td>
+        <td>Candidate coverage, cells per comparison category, cell-weighted concordance, U and
+        N x U. Formulas and denominators are stated in Sections 01 and 02 and repeated in Section 09;
+        they are report-derived and never overwrite a recorded field.</td>
+      </tr>
+      <tr>
+        <td>Manual curation</td>
+        <td><code>decisions_template.csv</code> with accept / modify / abstain. A modified label needs
+        supporting evidence, an abstention records what is still missing, and an empty cell means no
+        decision yet. Reviewer, date and reason are useful additions, not claims about this run.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Figures every dataset needs</h3>
+  <p>Rule-based QC grade counts and candidate coverage (Figure 1); cell counts with the four comparison
+  categories (Figure 2); the complete N x U ranking (Figure 3); the cluster index (Figure 4); the
+  supplied composition figure and the recorded share check (Figures 5 and 6); both UMAP panels from one
+  embedding (Figures 7 and 8); one proportion track per cluster panel. When a figure is missing the
+  panel prints Not available; nothing is reconstructed from the report.</p>
+
+  <h3>Checks before releasing a report</h3>
+  <ol class="curation-steps">
+    <li><b>Preserve the source record.</b> Compare cluster count, cell total, candidates, shared genes,
+    QC rules and PMIDs against the source files, and keep the SHA-256 values printed in Section 09.</li>
+    <li><b>Review in priority order.</b> Open the evidence panel before the expanded records. For a
+    blinded review, hide the reference comparison and record the evidence-based call separately from the
+    comparison so that the reference label is not copied into the annotation.</li>
+    <li><b>Record the decision.</b> Enter accept / modify / abstain per cluster, with the evidence behind
+    a modified label and the missing evidence behind an abstention.</li>
+    <li><b>Verify the rendered file.</b> Confirm the cell total, the panel count, the absence of external
+    references, the CJK and vocabulary scan result, and A4 pagination before the file leaves the
+    project.</li>
+  </ol>
+</section>
+
+<!-- ===================== 09 SOURCES AND LIMITS ===================== -->
+<section class="paper" id="sources">
+  <div class="section-kicker">09 / PROVENANCE AND LIMITS</div>
+  <h2>Sources, missing information and recorded constraints</h2>
+  <p>Everything printed here comes from the result directory
+  <code>fixture_eval</code>. The evidence file was generated at 2026-11-16T00:00:00; this
+  document was rendered at 2026-11-20 06:19:16 UTC by renderer v1.0.0. The evidence
+  file does not record a timezone, so the timestamp is reproduced without conversion.</p>
+
+  <table>
+    <thead>
+      <tr><th style="width:27%">Source</th><th style="width:12%">Size</th><th>Role and fields used</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>annotation_evidence_report.json</code></td>
+        <td>3,856 B</td>
+        <td>cluster evidence, marker candidates, composition flags, literature</td>
+      </tr>
+      <tr>
+        <td><code>comparison_table.csv</code></td>
+        <td>397 B</td>
+        <td>reference annotation, four-level comparison, annotation-family mapping</td>
+      </tr>
+      <tr>
+        <td>run_summary.json</td>
+        <td>Not available</td>
+        <td>run duration, grade distribution, next step (optional)</td>
+      </tr>
+      <tr>
+        <td><code>figures/umap_compare.png</code></td>
+        <td>1,770 B</td>
+        <td>source figure, split into two panels and embedded without recalculation</td>
+      </tr>
+      <tr>
+        <td><code>figures/cluster_composition.png</code></td>
+        <td>925 B</td>
+        <td>source figure, embedded unchanged</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="audit-strip">
+    <b>Missing materials; no value has been inferred</b>
+    <p>The completed <code>decisions_template.csv</code>, a donor table for the reference distribution,
+    the single-cell expression matrix, the UMAP coordinates and the complete per-cell reference
+    annotation were not supplied with this directory. The reference top 3 does not necessarily cover
+    every cell of a cluster. Cells without a comparison row stay in the denominator and are never counted
+    as errors.</p>
+  </div>
+
+  <h3>Report-derived measures</h3>
+  <table class="diagnosis">
+    <thead>
+      <tr><th style="width:26%">Measure</th><th style="width:16%">Value</th><th>Formula and denominator</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Candidate coverage</td>
+        <td>2 / 3 clusters</td>
+        <td>Clusters with a non-empty top-1 candidate over all clusters; cells:
+        2,100 / 3,000 (70.0%)</td>
+      </tr>
+      <tr>
+        <td>Cell-count-weighted cluster-level concordance with the modal reference annotation</td>
+        <td>40.0%</td>
+        <td>Cells in clusters with comparison C over all 3,000 cells
+        (1,200 cells in 1 clusters).
+        Cluster-level: the reference label is the within-cluster mode, so this is not a per-cell
+        accuracy.</td>
+      </tr>
+      <tr>
+        <td>Review-trigger count U</td>
+        <td>0-3</td>
+        <td>One point per condition listed in Section 02, each counted at most once</td>
+      </tr>
+      <tr>
+        <td>Curation priority</td>
+        <td>max 2,700</td>
+        <td>n_cells x U; ties broken by descending cell count, then ascending cluster ID</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Source-file hashes | SHA-256</h3>
+  <table class="hash-table">
+    <tbody>
+      <tr><td>annotation_evidence_report.json</td><td class="hash">9f0665ac074f9708ffedb3a12b623f9cca7f9f1da6346a9fafb3a54ec77a8ec4</td></tr>
+      <tr><td>comparison_table.csv</td><td class="hash">4fa91560a7cbd37b87b6ad892b52fe645f393d2fc1dbf3e6cd29683f939e0ef0</td></tr>
+      <tr><td>figures/umap_compare.png</td><td class="hash">f5b3ed3b78d8ac910036c85b644e5d4a9ca7a59f0b31c5d449a5e4bb5fcebd19</td></tr>
+      <tr><td>figures/cluster_composition.png</td><td class="hash">0b9e87eead76948bb4cdafc0103ee95927c285908b35f348a3449e05916aeb56</td></tr>
+    </tbody>
+  </table>
+
+
+  <div class="closing">
+    <b>Annotation evidence supports researcher decisions; manual curation decisions remain attributed to
+    their reviewers.</b>
+    <p>This document reorganizes supplied evidence and derives a review order. It changes no candidate,
+    no rule-based QC grade, no comparison category and no final cell-type decision.</p>
+  </div>
+</section>
+
+</main>
+<script>
+const clusterSelect = document.getElementById('clusterSelect');
+const status = document.getElementById('filterStatus');
+clusterSelect.addEventListener('change', () => {
+  const value = clusterSelect.value;
+  let shown = 0;
+  document.querySelectorAll('.cluster-panel').forEach((panel) => {
+    const visible = value === 'all' || panel.dataset.verdict === value;
+    panel.classList.toggle('hidden', !visible);
+    if (visible) shown += 1;
+  });
+  document.querySelectorAll('.panel-page').forEach((page) => {
+    page.classList.toggle('hidden', !page.querySelector('.cluster-panel:not(.hidden)'));
+  });
+  status.style.display = value === 'all' ? 'none' : 'block';
+  status.textContent = shown + ' cluster evidence panels shown. Printing includes all 3 clusters.';
+  if (value !== 'all') {
+    const first = document.querySelector('.panel-page:not(.hidden)');
+    if (first) first.scrollIntoView();
+  }
+});
+document.getElementById('expandAll').addEventListener('click', function () {
+  const open = this.dataset.open !== 'true';
+  document.querySelectorAll('.panel-details').forEach((detail) => { detail.open = open; });
+  this.dataset.open = String(open);
+  this.textContent = open ? 'Collapse evidence' : 'Expand evidence';
+});
+document.getElementById('printButton').addEventListener('click', () => window.print());
+window.addEventListener('hashchange', () => {
+  const target = document.querySelector(location.hash);
+  if (target && target.classList.contains('cluster-panel') && target.classList.contains('hidden')) {
+    clusterSelect.value = 'all';
+    clusterSelect.dispatchEvent(new Event('change'));
+    target.scrollIntoView();
+  }
+});
+</script>
+</body>
+</html>

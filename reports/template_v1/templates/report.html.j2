@@ -443,7 +443,7 @@
           {% if c.rules %}{% for rule in c.rules %}<code>{{ rule }}</code>{% if not loop.last %}; {% endif %}{% endfor %}{% else %}Not available{% endif %}</p>
 
           <p><b>Full candidate list</b><br/>
-          {% if c.candidates %}{% for cand in c.candidates %}{{ cand.label }} (n_shared = {{ cand.n_shared }}{% if cand.genes %}: {{ cand.genes|join(', ') }}{% endif %}){% if not loop.last %}; {% endif %}{% endfor %}{% else %}Not available{% endif %}</p>
+          {% if c.candidates %}{% for cand in c.candidates %}{{ cand.label }} (n_shared = {{ cand.n_shared }}{% if cand.genes and (cand.genes|length) != cand.n_shared %}; {{ cand.genes|length }} listed{% endif %}{% if cand.genes %}: {{ cand.genes|join(', ') }}{% endif %}){% if not loop.last %}; {% endif %}{% endfor %}{% else %}Not available{% endif %}</p>
 
           <p><b>Top genes</b><br/>{{ c.top_genes|join(', ') if c.top_genes else 'Not available' }}</p>
 

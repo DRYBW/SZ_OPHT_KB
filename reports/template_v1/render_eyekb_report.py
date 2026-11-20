@@ -917,10 +917,19 @@ def review_reasons(c):
             "carried forward for comparison."
         )
     else:
-        genes = ", ".join(c["shared_genes"]) if c["shared_genes"] else "no shared genes listed"
+        listed = c["shared_genes"]
+        genes = ", ".join(listed) if listed else "no shared genes listed"
+        n_shared = c["pred_n_shared"]
+        # The input may carry a truncated gene list beside the full count. Printing
+        # "n_shared = 30, supported by: <12 genes>" would state a count the list cannot
+        # support, so the sentence names the listed length whenever the two differ.
+        if n_shared is not None and listed and len(listed) != n_shared:
+            count_clause = f"n_shared = {n_shared} ({len(listed)} listed)"
+        else:
+            count_clause = f"n_shared = {n_shared if n_shared is not None else NA}"
         out.append(
-            f"The top-1 candidate is <b>{e(c['pred_top1'])}</b> with n_shared = "
-            f"{c['pred_n_shared'] if c['pred_n_shared'] is not None else NA}, supported by: {e(genes)}."
+            f"The top-1 candidate is <b>{e(c['pred_top1'])}</b> with {count_clause}, "
+            f"supported by: {e(genes)}."
         )
     if "candidate_tie" in c["rule_names"]:
         labels = [x["label"] for x in c["candidates"] if x["n_shared"] == (c["candidates"][0]["n_shared"] if c["candidates"] else None)]
