@@ -1,79 +1,89 @@
 # Reference-tree engine
 
 One reference tree, one matrix, one answer: which leaf of the tree does this
-cluster of cells belong to. This directory holds the engine, the registry of the
-trees used by the choroid pipeline, and the two marker sets those trees need.
+cluster of cells belong to. This directory holds the engine, the registry of
+every tree, and the leaf-to-ontology mapping.
 
 ```
 run_tree.py              run_tree(tree_id, matrix) -> call, vote share, result hash
 tree_registry.py         registry rows + asset path resolution
+verify_all_trees.py      run every tree once and report which ones run
+package_assets.py        assemble the release archive from the asset tree
 TREE_REGISTRY.tsv        one row per tree: scope, species, stage, role, sizes
 TREE_REGISTRY.json       per-tree precomputed-statistics descriptor + leaf names
 leaf_to_cl_unified.tsv   tree leaf -> Cell Ontology id mapping (462 leaves, 30 trees)
 refmarkers/
-  index.json             which marker directory belongs to which tree
+  index.json             marker directories shipped here rather than in the archive
   ref_markers_v7/        reference_markers.h5 for RPE-v7
   m_ret_ref_markers_v1/  reference_markers.h5 for M-RET-v1
 ```
 
-The two registry files and the leaf ledger are exported from the internal
-registry by a build script that is not shipped here. What the export guarantees,
-and what you can check against the files:
+Thirty trees are registered. All thirty were run end to end before this was
+published; see *Verification* below.
 
-- the runtime columns (`tree_id`, `scope_key`, `species`, `stage`, `status`) are
-  copied unchanged — the export fails if any of them differ;
-- scoring and evidence columns are left out, since they point at internal run
-  records;
-- every asset path is relative, and no absolute path survives;
-- the leaf ledger covers 462 leaves across 30 trees, with the note column in
-  English.
+## Install
 
-## Two ways to run it
+Two things have to be supplied from outside the repository: the tree asset
+archive, and an interpreter with `cell_type_mapper` installed.
 
 ```bash
-# a tree and a matrix
+export EYEKB_TREE_HOME=/path/where/you/keep/tree/assets
+export EYEKB_TREE_PYTHON=/path/to/conda/envs/your_env/bin/python
+
+unzip choroid-tree-assets-v2.zip -d "$EYEKB_TREE_HOME"     # from the release page
+unzip -l "$EYEKB_TREE_HOME"/../choroid-tree-assets-v2.zip  # optional: list first
+```
+
+The archive carries its own `MANIFEST.tsv` (path, size, sha256 for every file),
+so an unpacked tree can be checked without the original set.
+
+## Run
+
+```bash
+# one tree, one matrix
 python run_tree.py --tree-id RPE-v7 --adata matrix.h5ad --out call.json
 
-# or from Python
-import run_tree
-out = run_tree.run_tree("RPE-v7", matrix)   # matrix = path or AnnData
+# every tree, feasibility check
+python verify_all_trees.py --matrix-human human.h5ad --matrix-mouse mouse.h5ad \
+    --out verify.tsv
 ```
 
-`result_hash` is a sha256 over the returned call plus the unrounded floats, so
-two runs that agree bit-for-bit produce the same hash. Compare on the hash, not
-on the printed values.
+`result_hash` is a sha256 over the call plus the unrounded floats, so two runs
+that agree bit-for-bit produce the same hash. Compare on the hash, not on the
+printed values.
 
-## What is in this directory and what is not
+## Assets: what ships where
 
-In: the engine, the registry, the leaf-to-ontology mapping, the marker sets for
-the two trees the choroid pipeline uses (about 2 MB of text and marker tables).
+| | Size | Where |
+|---|---:|---|
+| engine, registry, leaf ledger, 2 marker sets | 1.9 MB | this directory, in git |
+| precomputed statistics + all 30 marker sets | 1,108 MB | release `tree-assets-v2` |
 
-Not in: the **precomputed statistics** for each tree. Those are two files of
-26 MB and 33 MB, published as release assets rather than committed here, because
-adding them to git history would double the repository size permanently. Put them
-where `EYEKB_TREE_HOME` points:
-
-```
-$EYEKB_TREE_HOME/plans/refmap_plan_20261201/precomputed_scrna_v7.h5      (RPE-v7)
-$EYEKB_TREE_HOME/plans/refmap_plan_20261201/precomp_m_ret_v1.h5          (M-RET-v1)
-```
+The precomputed statistics are the engine's reference distributions. They are
+published as a release asset rather than committed because adding 1.1 GB to git
+history is permanent and cannot be undone later.
 
 Without them the engine does not guess and does not crash — it returns
-`{"status": "precomp_missing", "detail": "<the path it looked for>"}`. That is
-the intended failure: it names the file you need.
+`{"status": "precomp_missing", "detail": "<the path it looked for>"}`, or
+`engine_python_missing` naming the interpreter it expected. Both name what is
+missing.
 
-Also deliberately absent: the tissue-routing layer that picks a tree from
-tissue/species/stage, and the registry's scoring and evidence columns. This
-pipeline calls trees by explicit `tree_id`, so it needs neither. Routing and
-scoring results are reported in the project's own run records.
+## Gene spaces
+
+Four trees keep their reference in Ensembl gene ids (`ENSG…`) while a typical
+expression matrix uses symbols (`GAPDH`). Those trees need a query matrix in
+their own id space; handed a symbol matrix they fail at the marker step with
+`No gene overlap between reference and query set`. That is a property of the
+input, not of the tree. `verify_all_trees.py --matrix-map` takes a JSON file
+mapping `tree_id` to a matrix for such cases.
 
 ## Environment
 
 | Variable | Default | Meaning |
 |---|---|---|
 | `EYEKB_TREE_HOME` | `/mnt/D/EyeKB` | root that relative asset paths resolve against |
-| `EYEKB_TREE_PYTHON` | `$EYEKB_TREE_HOME/envs/ctm_venv/bin/python` | interpreter with `cell_type_mapper` installed |
-| `EYEKB_REFMARKERS_INDEX` | `refmarkers/index.json` if present | overrides the per-tree marker directories |
+| `EYEKB_TREE_PYTHON` | `$EYEKB_TREE_HOME/envs/ctm_venv/bin/python` | interpreter with `cell_type_mapper` |
+| `EYEKB_REFMARKERS_INDEX` | `refmarkers/index.json` if present | overrides per-tree marker directories |
 | `EYEKB_TREE_REGISTRY_TSV` / `_JSON` | the two files here | alternative registry location |
 
 An absolute path in the registry is used as given, so the same checkout runs
@@ -94,17 +104,42 @@ them in the order the engine happened to return them changes the sum in the last
 digit. Sorting then summing makes the aggregate independent of that order, which
 is what allows two runs to produce the same hash.
 
+A reference-marker file also names the statistics file it was derived from, and
+cell_type_mapper resolves that name against the working directory. Marker sets
+built on another machine therefore fail lookup even when the statistics are
+present. `run_tree.py` writes a copy of the marker file into the work directory
+with that one field pointed at the resolved statistics file; the marker pairs
+themselves are untouched, and the original value is reported back as
+`engine.markers_declared_stats`.
+
 ## Verification
 
-The engine in this directory was run against the two matrices used by the
-choroid pipeline and compared with the recorded run:
+Every tree was run on 240 cells and asked only whether it returns a call —
+a feasibility check, not an accuracy check. The calls those slices produced say
+nothing about how good a tree is.
+
+| | Result |
+|---|---|
+| trees run | 30 / 30 returned a call |
+| per-tree record | `verify/VERIFY_30_TREES.tsv` |
+| archive integrity | 60 / 60 files match `MANIFEST.tsv` sha256 |
+
+The choroid pipeline's two trees were checked harder, against the recorded run
+of the pipeline:
 
 | Tree | cells | top call | `result_hash` |
 |---|---:|---|---|
 | RPE-v7 | 5,231 | retinal pigment epithelial cell | `360d2151506452f7…` |
 | M-RET-v1 | 5,231 | Mueller cell | `ddabf58cfc16a519…` |
 
-Both hashes equal the values in the recorded run, and all six artifacts of the
-tree step (`tree_runs.json`, both per-cluster tables, both per-cell tables, the
-gene-mapping report) are byte-identical. Re-exporting the registry and the leaf
-ledger from the internal copies reproduces this directory.
+Both hashes equal the recorded values, and all six artifacts of the tree step
+are byte-identical.
+
+## Not in this repository
+
+- the tissue-routing layer that picks a tree from tissue/species/stage; this
+  pipeline names trees explicitly, so it does not need one
+- the registry's scoring and evidence columns — they point at internal run
+  records. The runtime columns (`tree_id`, `scope_key`, `species`, `stage`,
+  `status`) are copied unchanged, and the export fails if any of them differ.
+- any query dataset

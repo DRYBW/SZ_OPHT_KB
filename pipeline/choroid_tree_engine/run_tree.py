@@ -44,9 +44,12 @@ import hashlib
 import json
 import math
 import os
+import shutil
 import subprocess
 import sys
 import time
+
+import h5py
 
 W = os.path.dirname(os.path.abspath(__file__))
 if W not in sys.path:
@@ -169,6 +172,31 @@ def prepare_query(adata, n_cells=None):
 # --------------------------------------------------------------------------- #
 # Engine
 # --------------------------------------------------------------------------- #
+def _link_marker_stats(marker_path, precomp, tmp):
+    """Return a marker file whose recorded statistics path points at ``precomp``.
+
+    A reference-marker file names the precomputed statistics it was derived from.
+    That name is either absolute or a bare filename, and cell_type_mapper resolves
+    it against the working directory — so a marker set built elsewhere fails on
+    lookup even though the statistics themselves are present and correct.
+
+    This writes a copy of the marker file into the work directory with that one
+    field set to the statistics file the registry resolved, and returns the copy
+    together with the original value for the record. Nothing statistical changes:
+    the marker pairs are untouched.
+    """
+    dst = os.path.join(tmp, "markers_linked.h5")
+    shutil.copyfile(marker_path, dst)
+    declared = None
+    with h5py.File(dst, "r+") as h:
+        raw = h["metadata"][()]
+        meta = json.loads(raw.decode() if isinstance(raw, bytes) else raw)
+        declared = meta.get("precomputed_path")
+        meta["precomputed_path"] = os.path.abspath(precomp)
+        h["metadata"][()] = json.dumps(meta)
+    return dst, declared
+
+
 def _engine_cmds(mk, precomp, qpath, tmp, rng_seed, n_processors):
     qm = os.path.join(tmp, "qm.json")
     mp = os.path.join(tmp, "map.json")
@@ -303,7 +331,8 @@ def run_tree(tree_id, adata, n_cells=None, rng_seed=RNG_SEED_FROZEN,
     sub.write_h5ad(qpath)
     t_load = time.perf_counter() - t_load0
 
-    cmd1, cmd2, qm, mp = _engine_cmds(mk, precomp, qpath, tmp, rng_seed, n_processors)
+    mk_linked, declared_stats = _link_marker_stats(mk, precomp, tmp)
+    cmd1, cmd2, qm, mp = _engine_cmds(mk_linked, precomp, qpath, tmp, rng_seed, n_processors)
     timings = {}
     t1 = time.perf_counter()
     r1 = subprocess.run(cmd1, capture_output=True, text=True)
@@ -342,7 +371,8 @@ def run_tree(tree_id, adata, n_cells=None, rng_seed=RNG_SEED_FROZEN,
                          "call (ties broken alphabetically)",
         "result_hash": _canonical_hash(core),
         "engine": {"rng_seed": int(rng_seed), "params": ENGINE_PARAMS,
-                   "n_processors": n_processors, "precomp": precomp, "markers": mk},
+                   "n_processors": n_processors, "precomp": precomp, "markers": mk,
+                   "markers_declared_stats": declared_stats},
         "input": meta, "timings": timings, "workdir": tmp,
         "map_json": mp,
         "id_match": row.get("_id_match", "exact"),

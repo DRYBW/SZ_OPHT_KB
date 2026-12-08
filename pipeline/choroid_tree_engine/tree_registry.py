@@ -65,6 +65,7 @@ _MARKERS_REL = {
     "ON-v3": "plans/cornea_on_gap_20261207/on_v3_refmarkers",
     "ON-v4": "plans/eye_merge_20261207/onv4/refmarkers_ON-v4",
     "AS-v1": "plans/refmap_plan_20261201/as_ref_markers_v1",
+    "AS-v2": "plans/cornea_on_gap_20261207/asv2/refmarkers",
     "TM-v1": "plans/refmap_plan_20261201/tm_ref_markers_v1",
     "CN-v1": "plans/refmap_plan_20261201/cn_ref_markers_v1",
     "CN-v2": "plans/refmap_plan_20261201/cn_ref_markers_v2",
