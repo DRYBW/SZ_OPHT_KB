@@ -15,6 +15,14 @@
                    'outside_range': 'Outside the full reference range',
                    'no_baseline_row': 'No reference baseline row supplied',
                    'no_candidate': 'No named candidate, no comparison'} %}
+{# [2026-12-08] Plain-language reading of the recorded trigger rules. The raw rule
+   token stays in the expandable source details; it is not the headline. #}
+{% set RULETEXT = {'verdict=C; two-channel comparison': 'the two channels agree on this cluster',
+                   'verdict=R; two-channel comparison': 'the two channels are related but not identical',
+                   'verdict=D; two-channel comparison': 'the two channels place this cluster on different branches',
+                   'verdict=M; two-channel comparison': 'at least one channel returned no candidate'} %}
+{% set PROVTEXT = {'clean': 'CLEAN', 'partial': 'PARTIAL', 'selfeval': 'SELF-EVAL',
+                   'unknown': 'UNKNOWN', 'mixed': 'MIXED'} %}
 
 {% macro legend() -%}
 <div class="legend">
@@ -84,7 +92,7 @@
   </div>
 {% if summary.provenance_stated %}
   <div class="prov-strip">
-    <span class="prov-chip {{ summary.provenance_summary if summary.provenance_summary != 'mixed' else 'unknown' }}">reference provenance: {{ summary.provenance_summary }}</span>
+    <span class="prov-chip {{ summary.provenance_summary if summary.provenance_summary != 'mixed' else 'unknown' }}">reference provenance: {{ PROVTEXT.get(summary.provenance_summary, summary.provenance_summary|upper) }}</span>
     <span class="prov-note">{% if summary.provenance_summary == 'selfeval' %}The reference shares donors with this dataset, so the figure above is a within-source agreement, not an accuracy figure.{% elif summary.provenance_summary == 'partial' %}The reference shares some donors with this dataset, but an isolated reference was rendered and read; the figure above rests on that isolated reading.{% elif summary.provenance_summary == 'clean' %}No donor of this dataset appears in the reference used for comparison.{% else %}The grade differs between clusters; the per-cluster panels carry the individual grades.{% endif %}</span>
   </div>
 {% endif %}
@@ -108,7 +116,7 @@
       <p class="field-label">Top-1 candidate comparison | reference annotation: within-cluster mode of the supplied reference cell type</p>
       {{ legend() }}
       <p class="compact">
-{% if summary.comparison_available %}        {% for code, n, cells in summary.verdict_counts %}{{ VLAB[code] }}: {{ n }} clusters{% if not loop.last %} | {% endif %}{% endfor %}
+{% if summary.comparison_available %}        {% for code, n, cells in summary.verdict_counts %}{{ VLAB[code] }}: {{ n }} cluster{{ '' if n == 1 else 's' }}{% if not loop.last %} | {% endif %}{% endfor %}
 {% else %}        No reference comparison was supplied for this dataset: the panels report the annotation
         evidence and the review flags only, and no cluster is placed in a comparison category.
 {% endif %}
@@ -117,8 +125,8 @@
     <div class="core-note">
       <b>Evidence collection and manual curation</b>
       <p>EyeKB collects annotation evidence rather than assigning final cell types. The rule-based QC
-      grade and the agreement with a reference annotation are separate measures. An empty candidate,
-      <code>needs_review</code> and <code>mixed_or_insufficient</code> are legal results; none of them
+      grade and the agreement with a reference annotation are separate measures. An empty candidate, a
+      needs-review grade and a mixed-or-insufficient grade are legal results; none of them
       alone indicates an error.</p>
     </div>
   </div>
@@ -140,8 +148,8 @@
   <h2>Reference comparison in the context of annotation evidence</h2>
 {% if summary.comparison_available %}  <p class="lead">Concordance describes agreement between the top-1 candidate and the reference
   annotation; it is independent of the rule-based QC grade. A cluster graded
-  <code>evidence_consistent</code> can still carry a discordant comparison result, and a cluster
-  graded <code>needs_review</code> can still agree with the reference.</p>
+  evidence-consistent can still carry a discordant comparison result, and a cluster
+  graded needs-review can still agree with the reference.</p>
 {% else %}  <p class="lead">No reference annotation was supplied for this dataset, so this report carries
   no reference comparison: no cluster is placed in a comparison category and no agreement statistic
   exists. The report states what the annotation stage recorded and which review flags fired. The
@@ -332,8 +340,8 @@
       distribution from <code>{{ recorded.baseline_entry }}</code>. Donor number, aggregation method and
       applicability to this region were not supplied. A deviation from that distribution is not used to
       assign a cell type.</p>
-      <p>{{ summary.n_no_baseline }} clusters have <code>no_baseline_row</code> and
-      {{ summary.n_no_candidate }} have <code>no_candidate</code>; the remaining records are displayed as
+      <p>{{ summary.n_no_baseline }} clusters have no baseline row and
+      {{ summary.n_no_candidate }} have no named candidate; the remaining records are displayed as
       supplied. The same cell type may occur in several clusters; clusters were not merged to recompute
       the reference distribution.</p>
       <p>Literature excerpts are the retrieved snippets carried by the evidence file. They are not
@@ -347,20 +355,26 @@
 <section class="paper umap-page" id="composition">
   <div class="section-kicker">04 / COMPOSITION CONTEXT</div>
   <h2>Cluster composition as supplied and as recorded per cluster</h2>
-  <p class="lead">The two figures answer different questions. Figure 5 reproduces the supplied
+  <p class="lead">{% if figures.composition_derived %}Figure 5 is drawn from the recorded cell counts of this
+  dataset and is coloured by the comparison category of each cluster. Figure 6 plots the per-cluster
+  share against the reference distribution exactly as recorded in the evidence file.{% else %}The two figures answer different questions. Figure 5 reproduces the supplied
   composition figure without recalculation; Figure 6 plots the per-cluster share and the reference
-  distribution exactly as recorded in the evidence file.</p>
+  distribution exactly as recorded in the evidence file.{% endif %}</p>
 
   <figure>
     {% if figures.composition %}
-    <img alt="Supplied cluster composition figure" class="umap-image" src="{{ figures.composition.src }}"/>
+    <img alt="Cluster composition figure" class="umap-image" src="{{ figures.composition.src }}"/>
     {% else %}
     <div class="placeholder">Figure not available: <code>figures/cluster_composition.png</code> was not supplied.</div>
     {% endif %}
     <figcaption>
-      <b>Figure 5. Supplied cluster composition figure.</b>
+      {% if figures.composition_derived %}<b>Figure 5. Cluster share as recorded.</b>
+      Drawn from the recorded cell count of each cluster, coloured by its comparison category. No
+      supplied composition figure existed for this dataset, so none was reproduced; the bars carry
+      only cell counts and category, not an inferred cell type.
+      {% else %}<b>Figure 5. Supplied cluster composition figure.</b>
       Reproduced unchanged, including its title, axis labels and colours. Marks and labels belong to
-      the evaluation step that wrote the file; nothing was read back out of the image.
+      the evaluation step that wrote the file; nothing was read back out of the image.{% endif %}
     </figcaption>
   </figure>
 
@@ -385,6 +399,30 @@
 </section>
 
 <!-- ===================== 05 UMAP CONTEXT ===================== -->
+{% if figures.umap_absent %}
+<section class="paper umap-page" id="umap-absent">
+  <div class="section-kicker">05 / EMBEDDING CONTEXT</div>
+  <h2>No embedding panel applies to this dataset</h2>
+  <p class="lead">The two-channel comparison in this report is a cluster-level comparison. It compares
+  labels that were already attached to each cluster, so it does not depend on a two-dimensional
+  embedding and does not need a UMAP panel to be read.</p>
+  <div class="notice">
+    <b>What is missing and what was done about it.</b> No embedding coordinates and no supplied
+    embedding figure were present in this result directory. Nothing was re-embedded, no coordinate
+    was recomputed and no figure was drawn in place of it, because a shape drawn from anything other
+    than the delivered embedding would misrepresent the data.
+  </div>
+  <p>The cluster index in Section 03 and the per-cluster panels in Section 06 carry the same
+  information at cell-count level: how many cells sit in each cluster, what the top-1 candidate is,
+  and how the reference tree classified it. Reads that would normally lean on the embedding — whether
+  two clusters are neighbours, whether a cluster is a continuum or an island — are not available for
+  this dataset and are not claimed anywhere in this report.</p>
+  <div class="page-foot">
+    <span>Embedding context: not supplied</span>
+    <span>{{ summary.n_cells|num }} cells in total</span>
+  </div>
+</section>
+{% else %}
 <section class="paper umap-page" id="umap-upper">
   <div class="section-kicker">05 / UMAP CONTEXT</div>
   <h2>Top-1 candidates and cluster structure</h2>
@@ -432,6 +470,7 @@
     <span>Reference comparison is not ground truth for single cells</span>
   </div>
 </section>
+{% endif %}
 
 <!-- ===================== 06 CLUSTER EVIDENCE PANELS ===================== -->
 {% for page in clusters|batch(2) %}
@@ -456,15 +495,14 @@
 
       <div class="grade">
         <b>Rule-based QC grade</b>
-        <code>{{ c.grade }}</code>
-        <span>{{ c.grade_label }}</span>
+        <span class="grade-word">{{ c.grade_label }}</span>
       </div>
 
       <div class="panel-core">
         <section class="candidate-block">
           <div class="field-label">Top-1 candidate | original candidate label retained</div>
           {% if c.pred_top1 %}
-          <div class="candidate">{{ c.pred_top1 }} <span class="shared">n_shared = {{ c.pred_n_shared if c.pred_n_shared is not none else 'Not available' }}</span></div>
+          <div class="candidate">{{ c.pred_top1 }} <span class="shared">{% if c.pred_n_shared is not none %}{{ c.pred_n_shared }} shared marker genes{% else %}no shared-marker count available{% endif %}</span></div>
           <div class="hits"><b>Marker-gene support</b> {{ c.shared_genes|join(', ') if c.shared_genes else 'Not available (no shared gene listed)' }}</div>
           {% else %}
           <div class="candidate absent">No named candidate</div>
@@ -474,6 +512,7 @@
           {% if c.namespace_text %}<div class="namespace">{{ c.namespace_text }}</div>{% endif %}
         </section>
 
+        <div class="ref-block">
         <div class="ref-line">
           <b>Reference annotation</b> {{ c.ref_cell_type|dv }} <span>(within-cluster mode)</span>
         </div>
@@ -484,9 +523,10 @@
           <b>Arbitration</b> {{ c.arb_fused }} <span>({{ c.arb_rule }})</span>
         </div>
 {% endif %}{% if c.ref_provenance %}        <div class="ref-line">
-          <b>Reference provenance</b> <span class="prov-chip {{ c.ref_provenance }}">{{ c.ref_provenance }}</span> {{ c.provenance_label }}
+          <b>Reference provenance</b> <span class="prov-chip {{ c.ref_provenance }}">{{ PROVTEXT.get(c.ref_provenance, c.ref_provenance|upper) }}</span> {{ c.provenance_label }}
         </div>
 {% endif %}
+        </div>
 
         <section class="baseline">
           <div class="field-label">Cell-type proportion check{% if c.tc.baseline_id %} | {{ c.tc.baseline_id }}{% endif %}</div>
@@ -499,7 +539,6 @@
           {{ c.track_svg }}
           <div class="micro">{{ FLAGTEXT.get(c.tc.flag, c.tc.flag|dv) }} | <code>{{ c.tc.flag|dv }}</code>{% if c.tc.min is not none %} | full reference range [{{ c.tc.min|g }}, {{ c.tc.max|g }}]%{% endif %}</div>
           {% else %}
-          {{ c.track_svg }}
           <p class="missing">Not available: {{ FLAGTEXT.get(c.tc.flag, 'no composition record supplied') }}{% if c.tc.note %} ({{ c.tc.note }}){% endif %}.</p>
           {% endif %}
         </section>
@@ -568,7 +607,7 @@
         <span>Curation priority #{{ "%02d"|format(c.rank) }} | N x U = {{ c.priority|num }} (U = {{ c.u }})</span>
         <span>{{ c.decision_text }}</span>
       </footer>
-      <p class="print-rules"><b>QC trigger rule:</b> {% if c.rules %}<code>{{ c.rules[0] }}</code>{% if c.rules|length > 1 %} (+{{ c.rules|length - 1 }} more){% endif %}{% else %}none{% endif %}</p>
+      <p class="print-rules"><b>Why it is on the list:</b> {{ RULETEXT.get(c.rules[0], 'see the recorded rule in the source details') if c.rules else 'no recorded rule' }}</p>
     </article>
   {% endfor %}
   </div>

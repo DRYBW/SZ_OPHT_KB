@@ -291,7 +291,7 @@ def _split_stacked(im):
 
 def prepare_figures(result_dir: Path, warnings):
     """Return the three embedded figures (two UMAP panels, one composition)."""
-    figures = {"umap_upper": None, "umap_lower": None, "composition": None}
+    figures: dict = {"umap_upper": None, "umap_lower": None, "composition": None}
     try:
         from PIL import Image
     except ImportError:  # pragma: no cover - documented dependency
@@ -1024,11 +1024,13 @@ def review_reasons(c):
         # "n_shared = 30, supported by: <12 genes>" would state a count the list cannot
         # support, so the sentence names the listed length whenever the two differ.
         if n_shared is not None and listed and len(listed) != n_shared:
-            count_clause = f"n_shared = {n_shared} ({len(listed)} listed)"
+            count_clause = f"{n_shared} shared marker genes ({len(listed)} named)"
+        elif n_shared is not None:
+            count_clause = f"{n_shared} shared marker genes"
         else:
-            count_clause = f"n_shared = {n_shared if n_shared is not None else NA}"
+            count_clause = "no shared-marker count available"
         out.append(
-            f"The top-1 candidate is <b>{e(c['pred_top1'])}</b> with {count_clause}, "
+            f"The top-1 candidate is <b>{e(c['pred_top1'])}</b>; {count_clause}, "
             f"supported by: {e(genes)}."
         )
     if "candidate_tie" in c["rule_names"]:
@@ -1341,10 +1343,26 @@ def build_model(result_dir: Path, schema, dataset_id=None, region=None, mode="au
     coverage_cells_pct = round(100.0 * named_cells / total_cells, 1) if total_cells else None
 
     figures = prepare_figures(rd, warnings)
-    if figures["umap_upper"] is None:
+    # [2026-12-08] A result directory may honestly have no embedding, and may have no
+    # supplied composition figure while still carrying per-cluster cell counts. The
+    # evidence file can declare either case; the report then states it instead of
+    # printing an empty frame. Undeclared absence stays a blocking error.
+    fig_decl = {}
+    if isinstance(evidence, dict):
+        fig_decl = evidence.get("figures") or {}
+    decl_umap = str(fig_decl.get("umap", "")).strip().lower()
+    decl_comp = str(fig_decl.get("composition", "")).strip().lower()
+    umap_absent = decl_umap in ("absent", "not_supplied", "none")
+    comp_derived = decl_comp in ("derived_from_cell_counts", "derived")
+    if figures["umap_upper"] is None and not umap_absent:
         errors.append("required asset missing: figures/umap_compare.png|jpg")
-    if figures["composition"] is None:
+    if figures["composition"] is None and not comp_derived:
         errors.append("required asset missing: figures/cluster_composition.png|jpg")
+    if comp_derived and figures["composition"] is None:
+        errors.append("figures.composition declares derived_from_cell_counts "
+                      "but figures/cluster_composition.png is missing")
+    figures["umap_absent"] = bool(umap_absent and figures["umap_upper"] is None)
+    figures["composition_derived"] = bool(comp_derived)
 
     # ---- source records
     sources = []
@@ -1499,6 +1517,8 @@ def build_model(result_dir: Path, schema, dataset_id=None, region=None, mode="au
             "umap_upper": figures["umap_upper"],
             "umap_lower": figures["umap_lower"],
             "composition": figures["composition"],
+            "umap_absent": figures.get("umap_absent", False),
+            "composition_derived": figures.get("composition_derived", False),
         },
         "svgs": {
             "grades": svg_grades(grade_counts),
@@ -1653,7 +1673,9 @@ def main(argv=None) -> int:
     print(f"mode          : {model['summary']['report_mode']}"
           f"  (reference comparison {'supplied' if model['summary']['comparison_available'] else 'not supplied'})")
     print(f"clusters      : {model['summary']['n_clusters']}  cells: {model['summary']['n_cells']:,}")
-    print(f"figures       : {sum(1 for f in model['figures'].values() if f)} embedded"
+    print(f"figures       : {sum(1 for k, f in model['figures'].items() if f and k in ('umap_upper', 'umap_lower', 'composition'))} embedded"
+          f"  declarations: umap={'absent' if model['figures'].get('umap_absent') else 'supplied'}"
+          f" composition={'derived' if model['figures'].get('composition_derived') else 'supplied'}"
           f"  svg: {html.count('<svg')}")
     print(f"cjk/fullwidth : {len(cjk)} (visible text) / {len(cjk_raw)} (whole document)")
     print(f"disallowed    : {len(banned)} (visible text) / {len(banned_raw)} (whole document)")

@@ -1497,6 +1497,7 @@ summary {
     padding:0 4mm;
     column-gap:4mm;
     margin:2mm 0;
+    row-gap:0;
   }
 
   .candidate-block {
@@ -1506,13 +1507,27 @@ summary {
     min-width:0;
   }
 
-  .ref-line {
+  /* [2026-12-08] All reference lines live in ONE grid cell as a stacked block.
+     Before this they each claimed grid-row:2 and printed on top of each other. */
+  .ref-block {
     grid-column:1;
     grid-row:2;
+    min-width:0;
     margin:1mm 0 0;
     padding:1mm 0 0;
+    break-inside:avoid;
+  }
+
+  .ref-line {
+    margin:0 0 .9mm;
+    padding:0;
     font-size:8pt;
-    line-height:1.5;
+    line-height:1.45;
+    overflow-wrap:anywhere;
+  }
+
+  .ref-line:last-child {
+    margin-bottom:0;
   }
 
   .baseline {
@@ -1811,4 +1826,123 @@ summary {
   background: #eef1f4;
   color: #5d6b78;
   border: 1px solid #d5dce2;
+}
+
+/* ===== [2026-12-08] two-channel additions: prose-level fixes =================
+   (1) cover compaction so the provenance strip does not push the decision
+       banner onto a second, otherwise empty page;
+   (2) absent-asset notice that reads as a finished statement, not an empty frame;
+   (3) human-readable grade words instead of the machine token.
+   ========================================================================== */
+
+@media print {
+  .prov-strip {
+    margin:3mm 0 0;
+    padding:2mm 3mm;
+    font-size:8pt;
+    line-height:1.45;
+  }
+
+  .prov-strip .prov-chip {
+    font-size:7.5pt;
+    padding:.6mm 2mm;
+  }
+
+  .cover .metrics {
+    padding:4mm 0;
+  }
+
+  .cover-bottom {
+    margin-top:4mm;
+    padding-top:3mm;
+  }
+
+  .cover h1 {
+    margin:1.5mm 0 2.5mm;
+  }
+
+  .cover .decision-banner {
+    margin-top:4mm;
+    padding:2.5mm 3.5mm;
+    font-size:7.8pt;
+    line-height:1.5;
+  }
+}
+
+.notice {
+  border-left:3px solid var(--line);
+  background:#f7f9fb;
+  padding:3mm 4mm;
+  margin:4mm 0;
+  font-size:9pt;
+  line-height:1.6;
+  color:var(--muted);
+}
+
+.notice b {
+  color:var(--ink);
+}
+
+.grade .grade-word {
+  font-weight:600;
+  color:var(--ink);
+}
+
+/* The raw rule code stays available, wrapped in <code> inside the expandable
+   source details only. */
+
+/* [2026-12-08] Second-pass cover compaction: the decision banner was breaking
+   onto its own page and leaving a nearly empty sheet. */
+@media print {
+  .cover {
+    break-inside:avoid;
+  }
+
+  .cover .metrics {
+    padding:3.5mm 0;
+  }
+
+  .cover .prov-strip {
+    margin:2.5mm 0 0;
+    padding:1.8mm 3mm;
+  }
+
+  .cover-bottom {
+    margin-top:3mm;
+    padding-top:2.5mm;
+  }
+
+  .cover h1 {
+    font-size:31pt;
+    margin:1mm 0 2mm;
+  }
+
+  .cover .deck {
+    margin-bottom:3.5mm;
+  }
+
+  .cover .core-note,
+  .cover .core-note p {
+    font-size:7.6pt;
+    line-height:1.5;
+  }
+
+  .cover .decision-banner {
+    break-inside:avoid;
+    margin-top:3mm;
+    padding:2mm 3.5mm;
+    font-size:7.4pt;
+    line-height:1.5;
+  }
+
+  .cover .compact,
+  .cover .field-label,
+  .cover .legend {
+    font-size:7.4pt;
+  }
+
+  .cover figure figcaption {
+    font-size:7.2pt;
+    margin-top:1.5mm;
+  }
 }
