@@ -8,7 +8,8 @@ every tree, and the leaf-to-ontology mapping.
 run_tree.py              run_tree(tree_id, matrix) -> call, vote share, result hash
 tree_registry.py         registry rows + asset path resolution
 verify_all_trees.py      run every tree once and report which ones run
-package_assets.py        assemble the release archive from the asset tree
+package_assets.py        assemble the release staging tree from the asset tree
+split_assets.py          split the staging tree into one archive per tree
 TREE_REGISTRY.tsv        one row per tree: scope, species, stage, role, sizes
 TREE_REGISTRY.json       per-tree precomputed-statistics descriptor + leaf names
 leaf_to_cl_unified.tsv   tree leaf -> Cell Ontology id mapping (462 leaves, 30 trees)
@@ -23,19 +24,27 @@ published; see *Verification* below.
 
 ## Install
 
-Two things have to be supplied from outside the repository: the tree asset
-archive, and an interpreter with `cell_type_mapper` installed.
+Two things have to be supplied from outside the repository: the tree assets, and
+an interpreter with `cell_type_mapper` installed.
+
+The assets ship as **one archive per tree** on the release page, so you can fetch
+only the trees you use and a failed transfer costs one tree rather than the set.
 
 ```bash
 export EYEKB_TREE_HOME=/path/where/you/keep/tree/assets
 export EYEKB_TREE_PYTHON=/path/to/conda/envs/your_env/bin/python
 
-unzip choroid-tree-assets-v2.zip -d "$EYEKB_TREE_HOME"     # from the release page
-unzip -l "$EYEKB_TREE_HOME"/../choroid-tree-assets-v2.zip  # optional: list first
+gh release download tree-assets-v2 --pattern 'tree-*.zip' --dir /tmp/tree-assets
+for z in /tmp/tree-assets/tree-*.zip; do unzip -o "$z" -d "$EYEKB_TREE_HOME"; done
 ```
 
-The archive carries its own `MANIFEST.tsv` (path, size, sha256 for every file),
-so an unpacked tree can be checked without the original set.
+Each archive carries its files at the paths the registry expects
+(`plans/...`) plus a `MANIFEST.tsv` for that tree alone, so they can be unpacked
+in any order and checked individually:
+
+```bash
+cd "$EYEKB_TREE_HOME" && sha256sum -c <(awk -F'\t' 'NR>1{print $5"  "$3}' MANIFEST.tsv)
+```
 
 ## Run
 
@@ -57,7 +66,7 @@ printed values.
 | | Size | Where |
 |---|---:|---|
 | engine, registry, leaf ledger, 2 marker sets | 1.9 MB | this directory, in git |
-| precomputed statistics + all 30 marker sets | 1,108 MB | release `tree-assets-v2` |
+| precomputed statistics + marker sets, 30 trees | 1,108 MB | release `tree-assets-v2`, one archive per tree |
 
 The precomputed statistics are the engine's reference distributions. They are
 published as a release asset rather than committed because adding 1.1 GB to git
@@ -123,6 +132,7 @@ nothing about how good a tree is.
 | trees run | 30 / 30 returned a call |
 | per-tree record | `verify/VERIFY_30_TREES.tsv` |
 | archive integrity | 60 / 60 files match `MANIFEST.tsv` sha256 |
+| asset count | 30 archives, 1,108 MB total |
 
 The choroid pipeline's two trees were checked harder, against the recorded run
 of the pipeline:
