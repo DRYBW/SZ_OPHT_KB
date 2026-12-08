@@ -276,6 +276,10 @@ def run_tree(tree_id, adata, n_cells=None, rng_seed=RNG_SEED_FROZEN,
     precomp = row.get("precomp")
     mdir = TQ.MARKERS_DIR.get(row["tree_id"])
     mk = os.path.join(mdir, "reference_markers.h5") if mdir else None
+    if not (os.path.exists(PY)):
+        return {"status": "engine_python_missing", "tree_id": row["tree_id"],
+                "detail": PY,
+                "hint": "set EYEKB_TREE_PYTHON to an interpreter with cell_type_mapper installed"}
     if not (precomp and os.path.exists(precomp)):
         return {"status": "precomp_missing", "tree_id": row["tree_id"], "detail": str(precomp)}
     if not (mk and os.path.exists(mk)):
