@@ -69,6 +69,7 @@ _MARKERS_REL = {
     "TM-v1": "plans/refmap_plan_20261201/tm_ref_markers_v1",
     "CN-v1": "plans/refmap_plan_20261201/cn_ref_markers_v1",
     "CN-v2": "plans/refmap_plan_20261201/cn_ref_markers_v2",
+    "CN-v3": "plans/cornea_on_gap_20261207/cn_v3_refmarkers",
     "DEV-ORG-v1": "plans/refmap_plan_20261201/dev_org_ref_markers_v1",
     "DEV-RET-v1": "plans/refmap_plan_20261201/dev_ret_ref_markers_v1",
     "M-RET-v1": "plans/refmap_plan_20261201/m_ret_ref_markers_v1",

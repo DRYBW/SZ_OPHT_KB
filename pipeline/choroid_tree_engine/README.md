@@ -12,14 +12,14 @@ package_assets.py        assemble the release staging tree from the asset tree
 split_assets.py          split the staging tree into one archive per tree
 TREE_REGISTRY.tsv        one row per tree: scope, species, stage, role, sizes
 TREE_REGISTRY.json       per-tree precomputed-statistics descriptor + leaf names
-leaf_to_cl_unified.tsv   tree leaf -> Cell Ontology id mapping (462 leaves, 30 trees)
+leaf_to_cl_unified.tsv   tree leaf -> Cell Ontology id mapping (476 leaves, 31 trees)
 refmarkers/
   index.json             marker directories shipped here rather than in the archive
   ref_markers_v7/        reference_markers.h5 for RPE-v7
   m_ret_ref_markers_v1/  reference_markers.h5 for M-RET-v1
 ```
 
-Thirty trees are registered. All thirty were run end to end before this was
+Thirty-one trees are registered. All thirty-one were run end to end before this was
 published; see *Verification* below.
 
 ## Install
@@ -66,7 +66,7 @@ printed values.
 | | Size | Where |
 |---|---:|---|
 | engine, registry, leaf ledger, 2 marker sets | 1.9 MB | this directory, in git |
-| precomputed statistics + marker sets, 30 trees | 1,108 MB | release `tree-assets-v2`, one archive per tree |
+| precomputed statistics + marker sets, 31 trees | 1,129 MB | release `tree-assets-v2`, one archive per tree |
 
 The precomputed statistics are the engine's reference distributions. They are
 published as a release asset rather than committed because adding 1.1 GB to git
@@ -129,10 +129,10 @@ nothing about how good a tree is.
 
 | | Result |
 |---|---|
-| trees run | 30 / 30 returned a call |
-| per-tree record | `verify/VERIFY_30_TREES.tsv` |
-| archive integrity | 60 / 60 files match `MANIFEST.tsv` sha256 |
-| asset count | 30 archives, 1,108 MB total |
+| trees run | 31 / 31 returned a call |
+| per-tree record | `verify/VERIFY_ALL_TREES.tsv` (query matrices in `verify/MATRICES.md`) |
+| archive integrity | 62 / 62 files match `MANIFEST.tsv` sha256 |
+| asset count | 31 archives, 1,129 MB total |
 
 The choroid pipeline's two trees were checked harder, against the recorded run
 of the pipeline:
