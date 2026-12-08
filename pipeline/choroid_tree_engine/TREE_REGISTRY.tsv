@@ -1,0 +1,31 @@
+tree_id	tissue	species	stage	scope_key	status	n_ref_cells	n_leaf	n_major	counting_mode	split_type	ref_source	hierarchy_depth
+RET-v1	retina	human	adult	retina	PRIMARY	24164	61	10	log2CPM	mixed	ref_ret_v1_lab.h5ad	2
+RET-HRCA-800pc-v1	retina	human	adult	retina	SUPERSEDED	24800	31	10	log2CPM	mixed	ref_hrca_800pc.h5ad	2
+RET-HRCA-prop-v2	retina	human	adult	retina	ALT	23363	31	10	log2CPM	mixed	ref_hrca_prop.h5ad	2
+ON-v1	optic_nerve	human	adult	optic_nerve	ALT	17401	16	16	log2CPM	internal	on_ref_v1.h5ad	1
+AS-v1	anterior_segment(ciliary/TM/iris/lens)	human	adult	ciliary_tm_uvea	ALT	18752	25	4	log2CPM	internal	ref_as_v1_lab.h5ad	2
+TM-v1	ciliary_body+trabecular_meshwork	human	adult	ciliary_tm_uvea	PRIMARY	20191	15	9	log2CPM	internal	tm_ref_v1.h5ad	2
+CN-v1	cornea+ocular_surface+sclera	human	adult	cornea_ocularsurface	SUPERSEDED	21369	18	8	log2CPM	independent	cn_ref_v1.h5ad	2
+CN-v2	cornea+ocular_surface+sclera	human	adult	cornea_ocularsurface	PRIMARY	22869	19	9	log2CPM	independent	cn_ref_v2.h5ad	2
+DEV-ORG-v1	retinal_organoid(3' scRNA)	human	dev_timecourse(D40-D280)	none	EXPERIMENT	13082	11	7	log2CPM	internal	ref_dev_org_v1_lab.h5ad	2
+DEV-RET-v1	retina(fetal 9-24wk)	human	fetal	human_fetal_retina	PRIMARY	10062	61	8	log2CPM	internal	ref_dev_ret_v1_lab.h5ad	2
+M-RET-v1	retina(MRCA)	mouse	adult	mouse_MRCA	PRIMARY	8185	26	9	log2CPM	internal	ref_m_ret_v1_lab.h5ad	2
+DEV-EYE-v1	whole_eye(fetal,harmonized L1/L2)	human	fetal	human_eye_dev	PRIMARY	45494	33	19	log2CPM	internal	ref_DEV-EYE-v1_raw.h5ad	2
+M3-v1	retina(M3,5 genotypes)	mouse	adult(P10-P60)	mouse_M3	PRIMARY	30943	24	14	log2CPM	internal	ref_M3-v1_raw.h5ad	2
+RPE-v1	choroid+retina(RPE/choroid)	human	adult	chorioretinal	SUPERSEDED	51312	28	8	raw	internal	ref_rpe_choroid_cli.h5ad	2
+RPE-v2	choroid+retina(RPE/choroid)	human	adult	chorioretinal	SUPERSEDED	51312	28	8	log2CPM	internal	ref_rpe_choroid_raw.h5ad	2
+RPE-v3	choroid+retina(RPE/choroid)	human	adult	chorioretinal	SUPERSEDED	51312	28	8	log2CPM	internal	ref_rpe_choroid_raw.h5ad	2
+RPE-v4	choroid+retina(RPE/choroid)	human	adult	chorioretinal	SUPERSEDED	51312	29	8	log2CPM	internal	ref_rpe_choroid_v4.h5ad	2
+RPE-v5	choroid+retina(RPE/choroid)	human	adult	chorioretinal	SUPERSEDED	30251	18	8	log2CPM	internal	ref_rpe_scrna_v5.h5ad	2
+RPE-v6	choroid+retina(RPE/choroid)	human	adult	chorioretinal	SUPERSEDED	26266	18	8	log2CPM	internal	ref_rpe_scrna_v6.h5ad	2
+RPE-v7	choroid+retina(RPE/choroid)	human	adult	chorioretinal	PRIMARY	20357	18	8	log2CPM	mixed	ref_rpe_scrna_v7.h5ad	2
+ON-v2-A0	optic_nerve	human	adult	optic_nerve	ARM	17401	16	16	log2CPM	internal	on_ref_v2_A0.h5ad	1
+ON-v2-A1	optic_nerve	human	adult	optic_nerve	ARM	17401	15	15	log2CPM	internal	on_ref_v2_A1.h5ad	1
+ON-v2-A2	optic_nerve	human	adult	optic_nerve	ARM	17401	15	15	log2CPM	internal	on_ref_v2_A2.h5ad	1
+ON-v2-A3	optic_nerve	human	adult	optic_nerve	ARM	17401	14	14	log2CPM	internal	on_ref_v2_A3.h5ad	1
+ON-v2-A4	optic_nerve	human	adult	optic_nerve	ARM	17401	14	14	log2CPM	internal	on_ref_v2_A4.h5ad	1
+EXP-Lukowski2019-ref	retina	human	adult	none	EXPERIMENT	15990	12	7	log2CPM	none	ref_lukowski2019.h5ad	2
+EXP-GSE155288-ref	retina	human	adult	none	EXPERIMENT	29999	11	11	raw	none	ref_gse155288.h5ad	1
+ON-v3	optic_nerve	human	adult	optic_nerve	PRIMARY	48612	52	25	log2CPM	internal	ref_ON-v3_raw.h5ad (source: HRA006282 whole optic-nerve library, raw X counts)	2
+AS-v2	iris	human	adult	ciliary_tm_uvea	ALT	6444	9	1	log2CPM	independent	ref_AS-v2.h5ad (source: GSE147979 batch1 human iris; donors Hu75/Hu76; batch2 Iris73/Iris74 held out for external validation, unused)	2
+ON-v4	optic_nerve	human	adult	optic_nerve	ALT	37738	52	25	log2CPM	internal	ref_ON-v4_raw.h5ad (source: HRA006282 whole optic-nerve library; 24 held-out donors; the sampling pool excludes the 6,000 source rows of the held-out evaluation set)	2

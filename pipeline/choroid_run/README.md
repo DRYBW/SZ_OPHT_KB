@@ -118,9 +118,11 @@ same.
 ## What is not in this repository
 
 - the dataset (project data, never published as source)
-- the ontology dump (`cl-base.obo`, ~17 MB) — stays at `$EYEKB_KB_DIR`
-- the reference trees and their precomputed objects — reproduced by the tree engine at
-  `$CHOROID_TREE_DIR`
+- the ontology dump (`cl-base.obo`) — stays at `$EYEKB_KB_DIR`
+- the **precomputed statistics** for each reference tree (two files, 26 MB and
+  33 MB) — published as release assets, not committed. Point `EYEKB_TREE_HOME`
+  at them. The engine, the tree registry and the marker sets are in
+  `pipeline/choroid_tree_engine/`
 - `s0_common.py` — an ontology/relation helper shared with other lines, kept where it lives;
   point `CHOROID_S0_COMMON_DIR` at it
 

@@ -1,0 +1,1394 @@
+{
+ "AS-v1": {
+  "precomp": {
+   "built_at": "2026-12-02-12-58-42",
+   "engine_version": "1.7.5",
+   "file": "plans/refmap_plan_20261201/precomp_as_v1.h5",
+   "hierarchy": [
+    "tissue",
+    "leaf"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "ciliary_body::pigmented ciliary epithelial cell",
+    "ciliary_body::non-pigmented ciliary epithelial cell",
+    "ciliary_body::melanocyte",
+    "ciliary_body::fibroblast",
+    "ciliary_body::ciliary muscle cell",
+    "ciliary_body::Schwann cell",
+    "ciliary_body::lymphocyte",
+    "ciliary_body::macrophage",
+    "ciliary_body::blood vessel endothelial cell",
+    "ciliary_body::pericyte",
+    "iris::_other",
+    "iris::fibroblast",
+    "iris::melanocyte",
+    "iris::Schwann cell",
+    "iris::blood vessel endothelial cell",
+    "iris::macrophage",
+    "lens::anterior lens cell",
+    "lens::secondary lens fiber",
+    "lens::lens epithelial cell",
+    "lens::_other",
+    "trabecular_meshwork::trabecular meshwork cell",
+    "ciliary_body::endothelial cell",
+    "ciliary_body::mast cell",
+    "ciliary_body::B cell",
+    "ciliary_body::myelinating Schwann cell"
+   ],
+   "levels": [
+    "tissue",
+    "leaf"
+   ],
+   "n_leaf": 25,
+   "n_major": 4,
+   "normalization": "log2CPM",
+   "single_level": false,
+   "size": 37493896
+  }
+ },
+ "CN-v1": {
+  "precomp": {
+   "built_at": "2026-12-01-23-18-39",
+   "engine_version": "1.7.5",
+   "file": "plans/refmap_plan_20261201/precomp_cn_v1.h5",
+   "hierarchy": [
+    "majorclass",
+    "cell_type"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "epithelial cell",
+    "melanocyte",
+    "conjunctival epithelial cell",
+    "lymphocyte",
+    "endothelial cell of venule",
+    "fibroblast",
+    "endothelial cell of lymphatic vessel",
+    "macrophage",
+    "B cell",
+    "keratocyte",
+    "pericyte",
+    "mast cell",
+    "capillary endothelial cell",
+    "monocyte",
+    "endothelial cell of artery",
+    "Schwann cell",
+    "myelinating Schwann cell",
+    "smooth muscle cell"
+   ],
+   "levels": [
+    "majorclass",
+    "cell_type"
+   ],
+   "n_leaf": 18,
+   "n_major": 8,
+   "normalization": "log2CPM",
+   "single_level": false,
+   "size": 26158528
+  }
+ },
+ "CN-v2": {
+  "precomp": {
+   "built_at": "2026-12-01-23-52-25",
+   "engine_version": "1.7.5",
+   "file": "plans/refmap_plan_20261201/precomp_cn_v2.h5",
+   "hierarchy": [
+    "majorclass",
+    "cell_type"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "epithelial cell",
+    "melanocyte",
+    "conjunctival epithelial cell",
+    "lymphocyte",
+    "endothelial cell of venule",
+    "fibroblast",
+    "endothelial cell of lymphatic vessel",
+    "macrophage",
+    "B cell",
+    "keratocyte",
+    "pericyte",
+    "mast cell",
+    "capillary endothelial cell",
+    "monocyte",
+    "endothelial cell of artery",
+    "Schwann cell",
+    "myelinating Schwann cell",
+    "smooth muscle cell",
+    "corneal endothelial cell"
+   ],
+   "levels": [
+    "majorclass",
+    "cell_type"
+   ],
+   "n_leaf": 19,
+   "n_major": 9,
+   "normalization": "log2CPM",
+   "single_level": false,
+   "size": 27587832
+  }
+ },
+ "DEV-EYE-v1": {
+  "precomp": {
+   "built_at": "2026-12-03-22-57-54",
+   "engine_version": "1.7.5",
+   "file": "plans/tree_expand_20261203/precomp_DEV-EYE-v1.h5",
+   "hierarchy": [
+    "L1_cell_type",
+    "L2_subtype"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "microglial cells::immature microglial cell",
+    "retinal progenitor cells::early RPCs",
+    "Schwann cells /melanocytes::Schwann cell precursor/melanocyte precursor",
+    "retinal ganglion cells::retinal ganglion cell precursor",
+    "periocular mesenchymal cells::mural cell",
+    "vascular endothelial cells::vascular endothelial progenitor",
+    "retinal pigment epithelial cells::RPE progenitor",
+    "retinal progenitor cells::late RPCs",
+    "surface ectodermal cells::ocular surface epithelial progenitor",
+    "retina horizontal cells::horizontal cell precursor",
+    "retinal cone cells::cone photoreceptor precursor",
+    "retinal progenitor cells::proliferating RPCs",
+    "amacrine cells::amacrine cell precursor",
+    "erythrocyte::fetal erythroid cell",
+    "scleral fibroblasts::scleral fibroblasts",
+    "myotube::muscle precursor",
+    "M\u00fcller glial cells::M\u00fcller glial precursor",
+    "retinal bipolar cells::bipolar cell precursor",
+    "skeletal muscle myoblast::myogenic progenitor",
+    "retinal progenitor cells::T1 transient neurogenic progenitor",
+    "periocular mesenchymal cells::scleral mesenchyme",
+    "corneal epithelial cells::corneal epithelial progenitor",
+    "periocular mesenchymal cells::corneal stromal progenitor",
+    "retinal rod cells::rod photoreceptor precursor",
+    "periocular mesenchymal cells::keratocytes",
+    "retinal progenitor cells::T3 transient neurogenic progenitor",
+    "periocular mesenchymal cells::cycling POM",
+    "periocular mesenchymal cells::anterior segment mesenchyme",
+    "periocular mesenchymal cells::early POM",
+    "erythrocyte::embryonic erythroid cell",
+    "periocular mesenchymal cells::limbal/scleral fibroblast",
+    "retinal cone cells::proliferating cone photoreceptor precursor",
+    "retinal cone cells::mature retinal cone cell"
+   ],
+   "levels": [
+    "L1_cell_type",
+    "L2_subtype"
+   ],
+   "n_leaf": 33,
+   "n_major": 19,
+   "normalization": "log2CPM",
+   "single_level": false,
+   "size": 23731144
+  }
+ },
+ "DEV-ORG-v1": {
+  "precomp": {
+   "built_at": "2026-12-02-14-47-58",
+   "engine_version": "1.7.5",
+   "file": "plans/refmap_plan_20261201/precomp_dev_org_v1.h5",
+   "hierarchy": [
+    "lineage",
+    "cell_type_leaf"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "Unk_Photoreceptors",
+    "Rod",
+    "Bipolars",
+    "Cone",
+    "HC",
+    "Early Glia",
+    "Glia",
+    "RGC",
+    "AC",
+    "Progenitors",
+    "T1/RGC"
+   ],
+   "levels": [
+    "lineage",
+    "cell_type_leaf"
+   ],
+   "n_leaf": 11,
+   "n_major": 7,
+   "normalization": "log2CPM",
+   "single_level": false,
+   "size": 16635320
+  }
+ },
+ "DEV-RET-v1": {
+  "precomp": {
+   "built_at": "2026-12-02-13-48-32",
+   "engine_version": "1.7.5",
+   "file": "plans/refmap_plan_20261201/precomp_dev_ret_v1.h5",
+   "hierarchy": [
+    "lineage",
+    "cell_type_leaf"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "AC0",
+    "RGC Precursor",
+    "PRPC",
+    "AC17",
+    "AC23",
+    "AC13",
+    "AC8",
+    "HC Precursor",
+    "AC11",
+    "DB5",
+    "HC1",
+    "DB2",
+    "ON_MGC",
+    "OFF_MGC",
+    "BC Precursor",
+    "ON_PGC",
+    "AC6",
+    "AC14",
+    "DB3a",
+    "HC0",
+    "Rod",
+    "AC25",
+    "AC7",
+    "AC9",
+    "FMB",
+    "DB1",
+    "AC18",
+    "AC19",
+    "AC4",
+    "OFF_PGC",
+    "AC2",
+    "S_Cone",
+    "OFFx",
+    "NRPC",
+    "AC16",
+    "AC31",
+    "AC10",
+    "AC Precursor",
+    "Rod Precursor",
+    "DB4a",
+    "Cone Precursor",
+    "AC1",
+    "AC3",
+    "AC20",
+    "DB3b",
+    "RBC",
+    "ML_Cone",
+    "AC15",
+    "AC29",
+    "AC21",
+    "AC22",
+    "BB_GB",
+    "DB6",
+    "IMB",
+    "AC24",
+    "MG",
+    "AC28",
+    "AC26",
+    "AC5",
+    "AC12",
+    "AC30"
+   ],
+   "levels": [
+    "lineage",
+    "cell_type_leaf"
+   ],
+   "n_leaf": 61,
+   "n_major": 8,
+   "normalization": "log2CPM",
+   "single_level": false,
+   "size": 94157112
+  }
+ },
+ "EXP-GSE155288-ref": {
+  "precomp": {
+   "built_at": "2026-12-01-14-22-56",
+   "engine_version": "1.7.5",
+   "file": "plans/eye_mapmycells_20261201/reverse/precomputed_stats.h5",
+   "hierarchy": [
+    "class"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "Muller",
+    "Pericytes",
+    "Rod",
+    "Bipolar",
+    "Ganglion",
+    "Astrocytes",
+    "Microglia",
+    "Endothelium",
+    "Amacrine",
+    "Horizontal",
+    "Cone"
+   ],
+   "levels": [
+    "class"
+   ],
+   "n_leaf": 11,
+   "n_major": 11,
+   "normalization": "raw",
+   "single_level": true,
+   "size": 15695952
+  }
+ },
+ "EXP-Lukowski2019-ref": {
+  "precomp": {
+   "built_at": "2026-12-01-14-18-30",
+   "engine_version": "1.7.5",
+   "file": "plans/eye_mapmycells_20261201/precomputed_stats.h5",
+   "hierarchy": [
+    "class",
+    "type"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "retinal rod cell type A",
+    "retinal rod cell type B",
+    "retinal bipolar neuron type B",
+    "retinal rod cell type C",
+    "retinal bipolar neuron type C",
+    "Muller cell",
+    "retinal cone cell",
+    "retinal bipolar neuron type A",
+    "amacrine cell",
+    "retinal bipolar neuron type D",
+    "retinal ganglion cell",
+    "microglial cell"
+   ],
+   "levels": [
+    "class",
+    "type"
+   ],
+   "n_leaf": 12,
+   "n_major": 7,
+   "normalization": "log2CPM",
+   "single_level": false,
+   "size": 18333968
+  }
+ },
+ "M-RET-v1": {
+  "precomp": {
+   "built_at": "2026-12-02-13-56-00",
+   "engine_version": "1.7.5",
+   "file": "plans/refmap_plan_20261201/precomp_m_ret_v1.h5",
+   "hierarchy": [
+    "lineage",
+    "cell_type_leaf"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "rod bipolar cell",
+    "retinal rod cell",
+    "Mueller cell",
+    "type 6 cone bipolar cell (sensu Mus)",
+    "type 5a cone bipolar cell",
+    "microglial cell",
+    "retina horizontal cell",
+    "type 3b cone bipolar cell",
+    "type 5 cone bipolar cell (sensu Mus)",
+    "type 5b cone bipolar cell",
+    "type 9 cone bipolar cell (sensu Mus)",
+    "endothelial cell",
+    "retinal cone cell",
+    "glycinergic amacrine cell",
+    "type 3a cone bipolar cell",
+    "type 8 cone bipolar cell (sensu Mus)",
+    "retinal pigment epithelial cell",
+    "retinal ganglion cell",
+    "GABAergic amacrine cell",
+    "type 7 cone bipolar cell (sensu Mus)",
+    "type 2 cone bipolar cell (sensu Mus)",
+    "type 1 cone bipolar cell (sensu Mus)",
+    "amacrine cell",
+    "retinal bipolar neuron",
+    "pericyte",
+    "type 4 cone bipolar cell (sensu Mus)"
+   ],
+   "levels": [
+    "lineage",
+    "cell_type_leaf"
+   ],
+   "n_leaf": 26,
+   "n_major": 9,
+   "normalization": "log2CPM",
+   "single_level": false,
+   "size": 33350960
+  }
+ },
+ "M3-v1": {
+  "precomp": {
+   "built_at": "2026-12-03-22-51-49",
+   "engine_version": "1.7.5",
+   "file": "plans/tree_expand_20261203/precomp_M3-v1.h5",
+   "hierarchy": [
+    "annot_v3_major",
+    "annot_v2_fine"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "Fibroblast/mesenchymal (non-retinal)::Fibroblast/mesenchymal",
+    "Endothelial::Endothelial",
+    "Rod::Rod",
+    "Melanocyte (non-retinal)::Melanocyte",
+    "RPE (non-retinal)::RPE",
+    "Cone::Cone",
+    "Erythrocyte (non-retinal)::Erythrocyte",
+    "Epithelial-like Krt5+ (non-retinal)::Epithelial-like (Krt5+)",
+    "Microglia::Microglia",
+    "BC::Bipolar cell (OFF-like)",
+    "Pericyte::Pericyte",
+    "Muller_glia::Muller glia",
+    "AC::Amacrine cell (candidate)",
+    "BC::Bipolar cell - RBC (rod bipolar)",
+    "BC::Ambiguous neuronal (BC/AC hybrid)",
+    "Unassigned (mitochondrial-stress state)::Mitochondrial-stress state",
+    "BC::AC/BC hybrid",
+    "AC::AC/BC hybrid",
+    "AC::Amacrine cell",
+    "BC::Bipolar cell (ON, Grm6/Trpm1+)",
+    "BC::Amacrine cell (candidate)",
+    "BC::Bipolar cell",
+    "BC::Bipolar cell (immature)",
+    "Rod::Rod-Muller doublet candidate"
+   ],
+   "levels": [
+    "annot_v3_major",
+    "annot_v2_fine"
+   ],
+   "n_leaf": 24,
+   "n_major": 14,
+   "normalization": "log2CPM",
+   "single_level": false,
+   "size": 21449448
+  }
+ },
+ "ON-v1": {
+  "precomp": {
+   "built_at": "2026-12-01-23-14-49",
+   "engine_version": "1.7.5",
+   "file": "plans/refmap_plan_20261201/precomp_on_v1.h5",
+   "hierarchy": [
+    "majorclass"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "Oligodendrocyte_precursor_cell",
+    "Mural_cell",
+    "T_cell",
+    "B_cell",
+    "Mast_cell",
+    "NK_cell",
+    "Dendritic_cell",
+    "Endothelial_cell",
+    "Macrophage",
+    "Microglia",
+    "Schwann_cell",
+    "Astrocyte",
+    "Fibroblast",
+    "Melanocyte",
+    "Adipocyte",
+    "Oligodendrocyte"
+   ],
+   "levels": [
+    "majorclass"
+   ],
+   "n_leaf": 16,
+   "n_major": 16,
+   "normalization": "log2CPM",
+   "single_level": true,
+   "size": 23292640
+  }
+ },
+ "ON-v2-A0": {
+  "precomp": {
+   "built_at": "2026-12-01-23-30-55",
+   "engine_version": "1.7.5",
+   "file": "plans/refmap_plan_20261201/precomp_on_v2_A0.h5",
+   "hierarchy": [
+    "majorclass"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "Oligodendrocyte_precursor_cell",
+    "Mural_cell",
+    "T_cell",
+    "B_cell",
+    "Mast_cell",
+    "NK_cell",
+    "Dendritic_cell",
+    "Endothelial_cell",
+    "Macrophage",
+    "Microglia",
+    "Schwann_cell",
+    "Astrocyte",
+    "Fibroblast",
+    "Melanocyte",
+    "Adipocyte",
+    "Oligodendrocyte"
+   ],
+   "levels": [
+    "majorclass"
+   ],
+   "n_leaf": 16,
+   "n_major": 16,
+   "normalization": "log2CPM",
+   "single_level": true,
+   "size": 23292640
+  }
+ },
+ "ON-v2-A1": {
+  "precomp": {
+   "built_at": "2026-12-01-23-31-39",
+   "engine_version": "1.7.5",
+   "file": "plans/refmap_plan_20261201/precomp_on_v2_A1.h5",
+   "hierarchy": [
+    "majorclass"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "Oligodendrocyte_precursor_cell",
+    "Mural_cell",
+    "Lymphoid_T_NK",
+    "B_cell",
+    "Mast_cell",
+    "Dendritic_cell",
+    "Endothelial_cell",
+    "Macrophage",
+    "Microglia",
+    "Schwann_cell",
+    "Astrocyte",
+    "Fibroblast",
+    "Melanocyte",
+    "Adipocyte",
+    "Oligodendrocyte"
+   ],
+   "levels": [
+    "majorclass"
+   ],
+   "n_leaf": 15,
+   "n_major": 15,
+   "normalization": "log2CPM",
+   "single_level": true,
+   "size": 21873920
+  }
+ },
+ "ON-v2-A2": {
+  "precomp": {
+   "built_at": "2026-12-01-23-34-08",
+   "engine_version": "1.7.5",
+   "file": "plans/refmap_plan_20261201/precomp_on_v2_A2.h5",
+   "hierarchy": [
+    "majorclass"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "Oligodendrocyte_precursor_cell",
+    "Mural_cell",
+    "T_cell",
+    "B_cell",
+    "Mast_cell",
+    "NK_cell",
+    "Dendritic_cell",
+    "Endothelial_cell",
+    "Myeloid_MMG",
+    "Schwann_cell",
+    "Astrocyte",
+    "Fibroblast",
+    "Melanocyte",
+    "Adipocyte",
+    "Oligodendrocyte"
+   ],
+   "levels": [
+    "majorclass"
+   ],
+   "n_leaf": 15,
+   "n_major": 15,
+   "normalization": "log2CPM",
+   "single_level": true,
+   "size": 21873912
+  }
+ },
+ "ON-v2-A3": {
+  "precomp": {
+   "built_at": "2026-12-01-23-34-42",
+   "engine_version": "1.7.5",
+   "file": "plans/refmap_plan_20261201/precomp_on_v2_A3.h5",
+   "hierarchy": [
+    "majorclass"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "Oligodendrocyte_precursor_cell",
+    "Mural_cell",
+    "Lymphoid_T_NK",
+    "B_cell",
+    "Mast_cell",
+    "Dendritic_cell",
+    "Endothelial_cell",
+    "Myeloid_MMG",
+    "Schwann_cell",
+    "Astrocyte",
+    "Fibroblast",
+    "Melanocyte",
+    "Adipocyte",
+    "Oligodendrocyte"
+   ],
+   "levels": [
+    "majorclass"
+   ],
+   "n_leaf": 14,
+   "n_major": 14,
+   "normalization": "log2CPM",
+   "single_level": true,
+   "size": 20455184
+  }
+ },
+ "ON-v2-A4": {
+  "precomp": {
+   "built_at": "2026-12-01-23-35-16",
+   "engine_version": "1.7.5",
+   "file": "plans/refmap_plan_20261201/precomp_on_v2_A4.h5",
+   "hierarchy": [
+    "majorclass"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "Oligodendrocyte_precursor_cell",
+    "Mural_cell",
+    "Lymphocyte",
+    "Mast_cell",
+    "Dendritic_cell",
+    "Endothelial_cell",
+    "Macrophage",
+    "Microglia",
+    "Schwann_cell",
+    "Astrocyte",
+    "Fibroblast",
+    "Melanocyte",
+    "Adipocyte",
+    "Oligodendrocyte"
+   ],
+   "levels": [
+    "majorclass"
+   ],
+   "n_leaf": 14,
+   "n_major": 14,
+   "normalization": "log2CPM",
+   "single_level": true,
+   "size": 20455184
+  }
+ },
+ "ON-v3": {
+  "precomp": {
+   "built_at": "2026-12-07-10-49-59",
+   "engine_version": "1.7.5",
+   "file": "plans/cornea_on_gap_20261207/precomp_ON-v3.h5",
+   "hierarchy": [
+    "majorclass",
+    "cell_type"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "AC::GABAergic amacrine cell",
+    "AC::amacrine cell",
+    "AC::glycinergic amacrine cell",
+    "Adipocyte::adipocyte",
+    "Astrocyte::astrocyte",
+    "Astrocyte::retinal astrocyte",
+    "BC::OFFx cell",
+    "BC::ON-blue cone bipolar cell",
+    "BC::diffuse bipolar 1 cell",
+    "BC::diffuse bipolar 2 cell",
+    "BC::diffuse bipolar 3a cell",
+    "BC::diffuse bipolar 3b cell",
+    "BC::diffuse bipolar 4a cell",
+    "BC::diffuse bipolar 4b cell",
+    "BC::diffuse bipolar 5 cell",
+    "BC::diffuse bipolar 6 cell",
+    "BC::flat midget bipolar cell",
+    "BC::giant bipolar cell",
+    "BC::invaginating midget bipolar cell",
+    "BC::rod bipolar cell",
+    "B_cell::B cell",
+    "Cone::S cone cell",
+    "Cone::retinal cone cell",
+    "Dendritic_cell::dendritic cell",
+    "Endothelial_cell::blood vessel endothelial cell",
+    "Endothelial_cell::capillary endothelial cell",
+    "Endothelial_cell::endothelial cell of venule",
+    "Endothelial_cell::fenestrated endothelial cell",
+    "Fibroblast::fibroblast",
+    "HC::H1 horizontal cell",
+    "HC::H2 horizontal cell",
+    "MG::Mueller cell",
+    "Macrophage::macrophage",
+    "Mast_cell::mast cell",
+    "Melanocyte::melanocyte",
+    "Microglia::microglial cell",
+    "Mural_cell::pericyte",
+    "Mural_cell::vascular associated smooth muscle cell",
+    "NK_cell::natural killer cell",
+    "Oligodendrocyte::oligodendrocyte",
+    "Oligodendrocyte_precursor_cell::oligodendrocyte precursor cell",
+    "Pigmented_cell::pigmented epithelial cell",
+    "RGC::OFF midget ganglion cell",
+    "RGC::OFF parasol ganglion cell",
+    "RGC::ON midget ganglion cell",
+    "RGC::ON parasol ganglion cell",
+    "RGC::retinal ganglion cell",
+    "RPE::retinal pigment epithelial cell",
+    "Rod::retinal rod cell",
+    "Schwann_cell::myelinating Schwann cell",
+    "Schwann_cell::non-myelinating Schwann cell",
+    "T_cell::T cell"
+   ],
+   "levels": [
+    "majorclass",
+    "cell_type"
+   ],
+   "n_leaf": 52,
+   "n_major": 25,
+   "normalization": "log2CPM",
+   "single_level": false,
+   "size": 78864992
+  }
+ },
+ "ON-v4": {
+  "precomp": {
+   "built_at": "2026-12-07-21-49-44",
+   "engine_version": "1.7.5",
+   "file": "plans/eye_merge_20261207/onv4/precomp_ON-v4.h5",
+   "hierarchy": [
+    "majorclass",
+    "cell_type"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "BC::diffuse bipolar 6 cell",
+    "BC::rod bipolar cell",
+    "BC::invaginating midget bipolar cell",
+    "BC::flat midget bipolar cell",
+    "BC::diffuse bipolar 5 cell",
+    "BC::diffuse bipolar 2 cell",
+    "BC::giant bipolar cell",
+    "BC::diffuse bipolar 1 cell",
+    "BC::diffuse bipolar 4a cell",
+    "BC::diffuse bipolar 3a cell",
+    "BC::diffuse bipolar 3b cell",
+    "BC::OFFx cell",
+    "BC::diffuse bipolar 4b cell",
+    "BC::ON-blue cone bipolar cell",
+    "Oligodendrocyte_precursor_cell::oligodendrocyte precursor cell",
+    "Mural_cell::vascular associated smooth muscle cell",
+    "Mural_cell::pericyte",
+    "AC::GABAergic amacrine cell",
+    "AC::glycinergic amacrine cell",
+    "AC::amacrine cell",
+    "RPE::retinal pigment epithelial cell",
+    "Pigmented_cell::pigmented epithelial cell",
+    "HC::H1 horizontal cell",
+    "HC::H2 horizontal cell",
+    "Cone::S cone cell",
+    "Cone::retinal cone cell",
+    "T_cell::T cell",
+    "Mast_cell::mast cell",
+    "NK_cell::natural killer cell",
+    "B_cell::B cell",
+    "Dendritic_cell::dendritic cell",
+    "Endothelial_cell::blood vessel endothelial cell",
+    "Endothelial_cell::capillary endothelial cell",
+    "Endothelial_cell::fenestrated endothelial cell",
+    "Endothelial_cell::endothelial cell of venule",
+    "Macrophage::macrophage",
+    "MG::Mueller cell",
+    "Microglia::microglial cell",
+    "RGC::OFF midget ganglion cell",
+    "RGC::ON midget ganglion cell",
+    "RGC::retinal ganglion cell",
+    "RGC::ON parasol ganglion cell",
+    "RGC::OFF parasol ganglion cell",
+    "Schwann_cell::non-myelinating Schwann cell",
+    "Schwann_cell::myelinating Schwann cell",
+    "Astrocyte::astrocyte",
+    "Astrocyte::retinal astrocyte",
+    "Fibroblast::fibroblast",
+    "Melanocyte::melanocyte",
+    "Rod::retinal rod cell",
+    "Adipocyte::adipocyte",
+    "Oligodendrocyte::oligodendrocyte"
+   ],
+   "levels": [
+    "majorclass",
+    "cell_type"
+   ],
+   "n_leaf": 52,
+   "n_major": 25,
+   "normalization": "log2CPM",
+   "single_level": false,
+   "size": 78788872
+  }
+ },
+ "RET-HRCA-800pc-v1": {
+  "precomp": {
+   "built_at": "2026-12-01-15-49-33",
+   "engine_version": "1.7.5",
+   "file": "plans/eye_tree_20261201/precomputed_stats_hrca.h5",
+   "hierarchy": [
+    "majorclass",
+    "cell_type"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "amacrine cell",
+    "starburst amacrine cell",
+    "glycinergic amacrine cell",
+    "GABAergic amacrine cell",
+    "giant bipolar cell",
+    "diffuse bipolar 3b cell",
+    "retinal bipolar neuron",
+    "ON-blue cone bipolar cell",
+    "diffuse bipolar 2 cell",
+    "rod bipolar cell",
+    "diffuse bipolar 4 cell",
+    "diffuse bipolar 6 cell",
+    "OFFx cell",
+    "diffuse bipolar 1 cell",
+    "diffuse bipolar 3a cell",
+    "invaginating midget bipolar cell",
+    "flat midget bipolar cell",
+    "retinal ganglion cell",
+    "ON parasol ganglion cell",
+    "OFF midget ganglion cell",
+    "ON midget ganglion cell",
+    "OFF parasol ganglion cell",
+    "retinal rod cell",
+    "retinal cone cell",
+    "S cone cell",
+    "H2 horizontal cell",
+    "H1 horizontal cell",
+    "Mueller cell",
+    "astrocyte",
+    "microglial cell",
+    "retinal pigment epithelial cell"
+   ],
+   "levels": [
+    "majorclass",
+    "cell_type"
+   ],
+   "n_leaf": 31,
+   "n_major": 10,
+   "normalization": "log2CPM",
+   "single_level": false,
+   "size": 47696600
+  }
+ },
+ "RET-HRCA-prop-v2": {
+  "precomp": {
+   "built_at": "2026-12-01-15-56-35",
+   "engine_version": "1.7.5",
+   "file": "plans/eye_tree_20261201/prop/precomputed_stats_prop.h5",
+   "hierarchy": [
+    "majorclass",
+    "cell_type"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "glycinergic amacrine cell",
+    "GABAergic amacrine cell",
+    "starburst amacrine cell",
+    "amacrine cell",
+    "rod bipolar cell",
+    "diffuse bipolar 3a cell",
+    "invaginating midget bipolar cell",
+    "flat midget bipolar cell",
+    "retinal bipolar neuron",
+    "diffuse bipolar 4 cell",
+    "OFFx cell",
+    "diffuse bipolar 1 cell",
+    "diffuse bipolar 2 cell",
+    "diffuse bipolar 3b cell",
+    "diffuse bipolar 6 cell",
+    "ON-blue cone bipolar cell",
+    "giant bipolar cell",
+    "retinal ganglion cell",
+    "ON midget ganglion cell",
+    "OFF midget ganglion cell",
+    "ON parasol ganglion cell",
+    "OFF parasol ganglion cell",
+    "retinal rod cell",
+    "retinal cone cell",
+    "S cone cell",
+    "H1 horizontal cell",
+    "H2 horizontal cell",
+    "Mueller cell",
+    "astrocyte",
+    "microglial cell",
+    "retinal pigment epithelial cell"
+   ],
+   "levels": [
+    "majorclass",
+    "cell_type"
+   ],
+   "n_leaf": 31,
+   "n_major": 10,
+   "normalization": "log2CPM",
+   "single_level": false,
+   "size": 47686536
+  }
+ },
+ "RET-v1": {
+  "precomp": {
+   "built_at": "2026-12-02-12-12-31",
+   "engine_version": "1.7.5",
+   "file": "plans/refmap_plan_20261201/precomp_ret_v1.h5",
+   "hierarchy": [
+    "majorclass",
+    "leaf"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "HAC3",
+    "HAC15",
+    "HAC23",
+    "VG3",
+    "HAC8",
+    "ON-SAC",
+    "AC_other",
+    "HAC13",
+    "HAC12",
+    "AII",
+    "HAC2",
+    "HAC5",
+    "HAC4",
+    "HAC9",
+    "HAC20",
+    "HAC19",
+    "HAC14",
+    "OFF-SAC",
+    "HAC28",
+    "HAC6",
+    "HAC21",
+    "HAC26",
+    "VIP",
+    "HAC11",
+    "SEG",
+    "HAC18",
+    "HAC30",
+    "HAC24",
+    "HAC33",
+    "HAC38",
+    "DB2",
+    "DB5",
+    "IMB",
+    "OFFx",
+    "DB1",
+    "FMB",
+    "RB",
+    "GB",
+    "DB4a",
+    "DB6",
+    "DB3b",
+    "BC_other",
+    "DB3a",
+    "MG_ON",
+    "RGC_other",
+    "MG_OFF",
+    "PG_ON",
+    "HRGC4",
+    "HRGC10",
+    "HRGC11",
+    "HRGC3",
+    "PG_OFF",
+    "Rod",
+    "ML_Cone",
+    "S_Cone",
+    "H2",
+    "H1",
+    "MG",
+    "Astrocyte",
+    "Microglia",
+    "RPE"
+   ],
+   "levels": [
+    "majorclass",
+    "leaf"
+   ],
+   "n_leaf": 61,
+   "n_major": 10,
+   "normalization": "log2CPM",
+   "single_level": false,
+   "size": 97235120
+  }
+ },
+ "RPE-v1": {
+  "precomp": {
+   "built_at": "2026-12-01-17-08-15",
+   "engine_version": "1.7.5",
+   "file": "plans/refmap_plan_20261201/precomputed_rpe_v1.h5",
+   "hierarchy": [
+    "majorclass",
+    "cell_type_leaf"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "Endothelium_unresolved",
+    "endothelial cell of arteriole",
+    "endothelial cell of artery",
+    "endothelial cell of venule",
+    "fenestrated endothelial cell",
+    "Fibroblast_unresolved",
+    "fibroblast",
+    "B cell",
+    "Lymphoid_unresolved",
+    "T cell",
+    "natural killer cell",
+    "plasma cell",
+    "Melanocyte_unresolved",
+    "melanocyte",
+    "Myeloid_unresolved",
+    "classical monocyte",
+    "dendritic cell",
+    "macrophage",
+    "mast cell",
+    "monocyte",
+    "Perivascular_unresolved",
+    "blood vessel smooth muscle cell",
+    "pericyte",
+    "RPE_unresolved",
+    "retinal pigment epithelial cell",
+    "Schwann_unresolved",
+    "myelinating Schwann cell",
+    "non-myelinating Schwann cell"
+   ],
+   "levels": [
+    "majorclass",
+    "cell_type_leaf"
+   ],
+   "n_leaf": 28,
+   "n_major": 8,
+   "normalization": "raw",
+   "single_level": false,
+   "size": 40554728
+  }
+ },
+ "RPE-v2": {
+  "precomp": {
+   "built_at": "2026-12-01-17-30-26",
+   "engine_version": "1.7.5",
+   "file": "plans/refmap_plan_20261201/precomputed_rpe_v2.h5",
+   "hierarchy": [
+    "majorclass",
+    "cell_type_leaf"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "Endothelium_unresolved",
+    "endothelial cell of arteriole",
+    "endothelial cell of artery",
+    "endothelial cell of venule",
+    "fenestrated endothelial cell",
+    "Fibroblast_unresolved",
+    "fibroblast",
+    "B cell",
+    "Lymphoid_unresolved",
+    "T cell",
+    "natural killer cell",
+    "plasma cell",
+    "Melanocyte_unresolved",
+    "melanocyte",
+    "Myeloid_unresolved",
+    "classical monocyte",
+    "dendritic cell",
+    "macrophage",
+    "mast cell",
+    "monocyte",
+    "Perivascular_unresolved",
+    "blood vessel smooth muscle cell",
+    "pericyte",
+    "RPE_unresolved",
+    "retinal pigment epithelial cell",
+    "Schwann_unresolved",
+    "myelinating Schwann cell",
+    "non-myelinating Schwann cell"
+   ],
+   "levels": [
+    "majorclass",
+    "cell_type_leaf"
+   ],
+   "n_leaf": 28,
+   "n_major": 8,
+   "normalization": "log2CPM",
+   "single_level": false,
+   "size": 40554728
+  }
+ },
+ "RPE-v3": {
+  "precomp": {
+   "built_at": "2026-12-01-17-44-06",
+   "engine_version": "1.7.5",
+   "file": "plans/refmap_plan_20261201/precomputed_rpe_v3.h5",
+   "hierarchy": [
+    "majorclass",
+    "cell_type_leaf"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "Endothelium_unresolved",
+    "endothelial cell of arteriole",
+    "endothelial cell of artery",
+    "endothelial cell of venule",
+    "fenestrated endothelial cell",
+    "Fibroblast_unresolved",
+    "fibroblast",
+    "B cell",
+    "Lymphoid_unresolved",
+    "T cell",
+    "natural killer cell",
+    "plasma cell",
+    "Melanocyte_unresolved",
+    "melanocyte",
+    "Myeloid_unresolved",
+    "classical monocyte",
+    "dendritic cell",
+    "macrophage",
+    "mast cell",
+    "monocyte",
+    "Perivascular_unresolved",
+    "blood vessel smooth muscle cell",
+    "pericyte",
+    "RPE_unresolved",
+    "retinal pigment epithelial cell",
+    "Schwann_unresolved",
+    "myelinating Schwann cell",
+    "non-myelinating Schwann cell"
+   ],
+   "levels": [
+    "majorclass",
+    "cell_type_leaf"
+   ],
+   "n_leaf": 28,
+   "n_major": 8,
+   "normalization": "log2CPM",
+   "single_level": false,
+   "size": 40554728
+  }
+ },
+ "RPE-v4": {
+  "precomp": {
+   "built_at": "2026-12-01-18-08-37",
+   "engine_version": "1.7.5",
+   "file": "plans/refmap_plan_20261201/precomputed_rpe_v4.h5",
+   "hierarchy": [
+    "majorclass",
+    "cell_type_leaf"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "Endothelium_unresolved",
+    "endothelial cell of arteriole",
+    "endothelial cell of artery",
+    "endothelial cell of venule",
+    "fenestrated endothelial cell",
+    "Fibroblast_unresolved",
+    "fibroblast",
+    "fibroblast_activated",
+    "B cell",
+    "Lymphoid_unresolved",
+    "T cell",
+    "natural killer cell",
+    "plasma cell",
+    "Melanocyte_unresolved",
+    "melanocyte",
+    "Myeloid_unresolved",
+    "classical monocyte",
+    "dendritic cell",
+    "macrophage",
+    "mast cell",
+    "monocyte",
+    "Perivascular_unresolved",
+    "blood vessel smooth muscle cell",
+    "pericyte",
+    "RPE_unresolved",
+    "retinal pigment epithelial cell",
+    "Schwann_unresolved",
+    "myelinating Schwann cell",
+    "non-myelinating Schwann cell"
+   ],
+   "levels": [
+    "majorclass",
+    "cell_type_leaf"
+   ],
+   "n_leaf": 29,
+   "n_major": 8,
+   "normalization": "log2CPM",
+   "single_level": false,
+   "size": 43392136
+  }
+ },
+ "RPE-v5": {
+  "precomp": {
+   "built_at": "2026-12-01-19-57-49",
+   "engine_version": "1.7.5",
+   "file": "plans/refmap_plan_20261201/precomputed_scrna_v5.h5",
+   "hierarchy": [
+    "majorclass",
+    "cell_type_leaf"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "fibroblast",
+    "pericyte",
+    "blood vessel smooth muscle cell",
+    "retinal pigment epithelial cell",
+    "melanocyte",
+    "non-myelinating Schwann cell",
+    "myelinating Schwann cell",
+    "endothelial cell of arteriole",
+    "endothelial cell of venule",
+    "fenestrated endothelial cell",
+    "natural killer cell",
+    "T cell",
+    "monocyte",
+    "B cell",
+    "macrophage",
+    "plasma cell",
+    "dendritic cell",
+    "mast cell"
+   ],
+   "levels": [
+    "majorclass",
+    "cell_type_leaf"
+   ],
+   "n_leaf": 18,
+   "n_major": 8,
+   "normalization": "log2CPM",
+   "single_level": false,
+   "size": 26220000
+  }
+ },
+ "RPE-v6": {
+  "precomp": {
+   "built_at": "2026-12-01-21-03-41",
+   "engine_version": "1.7.5",
+   "file": "plans/refmap_plan_20261201/precomputed_scrna_v6.h5",
+   "hierarchy": [
+    "majorclass",
+    "cell_type_leaf"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "fibroblast",
+    "pericyte",
+    "retinal pigment epithelial cell",
+    "blood vessel smooth muscle cell",
+    "non-myelinating Schwann cell",
+    "endothelial cell of venule",
+    "melanocyte",
+    "myelinating Schwann cell",
+    "endothelial cell of arteriole",
+    "fenestrated endothelial cell",
+    "T cell",
+    "macrophage",
+    "monocyte",
+    "natural killer cell",
+    "B cell",
+    "dendritic cell",
+    "mast cell",
+    "plasma cell"
+   ],
+   "levels": [
+    "majorclass",
+    "cell_type_leaf"
+   ],
+   "n_leaf": 18,
+   "n_major": 8,
+   "normalization": "log2CPM",
+   "single_level": false,
+   "size": 26192104
+  }
+ },
+ "RPE-v7": {
+  "precomp": {
+   "built_at": "2026-12-01-21-53-05",
+   "engine_version": "1.7.5",
+   "file": "plans/refmap_plan_20261201/precomputed_scrna_v7.h5",
+   "hierarchy": [
+    "majorclass",
+    "cell_type_leaf"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "fibroblast",
+    "blood vessel smooth muscle cell",
+    "pericyte",
+    "retinal pigment epithelial cell",
+    "melanocyte",
+    "non-myelinating Schwann cell",
+    "myelinating Schwann cell",
+    "endothelial cell of venule",
+    "endothelial cell of arteriole",
+    "fenestrated endothelial cell",
+    "B cell",
+    "T cell",
+    "natural killer cell",
+    "macrophage",
+    "monocyte",
+    "plasma cell",
+    "mast cell",
+    "dendritic cell"
+   ],
+   "levels": [
+    "majorclass",
+    "cell_type_leaf"
+   ],
+   "n_leaf": 18,
+   "n_major": 8,
+   "normalization": "log2CPM",
+   "single_level": false,
+   "size": 26150744
+  }
+ },
+ "TM-v1": {
+  "precomp": {
+   "built_at": "2026-12-01-23-23-08",
+   "engine_version": "1.7.5",
+   "file": "plans/refmap_plan_20261201/precomp_tm_v1.h5",
+   "hierarchy": [
+    "majorclass",
+    "cell_type"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "pericyte",
+    "pigmented ciliary epithelial cell",
+    "fibroblast",
+    "trabecular meshwork cell",
+    "non-pigmented ciliary epithelial cell",
+    "ciliary muscle cell",
+    "endothelial cell",
+    "blood vessel endothelial cell",
+    "lymphocyte",
+    "mast cell",
+    "macrophage",
+    "B cell",
+    "melanocyte",
+    "Schwann cell",
+    "myelinating Schwann cell"
+   ],
+   "levels": [
+    "majorclass",
+    "cell_type"
+   ],
+   "n_leaf": 15,
+   "n_major": 9,
+   "normalization": "log2CPM",
+   "single_level": false,
+   "size": 21894024
+  }
+ }
+}
