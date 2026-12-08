@@ -82,6 +82,12 @@
       <span>No reference annotation was supplied, so no agreement statistic exists</span>
 {% endif %}    </div>
   </div>
+{% if summary.provenance_stated %}
+  <div class="prov-strip">
+    <span class="prov-chip {{ summary.provenance_summary if summary.provenance_summary != 'mixed' else 'unknown' }}">reference provenance: {{ summary.provenance_summary }}</span>
+    <span class="prov-note">{% if summary.provenance_summary == 'selfeval' %}The reference shares donors with this dataset, so the figure above is a within-source agreement, not an accuracy figure.{% elif summary.provenance_summary == 'partial' %}The reference shares some donors with this dataset, but an isolated reference was rendered and read; the figure above rests on that isolated reading.{% elif summary.provenance_summary == 'clean' %}No donor of this dataset appears in the reference used for comparison.{% else %}The grade differs between clusters; the per-cluster panels carry the individual grades.{% endif %}</span>
+  </div>
+{% endif %}
 
   <figure class="overview-chart">
     {{ svgs.grades }}
@@ -183,6 +189,74 @@
     {% for item in audit %}<p>{{ item }}</p>{% endfor %}
   </div>
 </section>
+{% if summary.dual_available %}
+
+<!-- ===================== 01B TWO-CHANNEL COMPARISON ===================== -->
+<section class="paper" id="dual">
+  <div class="section-kicker">01B / TWO-CHANNEL COMPARISON</div>
+  <h2>Two independent annotation channels read the same clusters</h2>
+  <p class="lead">The top-1 candidate and the reference tree are produced by separate procedures. The
+  four-level comparison above is the relation between them, not a score: <b>C</b> and <b>R</b> mean
+  the two channels are compatible, <b>D</b> means they sit on different ontology branches, and
+  <b>M</b> means one channel returned no candidate. Where the channels are compatible the arbitration
+  keeps the coarser of the two, because a finer answer than the truth is counted as wrong while a
+  coarser one is not; where they are incompatible the reference tree is kept and the conflict is
+  marked rather than resolved.</p>
+
+  <div class="comparison-layout">
+    <figure>
+      {{ svgs.dual_matrix }}
+      <figcaption>
+        <b>Figure 2b. Two-channel comparison matrix.</b>
+        One cell per comparison category, with cluster and cell counts. {{ summary.n_tree_channel }} of
+        {{ summary.n_clusters }} clusters carry a reference-tree call and {{ summary.n_arbitrated }} carry a
+        recorded arbitration outcome. {% if summary.n_arbitrated < summary.n_clusters %}Clusters without a
+        recorded outcome are not inferred.{% endif %}
+      </figcaption>
+    </figure>
+    <aside>
+      <div class="fact">
+        <span>Channel conflicts</span>
+        <b>{{ summary.n_dual_conflicts }}</b>
+        <small>clusters on different branches | {{ summary.dual_conflict_cells|num }} cells</small>
+      </div>
+      <div class="fact">
+        <span>Channels read</span>
+        <b>{{ summary.n_tree_channel }} + 1</b>
+        <small>tree calls + top-1 candidates</small>
+      </div>
+      <p class="micro">The matrix reports the relation between two channels. It is not an accuracy
+      figure: no author-level truth is used, so no cluster is called correct or incorrect here.</p>
+    </aside>
+  </div>
+
+{% if summary.dual_conflicts %}  <table>
+    <thead>
+      <tr><th style="width:12%">Cluster</th><th style="width:10%">Cells</th>
+      <th style="width:26%">Top-1 candidate</th><th style="width:26%">Reference tree</th>
+      <th>Conflict</th></tr>
+    </thead>
+    <tbody>
+{% for c in summary.dual_conflicts %}      <tr>
+        <td><a href="#cluster-{{ c.num }}">C{{ '%02d'|format(c.num) }}</a></td>
+        <td>{{ c.n_cells|num }}</td>
+        <td>{{ c.pred_top1|dv }}</td>
+        <td>{{ c.tree_top1|dv }}</td>
+        <td>different ontology branches</td>
+      </tr>
+{% endfor %}    </tbody>
+  </table>
+  <p class="micro">Every conflict is listed, ordered by descending cell count. The list orders human
+  review; it is not a statement that either channel is wrong.</p>
+{% else %}  <p class="micro">No cluster sits on two different ontology branches for this dataset.</p>
+{% endif %}
+
+  <div class="page-foot">
+    <span>Two-channel block: rendered only when the comparison table supplies the reference-tree columns</span>
+    <span>Sources: comparison table (tree_top1, tree_cl, arb_fused, ref_provenance)</span>
+  </div>
+</section>
+{% endif %}
 
 <!-- ===================== 02 CURATION PRIORITY ===================== -->
 <section class="paper" id="priority">
@@ -403,6 +477,16 @@
         <div class="ref-line">
           <b>Reference annotation</b> {{ c.ref_cell_type|dv }} <span>(within-cluster mode)</span>
         </div>
+{% if c.tree_top1 %}        <div class="ref-line">
+          <b>Reference tree</b> {{ c.tree_top1 }}{% if c.tree_cl %} <span>({{ c.tree_cl }})</span>{% endif %}
+        </div>
+{% endif %}{% if c.arb_fused %}        <div class="ref-line">
+          <b>Arbitration</b> {{ c.arb_fused }} <span>({{ c.arb_rule }})</span>
+        </div>
+{% endif %}{% if c.ref_provenance %}        <div class="ref-line">
+          <b>Reference provenance</b> <span class="prov-chip {{ c.ref_provenance }}">{{ c.ref_provenance }}</span> {{ c.provenance_label }}
+        </div>
+{% endif %}
 
         <section class="baseline">
           <div class="field-label">Cell-type proportion check{% if c.tc.baseline_id %} | {{ c.tc.baseline_id }}{% endif %}</div>
@@ -513,6 +597,12 @@
         <td>Top-1 candidate against the reference annotation, cell-weighted concordance and the cross-checks</td>
         <td>Comparison rows, annotation-family mapping, per-cluster cell counts</td>
       </tr>
+{% if summary.dual_available %}      <tr>
+        <td>Two-channel comparison</td>
+        <td>Relation between the top-1 candidate and the reference tree, the arbitration outcome and the incompatible clusters</td>
+        <td>Comparison rows (tree_top1, tree_cl, arb_fused, ref_provenance); no truth is used</td>
+      </tr>
+{% endif %}
       <tr>
         <td>Curation priority</td>
         <td>Ranking by N x U with the recorded trigger factors</td>

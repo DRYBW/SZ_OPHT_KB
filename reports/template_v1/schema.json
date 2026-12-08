@@ -85,11 +85,25 @@
   "tissue_scope_mode",
   "antseg_guard_status",
   "antseg_demoted",
-  "antseg_demoted_n"
+  "antseg_demoted_n",
+  "tree_top1",
+  "tree_cl",
+  "arb_fused",
+  "ref_provenance"
  ],
  "csv_optional_notes": {
   "pred_top1": "empty cell means 'no named candidate', which is a legal value and not a missing field",
-  "verdict": "mapped through verdict_tokens; an unmapped token is reported and treated as M"
+  "verdict": "mapped through verdict_tokens; an unmapped token is reported and treated as M",
+  "tree_top1": "second annotation channel: the label a reference tree returns for this cluster. When present, the report shows a two-channel block; when absent nothing changes",
+  "tree_cl": "ontology identifier the reference tree returned, recorded next to tree_top1 so the pair is auditable; never used to recompute a verdict",
+  "arb_fused": "the arbitration outcome for this cluster (compatible -> coarser of the two, incompatible -> reference tree). Recorded as given; the renderer does not recompute it and does not score it",
+  "ref_provenance": "provenance grade of the reference annotation: clean / partial / selfeval / unknown. An empty cell renders as 'not stated', never as clean"
+ },
+ "reference_provenance_levels": {
+  "clean": "no donor of this dataset appears in the reference used for comparison",
+  "partial": "some donors overlap, but an isolation arm ran with a non-empty reference, so an isolated reading exists",
+  "selfeval": "removing the overlapping reference leaves it empty, so no independent reading exists; the agreement statistic cannot be read as accuracy",
+  "unknown": "not stated by the result directory; the report says so instead of assuming a grade"
  },
  "verdict_tokens": {
   "✅一致": {

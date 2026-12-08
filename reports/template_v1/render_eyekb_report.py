@@ -77,6 +77,18 @@ INK = "#263d52"
 MUTED = "#52687c"
 LINE = "#dbe3e9"
 
+# [TWO-CHANNEL 2026-12-08] Provenance grades for the reference annotation used in the comparison.
+# Order matters: it is the display order, worst last.
+PROVENANCE_LEVELS = ["clean", "partial", "selfeval", "unknown"]
+PROVENANCE_LABELS = {
+    "clean": "Reference shares no donor with this dataset",
+    "partial": "Reference shares donors, but an isolated reference was rendered and read",
+    "selfeval": "Reference and dataset share all donors: no independent reading exists",
+    "unknown": "Provenance not stated by the result directory",
+}
+PROVENANCE_COLORS = {"clean": "#2f6f98", "partial": "#9c7621",
+                     "selfeval": "#b34259", "unknown": "#687687"}
+
 CJK_RE = re.compile(
     "[\u2e80-\u2eff\u3000-\u303f\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff"
     "\uf900-\ufaff\ufe30-\ufe4f\uff00-\uffef\U00020000-\U0002ffff]"
@@ -596,6 +608,65 @@ def svg_composition(clusters):
 # --------------------------------------------------------------------------
 # model
 # --------------------------------------------------------------------------
+def _prov_counts(clusters):
+    """Provenance grades actually stated by the result directory, in display order."""
+    seen = Counter(c["ref_provenance"] for c in clusters if c["ref_provenance"])
+    return [(k, seen.get(k, 0)) for k in PROVENANCE_LEVELS if seen.get(k)]
+
+
+def _prov_summary(clusters):
+    """One value when every row agrees, 'mixed' when they do not, None when nothing is stated."""
+    seen = {c["ref_provenance"] for c in clusters if c["ref_provenance"]}
+    if not seen:
+        return None
+    return seen.pop() if len(seen) == 1 else "mixed"
+
+
+def _dual_conflicts(clusters):
+    """Clusters where the two channels sit on different ontology branches, largest first."""
+    bad = [c for c in clusters if c["verdict"] == "D"]
+    bad.sort(key=lambda c: (-(c["n_cells"] or 0), c["num"]))
+    return bad
+
+
+def svg_dual_matrix(clusters, verdict_counts):
+    """Two-channel comparison matrix: one cell per category (counts only), reading notes below."""
+    cells = sum(c for _, _, c in verdict_counts) or 1
+    gw, gh, gap, gy = 434, 62, 16, 32
+    rows = 2
+    notes_y = gy + rows * gh + (rows - 1) * gap + 26
+    w, h = 900, notes_y + 4 * 17 + 6
+    parts = _svg_open(w, h, "Two-channel comparison matrix")
+    parts.append(f'<text fill="{INK}" font-size="16" font-weight="700" x="0" y="18">'
+                 f'Two-channel comparison matrix</text>')
+    for i, (code, n, ncells) in enumerate(verdict_counts):
+        col, row = i % 2, i // 2
+        x = col * (gw + gap)
+        y = gy + row * (gh + gap)
+        color = VERDICT_COLORS.get(code, VERDICT_COLOR_ABSENT)
+        parts.append(f'<rect fill="{color}" fill-opacity="0.09" height="{gh}" rx="4" '
+                     f'stroke="{color}" stroke-opacity="0.45" width="{gw}" x="{x}" y="{y}"></rect>')
+        parts.append(f'<rect fill="{color}" height="{gh}" rx="4" width="5" x="{x}" y="{y}"></rect>')
+        parts.append(f'<text fill="{color}" font-size="12.5" font-weight="700" x="{x + 16}" '
+                     f'y="{y + 20}">{code} | {e(VERDICT_LABELS[code])}</text>')
+        parts.append(f'<text fill="{INK}" font-size="21" font-weight="700" x="{x + 16}" '
+                     f'y="{y + 46}">{n}</text>')
+        unit = "cluster" if n == 1 else "clusters"
+        parts.append(f'<text fill="{MUTED}" font-size="11.5" x="{x + 46}" y="{y + 46}">'
+                     f'{unit} | {num(ncells)} cells | '
+                     f'{one_dec(100.0 * ncells / cells)}% of cells</text>')
+    notes = [
+        "C and R mean the two channels are compatible: they agree, or one answer is an ancestor of the other.",
+        "D is a conflict: the two channels sit on different ontology branches, which the table below lists.",
+        "M means one channel returned no candidate. It is a legal outcome, not an error.",
+        "Cell share uses every cell in the dataset as the denominator.",
+    ]
+    for i, t in enumerate(notes):
+        parts.append(f'<text fill="{MUTED}" font-size="11.5" x="0" y="{notes_y + i * 17}">{e(t)}</text>')
+    parts.append("</svg>")
+    return Markup("".join(parts))
+
+
 def normalise_verdict(token, tokens, warnings, where):
     """Map a supplied comparison token to C/R/D/M without guessing."""
     if token is None:
@@ -815,6 +886,28 @@ def build_cluster(jc, row, idx, tokens, warnings, errors):
     ref_family = dig(row, "ref_family")
     pred_family = dig(row, "pred_family")
 
+    # [TWO-CHANNEL 2026-12-08] Optional second annotation channel and the reference provenance grade.
+    # All four columns are pure add-ons: a comparison table without them yields exactly the same
+    # report as before, so the contract stays backward compatible.
+    tree_top1 = dig(row, "tree_top1") or None
+    tree_cl = dig(row, "tree_cl") or None
+    arb_fused = dig(row, "arb_fused") or None
+    provenance = str(dig(row, "ref_provenance") or "").strip().lower() or None
+    if provenance and provenance not in PROVENANCE_LEVELS:
+        warnings.append(
+            f"{where}: ref_provenance {provenance!r} is not one of "
+            f"{', '.join(PROVENANCE_LEVELS)} -> shown as stated, treated as unknown"
+        )
+        provenance = "unknown"
+    # The arbitration rule is derived from the recorded category so the table and the prose cannot
+    # disagree; the outcome itself is never recomputed from the two labels.
+    arb_rule = {
+        "C": "the two channels return the same category",
+        "R": "the two channels are compatible; the coarser of the two is retained",
+        "D": "the two channels are incompatible; the reference tree is retained and the conflict is marked",
+        "M": "one channel returned no candidate",
+    }.get(verdict)
+
     rules = [str(r) for r in (jc.get("confidence_rules_fired") or [])]
     rule_names = [r.split(":")[0].strip() for r in rules]
 
@@ -860,6 +953,13 @@ def build_cluster(jc, row, idx, tokens, warnings, errors):
         "ref_cell_type": dig(row, "ref_cell_type"),
         "ref_top3": dig(row, "ref_cell_type_top3"),
         "ref_author": dig(row, "ref_author"),
+        "tree_top1": tree_top1,
+        "tree_cl": tree_cl,
+        "arb_fused": arb_fused,
+        "arb_rule": arb_rule if arb_fused else None,
+        "ref_provenance": provenance,
+        "provenance_label": PROVENANCE_LABELS.get(provenance) if provenance else None,
+        "provenance_color": PROVENANCE_COLORS.get(provenance) if provenance else None,
         "ref_family": ref_family,
         "pred_family": pred_family,
         "verdict": verdict,
@@ -1328,6 +1428,18 @@ def build_model(result_dir: Path, schema, dataset_id=None, region=None, mode="au
         "grade_counts": grade_counts,
         "grade_phrase": ", ".join(f"{n} {k}" for k, n in grade_counts if n),
         "verdict_counts": [(v, verdict_counter.get(v, 0), cells_by_verdict.get(v, 0)) for v in VERDICT_ORDER],
+        # ---- [TWO-CHANNEL 2026-12-08] optional second channel + reference provenance
+        # Every field below is inert when the comparison table carries none of the four new
+        # columns, so a legacy result directory renders exactly as before.
+        "dual_available": any(c["tree_top1"] for c in clusters),
+        "n_tree_channel": sum(1 for c in clusters if c["tree_top1"]),
+        "n_arbitrated": sum(1 for c in clusters if c["arb_fused"]),
+        "provenance_counts": _prov_counts(clusters),
+        "provenance_summary": _prov_summary(clusters),
+        "provenance_stated": any(c["ref_provenance"] for c in clusters),
+        "dual_conflicts": _dual_conflicts(clusters),
+        "n_dual_conflicts": sum(1 for c in clusters if c["verdict"] == "D"),
+        "dual_conflict_cells": cells_by_verdict.get("D", 0),
         "n_with_baseline": sum(1 for c in clusters if c["tc"]["present"]),
         "n_no_baseline": sum(1 for c in clusters if c["tc"]["flag"] == "no_baseline_row"),
         "n_no_candidate": sum(1 for c in clusters if not c["pred_top1"]),
@@ -1395,6 +1507,7 @@ def build_model(result_dir: Path, schema, dataset_id=None, region=None, mode="au
             "priority": svg_priority(ranked),
             "index": svg_index(clusters),
             "composition": svg_composition(clusters),
+            "dual_matrix": svg_dual_matrix(clusters, summary["verdict_counts"]),
         },
         "sources": sources,
         "audit": [Markup(a) for a in audit],

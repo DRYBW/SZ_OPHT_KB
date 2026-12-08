@@ -215,6 +215,46 @@ main {
   margin-top:7px;
 }
 
+/* [TWO-CHANNEL 2026-12-08] reference provenance strip on the cover and chips in the panels */
+.prov-strip {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  margin:18px 0 2px;
+  padding:10px 12px;
+  border-left:3px solid var(--line);
+  background:#f6f8fa;
+}
+
+.prov-note {
+  font-size:11.5px;
+  line-height:1.55;
+  color:var(--muted);
+}
+
+.prov-chip {
+  display:inline-block;
+  flex:0 0 auto;
+  font:600 10.5px/1 Arial,sans-serif;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  padding:5px 8px;
+  border-radius:2px;
+  white-space:nowrap;
+  color:#fff;
+  background:#687687;
+}
+
+.prov-chip.clean { background:#2f6f98; }
+.prov-chip.partial { background:#9c7621; }
+.prov-chip.selfeval { background:#b34259; }
+.prov-chip.unknown,
+.prov-chip.mixed { background:#687687; }
+
+.prov-strip:has(.prov-chip.selfeval) { border-left-color:#b34259; }
+.prov-strip:has(.prov-chip.partial) { border-left-color:#9c7621; }
+.prov-strip:has(.prov-chip.clean) { border-left-color:#2f6f98; }
+
 figure {
   margin:20px 0;
 }
