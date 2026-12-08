@@ -88,6 +88,15 @@ PROVENANCE_LABELS = {
 }
 PROVENANCE_COLORS = {"clean": "#2f6f98", "partial": "#9c7621",
                      "selfeval": "#b34259", "unknown": "#687687"}
+# Short forms for the per-cluster panel: the long label stays in the cover strip.
+PROVENANCE_CHIP = {"clean": "CLEAN", "partial": "PARTIAL",
+                   "selfeval": "SELF-EVAL", "unknown": "UNKNOWN"}
+PROVENANCE_SHORT = {
+    "clean": "shares no donor",
+    "partial": "isolated reference read",
+    "selfeval": "shares all donors",
+    "unknown": "not stated",
+}
 
 CJK_RE = re.compile(
     "[\u2e80-\u2eff\u3000-\u303f\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff"
@@ -624,7 +633,7 @@ def _prov_summary(clusters):
 
 def _dual_conflicts(clusters):
     """Clusters where the two channels sit on different ontology branches, largest first."""
-    bad = [c for c in clusters if c["verdict"] == "D"]
+    bad = [c for c in clusters if c["dual_verdict"] == "D"]
     bad.sort(key=lambda c: (-(c["n_cells"] or 0), c["num"]))
     return bad
 
@@ -892,6 +901,13 @@ def build_cluster(jc, row, idx, tokens, warnings, errors):
     tree_top1 = dig(row, "tree_top1") or None
     tree_cl = dig(row, "tree_cl") or None
     arb_fused = dig(row, "arb_fused") or None
+    # arb_verdict is the relation between the top-1 candidate and the reference TREE.
+    # The `verdict` column keeps its original meaning (candidate vs supplied reference),
+    # so the two comparisons are never silently merged.
+    arb_verdict = str(dig(row, "arb_verdict") or "").strip().upper() or None
+    if arb_verdict and arb_verdict not in ("C", "R", "D", "M"):
+        warnings.append(f"{where}: arb_verdict {arb_verdict!r} is not one of C, R, D, M -> ignored")
+        arb_verdict = None
     provenance = str(dig(row, "ref_provenance") or "").strip().lower() or None
     if provenance and provenance not in PROVENANCE_LEVELS:
         warnings.append(
@@ -902,10 +918,10 @@ def build_cluster(jc, row, idx, tokens, warnings, errors):
     # The arbitration rule is derived from the recorded category so the table and the prose cannot
     # disagree; the outcome itself is never recomputed from the two labels.
     arb_rule = {
-        "C": "the two channels return the same category",
-        "R": "the two channels are compatible; the coarser of the two is retained",
-        "D": "the two channels are incompatible; the reference tree is retained and the conflict is marked",
-        "M": "one channel returned no candidate",
+        "C": "both channels agree",
+        "R": "compatible; coarser retained",
+        "D": "conflict, not decided",
+        "M": "one channel only",
     }.get(verdict)
 
     rules = [str(r) for r in (jc.get("confidence_rules_fired") or [])]
@@ -955,10 +971,14 @@ def build_cluster(jc, row, idx, tokens, warnings, errors):
         "ref_author": dig(row, "ref_author"),
         "tree_top1": tree_top1,
         "tree_cl": tree_cl,
+        "arb_verdict": arb_verdict,
+        "dual_verdict": arb_verdict or verdict,
         "arb_fused": arb_fused,
         "arb_rule": arb_rule if arb_fused else None,
         "ref_provenance": provenance,
         "provenance_label": PROVENANCE_LABELS.get(provenance) if provenance else None,
+        "provenance_short": PROVENANCE_SHORT.get(provenance) if provenance else None,
+        "provenance_chip": PROVENANCE_CHIP.get(provenance) if provenance else None,
         "provenance_color": PROVENANCE_COLORS.get(provenance) if provenance else None,
         "ref_family": ref_family,
         "pred_family": pred_family,
@@ -1456,8 +1476,14 @@ def build_model(result_dir: Path, schema, dataset_id=None, region=None, mode="au
         "provenance_summary": _prov_summary(clusters),
         "provenance_stated": any(c["ref_provenance"] for c in clusters),
         "dual_conflicts": _dual_conflicts(clusters),
-        "n_dual_conflicts": sum(1 for c in clusters if c["verdict"] == "D"),
-        "dual_conflict_cells": cells_by_verdict.get("D", 0),
+        "n_dual_conflicts": sum(1 for c in clusters if c["dual_verdict"] == "D"),
+        "dual_conflict_cells": sum(c["n_cells"] or 0 for c in clusters if c["dual_verdict"] == "D"),
+        "dual_verdict_counts": [
+            (v,
+             sum(1 for c in clusters if c["dual_verdict"] == v),
+             sum(c["n_cells"] or 0 for c in clusters if c["dual_verdict"] == v))
+            for v in VERDICT_ORDER
+        ],
         "n_with_baseline": sum(1 for c in clusters if c["tc"]["present"]),
         "n_no_baseline": sum(1 for c in clusters if c["tc"]["flag"] == "no_baseline_row"),
         "n_no_candidate": sum(1 for c in clusters if not c["pred_top1"]),
@@ -1508,9 +1534,20 @@ def build_model(result_dir: Path, schema, dataset_id=None, region=None, mode="au
             + "; the JSON confidence value is reported"
         )
 
+    # Optional tree-channel manifest. When absent (any result directory produced before
+    # 2026-12-08), the 01A section is skipped and the document is otherwise unchanged.
+    trees_doc = None
+    _tree_path = result_dir / "tree_arms.json"
+    if _tree_path.exists():
+        try:
+            trees_doc = load_json(_tree_path)
+        except (ValueError, OSError) as exc:
+            warnings.append(f"tree_arms.json present but unreadable, 01A skipped: {exc}")
+
     model = {
         "doc": doc,
         "summary": summary,
+        "trees": trees_doc,
         "clusters": clusters,
         "ranked": ranked,
         "figures": {
@@ -1527,7 +1564,7 @@ def build_model(result_dir: Path, schema, dataset_id=None, region=None, mode="au
             "priority": svg_priority(ranked),
             "index": svg_index(clusters),
             "composition": svg_composition(clusters),
-            "dual_matrix": svg_dual_matrix(clusters, summary["verdict_counts"]),
+            "dual_matrix": svg_dual_matrix(clusters, summary["dual_verdict_counts"]),
         },
         "sources": sources,
         "audit": [Markup(a) for a in audit],
@@ -1614,6 +1651,10 @@ def render(model, schema) -> str:
     env.filters["trunc"] = truncate
     template = env.get_template("report.html.j2")
     css = (TEMPLATE_DIR / "report.css").read_text(encoding="utf-8")
+    if model["summary"]["dual_available"]:
+        dual_css = TEMPLATE_DIR / "report_dual.css"
+        if dual_css.exists():
+            css = css + "\n" + dual_css.read_text(encoding="utf-8")
     return template.render(css=css, **model)
 
 

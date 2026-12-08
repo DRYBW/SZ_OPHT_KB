@@ -197,6 +197,59 @@
     {% for item in audit %}<p>{{ item }}</p>{% endfor %}
   </div>
 </section>
+
+{% if trees %}
+
+<!-- ===================== 01A REFERENCE TREES ===================== -->
+<section class="paper" id="trees">
+  <div class="section-kicker">01A / REFERENCE TREES</div>
+  <h2>The reference trees behind the comparison</h2>
+  <p class="lead">The reference side of every comparison is not an author annotation. It is the leaf
+  assigned by a reference tree, run on up to {{ trees.cap_per_cluster }} nuclei sampled per cluster.
+  A cluster takes the leaf only when that tree's vote reaches {{ "%.2f"|format(trees.min_vote) }}.
+  Below the threshold the leaf is treated as absent from that tree and the tree side abstains,
+  rather than being pushed to whatever leaf is nearest.</p>
+
+  <table class="tree-table">
+    <thead>
+      <tr><th>Tree</th><th>Scope</th><th>Leaves</th><th>Nuclei judged</th><th>Result hash</th></tr>
+    </thead>
+    <tbody>
+      {% for name, t in trees.trees.items() %}
+      <tr>
+        <td><b>{{ name }}</b></td>
+        <td>{{ t.scope|dv }}</td>
+        <td>{{ t.leaves|dv }}</td>
+        <td>{{ t.n_cells_judged|num }}</td>
+        <td><code>{{ (t.result_hash or '')[:12] }}</code></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p><b>Trees are reported separately, never merged.</b> A cluster is read on every tree that can
+  express its population, and the highest-vote leaf is quoted; the other arm and its vote stay in
+  the comparison table. Trees that do not cover a population are expected to abstain, and an
+  abstention is a statement about coverage, not about assignability.</p>
+
+  <div class="tree-layout">
+    <aside>
+      {% for arm, n in trees.arm_counts.items() %}
+      <div class="fact"><span>read from {{ arm }}</span><b>{{ n }}</b><small>clusters</small></div>
+      {% endfor %}
+    </aside>
+    <div>
+      <p><b>Clusters where the tree side abstained</b> (no leaf reached
+      {{ "%.2f"|format(trees.min_vote) }}):
+      {{ trees.abstained_clusters|join(', ') if trees.abstained_clusters else 'none' }}.</p>
+      <p><b>Known over-reach.</b> Where a tree lacks the leaf, its assignment can still be wrong even
+      above the threshold. Those clusters carry relation D and are recorded as
+      <i>not adjudicated</i>, never as a fused conclusion; marker evidence stays beside them for
+      curation.</p>
+    </div>
+  </div>
+</section>
+{% endif %}
 {% if summary.dual_available %}
 
 <!-- ===================== 01B TWO-CHANNEL COMPARISON ===================== -->
@@ -204,12 +257,14 @@
   <div class="section-kicker">01B / TWO-CHANNEL COMPARISON</div>
   <h2>Two independent annotation channels read the same clusters</h2>
   <p class="lead">The top-1 candidate and the reference tree are produced by separate procedures. The
-  four-level comparison above is the relation between them, not a score: <b>C</b> and <b>R</b> mean
+  four letters below describe the relation between the <i>candidate and the tree</i>; Section 01 uses
+  the same four letters for the <i>candidate and the supplied reference annotation</i>, so the two
+  counts are not interchangeable. The four-level comparison is a relation, not a score: <b>C</b> and <b>R</b> mean
   the two channels are compatible, <b>D</b> means they sit on different ontology branches, and
   <b>M</b> means one channel returned no candidate. Where the channels are compatible the arbitration
   keeps the coarser of the two, because a finer answer than the truth is counted as wrong while a
-  coarser one is not; where they are incompatible the reference tree is kept and the conflict is
-  marked rather than resolved.</p>
+  coarser one is not; where they are incompatible no single answer is issued: the conflict is
+  listed for review instead of being decided by either channel.</p>
 
   <div class="comparison-layout">
     <figure>
@@ -482,7 +537,7 @@
   open on demand; printing keeps the main evidence and the original QC trigger rules.</p>
   <div class="panel-grid">
   {% for c in page %}
-    <article class="cluster-panel" data-cluster="{{ c.id }}" data-grade="{{ c.grade }}" data-priority="{{ c.priority }}" data-verdict="{{ c.verdict or 'absent' }}" id="cluster-{{ c.id }}">
+    <article class="cluster-panel{% if c.tree_top1 %} dual{% endif %}" data-cluster="{{ c.id }}" data-grade="{{ c.grade }}" data-priority="{{ c.priority }}" data-verdict="{{ c.verdict or 'absent' }}" id="cluster-{{ c.id }}">
       <header class="panel-head">
         <div>
           <span class="eyebrow">CLUSTER {{ "%02d"|format(c.num) }}</span>
@@ -490,6 +545,7 @@
         </div>
 {% if c.verdict %}        <span class="badge {{ c.verdict }}">{{ c.verdict }} | {{ c.verdict_label }}</span>
 {% else %}        <span class="badge absent">no reference | {{ c.verdict_label }}</span>
+{% endif %}{% if c.ref_provenance %}        <span class="prov-chip head-chip {{ c.ref_provenance }}" title="{{ c.provenance_label }}">{{ c.provenance_chip or c.ref_provenance|upper }}</span>
 {% endif %}
       </header>
 
@@ -517,13 +573,10 @@
           <b>Reference annotation</b> {{ c.ref_cell_type|dv }} <span>(within-cluster mode)</span>
         </div>
 {% if c.tree_top1 %}        <div class="ref-line">
-          <b>Reference tree</b> {{ c.tree_top1 }}{% if c.tree_cl %} <span>({{ c.tree_cl }})</span>{% endif %}
+          <span class="nowrap"><b>Reference tree</b> {{ c.tree_top1 }}{% if c.tree_cl %} <span>({{ c.tree_cl }})</span>{% endif %}</span>{% if c.arb_fused %} <span class="nowrap"><b>Arbitration</b> {{ c.arb_fused }} <span>({{ c.arb_rule }})</span></span>{% elif c.arb_verdict == 'D' %} <span class="nowrap"><b>Arbitration</b> <span>incompatible &mdash; not decided, see 01B</span></span>{% endif %}
         </div>
-{% endif %}{% if c.arb_fused %}        <div class="ref-line">
-          <b>Arbitration</b> {{ c.arb_fused }} <span>({{ c.arb_rule }})</span>
-        </div>
-{% endif %}{% if c.ref_provenance %}        <div class="ref-line">
-          <b>Reference provenance</b> <span class="prov-chip {{ c.ref_provenance }}">{{ PROVTEXT.get(c.ref_provenance, c.ref_provenance|upper) }}</span> {{ c.provenance_label }}
+{% elif c.arb_verdict == 'D' %}        <div class="ref-line">
+          <b>Arbitration</b> <span>two channels incompatible &mdash; not decided, see 01B</span>
         </div>
 {% endif %}
         </div>
@@ -639,7 +692,7 @@
 {% if summary.dual_available %}      <tr>
         <td>Two-channel comparison</td>
         <td>Relation between the top-1 candidate and the reference tree, the arbitration outcome and the incompatible clusters</td>
-        <td>Comparison rows (tree_top1, tree_cl, arb_fused, ref_provenance); no truth is used</td>
+        <td>Comparison rows (tree_top1, tree_cl, arb_verdict, arb_fused, ref_provenance); no truth is used</td>
       </tr>
 {% endif %}
       <tr>
@@ -732,7 +785,9 @@
         <code>ref_cell_type</code>. Optional: <code>ref_cell_type_top3</code>,
         <code>ref_author</code>, <code>pred_top1</code>, <code>pred_n_shared</code>,
         <code>pred_top3</code>, <code>grade</code>, <code>ref_family</code>,
-        <code>pred_family</code> and the tissue-scope fields. An empty <code>pred_top1</code> means no
+        <code>pred_family</code> and the tissue-scope fields{% if summary.dual_available %}; optional second channel:
+        <code>tree_top1</code>, <code>tree_cl</code>, <code>arb_verdict</code>, <code>arb_fused</code>,
+        <code>ref_provenance</code> (contract in <code>schema.json</code>){% endif %}. An empty <code>pred_top1</code> means no
         named candidate and is a legal value.</td>
       </tr>
       <tr>

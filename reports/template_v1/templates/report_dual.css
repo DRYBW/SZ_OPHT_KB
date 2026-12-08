@@ -1,0 +1,20 @@
+/* Two-channel additions. Appended only when the comparison table supplies the
+   reference-tree columns, so a legacy result directory renders byte-identically. */
+/* Reference lines are tightened for every panel in a two-channel report so a
+   page still carries two clusters; legacy reports never load this file. */
+.cluster-panel .ref-line { font-size:10px; padding:5px 0; }
+.prov-inline { margin-left:6px; }
+.head-chip { font-size:8.5px; padding:3px 6px; align-self:flex-start; }
+.prov-inline .prov-chip { font-size:9px; padding:3px 6px; vertical-align:1px; }
+.nowrap { white-space:nowrap; }
+.prov-why { color:var(--muted); }
+
+/* 01A reference-trees section (rendered only when the result directory supplies
+   tree_arms.json, which a two-channel run writes). */
+.tree-table { width: 100%; border-collapse: collapse; font-size: 8.2pt; margin: 8pt 0 10pt; }
+.tree-table th { text-align: left; font-weight: 600; font-size: 7.2pt; text-transform: uppercase;
+  letter-spacing: .05em; color: var(--muted); border-bottom: 1px solid #b9b9b9; padding: 3pt 4pt; }
+.tree-table td { padding: 4pt; border-bottom: 0.5pt solid #dedede; vertical-align: top; }
+.tree-table code { font-size: 7.6pt; }
+.tree-layout { display: grid; grid-template-columns: 132pt 1fr; gap: 16pt; margin-top: 4pt; }
+.tree-layout aside .fact { margin-bottom: 7pt; }
