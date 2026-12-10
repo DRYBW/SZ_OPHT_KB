@@ -52,7 +52,7 @@ GRADE_LABELS = {
     "mixed_or_insufficient": "Mixed or insufficient evidence",
     "needs_review": "Needs review",
 }
-VERDICT_ORDER = ["C", "R", "D", "M"]
+VERDICT_ORDER = ["C", "R", "D", "N", "M"]
 VERDICT_LABELS = {
     "C": "Concordance",
     "R": "Related annotation",
@@ -702,7 +702,8 @@ def svg_dual_matrix(clusters, verdict_counts):
                      f'{one_dec(100.0 * ncells / cells)}% of cells</text>')
     notes = [
         "C and R mean the two channels are compatible: they agree, or one answer is an ancestor of the other.",
-        "D is a conflict: the two channels sit on different ontology branches, which the table below lists.",
+        "D is a conflict inside the tree\'s domain; N means the tree has no leaf for that "
+        "cell type, so its name cannot contradict the candidate.",
         "M means one channel returned no candidate. It is a legal outcome, not an error.",
         "Cell share uses every cell in the dataset as the denominator.",
     ]

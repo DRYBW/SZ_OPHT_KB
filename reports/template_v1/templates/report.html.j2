@@ -258,14 +258,17 @@
   <div class="section-kicker">01B / TWO-CHANNEL COMPARISON</div>
   <h2>Two independent annotation channels read the same clusters</h2>
   <p class="lead">The top-1 candidate and the reference tree are produced by separate procedures. The
-  four letters below describe the relation between the <i>candidate and the tree</i>; Section 01 uses
-  the same four letters for the <i>candidate and the supplied reference annotation</i>, so the two
-  counts are not interchangeable. The four-level comparison is a relation, not a score: <b>C</b> and <b>R</b> mean
-  the two channels are compatible, <b>D</b> means they sit on different ontology branches, and
-  <b>M</b> means one channel returned no candidate. Where the channels are compatible the arbitration
-  keeps the coarser of the two, because a finer answer than the truth is counted as wrong while a
-  coarser one is not; where they are incompatible no single answer is issued: the conflict is
-  listed for review instead of being decided by either channel.</p>
+  letters below describe the relation between the <i>candidate and the tree</i>; Section 01 uses the
+  same letters for the <i>candidate and the supplied reference annotation</i>, so the two counts are
+  not interchangeable. The comparison is a relation, not a score: <b>C</b> and <b>R</b> mean the two
+  channels are compatible, <b>D</b> means they sit on different ontology branches, <b>N</b> means the
+  reference tree has no leaf for that cell type and therefore has no standing to contradict the
+  candidate, and <b>M</b> means one channel returned nothing usable. Where the channels are compatible
+  the arbitration keeps the coarser of the two, because a finer answer than the truth is counted as
+  wrong while a coarser one is not; where they are incompatible no single answer is issued: the
+  conflict is listed for review instead of being decided by either channel. Where the tree is out of
+  domain the knowledge-layer label stands and the cluster is marked <b>N</b>, which is not counted as
+  disagreement.</p>
 
   <div class="comparison-layout">
     <figure>
@@ -387,7 +390,7 @@
       <p><b>Rule-based QC grade:</b> {{ summary.grade_phrase }}. The supplied grade values are
       preserved verbatim and are not re-derived here.</p>
       <p><b>Reference comparison:</b> the within-cluster mode of the supplied reference cell type is
-      used as the comparison annotation. The four supplied categories are retained; they do not
+      used as the comparison annotation. The supplied categories are retained; they do not
       establish ground truth for individual cells.</p>
     </div>
     <div>
@@ -745,10 +748,10 @@
 
   <h3>Comparison colours and plot notation</h3>
   {{ legend() }}
-  <p>The four categories appear in charts, in the cluster index, in the priority ranking and in the
-  evidence panels: blue C (concordance), ochre R (related annotation), rose D (discordance) and
-  gray-blue M (mixed or insufficient evidence). Letters and words accompany every colour, including in
-  print.</p>
+  <p>The verdict categories appear in charts, in the cluster index, in the priority ranking and in the
+  evidence panels: blue C (concordance), ochre R (related annotation), rose D (discordance), slate
+  N (reference out of domain) and gray-blue M (mixed or insufficient evidence). Letters and words
+  accompany every colour, including in print.</p>
   <p>The rule-based QC grade uses a separate blue-gray scale and keeps its original value. Filled and
   open circles encode candidate coverage. Proportion plots use a fixed 0-100% scale: the warm circle is
   the observed share, the pale band the reference IQR and the dark tick the reference median. A zero-width
