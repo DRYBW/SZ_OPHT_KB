@@ -218,6 +218,7 @@ main {
 /* [TWO-CHANNEL 2026-12-08] reference provenance strip on the cover and chips in the panels */
 .prov-strip {
   display:flex;
+  flex-wrap:wrap;
   align-items:flex-start;
   gap:12px;
   margin:18px 0 2px;
@@ -230,6 +231,17 @@ main {
   font-size:11.5px;
   line-height:1.55;
   color:var(--muted);
+}
+
+/* [PROVENANCE 2026-12-10] names the reference that was compared; wraps under the note */
+.prov-ref {
+  flex:1 1 100%;
+  font-size:11.5px;
+  line-height:1.55;
+  color:var(--muted);
+  border-top:1px solid var(--line);
+  padding-top:7px;
+  margin-top:2px;
 }
 
 .prov-chip {

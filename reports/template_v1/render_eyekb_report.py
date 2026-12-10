@@ -1501,6 +1501,41 @@ def build_model(result_dir: Path, schema, dataset_id=None, region=None, mode="au
     }
     summary["trigger_counts"] = [(t, n) for t, n in summary["trigger_counts"] if n]
 
+    # [PROVENANCE 2026-12-10] Optional reference declaration written by the pipeline. An absent
+    # file leaves every field None, so a legacy result directory renders exactly as before.
+    # Nothing here changes a number; it only names the reference that was actually compared.
+    refprov = {}
+    _rp = result_dir / "reference_provenance.json"
+    if _rp.exists():
+        try:
+            refprov = load_json(_rp)
+        except (ValueError, OSError) as exc:
+            warnings.append(f"reference_provenance.json present but unreadable: {exc}")
+    if refprov:
+        _parts = []
+        if refprov.get("tree_leaves"):
+            _parts.append(f"{int(refprov['tree_leaves'])} leaves")
+        if refprov.get("reference_cells"):
+            _parts.append(f"{int(refprov['reference_cells']):,} reference cells")
+        if refprov.get("reference_donors"):
+            _parts.append(
+                f"{len(refprov['reference_donors'])} donors"
+                + (f" ({', '.join(map(str, refprov['reference_studies']))})"
+                   if refprov.get("reference_studies") else "")
+            )
+        _parts.append(f"{len(refprov.get('donor_overlap') or [])} shared with this dataset")
+        summary["ref_declared"] = True
+        summary["ref_name"] = refprov.get("tree_id") or NA
+        summary["ref_detail"] = " · ".join(_parts)
+        summary["ref_note"] = refprov.get("note") or ""
+        summary["ref_external_truth"] = bool(refprov.get("external_truth", False))
+    else:
+        summary["ref_declared"] = False
+        summary["ref_name"] = None
+        summary["ref_detail"] = None
+        summary["ref_note"] = ""
+        summary["ref_external_truth"] = None
+
     # cross-field audit sentences
     cross = [c for c in clusters if c["grade"] == "evidence_consistent" and c["verdict"] in ("R", "D")]
     fam = [c for c in clusters if c["ref_family"] and c["pred_family"] and c["ref_family"] != c["pred_family"]]

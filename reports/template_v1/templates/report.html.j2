@@ -94,7 +94,8 @@
   <div class="prov-strip">
     <span class="prov-chip {{ summary.provenance_summary if summary.provenance_summary != 'mixed' else 'unknown' }}">reference provenance: {{ PROVTEXT.get(summary.provenance_summary, summary.provenance_summary|upper) }}</span>
     <span class="prov-note">{% if summary.provenance_summary == 'selfeval' %}The reference shares donors with this dataset, so the figure above is a within-source agreement, not an accuracy figure.{% elif summary.provenance_summary == 'partial' %}The reference shares some donors with this dataset, but an isolated reference was rendered and read; the figure above rests on that isolated reading.{% elif summary.provenance_summary == 'clean' %}No donor of this dataset appears in the reference used for comparison.{% else %}The grade differs between clusters; the per-cluster panels carry the individual grades.{% endif %}</span>
-  </div>
+{% if summary.ref_declared %}    <span class="prov-ref">Reference compared: <b>{{ summary.ref_name }}</b> — {{ summary.ref_detail }}.{% if summary.ref_note %} {{ summary.ref_note }}{% endif %}</span>
+{% endif %}  </div>
 {% endif %}
 
   <figure class="overview-chart">
@@ -515,9 +516,10 @@
     {% endif %}
     <figcaption>
       <b>Figure 8. Reference annotation in the same embedding.</b>
-      The reference labels come from the supplied comparison table, one mode per cluster. Where a
-      cluster holds more than one reference label, the mode is used for the comparison and the top three
-      reference labels are listed in the cluster panel.
+      The reference labels are taken from the supplied source panel, which carries the reference class
+      of each cell, or of each cluster, exactly as supplied. Where a cluster holds more than one
+      reference label, the mode is used for the comparison table and the top three reference labels are
+      listed in the cluster panel.
     </figcaption>
   </figure>
   <div class="page-foot">

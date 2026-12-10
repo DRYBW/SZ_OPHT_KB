@@ -303,18 +303,27 @@ def main():
     print("[write]", OUT)
 
 
-KB_MAP = {
+LEGACY_FALLBACK_CL = {
     "B cell": "CL:0000236", "T cell": "CL:0000084", "dendritic cell": "CL:0000451",
     "fibroblast": "CL:0000057", "macrophage": "CL:0000235", "mast cell": "CL:0000097",
     "melanocyte": "CL:0000148", "monocyte": "CL:0000576", "natural killer cell": "CL:0000623",
     "plasma cell": "CL:0000786", "pericyte": "CL:0000669", "RPE": "CL:0002586",
-    "Endo": "CL:0000115", "endothelial cell": "CL:0000115", "SMC": "CL:0000359",
+    "Endo": "CL:0000115", "endothelial cell": "CL:0000115", "SMC": "CL:0000192",
     "AC": "CL:0000561", "BC": "CL:0000748", "Rod": "CL:0000604", "Cone": "CL:0000573",
-    "HC": "CL:0000745", "MG": "CL:0000129", "RGC": "CL:0000740",
+    "HC": "CL:0000745", "RGC": "CL:0000740",
     "oligodendrocyte": "CL:0000128", "oligodendrocyte precursor cell": "CL:0002453",
     "Schwann": "CL:0002573", "fibroblast_choroid": "CL:0000057",
 }
+
+# [SINGLE-SOURCE 2026-12-10] The literal above is a fallback for names the alignment
+# table does not carry.  It is never allowed to win over the table.  Before this fix the
+# two were merged with setdefault() on the fallback, so the hand-typed rows won: MG was
+# bound to CL:0000129 (microglial cell) while the table binds it to CL:0000636 (Mueller
+# cell), and SMC to CL:0000359 while the table says CL:0000192.
+# pipeline/checks/check_cl_mapping_sources.py fails if this regresses.
+# The rows MG (CL:0000636) and SMC (CL:0000192) therefore live only in the table.
 LEAF_CL = {}
+KB_MAP = {}
 
 
 def _load_labelmap():
@@ -322,11 +331,16 @@ def _load_labelmap():
     try:
         lab = json.load(open(p))["labels"]
     except Exception:
-        return
+        lab = {}
     for name, v in lab.items():
         if v.get("cl_id"):
-            KB_MAP.setdefault(name, v["cl_id"])
-            KB_MAP.setdefault(name.upper(), v["cl_id"])
+            KB_MAP[name] = v["cl_id"]
+            KB_MAP[name.upper()] = v["cl_id"]
+    for name, cid in LEGACY_FALLBACK_CL.items():
+        if name in KB_MAP or name.upper() in KB_MAP:
+            continue                      # the table is authoritative
+        KB_MAP[name] = cid
+        KB_MAP.setdefault(name.upper(), cid)
 
 
 _load_labelmap()
