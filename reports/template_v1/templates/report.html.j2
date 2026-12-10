@@ -669,6 +669,29 @@
 </section>
 {% endfor %}
 
+<!-- ===================== 06b DECLARED FIGURE SET ===================== -->
+{% if figures.panels %}
+<section class="paper" id="figure-set">
+  <div class="section-kicker">FIGURE SET | {{ figures.panels|length }} PANELS</div>
+  <h2>Figure set</h2>
+  <p class="lead">Each panel below is drawn from the tables recorded in this result directory. No
+  statistic in a panel is typed by hand, and every panel is checked for overlapping labels and for
+  shapes leaving the canvas before it is embedded here.</p>
+  {% for p in figures.panels %}
+  <figure>
+    <img alt="{{ p.title }}" class="umap-image" src="{{ p.src }}"/>
+    <figcaption><b>Figure {{ p.id }}. {{ p.title }}</b> {{ p.caption }}
+      <span class="prov-note">Source: {{ p.source }} &#183; sha256 {{ p.sha256[:12] }}</span>
+    </figcaption>
+  </figure>
+  {% endfor %}
+  <div class="page-foot">
+    <span>{{ figures.panels|length }} panels embedded</span>
+    <span>Reproducible from the recorded tables</span>
+  </div>
+</section>
+{% endif %}
+
 <!-- ===================== 07 REPORT ORGANIZATION ===================== -->
 <section class="paper" id="design">
   <div class="section-kicker">07 / REPORT ORGANIZATION</div>

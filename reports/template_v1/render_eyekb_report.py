@@ -334,6 +334,40 @@ def prepare_figures(result_dir: Path, warnings):
             warnings.append(f"figures/{comp_path.name}: could not be read ({exc})")
     else:
         warnings.append("missing asset " + " | ".join(comp_tried) + " -> Not available")
+
+    # Optional declared figure set: a result directory may name additional panels
+    # in figure_set.json.  Absent manifest means no such section at all, so every
+    # report that does not use it renders exactly as before.
+    figures["panels"] = []
+    manifest_path = result_dir / "figure_set.json"
+    if manifest_path.is_file():
+        try:
+            decl = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except Exception as exc:  # noqa: BLE001
+            figures["panel_errors"] = [f"figure_set.json is unreadable ({exc})"]
+            return figures
+        for item in decl.get("panels") or []:
+            rel = str(item.get("file", "")).strip()
+            path = (result_dir / rel).resolve() if rel else None
+            if path is None or not path.is_file():
+                figures.setdefault("panel_errors", []).append(
+                    f"figure_set.json declares {rel!r} but no such file exists")
+                continue
+            try:
+                im = Image.open(path).convert("RGB")
+            except Exception as exc:  # noqa: BLE001
+                figures.setdefault("panel_errors", []).append(
+                    f"{rel}: could not be read ({exc})")
+                continue
+            payload = ImagePayload.from_pil(_trim_blank(im), rel, path)
+            figures["panels"].append({
+                "id": str(item.get("id", "")).strip(),
+                "title": str(item.get("title", "")).strip(),
+                "caption": str(item.get("caption", "")).strip(),
+                "src": payload.src,
+                "source": rel,
+                "sha256": payload.sha256 or "",
+            })
     return figures
 
 
@@ -1381,6 +1415,11 @@ def build_model(result_dir: Path, schema, dataset_id=None, region=None, mode="au
     if comp_derived and figures["composition"] is None:
         errors.append("figures.composition declares derived_from_cell_counts "
                       "but figures/cluster_composition.png is missing")
+    # A declared panel that cannot be loaded is fatal: the manifest claims a figure
+    # that the report cannot show, which is exactly the kind of silent gap --strict
+    # exists to catch.
+    for err in figures.get("panel_errors") or []:
+        errors.append(err)
     figures["umap_absent"] = bool(umap_absent and figures["umap_upper"] is None)
     figures["composition_derived"] = bool(comp_derived)
 
@@ -1591,6 +1630,7 @@ def build_model(result_dir: Path, schema, dataset_id=None, region=None, mode="au
             "composition": figures["composition"],
             "umap_absent": figures.get("umap_absent", False),
             "composition_derived": figures.get("composition_derived", False),
+            "panels": figures.get("panels", []),
         },
         "svgs": {
             "grades": svg_grades(grade_counts),
@@ -1752,6 +1792,7 @@ def main(argv=None) -> int:
     print(f"figures       : {sum(1 for k, f in model['figures'].items() if f and k in ('umap_upper', 'umap_lower', 'composition'))} embedded"
           f"  declarations: umap={'absent' if model['figures'].get('umap_absent') else 'supplied'}"
           f" composition={'derived' if model['figures'].get('composition_derived') else 'supplied'}"
+          f"  panels: {len(model['figures'].get('panels') or [])}"
           f"  svg: {html.count('<svg')}")
     print(f"cjk/fullwidth : {len(cjk)} (visible text) / {len(cjk_raw)} (whole document)")
     print(f"disallowed    : {len(banned)} (visible text) / {len(banned_raw)} (whole document)")

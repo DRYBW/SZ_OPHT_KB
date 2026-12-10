@@ -521,6 +521,28 @@ tr:nth-child(even) td {
   object-fit:contain;
 }
 
+/* Declared figure set: one panel per page.  Without the break the last panel's
+   image and its caption land on different pages, which prints as a caption under
+   nothing. */
+#figure-set figure {
+  break-inside:avoid;
+  page-break-inside:avoid;
+  margin:0 0 6mm;
+}
+
+#figure-set .umap-image {
+  max-height:196mm;
+  width:auto;
+  max-width:100%;
+  display:block;
+  margin:0 auto;
+}
+
+#figure-set figcaption {
+  font-size:7.8pt;
+  line-height:1.45;
+}
+
 .umap-page figure {
   margin-bottom:0;
 }
