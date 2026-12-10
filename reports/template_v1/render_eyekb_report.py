@@ -57,9 +57,11 @@ VERDICT_LABELS = {
     "C": "Concordance",
     "R": "Related annotation",
     "D": "Discordance",
+    "N": "Reference out of domain (not a verdict on the cluster)",
     "M": "Mixed or insufficient evidence",
 }
-VERDICT_COLORS = {"C": "#2f6f98", "R": "#9c7621", "D": "#b34259", "M": "#687687"}
+VERDICT_COLORS = {"C": "#2f6f98", "R": "#9c7621", "D": "#b34259",
+                  "N": "#5c6e9b", "M": "#687687"}
 # [MODE-SPLIT 2026-11-16] no reference annotation supplied -> neutral, never a comparison colour
 VERDICT_COLOR_ABSENT = "#9aa4ab"
 
@@ -527,7 +529,7 @@ def svg_index(clusters):
     cols, cell_w, cell_h, gap_x, gap_y = 5, 165, 56, 13, 9
     rows = (len(clusters) + cols - 1) // cols
     height = 33 + rows * (cell_h + gap_y) + 8
-    parts = _svg_open(890, height, "Cluster reference-comparison matrix with text codes C, R, D and M")
+    parts = _svg_open(890, height, "Cluster reference-comparison matrix with text codes C, R, D, N and M")
     parts.append(
         f'<text fill="{INK}" font-size="16" font-weight="700" x="0" y="18">'
         "Cluster reference-comparison matrix</text>"
@@ -724,11 +726,13 @@ def normalise_verdict(token, tokens, warnings, where):
         if candidate.lower() == lowered:
             return meta["code"]
     aliases = {
-        "c": "C", "r": "R", "d": "D", "m": "M",
+        "c": "C", "r": "R", "d": "D", "m": "M", "n": "N",
         "concordance": "C", "concordant": "C",
         "related": "R", "related annotation": "R",
         "discordance": "D", "discordant": "D",
         "mixed": "M", "mixed_or_insufficient": "M", "insufficient": "M",
+        "reference out of domain": "N", "reference_out_of_domain": "N",
+        "out of domain": "N", "out_of_domain": "N",
     }
     if lowered in aliases:
         return aliases[lowered]
@@ -939,8 +943,8 @@ def build_cluster(jc, row, idx, tokens, warnings, errors):
     # The `verdict` column keeps its original meaning (candidate vs supplied reference),
     # so the two comparisons are never silently merged.
     arb_verdict = str(dig(row, "arb_verdict") or "").strip().upper() or None
-    if arb_verdict and arb_verdict not in ("C", "R", "D", "M"):
-        warnings.append(f"{where}: arb_verdict {arb_verdict!r} is not one of C, R, D, M -> ignored")
+    if arb_verdict and arb_verdict not in ("C", "R", "D", "N", "M"):
+        warnings.append(f"{where}: arb_verdict {arb_verdict!r} is not one of C, R, D, N, M -> ignored")
         arb_verdict = None
     provenance = str(dig(row, "ref_provenance") or "").strip().lower() or None
     if provenance and provenance not in PROVENANCE_LEVELS:
@@ -955,6 +959,7 @@ def build_cluster(jc, row, idx, tokens, warnings, errors):
         "C": "both channels agree",
         "R": "compatible; coarser retained",
         "D": "conflict, not decided",
+        "N": "knowledge layer retained; reference tree out of domain here",
         "M": "one channel only",
     }.get(verdict)
 
