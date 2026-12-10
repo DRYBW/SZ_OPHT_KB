@@ -951,5 +951,31 @@
    "parent_of": "Conj_epithelium_basal, Conj_epithelium_superficial, Conj_epithelium_suprabasal",
    "rationale": "new label is the parent of the production layer descriptors; merging would delete layer granularity"
   }
+ ],
+ "pending_terms": [
+  {
+   "label": "Hyalocyte",
+   "cl_id": "CL:0000142",
+   "cl_label": "hyalocyte",
+   "resolution": "name-exact match against the local Cell Ontology OBO release (plans/devline_ont_20261002/downloads/cl.obo, 18,914 terms)",
+   "status": "cl_resolved_marker_pending",
+   "why_pending": "No marker gene list with a citable per-gene source exists yet. Writing genes from memory is exactly the failure mode that flipped the 2026-12-10 headline (a hand-typed MG->microglia). Genes land only after the membrane literature wave supplies per-gene evidence.",
+   "evidence_available_now": [
+    "PMID 33042148 - human hyalocyte transcriptome (bulk), first definition as an innate immune population",
+    "PMID 34795670 - hyalocyte-to-myofibroblast transdifferentiation reported in PDR neovascular membranes",
+    "GSE276892 - vitreous hyalocytes in PDR (bulk RNA-seq, 10 samples)"
+   ],
+   "expected_role": "identity, vitreous/membrane interface; may appear as a state parent for myofibroblast"
+  },
+  {
+   "label": "lens epithelial cell",
+   "cl_id": "CL:0002224",
+   "cl_label": "lens epithelial cell",
+   "resolution": "name-exact match against the local Cell Ontology OBO release (plans/devline_ont_20261002/downloads/cl.obo, 18,914 terms)",
+   "status": "cl_resolved_marker_pending",
+   "why_pending": "Relevant only when lens capsule is part of the specimen (anterior-segment and some trauma membranes). No membrane panel class yet; genes deferred to the same literature wave.",
+   "evidence_available_now": [],
+   "expected_role": "identity, contamination guard for specimens that include lens capsule"
+  }
  ]
 }

@@ -1,0 +1,331 @@
+{
+ "schema": "eyekb-baseline/1.1",
+ "entry_id": "baseline_human_pdr_fibrovascular_membrane",
+ "tissue": "fibrovascular membrane",
+ "tissue_aliases": [
+  "PDR fibrovascular membrane",
+  "epiretinal membrane (PDR)",
+  "fibrous membrane (GSE165784 title wording)",
+  "preretinal membrane"
+ ],
+ "species": "human",
+ "organism_stage": "adult",
+ "title": "Human PDR fibrovascular membrane composition reference (single cohort, data-driven; not a population prior)",
+ "status": "single_cohort_reference",
+ "status_meaning": "one cohort, N donors from one study; no independent donor set is available locally. Usable as a sanity reference when annotating a membrane sample, NOT as a population envelope and NOT as truth.",
+ "generated": "2026-12-11",
+ "generator": "build_membrane_baseline.py (plans/FINAL_20261209/demo_gse165784)",
+ "source_cohort": {
+  "accession": "GSE165784",
+  "n_libraries": 6,
+  "libraries": [
+   "F47-PDR-ERM",
+   "PDR-ERM-210630",
+   "PDR-ERM-51",
+   "PDR-ERM-59",
+   "PDR-FM-0609",
+   "RRD-ERM1"
+  ],
+  "disease_arm": [
+   "PDR",
+   "RRD_control"
+  ],
+  "annotation_state": "no author-level per-cell annotation; cluster identities are this project's own verdicts"
+ },
+ "circularity_disclosure": "This cohort is simultaneously the object being assessed on the annotation line. Using it as a prior while evaluating it is circular. Only independent cohorts (e.g. GSE245561, GSE294329, GSE353371) can turn these numbers into a genuine population baseline; until then this file is a workbench artefact.",
+ "totals": {
+  "n_cells": 10067,
+  "n_clusters": 16,
+  "n_donors": 6
+ },
+ "classes": [
+  {
+   "class": "APC_MHCII_high",
+   "n_cells": 2703,
+   "clusters": [
+    3,
+    7,
+    8
+   ],
+   "verdicts_across_clusters": [
+    "M"
+   ],
+   "n_donors_detected": 6,
+   "donor_median_pct": 28.22,
+   "donor_iqr_pct": [
+    21.19,
+    31.77
+   ],
+   "donor_range_pct": [
+    17.11,
+    45.29
+   ],
+   "detection_note": "6/6 donors"
+  },
+  {
+   "class": "macrophage",
+   "n_cells": 2154,
+   "clusters": [
+    5,
+    9
+   ],
+   "verdicts_across_clusters": [
+    "C"
+   ],
+   "n_donors_detected": 6,
+   "donor_median_pct": 22.31,
+   "donor_iqr_pct": [
+    20.74,
+    29.93
+   ],
+   "donor_range_pct": [
+    5.53,
+    37.36
+   ],
+   "detection_note": "6/6 donors"
+  },
+  {
+   "class": "Microglia",
+   "n_cells": 1803,
+   "clusters": [
+    0
+   ],
+   "verdicts_across_clusters": [
+    "C"
+   ],
+   "n_donors_detected": 6,
+   "donor_median_pct": 1.26,
+   "donor_iqr_pct": [
+    0.52,
+    6.0
+   ],
+   "donor_range_pct": [
+    0.16,
+    57.13
+   ],
+   "detection_note": "6/6 donors"
+  },
+  {
+   "class": "Mono_Classical",
+   "n_cells": 856,
+   "clusters": [
+    1,
+    2
+   ],
+   "verdicts_across_clusters": [
+    "C",
+    "R"
+   ],
+   "n_donors_detected": 6,
+   "donor_median_pct": 8.17,
+   "donor_iqr_pct": [
+    5.8,
+    10.32
+   ],
+   "donor_range_pct": [
+    4.09,
+    14.0
+   ],
+   "detection_note": "6/6 donors"
+  },
+  {
+   "class": "Mac_Tissue",
+   "n_cells": 728,
+   "clusters": [
+    10
+   ],
+   "verdicts_across_clusters": [
+    "C"
+   ],
+   "n_donors_detected": 6,
+   "donor_median_pct": 9.32,
+   "donor_iqr_pct": [
+    5.64,
+    9.77
+   ],
+   "donor_range_pct": [
+    0.92,
+    12.9
+   ],
+   "detection_note": "6/6 donors"
+  },
+  {
+   "class": "Myofibroblast",
+   "n_cells": 560,
+   "clusters": [
+    6
+   ],
+   "verdicts_across_clusters": [
+    "N"
+   ],
+   "n_donors_detected": 6,
+   "donor_median_pct": 5.0,
+   "donor_iqr_pct": [
+    3.35,
+    7.91
+   ],
+   "donor_range_pct": [
+    2.36,
+    15.74
+   ],
+   "detection_note": "6/6 donors"
+  },
+  {
+   "class": "T",
+   "n_cells": 342,
+   "clusters": [
+    4
+   ],
+   "verdicts_across_clusters": [
+    "C"
+   ],
+   "n_donors_detected": 6,
+   "donor_median_pct": 4.51,
+   "donor_iqr_pct": [
+    2.15,
+    6.06
+   ],
+   "donor_range_pct": [
+    0.68,
+    6.92
+   ],
+   "detection_note": "6/6 donors"
+  },
+  {
+   "class": "unresolved",
+   "n_cells": 315,
+   "clusters": [
+    11
+   ],
+   "verdicts_across_clusters": [
+    "M"
+   ],
+   "n_donors_detected": 6,
+   "donor_median_pct": 1.71,
+   "donor_iqr_pct": [
+    0.99,
+    3.55
+   ],
+   "donor_range_pct": [
+    0.53,
+    6.35
+   ],
+   "detection_note": "6/6 donors"
+  },
+  {
+   "class": "Endo",
+   "n_cells": 268,
+   "clusters": [
+    13
+   ],
+   "verdicts_across_clusters": [
+    "C"
+   ],
+   "n_donors_detected": 5,
+   "donor_median_pct": 2.24,
+   "donor_iqr_pct": [
+    0.77,
+    3.76
+   ],
+   "donor_range_pct": [
+    0.0,
+    11.58
+   ],
+   "detection_note": "5/6 donors; absent in at least one donor"
+  },
+  {
+   "class": "Pericyte",
+   "n_cells": 217,
+   "clusters": [
+    14
+   ],
+   "verdicts_across_clusters": [
+    "R"
+   ],
+   "n_donors_detected": 5,
+   "donor_median_pct": 1.98,
+   "donor_iqr_pct": [
+    1.03,
+    3.37
+   ],
+   "donor_range_pct": [
+    0.0,
+    7.91
+   ],
+   "detection_note": "5/6 donors; absent in at least one donor"
+  },
+  {
+   "class": "Plasma",
+   "n_cells": 70,
+   "clusters": [
+    12
+   ],
+   "verdicts_across_clusters": [
+    "N"
+   ],
+   "n_donors_detected": 6,
+   "donor_median_pct": 0.73,
+   "donor_iqr_pct": [
+    0.31,
+    1.04
+   ],
+   "donor_range_pct": [
+    0.14,
+    1.55
+   ],
+   "detection_note": "6/6 donors"
+  },
+  {
+   "class": "pDC",
+   "n_cells": 51,
+   "clusters": [
+    15
+   ],
+   "verdicts_across_clusters": [
+    "N"
+   ],
+   "n_donors_detected": 4,
+   "donor_median_pct": 0.59,
+   "donor_iqr_pct": [
+    0.12,
+    0.88
+   ],
+   "donor_range_pct": [
+    0.0,
+    1.11
+   ],
+   "detection_note": "4/6 donors; absent in at least one donor"
+  }
+ ],
+ "contested_identities": [
+  {
+   "class": "Microglia",
+   "n_cells_here": 1803,
+   "dispute": "GSE245561 (PMID 37917183) directly challenges the microglia-dominant reading of GSE165784 (PMID 35061025), reporting that most of those cells are macrophages and that canonical microglia markers TMEM119/P2RY12 are near-absent.",
+   "consequence": "This cohort's myeloid clusters are held as macrophage-lineage by default on this line. A Microglia label here is a KB-vs-tree agreement, not independent evidence."
+  }
+ ],
+ "known_absent_classes": [
+  {
+   "class": "Hyalocyte",
+   "cl_id": "CL:0000142",
+   "why": "vitreous-resident; reported to transdifferentiate into myofibroblasts in PDR membranes (PMID 34795670). No markers registered in the KB yet and none detected as a separate cluster here, which does not prove absence."
+  },
+  {
+   "class": "lens epithelial cell",
+   "cl_id": "CL:0002224",
+   "why": "only relevant when lens capsule is included in the specimen; not expected here."
+  }
+ ],
+ "layer_hooks": {
+  "marker_panel": "kb/markers/markers_membrane_v1.json (23 classes)",
+  "state_layer": "kb/markers/markers_states_v2.9_disease.json -> DR_PDR x9 + ERM x2 entries scoped to fibrovascular membrane",
+  "reference_tree": "NONE — RPE-v7 has 18 leaves with no membrane leaf; myofibroblast/hyalocyte absent",
+  "eval_set": "NONE — no membrane volume with author-level truth"
+ },
+ "how_to_use": [
+  "Compare a new membrane sample's per-class percentage against donor_median_pct and dossier IQR.",
+  "A class outside donor_range_pct is worth a second look, never an automatic error.",
+  "Never quote these percentages as 'expected composition of PDR membrane' in a paper without a second independent cohort."
+ ]
+}
