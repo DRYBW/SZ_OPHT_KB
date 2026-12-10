@@ -1,0 +1,24 @@
+class	cl_id	cl_label	state	leaf	note
+Endo	CL:0000115	endothelial cell	coarser	endothelial cell of arteriole; endothelial cell of venule; fenestrated endothelial cell	leaf is an ancestor: the tree cannot separate this class from its siblings under that ancestor
+Endo_Patho	CL:0000115	endothelial cell	coarser	endothelial cell of arteriole; endothelial cell of venule; fenestrated endothelial cell	leaf is an ancestor: the tree cannot separate this class from its siblings under that ancestor
+Pericyte	CL:0000669	pericyte	exact	pericyte	leaf carries the same term
+SMC	CL:0000192	smooth muscle cell	coarser	blood vessel smooth muscle cell	leaf is an ancestor: the tree cannot separate this class from its siblings under that ancestor
+Fibroblast	CL:0000057	fibroblast	exact	fibroblast	leaf carries the same term
+Myofibroblast	CL:0000186	myofibroblast cell	none		no leaf shares the term or an ancestor/descendant
+Mono_Classical	CL:0000860	classical monocyte	finer	monocyte	leaf is a descendant of the class
+Mono_Nonclassical	CL:0000875	non-classical monocyte	finer	monocyte	leaf is a descendant of the class
+Mac_Tissue	CL:0000235	macrophage	exact	macrophage	leaf carries the same term
+Mac_DAM_LAM	CL:0000235	macrophage	exact	macrophage	leaf carries the same term
+Microglia	CL:0000129	microglial cell	finer	macrophage	leaf is a descendant of the class
+APC_MHCII_high			no CL term		marker-defined antigen-presenting phenotype, not a CL cell type
+cDC1	CL:0000990	conventional dendritic cell	finer	dendritic cell	leaf is a descendant of the class
+cDC2	CL:0000990	conventional dendritic cell	finer	dendritic cell	leaf is a descendant of the class
+pDC	CL:0000784	plasmacytoid dendritic cell	finer	dendritic cell	leaf is a descendant of the class
+T	CL:0000084	T cell	exact	T cell	leaf carries the same term
+NK	CL:0000623	natural killer cell	exact	natural killer cell	leaf carries the same term
+B	CL:0000236	B cell	exact	B cell	leaf carries the same term
+Plasma	CL:0000786	plasma cell	exact	plasma cell	leaf carries the same term
+Granulocyte	CL:0000094	granulocyte	none		no leaf shares the term or an ancestor/descendant
+Proliferating			no CL term		cell-cycle state, not a CL cell type
+Keratocytes	CL:0002363	keratocyte	finer	fibroblast	leaf is a descendant of the class
+Corneal Endothelium	CL:0000132	corneal endothelial cell	none		no leaf shares the term or an ancestor/descendant
