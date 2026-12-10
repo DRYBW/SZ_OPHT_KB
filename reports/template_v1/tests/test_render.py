@@ -32,6 +32,13 @@ import render_eyekb_report as R  # noqa: E402
 RESULT_DIR = Path(
     os.environ.get("EYEKB_CX04_DIR", "/mnt/data/ZJY/Project/EyeKb/results/CX04_cowan_fovea")
 )
+# The CX04 fixture lives outside the repository.  Without it every test below
+# would raise FileNotFoundError, which reads as a code failure; the classes are
+# skipped with the variable that points at a real result directory instead.
+NO_FIXTURE = not RESULT_DIR.is_dir()
+NO_FIXTURE_WHY = (f"no result directory at {RESULT_DIR}; set EYEKB_CX04_DIR "
+                  f"to a CX04 result directory to run these tests")
+
 EXAMPLE = ROOT / "examples" / "CX04_fovea_annotation_report_template.html"
 SCHEMA = R.load_json(ROOT / "schema.json")
 PYTHON = sys.executable
@@ -62,6 +69,7 @@ def tree_digest(root: Path):
     }
 
 
+@unittest.skipUnless(not NO_FIXTURE, NO_FIXTURE_WHY)
 class ExampleReportTests(unittest.TestCase):
     """The committed example must carry every required report element."""
 
@@ -153,6 +161,7 @@ class ExampleReportTests(unittest.TestCase):
         self.assertIn("@media print", self.html)
 
 
+@unittest.skipUnless(not NO_FIXTURE, NO_FIXTURE_WHY)
 class ModelTests(unittest.TestCase):
     """The merged model must reproduce the supplied records exactly."""
 
@@ -209,6 +218,7 @@ class ModelTests(unittest.TestCase):
         self.assertIn("no composition record supplied", text)
 
 
+@unittest.skipUnless(not NO_FIXTURE, NO_FIXTURE_WHY)
 class CliTests(unittest.TestCase):
     """CLI behaviour: exit codes, missing-field policy, read-only inputs."""
 
