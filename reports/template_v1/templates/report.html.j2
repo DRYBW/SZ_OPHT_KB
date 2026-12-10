@@ -680,7 +680,7 @@
   {% for p in figures.panels %}
   <figure>
     <img alt="{{ p.title }}" class="umap-image" src="{{ p.src }}"/>
-    <figcaption><b>Figure {{ p.id }}. {{ p.title }}</b> {{ p.caption }}
+    <figcaption><b>Figure {{ p.id }}. {{ p.title }}.</b><br/>{{ p.caption }}
       <span class="prov-note">Source: {{ p.source }} &#183; sha256 {{ p.sha256[:12] }}</span>
     </figcaption>
   </figure>
