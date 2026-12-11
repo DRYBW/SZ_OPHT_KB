@@ -37,8 +37,8 @@ LEAVES = [
      "cl_lexicon(preferred name) + in-house seed (RGS5 80.2 / NOTCH3 69.2 / PDGFRB 72.5 / MYH11 15.0)"),
     ("Vascular::endothelial cell", "CL:0000115", "endothelial cell", "high",
      "cl_lexicon(preferred name) + in-house seed (PECAM1 86.8-89.1 / VWF 91.6-93.5 / CLDN5 78.4-91.8)"),
-    ("Immune::microglial cell", "CL:0000129", "microglial cell", "high",
-     "cl_lexicon(preferred name) + in-house seed (P2RY12 20.2 / TMEM119 40.2 / P2RY13 49.4; activated phenotype)"),
+    ("Immune::myeloid (mixed)", "CL:0000763", "myeloid cell", "high",
+     "in-house seed, relabelled after audit: the source cluster is mixed myeloid (TMEM119+/CD163+ co-expression 36.92%, 51.99% TMEM119-negative/CD163-positive, 3.30% clean microglial profile); CL:0000763 myeloid cell, not microglial cell"),
     ("Immune::macrophage", "CL:0000235", "macrophage", "high",
      "cl_lexicon(preferred name) + in-house seed (CD68 96.2-97.3 / MSR1 98.0-98.8 / C1QA 97.3-99.5)"),
     ("Immune::T cell", "CL:0000084", "T cell", "high",
@@ -63,7 +63,13 @@ NOTE = ("Reference tree, not ground truth: leaf labels come from our own adjudic
         "GSE245561 (PDR fibrovascular membrane, 4 donors) and GSE294329 (PVR epiretinal "
         "membrane, 5 donors); there are no author per-cell annotations. Must not be used to "
         "report accuracy and must not be used to re-score our own adjudication. Not selected "
-        "by tissue auto-routing; requires an explicit tree_id=MEM-v1.")
+        "by tissue auto-routing; requires an explicit tree_id=MEM-v1. The myeloid leaf is a "
+        "mixed-myeloid bucket, not a microglial reference: its source cluster failed a "
+        "pre-registered co-expression test on 2026-12-11 and the earlier microglial label was "
+        "withdrawn (see DECISION_C3_identity_20261211.md). Measured status after the relabel: "
+        "engine unreachable (LODO recall 0.0048, precision 0.0455; 1201 of 1250 cells are called "
+        "macrophage). Keep it as the acceptance target for the graded-anchor repair; do not read it "
+        "as evidence that the cluster was assigned correctly.")
 
 ROW = {
     "tree_id": TID,
