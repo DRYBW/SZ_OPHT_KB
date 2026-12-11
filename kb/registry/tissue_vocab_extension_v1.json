@@ -1,0 +1,54 @@
+{
+ "schema": "eyekb-tissue-vocab-extension/1.0",
+ "created": "2026-12-11",
+ "status": "active in v3.1_2026-12 only; v3.0_2026-10 unchanged",
+ "why": "the live corpus carries 12 tissue values and none covers membrane or vitreous, so membrane literature cannot be filtered by tissue. This wave adds three values and assigns the primary label per paper from the specimen described in its abstract.",
+ "base_vocabulary": [
+  "retina",
+  "RPE",
+  "optic_nerve",
+  "cornea",
+  "conjunctiva",
+  "ciliary_body",
+  "lens",
+  "choroid",
+  "trabecular_meshwork",
+  "sclera",
+  "iris",
+  "macula",
+  "unknown"
+ ],
+ "added": {
+  "fibrovascular_membrane": {
+   "definition": "fibrovascular / neovascular membrane harvested at vitrectomy in PDR; contains endothelium, pericytes, myofibroblasts, macrophages",
+   "pmids": [
+    "34795670",
+    "38328307",
+    "39512888",
+    "43073282"
+   ],
+   "chunks": 155
+  },
+  "epiretinal_membrane": {
+   "definition": "epiretinal membrane: idiopathic ERM, PDR ERM, or PVR epiretinal tissue (may include ILM); the preretinal sheet itself, not the underlying retina",
+   "pmids": [
+    "35579905",
+    "40594286",
+    "41065482",
+    "42910809",
+    "42939040"
+   ],
+   "chunks": 310
+  },
+  "vitreous": {
+   "definition": "vitreous body / vitreous cortex and its resident cells (hyalocytes)",
+   "pmids": [
+    "38961498"
+   ],
+   "chunks": 34
+  }
+ },
+ "detector_unchanged": "shared stage2b_chunk_v2.detect_tissues has no membrane class and maps these specimens to retina/RPE/choroid. It was NOT modified: that tree is frozen read-only. Primary labels are per-paper, basis recorded in plans/membrane_lit_wave_20261211/paper_meta.jsonl (field tissue_basis).",
+ "chunk_level_note": "each chunk keeps its own auto tissue_labels list; the paper-level 'tissue' column is the specimen label above. Retrieval filters on tissue_labels, so membrane chunks are reachable with --tissue fibrovascular_membrane etc.",
+ "consumers": "stage3_retrieve --tissue; MCP search_literature tissue parameter"
+}
