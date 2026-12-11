@@ -161,3 +161,60 @@ this tree, and the response says the tree channel did not take part rather than 
    positive hyalocyte evidence, so the gap is a negative finding rather than an open question.
 4. No reactive Müller leaf (the candidate cluster lacked identity evidence).
 5. Lymphoid leaves rest on 4 donors and 79–372 cells; their centroids are less stable than the large leaves.
+## 13. Follow-up audits of 2026-12-11 (appended, earlier sections unchanged)
+
+This section records three measurements the external review asked for, plus one thing the tree's own
+author withdrew. Nothing in sections 1-12 is edited; where an earlier sentence is now superseded it is
+said so here and only here.
+
+**13.1 C06 / the founding case, measured per gene.** The review asked what the "five myofibroblast genes"
+in C06 actually were, because if they included MYL9 or TPM2 the founding case would not hold. Measured on
+raw counts from `GSE165784/query_raw.h5ad`, 560 cells: 11 of the 12 panel genes reach a mean of 2 UMI or
+more, so the "five" figure was wrong and is withdrawn. The review's suspicion about two specific genes is
+correct: MYL9 (19.08 UMI in C06 vs 12.59 in the pericyte cluster) and TPM2 (14.91 vs 8.48) do not
+discriminate. The case does not rest on them. It rests on the discriminating genes (POSTN 32.76 vs 3.24,
+CTHRC1 5.90 vs 0.18, COL1A1 67.65 vs 18.33) and on two exclusions that hold at the level of single-gene
+magnitude: MYH11 0.79 UMI (1-UMI noise, so not smooth muscle; DES 0.04, MYOCD 0.27) and RGS5 1.90 vs
+38.95 with KCNJ8/ABCC9 0.12/0.10 vs 1.96/1.96 (so not pericyte). The causal chain therefore stands but is
+restated: the panel's discriminating genes and the smooth-muscle exclusion both point at myofibroblast,
+none of the 31 registered trees can express that leaf, and the nearest available leaf collapses to
+`blood vessel smooth muscle cell` at 45.7% share, which the engine reports as out of domain. That is what
+a missing leaf does here: it does not stay silent, it offers the wrong nearest neighbour and flags it.
+
+**13.2 PVR cluster 4, withdrawn from per-gene use.** C4 was called "pure macrophage". It has a median of
+837 UMI against 13,422 for C3, and every one of its five donors contributes C4 cells at 0.18-0.22x the
+depth of that donor's other cells, with a median mitochondrial fraction of 1.27%, so this is low
+complexity rather than a library accident or dying cells. Rarefying deep PDR macrophage seeds down to 837
+UMI gives a macrophage-program median of 5.0 UMI; C4 sits at 13.0, above that reference, and its top
+expressed genes are CD74, SPP1, HLA-DRA, FTL and HLA-DPA1. Both pre-registered criteria therefore pass and
+the cells stay in the leaf, but with a restriction: this half of the leaf (1,250 of 2,187 cells) supports
+no per-gene detection statistic, only magnitude-level statements. The label is now
+`SPP1+ macrophage (low complexity)`, not "pure macrophage". A negative result from this cluster carries no
+weight: rarefying C3 to the same depth erases its microglial program entirely, so absence at 837 UMI is
+uninformative.
+
+**13.3 The two stromal leaves are separated by biology, not only by cohort.** The leaves are collinear with
+cohort by construction (myofibroblast seeds come only from the PDR cohort, activated fibroblast only from
+the PVR cohort), so the separation was pre-registered as needing a same-phenotype cross-cohort control.
+Contractile index: myofibroblast leaf 8.03, activated fibroblast leaf 1.84, PVR query cluster 1.81,
+pericyte leaf 5.65. The two PDR-side myofibroblast groups - the leaf and the GSE165784 C06 query cluster -
+differ by 2.95x from each other, which is the cohort effect; the leaf-to-leaf ACTA2 difference is 163x
+(9.77 vs 0.06 CPM, detection 80.3% vs 4.3%). Cohort noise is about 3x against a 163x separation, so these
+are two different states and may be reported separately. The restriction that must appear in every caption
+is that magnitudes are not portable across cohorts: ACTA2 in PDR myofibroblast reads 9.77 in one cohort and
+40.17 in another. The activated fibroblast leaf is better described than its old name suggests - collagen
+high (COL1A1 86.96 CPM), ACTA2-negative (4.3%), MYH11-negative (1.1%), RGS5-negative (0.1%) - i.e. a
+collagen-producing, non-contractile fibroblast.
+
+**13.4 Why the myeloid leaf is unreachable, and why it will not be repaired.** The leaf relabelled in
+section 12 is never emitted by the engine: 1,201 of its 1,250 cells are assigned to macrophage. The
+hypothesis that the reference marker index is dominated by housekeeping, mitochondrial or ribosomal genes
+was tested and refuted: those classes carry 0.2-0.5% of the pair load, and the index is 99% ordinary genes.
+The real reasons are that pair scoring has a resolution limit between two similar myeloid leaves, and that
+the composition audit already found 52.0% of this cluster to be CD163-positive, TMEM119-negative, i.e.
+mostly macrophages. The engine's answer agrees with the cells. For that reason the plan to install graded
+anchors in order to make this leaf emit is withdrawn: it would manufacture an engine-reachable label with no
+biological counterpart and would obscure the majority composition. The leaf is registered as
+engine-unreachable with a bookkeeping-only purpose: it keeps the PDR/PVR provenance of those cells visible
+inside the reference object. This also satisfies the conditional in gap 0 of section 8: the leaf was
+relabelled rather than dropped, and section 12 records the rebuild.
