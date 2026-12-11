@@ -17,6 +17,7 @@ EVERY PARAMETER BELOW IS FIXED IN ADVANCE AND NEVER TUNED.  No resolution search
 selection after seeing the result.  If it reproduces, it reproduces at these settings.
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -27,7 +28,7 @@ import scipy.io
 import scipy.sparse as sp
 
 DATA = Path("/mnt/D/OcularKB/data/GSE245561/extracted")
-OUT = Path("/mnt/D/EyeKB/plans/membrane_ext_20261211/GSE245561")
+OUT = Path(os.environ.get("GSE245561_OUT", "/mnt/D/EyeKB/plans/membrane_ext_20261211/GSE245561"))
 PANEL = Path("/mnt/D/EyeKB/kb/markers/markers_membrane_v1.json")
 
 MIN_GENES = 200
@@ -109,8 +110,15 @@ def main() -> int:
     df = sc.get.rank_genes_groups_df(ad, group=None)
     df.to_csv(OUT / "cluster_markers.tsv", sep="\t", index=False)
 
-    panel = json.loads(PANEL.read_text(encoding="utf-8"))["markers"]
-    panel = {k: {g.upper() for g in v} for k, v in panel.items()}
+    # The panel file carries the display set in "markers" and, per class, the genes that must not
+    # contribute to a positive call in "scoring_exclude".  MYL9 and TPM2 were demoted on 2026-12-11:
+    # both are expressed at comparable magnitude in the pericyte control cluster of GSE165784
+    # (MYL9 19.08 vs 12.59 UMI, TPM2 14.91 vs 8.48), so neither can discriminate a myofibroblast.
+    # They stay in "markers" so that a reader still sees them, but they are removed from the score.
+    raw_panel = json.loads(PANEL.read_text(encoding="utf-8"))
+    panel_full = {k: {g.upper() for g in v} for k, v in raw_panel["markers"].items()}
+    panel_excl = {k: {g.upper() for g in v} for k, v in raw_panel.get("scoring_exclude", {}).items()}
+    panel = {k: (geneset - panel_excl.get(k, set())) for k, geneset in panel_full.items()}
 
     rows = []
     grp_col = "group" if "group" in df.columns else "cluster"
@@ -121,6 +129,23 @@ def main() -> int:
             ((len(topset & geneset), len(geneset), name) for name, geneset in panel.items()),
             reverse=True,
         )
+        winner = scores[0][2]
+        full_hits = sorted(topset & panel_full[winner])
+        excluded_hits = sorted(topset & panel_excl.get(winner, set()))
+        # A tie at the top must not be resolved silently.  Ranking equal hit counts by panel length
+        # prefers the larger (less specific) panel and can flip a label when a panel shrinks - which is
+        # exactly what the MYL9/TPM2 demotion did to cluster 17 on 2026-12-11.  Record the ranking, and
+        # record a separate, explicit call field: the class name when unique, otherwise the tied set, and
+        # "no panel hit" when nothing in any panel matched (cluster 7, 92 erythroid cells, is the case
+        # that exposed this: it used to be labelled Mac_DAM_LAM off a 0-versus-0 tie).
+        top_hits = scores[0][0]
+        tied = sorted({name for hits, _size, name in scores if hits == top_hits})
+        if top_hits == 0:
+            kb_call = "UNDECIDED:no_panel_hit"
+        elif len(tied) > 1:
+            kb_call = "TIE:" + "|".join(tied)
+        else:
+            kb_call = winner
         n_cells = int((ad.obs["cluster"] == cl).sum())
         anchor = {}
         for name, gl in AUTHOR_ANCHORS.items():
@@ -131,12 +156,18 @@ def main() -> int:
                 "cluster": cl,
                 "n_cells": n_cells,
                 "kb_top1": scores[0][2],
+                "kb_call": kb_call,
                 "kb_top1_shared": scores[0][0],
                 "kb_top1_panel_size": scores[0][1],
                 "kb_top2": scores[1][2],
                 "kb_top2_shared": scores[1][0],
                 "top_markers": ",".join(top[:12]),
                 "author_anchor_hits": "; ".join(f"{k}:{'+'.join(v)}" for k, v in anchor.items() if v),
+                "kb_top1_scoring_genes": ",".join(sorted(topset & panel[winner])),
+                "kb_top1_display_shared": len(full_hits),
+                "kb_top1_panel_full_size": len(panel_full[winner]),
+                "excluded_genes_hit": ",".join(excluded_hits),
+                "excluded_genes_list": ",".join(sorted(panel_excl.get(winner, set()))),
             }
         )
     res = pd.DataFrame(rows).sort_values("n_cells", ascending=False)
@@ -156,6 +187,11 @@ def main() -> int:
         "not_an_accuracy": "no author per-cell annotation exists; this is reproduction on an "
                            "independent cohort, anchored only to the paper's coarse cluster list",
         "author_anchor": AUTHOR_ANCHORS,
+        "scoring_exclude": {k: sorted(v) for k, v in panel_excl.items()},
+        "tie_policy": "kb_call is the class name only when the hit count is unique; equal top hit counts "
+                      "are reported as TIE:<classes> and a zero-hit top is reported as "
+                      "UNDECIDED:no_panel_hit. kb_top1 remains the mechanical ranking and must not be "
+                      "quoted on its own.",
     }
     (OUT / "run_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
 

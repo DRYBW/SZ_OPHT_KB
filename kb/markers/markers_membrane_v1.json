@@ -1,4 +1,10 @@
 {
+ "scoring_exclude": {
+  "Myofibroblast": [
+   "MYL9",
+   "TPM2"
+  ]
+ },
  "version": "v1-membrane-20260924",
  "created": "2026-09-23 20:47:21",
  "scope": "Human eye membrane/vessel/stroma/immune four panels (PDR/RRD fibrovascular membrane and general eyeball non-retinal classes); closed v1 pending confirmation of 5th item (gap of 0 hits outside retinal 10 classes); +cornea panel (t_e1febb8e 2026-09-24)",
@@ -90,6 +96,7 @@
    "COL1A2",
    "COL3A1",
    "DCN",
+   "APOD",
    "LUM",
    "FBN1",
    "FN1",
@@ -1535,6 +1542,17 @@
      "id": "PMID:36231108",
      "note": "Transcriptional reprogramming RPE/stroma",
      "semantics": "Literature context for annotation of this class (v1 MCP retrieval empirical), not item-by-item citation for the gene"
+    }
+   ],
+   "APOD": [
+    {
+     "type": "canonical"
+    },
+    {
+     "type": "data_driven",
+     "id": "GSE183320_fibroblast_authorclass",
+     "note": "choroid fibroblast class-internal DEG rank 1/2 (log2FC +6.10, 3,483 cells; plans/choroid_gap_20261203/GSE183320_authorclass_DEG_top100.json)",
+     "semantics": "Entry into production is the STEP-B restoration of a stromal gene pruned as collateral damage from the 12-02 trabecular-meshwork pruning; the source is a per-class DEG table, not a per-gene curated citation"
     }
    ]
   },
