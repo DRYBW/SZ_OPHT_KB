@@ -89,6 +89,9 @@ _MARKERS_REL = {
     "EXP-GSE155288-ref": "plans/eye_mapmycells_20261201/reverse",
     "M3-v1": "plans/tree_expand_20261203/refmarkers_M3-v1",
     "DEV-EYE-v1": "plans/tree_expand_20261203/refmarkers_DEV-EYE-v1",
+    # Reference tree (not ground truth): leaf labels come from our own
+    # adjudication of two membrane cohorts; runs only with an explicit tree_id.
+    "MEM-v1": "plans/mem_tree_20261211/refmarkers_MEM-v1",
 }
 
 MARKERS_DIR = {tid: resolve_path(rel) for tid, rel in _MARKERS_REL.items()}

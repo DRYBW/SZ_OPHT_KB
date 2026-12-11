@@ -1454,5 +1454,44 @@
    "single_level": false,
    "size": 21894024
   }
+ },
+ "MEM-v1": {
+  "precomp": {
+   "built_at": "2026-12-11-11-52-34",
+   "engine_version": "1.7.5",
+   "file": "plans/mem_tree_20261211/precomp_MEM-v1.h5",
+   "hierarchy": [
+    "lineage",
+    "cell_type"
+   ],
+   "layer": "X",
+   "leaf_names": [
+    "Stromal::myofibroblast",
+    "Stromal::activated fibroblast",
+    "Mural::pericyte",
+    "Vascular::endothelial cell",
+    "Immune::microglial cell",
+    "Immune::macrophage",
+    "Immune::T cell",
+    "Immune::NK cell",
+    "Immune::B cell",
+    "Immune::dendritic cell",
+    "Neural::retinal rod cell",
+    "Neural::retinal cone cell",
+    "Neural::Mueller cell",
+    "Pigmented::retinal pigment epithelial cell"
+   ],
+   "levels": [
+    "lineage",
+    "cell_type"
+   ],
+   "n_leaf": 14,
+   "n_major": 6,
+   "normalization": "log2CPM",
+   "single_level": false,
+   "size": 13455064,
+   "role": "reference_only",
+   "not_ground_truth": true
+  }
  }
 }
