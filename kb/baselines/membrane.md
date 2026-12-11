@@ -31,3 +31,17 @@ Source GSE165784 · 6 libraries · 10,067 cells · 16 clusters
 - `state_layer`: kb/markers/markers_states_v2.9_disease.json -> DR_PDR x9 + ERM x2 entries scoped to fibrovascular membrane
 - `reference_tree`: NONE — RPE-v7 has 18 leaves with no membrane leaf; myofibroblast/hyalocyte absent
 - `eval_set`: NONE — no membrane volume with author-level truth
+
+## Contested identities
+
+| class | dispute | consequence |
+|---|---|---|
+| Microglia | GSE245561 (PMID 37917183) directly challenges the microglia-dominant reading of GSE165784 (PMID 35061025), reporting that most of those cells are macrophages and that canonical microglia markers TMEM119/P2RY12 are near-absent. | This cohort's myeloid clusters are held as macrophage-lineage by default on this line. A Microglia label here is a KB-vs-tree agreement, not independent evidence. |
+| Microglia (marker gate) | In GSE294329 (PVR epiretinal membrane, 5 surgical specimens, 24,816 cells) SALL1 is 61.0% in the cone cluster C11 and 3.5% in the microglia-like cluster C3, so a gate requiring SALL1 rejects true microglia in membrane tissue. MYL9 is 77.0% in Muller glia against a 0.32% erythroid ambient floor (240x), so it cannot serve as a contractile marker here either. | Marker gate for membrane tissue = P2RY12 + TMEM119 + P2RY13. SALL1 and MYL9 are excluded. Positive control: GSE294329 C3 (TMEM119 40.2 / P2RY12 20.2 / P2RY13 49.4). Negative controls: GSE294329 C4 (8.3 / 5.2 / 6.8) and GSE165784 C00 (1.2 / 0.9). Source: plans/membrane_pvr_20261211/REPORT_GSE294329_ADDENDUM_v1.md |
+| Activated fibroblast vs myofibroblast | PVR membrane C9 (GSE294329) carries DCN 21.0 / PDGFRA 15.3 / POSTN 17.3 / CTHRC1 25.7 / FAP 24.8 but ACTA2 only 3.4% and TAGLN 8.9%; PDR fibrovascular membrane C9 (GSE245561) hits 10/12 panel genes including ACTA2. Independent alphaSMA immunohistochemistry on 42 membranes (PMID 40594286) reports myofibroblast density 303.43 +/- 57.21 per mm2 in fibrovascular membrane versus 9.22 +/- 12.08 per mm2 in ERM of PDR (33x, P<0.001). | Do not average the two specimen types under one label. PVR epiretinal membrane = activated fibroblast; PDR fibrovascular membrane = myofibroblast. |
+
+## Microglia gate notes
+
+- **rule**: P2RY12 + TMEM119 + P2RY13 carry the positive side; SALL1 and MYL9 are excluded for membrane tissue.
+- **evidence**: plans/membrane_pvr_20261211/REPORT_GSE294329_ADDENDUM_v1.md (raw-count detections, 37,460 symbols, 5 specimens)
+- **open**: Hyalocyte (CL:0000142) is a CSF1R-dependent resident macrophage of the vitreous (PMID 38961498) and cannot be excluded for C3 on current markers; C3 is therefore reported as microglia-like, not confirmed microglia.
