@@ -143,8 +143,21 @@ this tree, and the response says the tree channel did not take part rather than 
 
 ## 8. Known gaps
 
+0. **Withdrawn leaf (2026-12-11).** The `Immune::microglial cell` leaf's seed cells are 1,250/1,250 drawn
+   from a single cluster (PVR cluster 3) that turns out to be a mixed myeloid population: TMEM119+/CD163+
+   co-expression is only 36.92%, 52.0% of its cells are TMEM119-negative/CD163-positive, and only 3.3%
+   show a clean microglial profile. The "activated microglia" reading of that cluster is withdrawn, so the
+   leaf is out of reference use until it is either dropped or relabelled `Immune::myeloid (mixed)`. Its
+   LODO recall of 0.0048 is therefore not evidence of an engine defect: the engine's macrophage call agrees
+   with the majority composition. Per-cell provenance for every reference row is in
+   `plans/mem_tree_20261211/C3_AUDIT/SEED_PROVENANCE.tsv`; the audit is `scripts/s9_c3_audit.py`.
+   LODO self-consistency must be reported as 0.8195 cell-weighted, 0.7647 macro-F1 over 14 leaves, and
+   0.7277 over the decision-relevant subset - never 0.8195 alone. The other 13 leaves are unaffected;
+   the myofibroblast leaf stands on its own (recall 0.9147, precision 0.9604, F1 0.9370).
+
 1. No author per-cell truth; the tree carries no accuracy figure.
 2. No normal membrane control.
-3. No hyalocyte leaf — C3's identity has not been excluded.
+3. No hyalocyte leaf — the cluster that was the candidate (C3) is now resolved as mixed myeloid with no
+   positive hyalocyte evidence, so the gap is a negative finding rather than an open question.
 4. No reactive Müller leaf (the candidate cluster lacked identity evidence).
 5. Lymphoid leaves rest on 4 donors and 79–372 cells; their centroids are less stable than the large leaves.
