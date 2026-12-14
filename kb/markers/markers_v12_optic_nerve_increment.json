@@ -496,5 +496,18 @@
  "activation": "EYEKB_ACT_OPTIC defaults to OFF. Flip the default to ON only after an A/B shows no regression on any source; while OFF, the bytes emitted by the all-composite are identical to those before this change",
  "status_current": "ACTIVE_ON_DEFAULT_ROUTE",
  "status_current_evidence": "Observed 2026-12-14 on the live core (mcp_server/eyekb_core.py, OPTIC_V12_DEFAULT_LIBS + _optic_v12_act_enabled): with EYEKB_ACT_OPTIC unset, _load_marker_dbs(\"all\") returns optic_nerve_v12; with EYEKB_ACT_OPTIC=0 it does not. The registration-time status above (REGISTERED_DEFAULT_OFF) and the activation note below predate that wiring. The A/B quoted in the core comment (130/153 -> 134/153, CI95 [1,8]) has no result artifact and no pre-registration document on disk; see plans/mem_tree_20261211/OPTIC_V12_ACTIVATION_AUDIT_20261214.md.",
- "payload_note": "Marker payload aligned to the live copy on 2026-12-14: HMGB1 removed from oligodendrocyte (17 markers), matching plans/panel_ops_20261203 STEP_A (2026-12-03), which deleted that gene and asserted a deletion-only diff. The repository copy added earlier the same day was the pre-STEP_A variant and had to be brought forward."
+ "payload_note": "Marker payload aligned to the live copy on 2026-12-14: HMGB1 removed from oligodendrocyte (17 markers), matching plans/panel_ops_20261203 STEP_A (2026-12-03), which deleted that gene and asserted a deletion-only diff. The repository copy added earlier the same day was the pre-STEP_A variant and had to be brought forward.",
+ "ab_reproduction_20261214": {
+  "status": "REPRODUCED_POST_HOC",
+  "harness": "plans/panel_ops_20261203/gate_run.py -> GATE153.py (153 groups) + GATE82.py (82 four-probe clusters); input plans/refmap_plan_20261201/parts/part_0..3.npz",
+  "arms": "single variable: EYEKB_ACT_OPTIC unset (ON) vs =0 (OFF); every file byte-identical between arms",
+  "gate_153": "arm P 139/153 -> 143/153 (+4); arm A 138/153 -> 142/153 (+4); DROPS none",
+  "gate_82": "arm P 59/82 -> 59/82 (+0); arm A 59/82 -> 59/82 (+0)",
+  "flipped_groups": "Chen x {Microglia, Oligodendrocyte}; Sanes x {Microglia, Oligodendrocyte}; no group flips the other way",
+  "paired_bootstrap": "CI95 [1,8], P(delta>0)=0.98195 (20,000 resamples over 153 groups, seed 20261214) vs the quoted [1,8] and 0.985",
+  "baseline_note": "the comment's absolute 130/153 -> 134/153 is stale (floor moved to 139 -> 143); the delta is the claim and it is unchanged",
+  "artifact": "docs/plans/optic_v12_ab_20261214/REPORT_OPTIC_V12_AB_20261214.md and out/",
+  "pre_registration": "still absent; this run is a reproduction, not a pre-registration, and must not be cited as one",
+  "activation_state": "unchanged; flipping a library on the default route is a PI gate"
+ }
 }

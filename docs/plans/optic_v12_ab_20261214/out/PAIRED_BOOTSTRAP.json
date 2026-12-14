@@ -1,0 +1,41 @@
+{
+ "unit": "group (153), paired across arms",
+ "point_delta": 4,
+ "flipped_to_pass": [
+  [
+   "Chen",
+   "Microglia"
+  ],
+  [
+   "Chen",
+   "Oligodendrocyte"
+  ],
+  [
+   "Sanes",
+   "Microglia"
+  ],
+  [
+   "Sanes",
+   "Oligodendrocyte"
+  ]
+ ],
+ "flipped_to_fail": [],
+ "bootstrap": {
+  "n": 20000,
+  "seed": 20261214,
+  "ci95": [
+   1,
+   8
+  ],
+  "p_delta_gt0": 0.98195
+ },
+ "claimed_in_core_comment": {
+  "delta": "+4",
+  "ci95": [
+   1,
+   8
+  ],
+  "p_delta_gt0": 0.985
+ },
+ "reproduced": "direction and point delta match; interval computed on today's floor"
+}

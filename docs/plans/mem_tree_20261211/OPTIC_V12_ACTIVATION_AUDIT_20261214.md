@@ -103,3 +103,43 @@ cannot be checked by anyone reading the repository.
 | harness input absent | `find /mnt/D /home/ubuntu -name "stats_full*.npz"` → nothing |
 | payload now equals live | element-wise comparison of `markers`, `entries[].markers`, `n_markers`, `per_gene` |
 | STEP_A deleted HMGB1 | `plans/panel_ops_20261203/STEP_A_RESULT.md` §4, sha pair quoted |
+---
+
+## Addendum, same day: option A was executed and the claim reproduces
+
+The search for `stats_full.npz` above used the wrong entry point. The harness the 2026-12-03
+acceptance round actually used — `plans/panel_ops_20261203/gate_run.py` with
+`plans/refmap_plan_20261201/parts/part_0..3.npz` as its input — was on disk the whole time, so the
+A/B never needed the four coverage sources re-fetched. Control run with the switch in its shipping
+state reproduces the recorded baseline exactly (arm P 143/153, arm A 142/153, 82-gate 59/82), so
+there is no drift since 2026-12-03.
+
+Fresh single-variable A/B, `EYEKB_ACT_OPTIC` unset vs `=0`:
+
+| arm | 153 OFF | 153 ON | delta | 82 OFF | 82 ON | delta |
+|---|---|---|---|---|---|---|
+| P | 139/153 | 143/153 | +4 | 59/82 | 59/82 | +0 |
+| A | 138/153 | 142/153 | +4 | 59/82 | 59/82 | +0 |
+
+`--prev` reports **DROPS: none**. The four flipped groups are Chen×{Microglia, Oligodendrocyte} and
+Sanes×{Microglia, Oligodendrocyte}; the library's new OPC class changes nothing on this gate (both OPC
+groups still predict BC in both arms). The paired bootstrap quoted in the code comment also
+reproduces: CI95 [1, 8], P(delta>0)=0.982 against the quoted 0.985. The only part of the comment that
+does not hold is its absolute baseline — 130→134 is stale, today's floor is 139→143; the delta is
+unchanged.
+
+Two suspects were tested and rejected: the 2026-12-03 gene-evidence scope change (2026-12-03 core and
+live core give identical results in both arms) and the 2026-12-11 membrane-panel commit (no module in
+`mcp_server/` reads `scoring_exclude`).
+
+New finding while running those controls: the 153 gate is sensitive to marker-JSON **key order**. Moving
+one top-level key from first to last position in `markers_membrane_v1.json`, changing nothing else,
+moves the gate from 143 to 142. Any future library A/B must compare arms on byte-identical files.
+
+Superseded by this addendum, left unmodified above: (1) "harness input `stats_full.npz` not found →
+option A needs the coverage sources"; (2) "the A/B is unverified". The gap that remains is the missing
+**pre-registration**, not the measurement — this is a post-hoc reproduction and must not be cited as a
+pre-registration.
+
+Full run, scripts, gate dumps and bootstrap:
+`docs/plans/optic_v12_ab_20261214/`.

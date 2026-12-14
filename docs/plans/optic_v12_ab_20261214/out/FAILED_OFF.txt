@@ -1,0 +1,73 @@
+===== FAILED =====
+
+[Chen_ancestry] Microglia n=2524 want=Microglia pred=APC_MHCII_high
+   APC_MHCII_high                     4 ['CD74', 'RGS1', 'HLA-DRB1', 'HLA-DRA']
+   AC                                 2 ['DOCK2', 'ATP8B4']
+   Astro                              1 ['SLC1A3']
+
+[Chen_a] Microglia n=1541 want=Microglia pred=APC_MHCII_high
+   APC_MHCII_high                     6 ['CD74', 'HLA-DRB1', 'HLA-DRA', 'HLA-DPB1', 'RGS1', 'HLA-DQB1']
+   AC                                 2 ['ATP8B4', 'DOCK2']
+   Astro                              1 ['SLC1A3']
+
+[Chen_b_GSE226108] Microglia n=225 want=Microglia pred=APC_MHCII_high
+   APC_MHCII_high                     4 ['CD74', 'HLA-DRA', 'HLA-DRB1', 'HLA-DPB1']
+   AC                                 2 ['ATP8B4', 'DOCK2']
+   Astro                              1 ['SLC1A3']
+
+[Chen_c_GSE247157] Microglia n=312 want=Microglia pred=APC_MHCII_high
+   APC_MHCII_high                     8 ['CD74', 'HLA-DRA', 'HLA-DRB1', 'HLA-DPB1', 'RGS1', 'HLA-DQB1', 'HLA-DPA1', 'HLA-DQA1']
+   AC                                 2 ['ATP8B4', 'DOCK2']
+   Astro                              1 ['SLC1A3']
+
+[sanes_GSE199013] Fibroblast n=11590 want=Fibroblasts pred=trabecular meshwork cell
+   trabecular meshwork cell           5 ['CDH11', 'CEMIP', 'CTTNBP2', 'MYOC', 'PITX2']
+   Fibroblast                         3 ['APOD', 'DCN', 'MMP2']
+   Pericyte                           2 ['MGP', 'PRRX1']
+
+[Chen] Microglia n=44027 want=Microglia pred=AC
+   AC                                 2 ['DOCK2', 'ATP8B4']
+   Astro                              1 ['SLC1A3']
+   APC_MHCII_high                     1 ['RGS1']
+
+[Chen] Mural_cell n=16670 want=Mural_cell pred=Myofibroblast
+   Myofibroblast                      5 ['ACTA2', 'TAGLN', 'MYL9', 'TPM2', 'TPM1']
+   RGC                                1 ['RBPMS']
+   HC                                 1 ['CACNA1C']
+
+[Chen] Oligodendrocyte n=233022 want=Oligodendrocyte pred=HC
+   HC                                 3 ['DOCK10', 'PCSK6', 'FAM107B']
+   BC                                 2 ['ST18', 'RAPGEF5']
+   Schwann                            2 ['MBP', 'PLP1']
+
+[Chen] Oligodendrocyte_precursor_cell n=16695 want=OPC pred=BC
+   BC                                 8 ['CA10', 'KCNMB2', 'TMEM132C', 'GRM5', 'GRM7', 'ADARB2', 'GRIK1', 'PRKCA']
+   AC                                 5 ['SNTG1', 'GRIK2', 'DCC', 'ZFPM2', 'TMEM132D']
+   HC                                 2 ['TNR', 'MEGF11']
+
+[Sanes] Microglia n=4035 want=Microglia pred=APC_MHCII_high
+   APC_MHCII_high                     2 ['CD74', 'RGS1']
+   AC                                 2 ['DOCK2', 'ATP8B4']
+   Astro                              1 ['SLC1A3']
+
+[Sanes] Mural_cell n=571 want=Mural_cell pred=Myofibroblast
+   Myofibroblast                      3 ['TAGLN', 'MYL9', 'ACTA2']
+   RGC                                1 ['RBPMS']
+   HC                                 1 ['CACNA1C']
+
+[Sanes] Oligodendrocyte n=45018 want=Oligodendrocyte pred=HC
+   HC                                 3 ['DOCK10', 'PCSK6', 'FAM107B']
+   BC                                 2 ['ST18', 'RAPGEF5']
+   Schwann                            2 ['MBP', 'PLP1']
+
+[Sanes] Oligodendrocyte_precursor_cell n=2237 want=OPC pred=BC
+   BC                                 7 ['CA10', 'TMEM132C', 'KCNMB2', 'ADARB2', 'GRM7', 'GRM5', 'GRIK1']
+   AC                                 5 ['SNTG1', 'GRIK2', 'DCC', 'ZFPM2', 'TMEM132D']
+   HC                                 2 ['TNR', 'MEGF11']
+
+[chen_sclera] Pericytes n=22279 want=Pericytes pred=SMC
+   SMC                                7 ['TAGLN', 'CALD1', 'MYL9', 'ACTA2', 'MYH11', 'LMOD1', 'CNN1']
+   Pericyte                           5 ['IGFBP7', 'CALD1', 'NOTCH3', 'PDGFRB', 'RGS5']
+   Myofibroblast                      5 ['TAGLN', 'TPM2', 'MYL9', 'ACTA2', 'TPM1']
+
+json -> /tmp/fail_off.json
