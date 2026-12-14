@@ -1,0 +1,5950 @@
+{
+ "source": "/home/ubuntu/EYEKB_REPO/docs/plans/replay_step2_20261214/cleanroom_out",
+ "comparisons": {
+  "g153_P_ON_vs_OFF": {
+   "comparison": "g153_P_ON_vs_OFF",
+   "rows_a": 153,
+   "rows_b": 153,
+   "ok_a": 143,
+   "ok_b": 139,
+   "changed_keys": 20,
+   "verdict_change_keys": 4,
+   "ranking_only_keys": 16,
+   "ranking_change_keys_total": 20,
+   "verdict_keys": [
+    [
+     "Chen",
+     "Microglia",
+     "Microglia",
+     44027
+    ],
+    [
+     "Chen",
+     "Oligodendrocyte",
+     "Oligodendrocyte",
+     233022
+    ],
+    [
+     "Sanes",
+     "Microglia",
+     "Microglia",
+     4035
+    ],
+    [
+     "Sanes",
+     "Oligodendrocyte",
+     "Oligodendrocyte",
+     45018
+    ]
+   ],
+   "ranking_only": [
+    [
+     "Chen",
+     "Astrocyte",
+     "Astro",
+     236640
+    ],
+    [
+     "Chen",
+     "HC",
+     "HC",
+     3142
+    ],
+    [
+     "Chen",
+     "Macrophage",
+     "Immune Cells",
+     9445
+    ],
+    [
+     "Chen",
+     "Oligodendrocyte_precursor_cell",
+     "OPC",
+     16695
+    ],
+    [
+     "Chen_a",
+     "Cone",
+     "Cone",
+     45687
+    ],
+    [
+     "Chen_a",
+     "Microglia",
+     "Microglia",
+     1541
+    ],
+    [
+     "Chen_ancestry",
+     "Microglia",
+     "Microglia",
+     2524
+    ],
+    [
+     "Chen_b_GSE226108",
+     "Microglia",
+     "Microglia",
+     225
+    ],
+    [
+     "Chen_c_GSE247157",
+     "Microglia",
+     "Microglia",
+     312
+    ],
+    [
+     "Chen_rgc",
+     "Cone",
+     "Cone",
+     2005
+    ],
+    [
+     "Sanes",
+     "Astrocyte",
+     "Astro",
+     37071
+    ],
+    [
+     "Sanes",
+     "HC",
+     "HC",
+     1655
+    ],
+    [
+     "Sanes",
+     "Macrophage",
+     "Immune Cells",
+     356
+    ],
+    [
+     "Sanes",
+     "Oligodendrocyte_precursor_cell",
+     "OPC",
+     2237
+    ],
+    [
+     "chen_sclera",
+     "Schwann Cells",
+     "Schwann Cells",
+     2466
+    ],
+    [
+     "li_GSE147979",
+     "Immune Cells",
+     "Immune Cells",
+     246
+    ]
+   ],
+   "all_diffs": [
+    {
+     "key": [
+      "Chen",
+      "Astrocyte",
+      "Astro",
+      236640
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Astro",
+      "ok": 1,
+      "top3": [
+       "Astro",
+       "oligodendrocyte precursor cell"
+      ]
+     },
+     "b": {
+      "pred": "Astro",
+      "ok": 1,
+      "top3": [
+       "Astro"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen",
+      "HC",
+      "HC",
+      3142
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "HC",
+      "ok": 1,
+      "top3": [
+       "HC",
+       "AC",
+       "oligodendrocyte precursor cell"
+      ]
+     },
+     "b": {
+      "pred": "HC",
+      "ok": 1,
+      "top3": [
+       "HC",
+       "AC"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen",
+      "Macrophage",
+      "Immune Cells",
+      9445
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "microglial cell",
+       "AC"
+      ]
+     },
+     "b": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "AC",
+       "Granulocyte"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen",
+      "Microglia",
+      "Microglia",
+      44027
+     ],
+     "kind_prediction": true,
+     "kind_verdict": true,
+     "kind_ranking": true,
+     "a": {
+      "pred": "microglial cell",
+      "ok": 1,
+      "top3": [
+       "microglial cell",
+       "AC",
+       "Astro"
+      ]
+     },
+     "b": {
+      "pred": "AC",
+      "ok": 0,
+      "top3": [
+       "AC",
+       "Astro",
+       "APC_MHCII_high"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen",
+      "Oligodendrocyte",
+      "Oligodendrocyte",
+      233022
+     ],
+     "kind_prediction": true,
+     "kind_verdict": true,
+     "kind_ranking": true,
+     "a": {
+      "pred": "oligodendrocyte",
+      "ok": 1,
+      "top3": [
+       "oligodendrocyte",
+       "HC",
+       "BC"
+      ]
+     },
+     "b": {
+      "pred": "HC",
+      "ok": 0,
+      "top3": [
+       "HC",
+       "BC",
+       "Schwann"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen",
+      "Oligodendrocyte_precursor_cell",
+      "OPC",
+      16695
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "BC",
+      "ok": 0,
+      "top3": [
+       "BC",
+       "AC",
+       "oligodendrocyte precursor cell"
+      ]
+     },
+     "b": {
+      "pred": "BC",
+      "ok": 0,
+      "top3": [
+       "BC",
+       "AC",
+       "HC"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_a",
+      "Cone",
+      "Cone",
+      45687
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Cone",
+      "ok": 1,
+      "top3": [
+       "Cone",
+       "microglial cell"
+      ]
+     },
+     "b": {
+      "pred": "Cone",
+      "ok": 1,
+      "top3": [
+       "Cone"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_a",
+      "Microglia",
+      "Microglia",
+      1541
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "microglial cell",
+       "AC"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "AC",
+       "Astro"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_ancestry",
+      "Microglia",
+      "Microglia",
+      2524
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "microglial cell",
+       "AC"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "AC",
+       "Astro"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_b_GSE226108",
+      "Microglia",
+      "Microglia",
+      225
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "microglial cell",
+       "AC"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "AC",
+       "Astro"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_c_GSE247157",
+      "Microglia",
+      "Microglia",
+      312
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "microglial cell",
+       "AC"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "AC",
+       "Astro"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_rgc",
+      "Cone",
+      "Cone",
+      2005
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Cone",
+      "ok": 1,
+      "top3": [
+       "Cone",
+       "microglial cell"
+      ]
+     },
+     "b": {
+      "pred": "Cone",
+      "ok": 1,
+      "top3": [
+       "Cone"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Sanes",
+      "Astrocyte",
+      "Astro",
+      37071
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Astro",
+      "ok": 1,
+      "top3": [
+       "Astro",
+       "oligodendrocyte precursor cell"
+      ]
+     },
+     "b": {
+      "pred": "Astro",
+      "ok": 1,
+      "top3": [
+       "Astro"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Sanes",
+      "HC",
+      "HC",
+      1655
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "HC",
+      "ok": 1,
+      "top3": [
+       "HC",
+       "AC",
+       "oligodendrocyte precursor cell"
+      ]
+     },
+     "b": {
+      "pred": "HC",
+      "ok": 1,
+      "top3": [
+       "HC",
+       "AC"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Sanes",
+      "Macrophage",
+      "Immune Cells",
+      356
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "AC",
+       "microglial cell"
+      ]
+     },
+     "b": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "AC",
+       "Mono_Nonclassical"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Sanes",
+      "Microglia",
+      "Microglia",
+      4035
+     ],
+     "kind_prediction": true,
+     "kind_verdict": true,
+     "kind_ranking": true,
+     "a": {
+      "pred": "microglial cell",
+      "ok": 1,
+      "top3": [
+       "microglial cell",
+       "APC_MHCII_high",
+       "AC"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "AC",
+       "Astro"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Sanes",
+      "Oligodendrocyte",
+      "Oligodendrocyte",
+      45018
+     ],
+     "kind_prediction": true,
+     "kind_verdict": true,
+     "kind_ranking": true,
+     "a": {
+      "pred": "oligodendrocyte",
+      "ok": 1,
+      "top3": [
+       "oligodendrocyte",
+       "HC",
+       "BC"
+      ]
+     },
+     "b": {
+      "pred": "HC",
+      "ok": 0,
+      "top3": [
+       "HC",
+       "BC",
+       "Schwann"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Sanes",
+      "Oligodendrocyte_precursor_cell",
+      "OPC",
+      2237
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "BC",
+      "ok": 0,
+      "top3": [
+       "BC",
+       "AC",
+       "oligodendrocyte precursor cell"
+      ]
+     },
+     "b": {
+      "pred": "BC",
+      "ok": 0,
+      "top3": [
+       "BC",
+       "AC",
+       "HC"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_sclera",
+      "Schwann Cells",
+      "Schwann Cells",
+      2466
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "BC",
+       "oligodendrocyte"
+      ]
+     },
+     "b": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "BC",
+       "MG"
+      ]
+     }
+    },
+    {
+     "key": [
+      "li_GSE147979",
+      "Immune Cells",
+      "Immune Cells",
+      246
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "APC_MHCII_high",
+       "microglial cell"
+      ]
+     },
+     "b": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "APC_MHCII_high",
+       "Microglia"
+      ]
+     }
+    }
+   ]
+  },
+  "g153_A_ON_vs_OFF": {
+   "comparison": "g153_A_ON_vs_OFF",
+   "rows_a": 153,
+   "rows_b": 153,
+   "ok_a": 142,
+   "ok_b": 138,
+   "changed_keys": 20,
+   "verdict_change_keys": 4,
+   "ranking_only_keys": 16,
+   "ranking_change_keys_total": 20,
+   "verdict_keys": [
+    [
+     "Chen",
+     "Microglia",
+     "Microglia",
+     44027
+    ],
+    [
+     "Chen",
+     "Oligodendrocyte",
+     "Oligodendrocyte",
+     233022
+    ],
+    [
+     "Sanes",
+     "Microglia",
+     "Microglia",
+     4035
+    ],
+    [
+     "Sanes",
+     "Oligodendrocyte",
+     "Oligodendrocyte",
+     45018
+    ]
+   ],
+   "ranking_only": [
+    [
+     "Chen",
+     "Astrocyte",
+     "Astro",
+     236640
+    ],
+    [
+     "Chen",
+     "HC",
+     "HC",
+     3142
+    ],
+    [
+     "Chen",
+     "Macrophage",
+     "Immune Cells",
+     9445
+    ],
+    [
+     "Chen",
+     "Oligodendrocyte_precursor_cell",
+     "OPC",
+     16695
+    ],
+    [
+     "Chen_a",
+     "Cone",
+     "Cone",
+     45687
+    ],
+    [
+     "Chen_a",
+     "Microglia",
+     "Microglia",
+     1541
+    ],
+    [
+     "Chen_ancestry",
+     "Microglia",
+     "Microglia",
+     2524
+    ],
+    [
+     "Chen_b_GSE226108",
+     "Microglia",
+     "Microglia",
+     225
+    ],
+    [
+     "Chen_c_GSE247157",
+     "Microglia",
+     "Microglia",
+     312
+    ],
+    [
+     "Chen_rgc",
+     "Cone",
+     "Cone",
+     2005
+    ],
+    [
+     "Sanes",
+     "Astrocyte",
+     "Astro",
+     37071
+    ],
+    [
+     "Sanes",
+     "HC",
+     "HC",
+     1655
+    ],
+    [
+     "Sanes",
+     "Macrophage",
+     "Immune Cells",
+     356
+    ],
+    [
+     "Sanes",
+     "Oligodendrocyte_precursor_cell",
+     "OPC",
+     2237
+    ],
+    [
+     "chen_sclera",
+     "Schwann Cells",
+     "Schwann Cells",
+     2466
+    ],
+    [
+     "li_GSE147979",
+     "Immune Cells",
+     "Immune Cells",
+     246
+    ]
+   ],
+   "all_diffs": [
+    {
+     "key": [
+      "Chen",
+      "Astrocyte",
+      "Astro",
+      236640
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Astro",
+      "ok": 1,
+      "top3": [
+       "Astro",
+       "oligodendrocyte precursor cell"
+      ]
+     },
+     "b": {
+      "pred": "Astro",
+      "ok": 1,
+      "top3": [
+       "Astro"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen",
+      "HC",
+      "HC",
+      3142
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "HC",
+      "ok": 1,
+      "top3": [
+       "HC",
+       "AC",
+       "oligodendrocyte precursor cell"
+      ]
+     },
+     "b": {
+      "pred": "HC",
+      "ok": 1,
+      "top3": [
+       "HC",
+       "AC"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen",
+      "Macrophage",
+      "Immune Cells",
+      9445
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "microglial cell",
+       "AC"
+      ]
+     },
+     "b": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "AC",
+       "Endo_Patho"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen",
+      "Microglia",
+      "Microglia",
+      44027
+     ],
+     "kind_prediction": true,
+     "kind_verdict": true,
+     "kind_ranking": true,
+     "a": {
+      "pred": "microglial cell",
+      "ok": 1,
+      "top3": [
+       "microglial cell",
+       "AC",
+       "Astro"
+      ]
+     },
+     "b": {
+      "pred": "AC",
+      "ok": 0,
+      "top3": [
+       "AC",
+       "Astro",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen",
+      "Oligodendrocyte",
+      "Oligodendrocyte",
+      233022
+     ],
+     "kind_prediction": true,
+     "kind_verdict": true,
+     "kind_ranking": true,
+     "a": {
+      "pred": "oligodendrocyte",
+      "ok": 1,
+      "top3": [
+       "oligodendrocyte",
+       "HC",
+       "BC"
+      ]
+     },
+     "b": {
+      "pred": "HC",
+      "ok": 0,
+      "top3": [
+       "HC",
+       "BC",
+       "Schwann"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen",
+      "Oligodendrocyte_precursor_cell",
+      "OPC",
+      16695
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "BC",
+      "ok": 0,
+      "top3": [
+       "BC",
+       "AC",
+       "oligodendrocyte precursor cell"
+      ]
+     },
+     "b": {
+      "pred": "BC",
+      "ok": 0,
+      "top3": [
+       "BC",
+       "AC",
+       "HC"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_a",
+      "Cone",
+      "Cone",
+      45687
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Cone",
+      "ok": 1,
+      "top3": [
+       "Cone",
+       "microglial cell"
+      ]
+     },
+     "b": {
+      "pred": "Cone",
+      "ok": 1,
+      "top3": [
+       "Cone"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_a",
+      "Microglia",
+      "Microglia",
+      1541
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "microglial cell",
+       "Mac_DAM_LAM"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "Mac_DAM_LAM",
+       "AC"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_ancestry",
+      "Microglia",
+      "Microglia",
+      2524
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "microglial cell",
+       "Mac_DAM_LAM"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "Mac_DAM_LAM",
+       "AC"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_b_GSE226108",
+      "Microglia",
+      "Microglia",
+      225
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "microglial cell",
+       "AC"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "AC",
+       "Astro"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_c_GSE247157",
+      "Microglia",
+      "Microglia",
+      312
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "Mac_DAM_LAM",
+       "microglial cell"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "Mac_DAM_LAM",
+       "AC"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_rgc",
+      "Cone",
+      "Cone",
+      2005
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Cone",
+      "ok": 1,
+      "top3": [
+       "Cone",
+       "microglial cell"
+      ]
+     },
+     "b": {
+      "pred": "Cone",
+      "ok": 1,
+      "top3": [
+       "Cone"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Sanes",
+      "Astrocyte",
+      "Astro",
+      37071
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Astro",
+      "ok": 1,
+      "top3": [
+       "Astro",
+       "oligodendrocyte precursor cell"
+      ]
+     },
+     "b": {
+      "pred": "Astro",
+      "ok": 1,
+      "top3": [
+       "Astro"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Sanes",
+      "HC",
+      "HC",
+      1655
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "HC",
+      "ok": 1,
+      "top3": [
+       "HC",
+       "AC",
+       "oligodendrocyte precursor cell"
+      ]
+     },
+     "b": {
+      "pred": "HC",
+      "ok": 1,
+      "top3": [
+       "HC",
+       "AC"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Sanes",
+      "Macrophage",
+      "Immune Cells",
+      356
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "AC",
+       "microglial cell"
+      ]
+     },
+     "b": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "AC",
+       "Endo_Patho"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Sanes",
+      "Microglia",
+      "Microglia",
+      4035
+     ],
+     "kind_prediction": true,
+     "kind_verdict": true,
+     "kind_ranking": true,
+     "a": {
+      "pred": "microglial cell",
+      "ok": 1,
+      "top3": [
+       "microglial cell",
+       "APC_MHCII_high",
+       "AC"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "AC",
+       "Astro"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Sanes",
+      "Oligodendrocyte",
+      "Oligodendrocyte",
+      45018
+     ],
+     "kind_prediction": true,
+     "kind_verdict": true,
+     "kind_ranking": true,
+     "a": {
+      "pred": "oligodendrocyte",
+      "ok": 1,
+      "top3": [
+       "oligodendrocyte",
+       "HC",
+       "BC"
+      ]
+     },
+     "b": {
+      "pred": "HC",
+      "ok": 0,
+      "top3": [
+       "HC",
+       "BC",
+       "Schwann"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Sanes",
+      "Oligodendrocyte_precursor_cell",
+      "OPC",
+      2237
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "BC",
+      "ok": 0,
+      "top3": [
+       "BC",
+       "AC",
+       "oligodendrocyte precursor cell"
+      ]
+     },
+     "b": {
+      "pred": "BC",
+      "ok": 0,
+      "top3": [
+       "BC",
+       "AC",
+       "HC"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_sclera",
+      "Schwann Cells",
+      "Schwann Cells",
+      2466
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "BC",
+       "oligodendrocyte"
+      ]
+     },
+     "b": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "BC",
+       "MG"
+      ]
+     }
+    },
+    {
+     "key": [
+      "li_GSE147979",
+      "Immune Cells",
+      "Immune Cells",
+      246
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "APC_MHCII_high",
+       "microglial cell"
+      ]
+     },
+     "b": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "APC_MHCII_high",
+       "Microglia"
+      ]
+     }
+    }
+   ]
+  },
+  "g153_ON_P_vs_A": {
+   "comparison": "g153_ON_P_vs_A",
+   "rows_a": 153,
+   "rows_b": 153,
+   "ok_a": 143,
+   "ok_b": 142,
+   "changed_keys": 37,
+   "verdict_change_keys": 2,
+   "ranking_only_keys": 36,
+   "ranking_change_keys_total": 37,
+   "verdict_keys": [
+    [
+     "chen_sclera",
+     "Immune Cells",
+     "Immune Cells",
+     1531
+    ],
+    [
+     "shi_GSE157474",
+     "Fibroblasts",
+     "Fibroblasts",
+     15501
+    ]
+   ],
+   "ranking_only": [
+    [
+     "Chen_a",
+     "Microglia",
+     "Microglia",
+     1541
+    ],
+    [
+     "Chen_ancestry",
+     "Microglia",
+     "Microglia",
+     2524
+    ],
+    [
+     "Chen_c_GSE247157",
+     "AC",
+     "AC",
+     12095
+    ],
+    [
+     "Chen_c_GSE247157",
+     "Astrocyte",
+     "Astro",
+     1584
+    ],
+    [
+     "Chen_c_GSE247157",
+     "BC",
+     "BC",
+     32434
+    ],
+    [
+     "Chen_c_GSE247157",
+     "HC",
+     "HC",
+     4661
+    ],
+    [
+     "Chen_c_GSE247157",
+     "MG",
+     "MG",
+     16009
+    ],
+    [
+     "Chen_c_GSE247157",
+     "Microglia",
+     "Microglia",
+     312
+    ],
+    [
+     "Chen_c_GSE247157",
+     "Rod",
+     "Rod",
+     73382
+    ],
+    [
+     "Chen_rgc",
+     "MG",
+     "MG",
+     358
+    ],
+    [
+     "chakravarti_GSE218123",
+     "Fibroblasts",
+     "Fibroblasts",
+     16521
+    ],
+    [
+     "chakravarti_GSE218123",
+     "Immune Cells",
+     "Immune Cells",
+     306
+    ],
+    [
+     "chakravarti_GSE218123",
+     "Melanocytes",
+     "Melanocytes",
+     231
+    ],
+    [
+     "chakravarti_GSE218123",
+     "Schwann Cells",
+     "Schwann Cells",
+     308
+    ],
+    [
+     "chen_cornea",
+     "Endothelium",
+     "Endothelium",
+     2192
+    ],
+    [
+     "chen_cornea",
+     "Immune Cells",
+     "Immune Cells",
+     2044
+    ],
+    [
+     "chen_cornea",
+     "Melanocytes",
+     "Melanocytes",
+     706
+    ],
+    [
+     "chen_cornea",
+     "Schwann Cells",
+     "Schwann Cells",
+     246
+    ],
+    [
+     "chen_limbus",
+     "Endothelium",
+     "Endothelium",
+     16239
+    ],
+    [
+     "chen_limbus",
+     "Epithelium",
+     "Epithelium",
+     94325
+    ],
+    [
+     "chen_limbus",
+     "Immune Cells",
+     "Immune Cells",
+     4065
+    ],
+    [
+     "chen_limbus",
+     "Melanocytes",
+     "Melanocytes",
+     3536
+    ],
+    [
+     "chen_limbus",
+     "Schwann Cells",
+     "Schwann Cells",
+     2617
+    ],
+    [
+     "chen_pub_GSE153515",
+     "Epithelium",
+     "Epithelium",
+     10155
+    ],
+    [
+     "chen_pub_GSE153515",
+     "Melanocytes",
+     "Melanocytes",
+     254
+    ],
+    [
+     "chen_sclera",
+     "Endothelium",
+     "Endothelium",
+     11023
+    ],
+    [
+     "chen_sclera",
+     "Immune Cells",
+     "Immune Cells",
+     1531
+    ],
+    [
+     "chen_sclera",
+     "Melanocytes",
+     "Melanocytes",
+     898
+    ],
+    [
+     "chen_tm_cb",
+     "Immune Cell",
+     "Immune Cells",
+     54916
+    ],
+    [
+     "chen_tm_cb",
+     "Schwann Cell",
+     "Schwann Cells",
+     84896
+    ],
+    [
+     "lako_adult_GSE155683",
+     "Melanocytes",
+     "Melanocytes",
+     311
+    ],
+    [
+     "li_GSE147979",
+     "Melanocytes",
+     "Melanocytes",
+     472
+    ],
+    [
+     "sanes_GSE199013",
+     "Schwann Cell",
+     "Schwann Cells",
+     6190
+    ],
+    [
+     "shi_GSE157474",
+     "Immune Cells",
+     "Immune Cells",
+     1105
+    ],
+    [
+     "shi_GSE157474",
+     "Melanocytes",
+     "Melanocytes",
+     723
+    ],
+    [
+     "shi_GSE157474",
+     "Schwann Cells",
+     "Schwann Cells",
+     291
+    ]
+   ],
+   "all_diffs": [
+    {
+     "key": [
+      "Chen_a",
+      "Microglia",
+      "Microglia",
+      1541
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "microglial cell",
+       "AC"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "microglial cell",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_ancestry",
+      "Microglia",
+      "Microglia",
+      2524
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "microglial cell",
+       "AC"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "microglial cell",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_c_GSE247157",
+      "AC",
+      "AC",
+      12095
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "AC",
+      "ok": 1,
+      "top3": [
+       "AC",
+       "Mac_Tissue",
+       "Schwann"
+      ]
+     },
+     "b": {
+      "pred": "AC",
+      "ok": 1,
+      "top3": [
+       "AC",
+       "Mac_DAM_LAM",
+       "Mac_Tissue"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_c_GSE247157",
+      "Astrocyte",
+      "Astro",
+      1584
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Astro",
+      "ok": 1,
+      "top3": [
+       "Astro",
+       "MG",
+       "Fibroblast"
+      ]
+     },
+     "b": {
+      "pred": "Astro",
+      "ok": 1,
+      "top3": [
+       "Astro",
+       "MG",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_c_GSE247157",
+      "BC",
+      "BC",
+      32434
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "BC",
+      "ok": 1,
+      "top3": [
+       "BC",
+       "Melanocyte"
+      ]
+     },
+     "b": {
+      "pred": "BC",
+      "ok": 1,
+      "top3": [
+       "BC",
+       "Mac_DAM_LAM",
+       "Melanocyte"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_c_GSE247157",
+      "HC",
+      "HC",
+      4661
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "HC",
+      "ok": 1,
+      "top3": [
+       "HC",
+       "AC"
+      ]
+     },
+     "b": {
+      "pred": "HC",
+      "ok": 1,
+      "top3": [
+       "HC",
+       "AC",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_c_GSE247157",
+      "MG",
+      "MG",
+      16009
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "MG",
+      "ok": 1,
+      "top3": [
+       "MG",
+       "Astro",
+       "Endo"
+      ]
+     },
+     "b": {
+      "pred": "MG",
+      "ok": 1,
+      "top3": [
+       "MG",
+       "Mac_DAM_LAM",
+       "Astro"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_c_GSE247157",
+      "Microglia",
+      "Microglia",
+      312
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "microglial cell",
+       "AC"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "Mac_DAM_LAM",
+       "microglial cell"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_c_GSE247157",
+      "Rod",
+      "Rod",
+      73382
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Rod",
+      "ok": 1,
+      "top3": [
+       "Rod",
+       "cDC1"
+      ]
+     },
+     "b": {
+      "pred": "Rod",
+      "ok": 1,
+      "top3": [
+       "Rod",
+       "Mac_DAM_LAM",
+       "cDC1"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_rgc",
+      "MG",
+      "MG",
+      358
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "MG",
+      "ok": 1,
+      "top3": [
+       "MG",
+       "Endo",
+       "Astro"
+      ]
+     },
+     "b": {
+      "pred": "MG",
+      "ok": 1,
+      "top3": [
+       "MG",
+       "Endo",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chakravarti_GSE218123",
+      "Fibroblasts",
+      "Fibroblasts",
+      16521
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Fibroblast",
+      "ok": 1,
+      "top3": [
+       "Fibroblast",
+       "Keratocytes",
+       "pDC"
+      ]
+     },
+     "b": {
+      "pred": "Fibroblast",
+      "ok": 1,
+      "top3": [
+       "Fibroblast",
+       "Keratocytes",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chakravarti_GSE218123",
+      "Immune Cells",
+      "Immune Cells",
+      306
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 1,
+      "top3": [
+       "APC_MHCII_high",
+       "Microglia",
+       "Mono_Nonclassical"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 1,
+      "top3": [
+       "APC_MHCII_high",
+       "Mac_DAM_LAM",
+       "Microglia"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chakravarti_GSE218123",
+      "Melanocytes",
+      "Melanocytes",
+      231
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Schwann"
+      ]
+     },
+     "b": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Mac_DAM_LAM",
+       "Proliferating"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chakravarti_GSE218123",
+      "Schwann Cells",
+      "Schwann Cells",
+      308
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Pericyte",
+       "cDC1"
+      ]
+     },
+     "b": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Mac_DAM_LAM",
+       "Pericyte"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_cornea",
+      "Endothelium",
+      "Endothelium",
+      2192
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Endo",
+      "ok": 1,
+      "top3": [
+       "Endo",
+       "APC_MHCII_high",
+       "Pericyte"
+      ]
+     },
+     "b": {
+      "pred": "Endo",
+      "ok": 1,
+      "top3": [
+       "Endo",
+       "APC_MHCII_high",
+       "Endo_Patho"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_cornea",
+      "Immune Cells",
+      "Immune Cells",
+      2044
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 1,
+      "top3": [
+       "APC_MHCII_high",
+       "Microglia",
+       "Mono_Classical"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 1,
+      "top3": [
+       "APC_MHCII_high",
+       "Mac_DAM_LAM",
+       "Microglia"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_cornea",
+      "Melanocytes",
+      "Melanocytes",
+      706
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Schwann"
+      ]
+     },
+     "b": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Mac_DAM_LAM",
+       "Schwann"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_cornea",
+      "Schwann Cells",
+      "Schwann Cells",
+      246
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "cDC1",
+       "NK"
+      ]
+     },
+     "b": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Mac_DAM_LAM",
+       "cDC1"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_limbus",
+      "Endothelium",
+      "Endothelium",
+      16239
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Endo",
+      "ok": 1,
+      "top3": [
+       "Endo",
+       "APC_MHCII_high",
+       "Pericyte"
+      ]
+     },
+     "b": {
+      "pred": "Endo",
+      "ok": 1,
+      "top3": [
+       "Endo",
+       "APC_MHCII_high",
+       "Endo_Patho"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_limbus",
+      "Epithelium",
+      "Epithelium",
+      94325
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Conj_epithelium_suprabasal",
+      "ok": 1,
+      "top3": [
+       "Conj_epithelium_suprabasal",
+       "Granulocyte",
+       "Conj_epithelium_basal"
+      ]
+     },
+     "b": {
+      "pred": "Conj_epithelium_suprabasal",
+      "ok": 1,
+      "top3": [
+       "Conj_epithelium_suprabasal",
+       "Mac_DAM_LAM",
+       "Granulocyte"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_limbus",
+      "Immune Cells",
+      "Immune Cells",
+      4065
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 1,
+      "top3": [
+       "APC_MHCII_high",
+       "Microglia",
+       "T"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 1,
+      "top3": [
+       "APC_MHCII_high",
+       "Mac_DAM_LAM",
+       "Microglia"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_limbus",
+      "Melanocytes",
+      "Melanocytes",
+      3536
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Schwann"
+      ]
+     },
+     "b": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Mac_DAM_LAM",
+       "Schwann"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_limbus",
+      "Schwann Cells",
+      "Schwann Cells",
+      2617
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "cDC1"
+      ]
+     },
+     "b": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "cDC1",
+       "Proliferating"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_pub_GSE153515",
+      "Epithelium",
+      "Epithelium",
+      10155
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Conj_epithelium_suprabasal",
+      "ok": 1,
+      "top3": [
+       "Conj_epithelium_suprabasal"
+      ]
+     },
+     "b": {
+      "pred": "Conj_epithelium_suprabasal",
+      "ok": 1,
+      "top3": [
+       "Conj_epithelium_suprabasal",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_pub_GSE153515",
+      "Melanocytes",
+      "Melanocytes",
+      254
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "MG",
+       "Astro"
+      ]
+     },
+     "b": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Mac_DAM_LAM",
+       "MG"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_sclera",
+      "Endothelium",
+      "Endothelium",
+      11023
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Endo",
+      "ok": 1,
+      "top3": [
+       "Endo",
+       "APC_MHCII_high",
+       "Pericyte"
+      ]
+     },
+     "b": {
+      "pred": "Endo",
+      "ok": 1,
+      "top3": [
+       "Endo",
+       "APC_MHCII_high",
+       "Endo_Patho"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_sclera",
+      "Immune Cells",
+      "Immune Cells",
+      1531
+     ],
+     "kind_prediction": true,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 1,
+      "top3": [
+       "APC_MHCII_high",
+       "T",
+       "HC"
+      ]
+     },
+     "b": {
+      "pred": "Mac_DAM_LAM",
+      "ok": 1,
+      "top3": [
+       "Mac_DAM_LAM",
+       "APC_MHCII_high",
+       "T"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_sclera",
+      "Melanocytes",
+      "Melanocytes",
+      898
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "MG",
+       "Astro"
+      ]
+     },
+     "b": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Mac_DAM_LAM",
+       "MG"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_tm_cb",
+      "Immune Cell",
+      "Immune Cells",
+      54916
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "Astro"
+      ]
+     },
+     "b": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "Astro",
+       "Endo_Patho"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_tm_cb",
+      "Schwann Cell",
+      "Schwann Cells",
+      84896
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Pericyte",
+       "cDC1"
+      ]
+     },
+     "b": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Pericyte",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "lako_adult_GSE155683",
+      "Melanocytes",
+      "Melanocytes",
+      311
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Schwann",
+       "Pericyte"
+      ]
+     },
+     "b": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Mac_DAM_LAM",
+       "Schwann"
+      ]
+     }
+    },
+    {
+     "key": [
+      "li_GSE147979",
+      "Melanocytes",
+      "Melanocytes",
+      472
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "RPE",
+       "BC"
+      ]
+     },
+     "b": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "RPE",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "sanes_GSE199013",
+      "Schwann Cell",
+      "Schwann Cells",
+      6190
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Pericyte",
+       "cDC1"
+      ]
+     },
+     "b": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Pericyte",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "shi_GSE157474",
+      "Fibroblasts",
+      "Fibroblasts",
+      15501
+     ],
+     "kind_prediction": true,
+     "kind_verdict": true,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Fibroblast",
+      "ok": 1,
+      "top3": [
+       "Fibroblast",
+       "Plasma"
+      ]
+     },
+     "b": {
+      "pred": "Mac_DAM_LAM",
+      "ok": 0,
+      "top3": [
+       "Mac_DAM_LAM",
+       "Fibroblast",
+       "Plasma"
+      ]
+     }
+    },
+    {
+     "key": [
+      "shi_GSE157474",
+      "Immune Cells",
+      "Immune Cells",
+      1105
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Mono_Nonclassical",
+      "ok": 1,
+      "top3": [
+       "Mono_Nonclassical",
+       "Microglia",
+       "T"
+      ]
+     },
+     "b": {
+      "pred": "Mono_Nonclassical",
+      "ok": 1,
+      "top3": [
+       "Mono_Nonclassical",
+       "Mac_DAM_LAM",
+       "Microglia"
+      ]
+     }
+    },
+    {
+     "key": [
+      "shi_GSE157474",
+      "Melanocytes",
+      "Melanocytes",
+      723
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Schwann"
+      ]
+     },
+     "b": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Mac_DAM_LAM",
+       "Schwann"
+      ]
+     }
+    },
+    {
+     "key": [
+      "shi_GSE157474",
+      "Schwann Cells",
+      "Schwann Cells",
+      291
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "cDC1"
+      ]
+     },
+     "b": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Mac_DAM_LAM",
+       "cDC1"
+      ]
+     }
+    }
+   ]
+  },
+  "g153_OFF_P_vs_A": {
+   "comparison": "g153_OFF_P_vs_A",
+   "rows_a": 153,
+   "rows_b": 153,
+   "ok_a": 139,
+   "ok_b": 138,
+   "changed_keys": 40,
+   "verdict_change_keys": 2,
+   "ranking_only_keys": 39,
+   "ranking_change_keys_total": 40,
+   "verdict_keys": [
+    [
+     "chen_sclera",
+     "Immune Cells",
+     "Immune Cells",
+     1531
+    ],
+    [
+     "shi_GSE157474",
+     "Fibroblasts",
+     "Fibroblasts",
+     15501
+    ]
+   ],
+   "ranking_only": [
+    [
+     "Chen",
+     "Macrophage",
+     "Immune Cells",
+     9445
+    ],
+    [
+     "Chen",
+     "Microglia",
+     "Microglia",
+     44027
+    ],
+    [
+     "Chen_a",
+     "Microglia",
+     "Microglia",
+     1541
+    ],
+    [
+     "Chen_ancestry",
+     "Microglia",
+     "Microglia",
+     2524
+    ],
+    [
+     "Chen_c_GSE247157",
+     "AC",
+     "AC",
+     12095
+    ],
+    [
+     "Chen_c_GSE247157",
+     "Astrocyte",
+     "Astro",
+     1584
+    ],
+    [
+     "Chen_c_GSE247157",
+     "BC",
+     "BC",
+     32434
+    ],
+    [
+     "Chen_c_GSE247157",
+     "HC",
+     "HC",
+     4661
+    ],
+    [
+     "Chen_c_GSE247157",
+     "MG",
+     "MG",
+     16009
+    ],
+    [
+     "Chen_c_GSE247157",
+     "Microglia",
+     "Microglia",
+     312
+    ],
+    [
+     "Chen_c_GSE247157",
+     "Rod",
+     "Rod",
+     73382
+    ],
+    [
+     "Chen_rgc",
+     "MG",
+     "MG",
+     358
+    ],
+    [
+     "Sanes",
+     "Macrophage",
+     "Immune Cells",
+     356
+    ],
+    [
+     "chakravarti_GSE218123",
+     "Fibroblasts",
+     "Fibroblasts",
+     16521
+    ],
+    [
+     "chakravarti_GSE218123",
+     "Immune Cells",
+     "Immune Cells",
+     306
+    ],
+    [
+     "chakravarti_GSE218123",
+     "Melanocytes",
+     "Melanocytes",
+     231
+    ],
+    [
+     "chakravarti_GSE218123",
+     "Schwann Cells",
+     "Schwann Cells",
+     308
+    ],
+    [
+     "chen_cornea",
+     "Endothelium",
+     "Endothelium",
+     2192
+    ],
+    [
+     "chen_cornea",
+     "Immune Cells",
+     "Immune Cells",
+     2044
+    ],
+    [
+     "chen_cornea",
+     "Melanocytes",
+     "Melanocytes",
+     706
+    ],
+    [
+     "chen_cornea",
+     "Schwann Cells",
+     "Schwann Cells",
+     246
+    ],
+    [
+     "chen_limbus",
+     "Endothelium",
+     "Endothelium",
+     16239
+    ],
+    [
+     "chen_limbus",
+     "Epithelium",
+     "Epithelium",
+     94325
+    ],
+    [
+     "chen_limbus",
+     "Immune Cells",
+     "Immune Cells",
+     4065
+    ],
+    [
+     "chen_limbus",
+     "Melanocytes",
+     "Melanocytes",
+     3536
+    ],
+    [
+     "chen_limbus",
+     "Schwann Cells",
+     "Schwann Cells",
+     2617
+    ],
+    [
+     "chen_pub_GSE153515",
+     "Epithelium",
+     "Epithelium",
+     10155
+    ],
+    [
+     "chen_pub_GSE153515",
+     "Melanocytes",
+     "Melanocytes",
+     254
+    ],
+    [
+     "chen_sclera",
+     "Endothelium",
+     "Endothelium",
+     11023
+    ],
+    [
+     "chen_sclera",
+     "Immune Cells",
+     "Immune Cells",
+     1531
+    ],
+    [
+     "chen_sclera",
+     "Melanocytes",
+     "Melanocytes",
+     898
+    ],
+    [
+     "chen_tm_cb",
+     "Immune Cell",
+     "Immune Cells",
+     54916
+    ],
+    [
+     "chen_tm_cb",
+     "Schwann Cell",
+     "Schwann Cells",
+     84896
+    ],
+    [
+     "lako_adult_GSE155683",
+     "Melanocytes",
+     "Melanocytes",
+     311
+    ],
+    [
+     "li_GSE147979",
+     "Melanocytes",
+     "Melanocytes",
+     472
+    ],
+    [
+     "sanes_GSE199013",
+     "Schwann Cell",
+     "Schwann Cells",
+     6190
+    ],
+    [
+     "shi_GSE157474",
+     "Immune Cells",
+     "Immune Cells",
+     1105
+    ],
+    [
+     "shi_GSE157474",
+     "Melanocytes",
+     "Melanocytes",
+     723
+    ],
+    [
+     "shi_GSE157474",
+     "Schwann Cells",
+     "Schwann Cells",
+     291
+    ]
+   ],
+   "all_diffs": [
+    {
+     "key": [
+      "Chen",
+      "Macrophage",
+      "Immune Cells",
+      9445
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "AC",
+       "Granulocyte"
+      ]
+     },
+     "b": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "AC",
+       "Endo_Patho"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen",
+      "Microglia",
+      "Microglia",
+      44027
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "AC",
+      "ok": 0,
+      "top3": [
+       "AC",
+       "Astro",
+       "APC_MHCII_high"
+      ]
+     },
+     "b": {
+      "pred": "AC",
+      "ok": 0,
+      "top3": [
+       "AC",
+       "Astro",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_a",
+      "Microglia",
+      "Microglia",
+      1541
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "AC",
+       "Astro"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "Mac_DAM_LAM",
+       "AC"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_ancestry",
+      "Microglia",
+      "Microglia",
+      2524
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "AC",
+       "Astro"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "Mac_DAM_LAM",
+       "AC"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_c_GSE247157",
+      "AC",
+      "AC",
+      12095
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "AC",
+      "ok": 1,
+      "top3": [
+       "AC",
+       "Mac_Tissue",
+       "Schwann"
+      ]
+     },
+     "b": {
+      "pred": "AC",
+      "ok": 1,
+      "top3": [
+       "AC",
+       "Mac_DAM_LAM",
+       "Mac_Tissue"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_c_GSE247157",
+      "Astrocyte",
+      "Astro",
+      1584
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Astro",
+      "ok": 1,
+      "top3": [
+       "Astro",
+       "MG",
+       "Fibroblast"
+      ]
+     },
+     "b": {
+      "pred": "Astro",
+      "ok": 1,
+      "top3": [
+       "Astro",
+       "MG",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_c_GSE247157",
+      "BC",
+      "BC",
+      32434
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "BC",
+      "ok": 1,
+      "top3": [
+       "BC",
+       "Melanocyte"
+      ]
+     },
+     "b": {
+      "pred": "BC",
+      "ok": 1,
+      "top3": [
+       "BC",
+       "Mac_DAM_LAM",
+       "Melanocyte"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_c_GSE247157",
+      "HC",
+      "HC",
+      4661
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "HC",
+      "ok": 1,
+      "top3": [
+       "HC",
+       "AC"
+      ]
+     },
+     "b": {
+      "pred": "HC",
+      "ok": 1,
+      "top3": [
+       "HC",
+       "AC",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_c_GSE247157",
+      "MG",
+      "MG",
+      16009
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "MG",
+      "ok": 1,
+      "top3": [
+       "MG",
+       "Astro",
+       "Endo"
+      ]
+     },
+     "b": {
+      "pred": "MG",
+      "ok": 1,
+      "top3": [
+       "MG",
+       "Mac_DAM_LAM",
+       "Astro"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_c_GSE247157",
+      "Microglia",
+      "Microglia",
+      312
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "AC",
+       "Astro"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "Mac_DAM_LAM",
+       "AC"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_c_GSE247157",
+      "Rod",
+      "Rod",
+      73382
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Rod",
+      "ok": 1,
+      "top3": [
+       "Rod",
+       "cDC1"
+      ]
+     },
+     "b": {
+      "pred": "Rod",
+      "ok": 1,
+      "top3": [
+       "Rod",
+       "Mac_DAM_LAM",
+       "cDC1"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Chen_rgc",
+      "MG",
+      "MG",
+      358
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "MG",
+      "ok": 1,
+      "top3": [
+       "MG",
+       "Endo",
+       "Astro"
+      ]
+     },
+     "b": {
+      "pred": "MG",
+      "ok": 1,
+      "top3": [
+       "MG",
+       "Endo",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "Sanes",
+      "Macrophage",
+      "Immune Cells",
+      356
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "AC",
+       "Mono_Nonclassical"
+      ]
+     },
+     "b": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "AC",
+       "Endo_Patho"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chakravarti_GSE218123",
+      "Fibroblasts",
+      "Fibroblasts",
+      16521
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Fibroblast",
+      "ok": 1,
+      "top3": [
+       "Fibroblast",
+       "Keratocytes",
+       "pDC"
+      ]
+     },
+     "b": {
+      "pred": "Fibroblast",
+      "ok": 1,
+      "top3": [
+       "Fibroblast",
+       "Keratocytes",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chakravarti_GSE218123",
+      "Immune Cells",
+      "Immune Cells",
+      306
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 1,
+      "top3": [
+       "APC_MHCII_high",
+       "Microglia",
+       "Mono_Nonclassical"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 1,
+      "top3": [
+       "APC_MHCII_high",
+       "Mac_DAM_LAM",
+       "Microglia"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chakravarti_GSE218123",
+      "Melanocytes",
+      "Melanocytes",
+      231
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Schwann"
+      ]
+     },
+     "b": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Mac_DAM_LAM",
+       "Proliferating"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chakravarti_GSE218123",
+      "Schwann Cells",
+      "Schwann Cells",
+      308
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Pericyte",
+       "cDC1"
+      ]
+     },
+     "b": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Mac_DAM_LAM",
+       "Pericyte"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_cornea",
+      "Endothelium",
+      "Endothelium",
+      2192
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Endo",
+      "ok": 1,
+      "top3": [
+       "Endo",
+       "APC_MHCII_high",
+       "Pericyte"
+      ]
+     },
+     "b": {
+      "pred": "Endo",
+      "ok": 1,
+      "top3": [
+       "Endo",
+       "APC_MHCII_high",
+       "Endo_Patho"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_cornea",
+      "Immune Cells",
+      "Immune Cells",
+      2044
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 1,
+      "top3": [
+       "APC_MHCII_high",
+       "Microglia",
+       "Mono_Classical"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 1,
+      "top3": [
+       "APC_MHCII_high",
+       "Mac_DAM_LAM",
+       "Microglia"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_cornea",
+      "Melanocytes",
+      "Melanocytes",
+      706
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Schwann"
+      ]
+     },
+     "b": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Mac_DAM_LAM",
+       "Schwann"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_cornea",
+      "Schwann Cells",
+      "Schwann Cells",
+      246
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "cDC1",
+       "NK"
+      ]
+     },
+     "b": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Mac_DAM_LAM",
+       "cDC1"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_limbus",
+      "Endothelium",
+      "Endothelium",
+      16239
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Endo",
+      "ok": 1,
+      "top3": [
+       "Endo",
+       "APC_MHCII_high",
+       "Pericyte"
+      ]
+     },
+     "b": {
+      "pred": "Endo",
+      "ok": 1,
+      "top3": [
+       "Endo",
+       "APC_MHCII_high",
+       "Endo_Patho"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_limbus",
+      "Epithelium",
+      "Epithelium",
+      94325
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Conj_epithelium_suprabasal",
+      "ok": 1,
+      "top3": [
+       "Conj_epithelium_suprabasal",
+       "Granulocyte",
+       "Conj_epithelium_basal"
+      ]
+     },
+     "b": {
+      "pred": "Conj_epithelium_suprabasal",
+      "ok": 1,
+      "top3": [
+       "Conj_epithelium_suprabasal",
+       "Mac_DAM_LAM",
+       "Granulocyte"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_limbus",
+      "Immune Cells",
+      "Immune Cells",
+      4065
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 1,
+      "top3": [
+       "APC_MHCII_high",
+       "Microglia",
+       "T"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 1,
+      "top3": [
+       "APC_MHCII_high",
+       "Mac_DAM_LAM",
+       "Microglia"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_limbus",
+      "Melanocytes",
+      "Melanocytes",
+      3536
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Schwann"
+      ]
+     },
+     "b": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Mac_DAM_LAM",
+       "Schwann"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_limbus",
+      "Schwann Cells",
+      "Schwann Cells",
+      2617
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "cDC1"
+      ]
+     },
+     "b": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "cDC1",
+       "Proliferating"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_pub_GSE153515",
+      "Epithelium",
+      "Epithelium",
+      10155
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Conj_epithelium_suprabasal",
+      "ok": 1,
+      "top3": [
+       "Conj_epithelium_suprabasal"
+      ]
+     },
+     "b": {
+      "pred": "Conj_epithelium_suprabasal",
+      "ok": 1,
+      "top3": [
+       "Conj_epithelium_suprabasal",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_pub_GSE153515",
+      "Melanocytes",
+      "Melanocytes",
+      254
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "MG",
+       "Astro"
+      ]
+     },
+     "b": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Mac_DAM_LAM",
+       "MG"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_sclera",
+      "Endothelium",
+      "Endothelium",
+      11023
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Endo",
+      "ok": 1,
+      "top3": [
+       "Endo",
+       "APC_MHCII_high",
+       "Pericyte"
+      ]
+     },
+     "b": {
+      "pred": "Endo",
+      "ok": 1,
+      "top3": [
+       "Endo",
+       "APC_MHCII_high",
+       "Endo_Patho"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_sclera",
+      "Immune Cells",
+      "Immune Cells",
+      1531
+     ],
+     "kind_prediction": true,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 1,
+      "top3": [
+       "APC_MHCII_high",
+       "T",
+       "HC"
+      ]
+     },
+     "b": {
+      "pred": "Mac_DAM_LAM",
+      "ok": 1,
+      "top3": [
+       "Mac_DAM_LAM",
+       "APC_MHCII_high",
+       "T"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_sclera",
+      "Melanocytes",
+      "Melanocytes",
+      898
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "MG",
+       "Astro"
+      ]
+     },
+     "b": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Mac_DAM_LAM",
+       "MG"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_tm_cb",
+      "Immune Cell",
+      "Immune Cells",
+      54916
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "Astro"
+      ]
+     },
+     "b": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "Astro",
+       "Endo_Patho"
+      ]
+     }
+    },
+    {
+     "key": [
+      "chen_tm_cb",
+      "Schwann Cell",
+      "Schwann Cells",
+      84896
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Pericyte",
+       "cDC1"
+      ]
+     },
+     "b": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Pericyte",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "lako_adult_GSE155683",
+      "Melanocytes",
+      "Melanocytes",
+      311
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Schwann",
+       "Pericyte"
+      ]
+     },
+     "b": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Mac_DAM_LAM",
+       "Schwann"
+      ]
+     }
+    },
+    {
+     "key": [
+      "li_GSE147979",
+      "Melanocytes",
+      "Melanocytes",
+      472
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "RPE",
+       "BC"
+      ]
+     },
+     "b": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "RPE",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "sanes_GSE199013",
+      "Schwann Cell",
+      "Schwann Cells",
+      6190
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Pericyte",
+       "cDC1"
+      ]
+     },
+     "b": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Pericyte",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "shi_GSE157474",
+      "Fibroblasts",
+      "Fibroblasts",
+      15501
+     ],
+     "kind_prediction": true,
+     "kind_verdict": true,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Fibroblast",
+      "ok": 1,
+      "top3": [
+       "Fibroblast",
+       "Plasma"
+      ]
+     },
+     "b": {
+      "pred": "Mac_DAM_LAM",
+      "ok": 0,
+      "top3": [
+       "Mac_DAM_LAM",
+       "Fibroblast",
+       "Plasma"
+      ]
+     }
+    },
+    {
+     "key": [
+      "shi_GSE157474",
+      "Immune Cells",
+      "Immune Cells",
+      1105
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Mono_Nonclassical",
+      "ok": 1,
+      "top3": [
+       "Mono_Nonclassical",
+       "Microglia",
+       "T"
+      ]
+     },
+     "b": {
+      "pred": "Mono_Nonclassical",
+      "ok": 1,
+      "top3": [
+       "Mono_Nonclassical",
+       "Mac_DAM_LAM",
+       "Microglia"
+      ]
+     }
+    },
+    {
+     "key": [
+      "shi_GSE157474",
+      "Melanocytes",
+      "Melanocytes",
+      723
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Schwann"
+      ]
+     },
+     "b": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Mac_DAM_LAM",
+       "Schwann"
+      ]
+     }
+    },
+    {
+     "key": [
+      "shi_GSE157474",
+      "Schwann Cells",
+      "Schwann Cells",
+      291
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "cDC1"
+      ]
+     },
+     "b": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Mac_DAM_LAM",
+       "cDC1"
+      ]
+     }
+    }
+   ]
+  },
+  "g82_P_ON_vs_OFF": {
+   "comparison": "g82_P_ON_vs_OFF",
+   "rows_a": 82,
+   "rows_b": 82,
+   "ok_a": 59,
+   "ok_b": 59,
+   "changed_keys": 1,
+   "verdict_change_keys": 0,
+   "ranking_only_keys": 1,
+   "ranking_change_keys_total": 1,
+   "verdict_keys": [],
+   "ranking_only": [
+    [
+     "ret",
+     "9"
+    ]
+   ],
+   "all_diffs": [
+    {
+     "key": [
+      "ret",
+      "9"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "microglial cell",
+       "AC"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "AC",
+       "Astro"
+      ]
+     }
+    }
+   ]
+  },
+  "g82_A_ON_vs_OFF": {
+   "comparison": "g82_A_ON_vs_OFF",
+   "rows_a": 82,
+   "rows_b": 82,
+   "ok_a": 59,
+   "ok_b": 59,
+   "changed_keys": 1,
+   "verdict_change_keys": 0,
+   "ranking_only_keys": 1,
+   "ranking_change_keys_total": 1,
+   "verdict_keys": [],
+   "ranking_only": [
+    [
+     "ret",
+     "9"
+    ]
+   ],
+   "all_diffs": [
+    {
+     "key": [
+      "ret",
+      "9"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "Mac_DAM_LAM",
+       "microglial cell"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "Mac_DAM_LAM",
+       "AC"
+      ]
+     }
+    }
+   ]
+  },
+  "g82_ON_P_vs_A": {
+   "comparison": "g82_ON_P_vs_A",
+   "rows_a": 82,
+   "rows_b": 82,
+   "ok_a": 59,
+   "ok_b": 59,
+   "changed_keys": 26,
+   "verdict_change_keys": 5,
+   "ranking_only_keys": 24,
+   "ranking_change_keys_total": 26,
+   "verdict_keys": [
+    [
+     "cn",
+     "17"
+    ],
+    [
+     "cn",
+     "19"
+    ],
+    [
+     "cn",
+     "24"
+    ],
+    [
+     "cn",
+     "8"
+    ],
+    [
+     "ret",
+     "5"
+    ]
+   ],
+   "ranking_only": [
+    [
+     "as",
+     "16"
+    ],
+    [
+     "as",
+     "5"
+    ],
+    [
+     "as",
+     "6"
+    ],
+    [
+     "cn",
+     "11"
+    ],
+    [
+     "cn",
+     "13"
+    ],
+    [
+     "cn",
+     "14"
+    ],
+    [
+     "cn",
+     "18"
+    ],
+    [
+     "cn",
+     "19"
+    ],
+    [
+     "cn",
+     "20"
+    ],
+    [
+     "cn",
+     "22"
+    ],
+    [
+     "cn",
+     "24"
+    ],
+    [
+     "cn",
+     "25"
+    ],
+    [
+     "cn",
+     "26"
+    ],
+    [
+     "cn",
+     "27"
+    ],
+    [
+     "cn",
+     "4"
+    ],
+    [
+     "cn",
+     "6"
+    ],
+    [
+     "cn",
+     "8"
+    ],
+    [
+     "ret",
+     "3"
+    ],
+    [
+     "ret",
+     "7"
+    ],
+    [
+     "ret",
+     "9"
+    ],
+    [
+     "tm",
+     "11"
+    ],
+    [
+     "tm",
+     "16"
+    ],
+    [
+     "tm",
+     "17"
+    ],
+    [
+     "tm",
+     "6"
+    ]
+   ],
+   "all_diffs": [
+    {
+     "key": [
+      "as",
+      "16"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "trabecular meshwork cell",
+      "ok": 0,
+      "top3": [
+       "trabecular meshwork cell",
+       "MG",
+       "Fibroblast"
+      ]
+     },
+     "b": {
+      "pred": "trabecular meshwork cell",
+      "ok": 0,
+      "top3": [
+       "trabecular meshwork cell",
+       "Mac_DAM_LAM",
+       "MG"
+      ]
+     }
+    },
+    {
+     "key": [
+      "as",
+      "5"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "APC_MHCII_high",
+       "MG"
+      ]
+     },
+     "b": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "Mac_DAM_LAM",
+       "APC_MHCII_high"
+      ]
+     }
+    },
+    {
+     "key": [
+      "as",
+      "6"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Pericyte",
+      "ok": 1,
+      "top3": [
+       "Pericyte",
+       "SMC",
+       "Fibroblast"
+      ]
+     },
+     "b": {
+      "pred": "Pericyte",
+      "ok": 1,
+      "top3": [
+       "Pericyte",
+       "SMC",
+       "Endo_Patho"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "11"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Pericyte",
+       "cDC1"
+      ]
+     },
+     "b": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Mac_DAM_LAM",
+       "Pericyte"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "13"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 1,
+      "top3": [
+       "APC_MHCII_high",
+       "Mac_Tissue",
+       "Mono_Classical"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 1,
+      "top3": [
+       "APC_MHCII_high",
+       "Mac_DAM_LAM",
+       "Mac_Tissue"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "14"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Pericyte",
+       "Mac_Tissue"
+      ]
+     },
+     "b": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Mac_DAM_LAM",
+       "Pericyte"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "17"
+     ],
+     "kind_prediction": true,
+     "kind_verdict": true,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Microglia",
+      "ok": 0,
+      "top3": [
+       "Microglia",
+       "Schwann"
+      ]
+     },
+     "b": {
+      "pred": "Mac_DAM_LAM",
+      "ok": 1,
+      "top3": [
+       "Mac_DAM_LAM",
+       "Endo_Patho",
+       "Microglia"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "18"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "corneal endothelial cell",
+      "ok": 0,
+      "top3": [
+       "corneal endothelial cell",
+       "Pericyte",
+       "Fibroblast"
+      ]
+     },
+     "b": {
+      "pred": "corneal endothelial cell",
+      "ok": 0,
+      "top3": [
+       "corneal endothelial cell",
+       "Pericyte",
+       "Endo_Patho"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "19"
+     ],
+     "kind_prediction": true,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "Microglia",
+       "cDC2"
+      ]
+     },
+     "b": {
+      "pred": "Mac_DAM_LAM",
+      "ok": 1,
+      "top3": [
+       "Mac_DAM_LAM",
+       "Mac_Tissue",
+       "Microglia"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "20"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "cDC1",
+       "Pericyte"
+      ]
+     },
+     "b": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Mac_DAM_LAM",
+       "cDC1"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "22"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Pericyte",
+      "ok": 1,
+      "top3": [
+       "Pericyte",
+       "Myofibroblast",
+       "Endo"
+      ]
+     },
+     "b": {
+      "pred": "Pericyte",
+      "ok": 1,
+      "top3": [
+       "Pericyte",
+       "Mac_DAM_LAM",
+       "Myofibroblast"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "24"
+     ],
+     "kind_prediction": true,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Fibroblast",
+      "ok": 0,
+      "top3": [
+       "Fibroblast",
+       "Mac_Tissue",
+       "cDC1"
+      ]
+     },
+     "b": {
+      "pred": "Mac_DAM_LAM",
+      "ok": 0,
+      "top3": [
+       "Mac_DAM_LAM",
+       "Fibroblast",
+       "Mac_Tissue"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "25"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Myofibroblast",
+       "Mac_Tissue"
+      ]
+     },
+     "b": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Mac_DAM_LAM",
+       "Myofibroblast"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "26"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Plasma",
+      "ok": 1,
+      "top3": [
+       "Plasma",
+       "Granulocyte",
+       "Myofibroblast"
+      ]
+     },
+     "b": {
+      "pred": "Plasma",
+      "ok": 1,
+      "top3": [
+       "Plasma",
+       "Mac_DAM_LAM",
+       "Granulocyte"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "27"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 1,
+      "top3": [
+       "APC_MHCII_high",
+       "Mono_Classical",
+       "cDC2"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 1,
+      "top3": [
+       "APC_MHCII_high",
+       "Mono_Classical",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "4"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Schwann",
+       "Pericyte"
+      ]
+     },
+     "b": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Mac_DAM_LAM",
+       "Schwann"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "6"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "T",
+      "ok": 1,
+      "top3": [
+       "T",
+       "Mac_Tissue",
+       "cDC2"
+      ]
+     },
+     "b": {
+      "pred": "T",
+      "ok": 1,
+      "top3": [
+       "T",
+       "Mac_DAM_LAM",
+       "Mac_Tissue"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "8"
+     ],
+     "kind_prediction": true,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 1,
+      "top3": [
+       "APC_MHCII_high",
+       "Granulocyte",
+       "Fibroblast"
+      ]
+     },
+     "b": {
+      "pred": "Mac_DAM_LAM",
+      "ok": 1,
+      "top3": [
+       "Mac_DAM_LAM",
+       "APC_MHCII_high",
+       "Granulocyte"
+      ]
+     }
+    },
+    {
+     "key": [
+      "ret",
+      "3"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Astro",
+      "ok": 1,
+      "top3": [
+       "Astro",
+       "Astro",
+       "MG"
+      ]
+     },
+     "b": {
+      "pred": "Astro",
+      "ok": 1,
+      "top3": [
+       "Astro",
+       "Mac_DAM_LAM",
+       "Astro"
+      ]
+     }
+    },
+    {
+     "key": [
+      "ret",
+      "5"
+     ],
+     "kind_prediction": true,
+     "kind_verdict": true,
+     "kind_ranking": true,
+     "a": {
+      "pred": "MG",
+      "ok": 1,
+      "top3": [
+       "MG",
+       "BC",
+       "MG"
+      ]
+     },
+     "b": {
+      "pred": "Mac_DAM_LAM",
+      "ok": 0,
+      "top3": [
+       "Mac_DAM_LAM",
+       "MG",
+       "BC"
+      ]
+     }
+    },
+    {
+     "key": [
+      "ret",
+      "7"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "MG",
+      "ok": 1,
+      "top3": [
+       "MG",
+       "BC",
+       "MG"
+      ]
+     },
+     "b": {
+      "pred": "MG",
+      "ok": 1,
+      "top3": [
+       "MG",
+       "Mac_DAM_LAM",
+       "BC"
+      ]
+     }
+    },
+    {
+     "key": [
+      "ret",
+      "9"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "microglial cell",
+       "AC"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "Mac_DAM_LAM",
+       "microglial cell"
+      ]
+     }
+    },
+    {
+     "key": [
+      "tm",
+      "11"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "trabecular meshwork cell",
+      "ok": 0,
+      "top3": [
+       "trabecular meshwork cell",
+       "mast cell",
+       "T"
+      ]
+     },
+     "b": {
+      "pred": "trabecular meshwork cell",
+      "ok": 0,
+      "top3": [
+       "trabecular meshwork cell",
+       "mast cell",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "tm",
+      "16"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Fibroblast",
+       "MG"
+      ]
+     },
+     "b": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Fibroblast",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "tm",
+      "17"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "B",
+      "ok": 1,
+      "top3": [
+       "B",
+       "pDC"
+      ]
+     },
+     "b": {
+      "pred": "B",
+      "ok": 1,
+      "top3": [
+       "B",
+       "Endo_Patho",
+       "pDC"
+      ]
+     }
+    },
+    {
+     "key": [
+      "tm",
+      "6"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "APC_MHCII_high",
+       "MG"
+      ]
+     },
+     "b": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "APC_MHCII_high",
+       "Mac_DAM_LAM"
+      ]
+     }
+    }
+   ]
+  },
+  "g82_OFF_P_vs_A": {
+   "comparison": "g82_OFF_P_vs_A",
+   "rows_a": 82,
+   "rows_b": 82,
+   "ok_a": 59,
+   "ok_b": 59,
+   "changed_keys": 26,
+   "verdict_change_keys": 5,
+   "ranking_only_keys": 24,
+   "ranking_change_keys_total": 26,
+   "verdict_keys": [
+    [
+     "cn",
+     "17"
+    ],
+    [
+     "cn",
+     "19"
+    ],
+    [
+     "cn",
+     "24"
+    ],
+    [
+     "cn",
+     "8"
+    ],
+    [
+     "ret",
+     "5"
+    ]
+   ],
+   "ranking_only": [
+    [
+     "as",
+     "16"
+    ],
+    [
+     "as",
+     "5"
+    ],
+    [
+     "as",
+     "6"
+    ],
+    [
+     "cn",
+     "11"
+    ],
+    [
+     "cn",
+     "13"
+    ],
+    [
+     "cn",
+     "14"
+    ],
+    [
+     "cn",
+     "18"
+    ],
+    [
+     "cn",
+     "19"
+    ],
+    [
+     "cn",
+     "20"
+    ],
+    [
+     "cn",
+     "22"
+    ],
+    [
+     "cn",
+     "24"
+    ],
+    [
+     "cn",
+     "25"
+    ],
+    [
+     "cn",
+     "26"
+    ],
+    [
+     "cn",
+     "27"
+    ],
+    [
+     "cn",
+     "4"
+    ],
+    [
+     "cn",
+     "6"
+    ],
+    [
+     "cn",
+     "8"
+    ],
+    [
+     "ret",
+     "3"
+    ],
+    [
+     "ret",
+     "7"
+    ],
+    [
+     "ret",
+     "9"
+    ],
+    [
+     "tm",
+     "11"
+    ],
+    [
+     "tm",
+     "16"
+    ],
+    [
+     "tm",
+     "17"
+    ],
+    [
+     "tm",
+     "6"
+    ]
+   ],
+   "all_diffs": [
+    {
+     "key": [
+      "as",
+      "16"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "trabecular meshwork cell",
+      "ok": 0,
+      "top3": [
+       "trabecular meshwork cell",
+       "MG",
+       "Fibroblast"
+      ]
+     },
+     "b": {
+      "pred": "trabecular meshwork cell",
+      "ok": 0,
+      "top3": [
+       "trabecular meshwork cell",
+       "Mac_DAM_LAM",
+       "MG"
+      ]
+     }
+    },
+    {
+     "key": [
+      "as",
+      "5"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "APC_MHCII_high",
+       "MG"
+      ]
+     },
+     "b": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "Mac_DAM_LAM",
+       "APC_MHCII_high"
+      ]
+     }
+    },
+    {
+     "key": [
+      "as",
+      "6"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Pericyte",
+      "ok": 1,
+      "top3": [
+       "Pericyte",
+       "SMC",
+       "Fibroblast"
+      ]
+     },
+     "b": {
+      "pred": "Pericyte",
+      "ok": 1,
+      "top3": [
+       "Pericyte",
+       "SMC",
+       "Endo_Patho"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "11"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Pericyte",
+       "cDC1"
+      ]
+     },
+     "b": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Mac_DAM_LAM",
+       "Pericyte"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "13"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 1,
+      "top3": [
+       "APC_MHCII_high",
+       "Mac_Tissue",
+       "Mono_Classical"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 1,
+      "top3": [
+       "APC_MHCII_high",
+       "Mac_DAM_LAM",
+       "Mac_Tissue"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "14"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Pericyte",
+       "Mac_Tissue"
+      ]
+     },
+     "b": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Mac_DAM_LAM",
+       "Pericyte"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "17"
+     ],
+     "kind_prediction": true,
+     "kind_verdict": true,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Microglia",
+      "ok": 0,
+      "top3": [
+       "Microglia",
+       "Schwann"
+      ]
+     },
+     "b": {
+      "pred": "Mac_DAM_LAM",
+      "ok": 1,
+      "top3": [
+       "Mac_DAM_LAM",
+       "Endo_Patho",
+       "Microglia"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "18"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "corneal endothelial cell",
+      "ok": 0,
+      "top3": [
+       "corneal endothelial cell",
+       "Pericyte",
+       "Fibroblast"
+      ]
+     },
+     "b": {
+      "pred": "corneal endothelial cell",
+      "ok": 0,
+      "top3": [
+       "corneal endothelial cell",
+       "Pericyte",
+       "Endo_Patho"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "19"
+     ],
+     "kind_prediction": true,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "Microglia",
+       "cDC2"
+      ]
+     },
+     "b": {
+      "pred": "Mac_DAM_LAM",
+      "ok": 1,
+      "top3": [
+       "Mac_DAM_LAM",
+       "Mac_Tissue",
+       "Microglia"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "20"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "cDC1",
+       "Pericyte"
+      ]
+     },
+     "b": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Mac_DAM_LAM",
+       "cDC1"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "22"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Pericyte",
+      "ok": 1,
+      "top3": [
+       "Pericyte",
+       "Myofibroblast",
+       "Endo"
+      ]
+     },
+     "b": {
+      "pred": "Pericyte",
+      "ok": 1,
+      "top3": [
+       "Pericyte",
+       "Mac_DAM_LAM",
+       "Myofibroblast"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "24"
+     ],
+     "kind_prediction": true,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Fibroblast",
+      "ok": 0,
+      "top3": [
+       "Fibroblast",
+       "Mac_Tissue",
+       "cDC1"
+      ]
+     },
+     "b": {
+      "pred": "Mac_DAM_LAM",
+      "ok": 0,
+      "top3": [
+       "Mac_DAM_LAM",
+       "Fibroblast",
+       "Mac_Tissue"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "25"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Myofibroblast",
+       "Mac_Tissue"
+      ]
+     },
+     "b": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Mac_DAM_LAM",
+       "Myofibroblast"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "26"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Plasma",
+      "ok": 1,
+      "top3": [
+       "Plasma",
+       "Granulocyte",
+       "Myofibroblast"
+      ]
+     },
+     "b": {
+      "pred": "Plasma",
+      "ok": 1,
+      "top3": [
+       "Plasma",
+       "Mac_DAM_LAM",
+       "Granulocyte"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "27"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 1,
+      "top3": [
+       "APC_MHCII_high",
+       "Mono_Classical",
+       "cDC2"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 1,
+      "top3": [
+       "APC_MHCII_high",
+       "Mono_Classical",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "4"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Schwann",
+       "Pericyte"
+      ]
+     },
+     "b": {
+      "pred": "Melanocyte",
+      "ok": 1,
+      "top3": [
+       "Melanocyte",
+       "Mac_DAM_LAM",
+       "Schwann"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "6"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "T",
+      "ok": 1,
+      "top3": [
+       "T",
+       "Mac_Tissue",
+       "cDC2"
+      ]
+     },
+     "b": {
+      "pred": "T",
+      "ok": 1,
+      "top3": [
+       "T",
+       "Mac_DAM_LAM",
+       "Mac_Tissue"
+      ]
+     }
+    },
+    {
+     "key": [
+      "cn",
+      "8"
+     ],
+     "kind_prediction": true,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 1,
+      "top3": [
+       "APC_MHCII_high",
+       "Granulocyte",
+       "Fibroblast"
+      ]
+     },
+     "b": {
+      "pred": "Mac_DAM_LAM",
+      "ok": 1,
+      "top3": [
+       "Mac_DAM_LAM",
+       "APC_MHCII_high",
+       "Granulocyte"
+      ]
+     }
+    },
+    {
+     "key": [
+      "ret",
+      "3"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Astro",
+      "ok": 1,
+      "top3": [
+       "Astro",
+       "Astro",
+       "MG"
+      ]
+     },
+     "b": {
+      "pred": "Astro",
+      "ok": 1,
+      "top3": [
+       "Astro",
+       "Mac_DAM_LAM",
+       "Astro"
+      ]
+     }
+    },
+    {
+     "key": [
+      "ret",
+      "5"
+     ],
+     "kind_prediction": true,
+     "kind_verdict": true,
+     "kind_ranking": true,
+     "a": {
+      "pred": "MG",
+      "ok": 1,
+      "top3": [
+       "MG",
+       "BC",
+       "MG"
+      ]
+     },
+     "b": {
+      "pred": "Mac_DAM_LAM",
+      "ok": 0,
+      "top3": [
+       "Mac_DAM_LAM",
+       "MG",
+       "BC"
+      ]
+     }
+    },
+    {
+     "key": [
+      "ret",
+      "7"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "MG",
+      "ok": 1,
+      "top3": [
+       "MG",
+       "BC",
+       "MG"
+      ]
+     },
+     "b": {
+      "pred": "MG",
+      "ok": 1,
+      "top3": [
+       "MG",
+       "Mac_DAM_LAM",
+       "BC"
+      ]
+     }
+    },
+    {
+     "key": [
+      "ret",
+      "9"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "AC",
+       "Astro"
+      ]
+     },
+     "b": {
+      "pred": "APC_MHCII_high",
+      "ok": 0,
+      "top3": [
+       "APC_MHCII_high",
+       "Mac_DAM_LAM",
+       "AC"
+      ]
+     }
+    },
+    {
+     "key": [
+      "tm",
+      "11"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "trabecular meshwork cell",
+      "ok": 0,
+      "top3": [
+       "trabecular meshwork cell",
+       "mast cell",
+       "T"
+      ]
+     },
+     "b": {
+      "pred": "trabecular meshwork cell",
+      "ok": 0,
+      "top3": [
+       "trabecular meshwork cell",
+       "mast cell",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "tm",
+      "16"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Fibroblast",
+       "MG"
+      ]
+     },
+     "b": {
+      "pred": "Schwann",
+      "ok": 1,
+      "top3": [
+       "Schwann",
+       "Fibroblast",
+       "Mac_DAM_LAM"
+      ]
+     }
+    },
+    {
+     "key": [
+      "tm",
+      "17"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "B",
+      "ok": 1,
+      "top3": [
+       "B",
+       "pDC"
+      ]
+     },
+     "b": {
+      "pred": "B",
+      "ok": 1,
+      "top3": [
+       "B",
+       "Endo_Patho",
+       "pDC"
+      ]
+     }
+    },
+    {
+     "key": [
+      "tm",
+      "6"
+     ],
+     "kind_prediction": false,
+     "kind_verdict": false,
+     "kind_ranking": true,
+     "a": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "APC_MHCII_high",
+       "MG"
+      ]
+     },
+     "b": {
+      "pred": "Mac_Tissue",
+      "ok": 1,
+      "top3": [
+       "Mac_Tissue",
+       "APC_MHCII_high",
+       "Mac_DAM_LAM"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "summary": [
+  {
+   "comparison": "g153_P_ON_vs_OFF",
+   "ok_a": 143,
+   "ok_b": 139,
+   "changed_keys": 20,
+   "verdict_change_keys": 4,
+   "ranking_only_keys": 16
+  },
+  {
+   "comparison": "g153_A_ON_vs_OFF",
+   "ok_a": 142,
+   "ok_b": 138,
+   "changed_keys": 20,
+   "verdict_change_keys": 4,
+   "ranking_only_keys": 16
+  },
+  {
+   "comparison": "g153_ON_P_vs_A",
+   "ok_a": 143,
+   "ok_b": 142,
+   "changed_keys": 37,
+   "verdict_change_keys": 2,
+   "ranking_only_keys": 36
+  },
+  {
+   "comparison": "g153_OFF_P_vs_A",
+   "ok_a": 139,
+   "ok_b": 138,
+   "changed_keys": 40,
+   "verdict_change_keys": 2,
+   "ranking_only_keys": 39
+  },
+  {
+   "comparison": "g82_P_ON_vs_OFF",
+   "ok_a": 59,
+   "ok_b": 59,
+   "changed_keys": 1,
+   "verdict_change_keys": 0,
+   "ranking_only_keys": 1
+  },
+  {
+   "comparison": "g82_A_ON_vs_OFF",
+   "ok_a": 59,
+   "ok_b": 59,
+   "changed_keys": 1,
+   "verdict_change_keys": 0,
+   "ranking_only_keys": 1
+  },
+  {
+   "comparison": "g82_ON_P_vs_A",
+   "ok_a": 59,
+   "ok_b": 59,
+   "changed_keys": 26,
+   "verdict_change_keys": 5,
+   "ranking_only_keys": 24
+  },
+  {
+   "comparison": "g82_OFF_P_vs_A",
+   "ok_a": 59,
+   "ok_b": 59,
+   "changed_keys": 26,
+   "verdict_change_keys": 5,
+   "ranking_only_keys": 24
+  }
+ ]
+}

@@ -149,6 +149,9 @@ def main():
 
     for tool in ("install_shadow.py", "verify.py"):
         shutil.copyfile(os.path.join(TOOLS, tool), os.path.join(stage, "tools", tool))
+    # The runner lives in the bundle so that a replay needs no host file beyond the package itself.
+    shutil.copyfile(os.path.join(HERE, "cleanroom/run_inside.sh"),
+                    os.path.join(stage, "tools", "run_inside.sh"))
 
     # Environment record: what produced the numbers, and what this container is.
     env = json.load(open(os.path.join(REPO,
@@ -165,7 +168,15 @@ def main():
                      "EYEKB_STATE_GUARD": "unset = P arm, 0 = A arm"},
     }
     json.dump(spec, open(os.path.join(stage, "ENVIRONMENT_SPEC.json"), "w"), ensure_ascii=False, indent=1)
+    role_counts = {}
+    for files in manifest["files"].values():
+        for f in files:
+            role_counts[f["role"]] = role_counts.get(f["role"], 0) + 1
+    manifest["role_counts"] = role_counts
     json.dump(manifest, open(os.path.join(stage, "MANIFEST.json"), "w"), ensure_ascii=False, indent=1)
+    json.dump({"archived_files": sum(manifest["counts"].values()), "by_role": role_counts,
+               "note": "counts generated from MANIFEST.json; tools/ and control files are in "
+                       "addition to these"}, open(os.path.join(stage, "ROLE_COUNTS.json"), "w"), indent=1)
     open(os.path.join(stage, "RUN.md"), "w").write(RUN_MD)
 
     # SHA256SUMS over every file in the bundle (sorted, relative paths).

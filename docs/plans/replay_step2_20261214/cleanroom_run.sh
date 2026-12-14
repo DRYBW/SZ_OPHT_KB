@@ -23,8 +23,7 @@ rm -rf "$OUT"; mkdir -p "$OUT/ON" "$OUT/OFF"
 docker run --rm --network none \
   --mount "type=bind,src=$BUNDLE_DIR,dst=/bundle,readonly" \
   --mount "type=bind,src=$OUT,dst=/out" \
-  --mount "type=bind,src=$HERE/cleanroom,dst=/runner,readonly" \
-  eyekb-replay:1 bash /runner/run_inside.sh 2>&1 | tee "$OUT/RUN_LOG.txt"
+  eyekb-replay:1 bash /bundle/tools/run_inside.sh 2>&1 | tee "$OUT/RUN_LOG.txt"
 
 docker inspect --format '{{range .Mounts}}{{.Source}}->{{.Destination}}({{if .RW}}rw{{else}}ro{{end}}) {{end}}' \
   eyekb-replay:1 >/dev/null 2>&1 || true
