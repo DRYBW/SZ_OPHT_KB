@@ -1,0 +1,1189 @@
+{
+ "created": "2026-12-15",
+ "what_this_is": "one row per number delivered before Wave 0: artefact + field, generator by content hash, inputs by content hash, and whether a rerun today reproduces it",
+ "status_values": {
+  "VERIFIED": "historical generating object identified by content, independent rerun matches",
+  "REPRODUCED_ONLY": "today's computation gives the same value; the historical generator is not pinned",
+  "PRESERVED_ONLY": "artefact archived, no rerun performed",
+  "MISMATCH": "rerun disagrees with the record",
+  "UNRESOLVED": "a script, input, configuration or provenance is missing"
+ },
+ "environment": {
+  "interpreter": "/home/ubuntu/.conda/envs/pipeline_env/bin/python",
+  "python_version": "Python 3.10.20",
+  "repo_head": "9c12b648def7ef8668716ea9d330dc0918fe39a7"
+ },
+ "counts": {
+  "total": 19,
+  "VERIFIED": 15,
+  "REPRODUCED_ONLY": 3,
+  "UNRESOLVED": 1,
+  "artifact_mismatch": 0
+ },
+ "rows": [
+  {
+   "claim_id": "LEGACY.G153.ON_P",
+   "claim": "153-group gate, optic activation in shipping state, arm P",
+   "value_as_delivered": "143/153",
+   "status": "VERIFIED",
+   "artifact_paths": [
+    "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g153_AB_ON_P.json"
+   ],
+   "artifact_sha256": {
+    "g153_AB_ON_P.json": "d8f57fbafca49ffe99a344dc9bd74151aaf6a81ef331cecac2b1dee9d77bb014"
+   },
+   "extraction_rule": "correct,total",
+   "extracted_now": [
+    143,
+    153
+   ],
+   "artifact_matches_claim": true,
+   "generators": [
+    {
+     "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/gate_run.py",
+     "sha256": "a62e22ffb81ead352b9c868e8ba58d3800fa8aef123dcdf131f7d72f3f6aaae3"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py",
+     "sha256": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6"
+    }
+   ],
+   "inputs": [
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+     "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+     "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+     "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+     "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09"
+    }
+   ],
+   "n_inputs_listed": 4,
+   "claimed_in": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/OPTIC_V12_ACTIVATION_AUDIT_20261214.md:114",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/optic_v12_ab_20261214/REPORT_OPTIC_V12_AB_20261214.md:24",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/replay_step2_20261214/REPORT_CLEANROOM_20261214.md:73"
+   ],
+   "evidence": "output byte-identical to the 2026-12-03 10:39 artefact (mtime) produced by scripts whose mtime (12-03 10:16-10:19) precedes it; reproduced byte-for-byte twice since (12-14 22:15, 12-15 identity-gated)",
+   "residual_risk": "the link to 2026-12-03 rests on filesystem mtime ordering, not on a signed run log"
+  },
+  {
+   "claim_id": "LEGACY.G153.ON_A",
+   "claim": "153-group gate, shipping state, arm A (state guard 0)",
+   "value_as_delivered": "142/153",
+   "status": "VERIFIED",
+   "artifact_paths": [
+    "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g153_AB_ON_A.json"
+   ],
+   "artifact_sha256": {
+    "g153_AB_ON_A.json": "ebc15c26d9ec9978ef860b13a8f45e9844df7b872cbc13f3023fcf3af659854c"
+   },
+   "extraction_rule": "correct,total",
+   "extracted_now": [
+    142,
+    153
+   ],
+   "artifact_matches_claim": true,
+   "generators": [
+    {
+     "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/gate_run.py",
+     "sha256": "a62e22ffb81ead352b9c868e8ba58d3800fa8aef123dcdf131f7d72f3f6aaae3"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py",
+     "sha256": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6"
+    }
+   ],
+   "inputs": [
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+     "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+     "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+     "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+     "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09"
+    }
+   ],
+   "n_inputs_listed": 4,
+   "claimed_in": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/OPTIC_V12_ACTIVATION_AUDIT_20261214.md:114",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/optic_v12_ab_20261214/REPORT_OPTIC_V12_AB_20261214.md:31",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/replay_step2_20261214/REPORT_CLEANROOM_20261214.md:74"
+   ],
+   "evidence": "same chain as LEGACY.G153.ON_P",
+   "residual_risk": "same as LEGACY.G153.ON_P"
+  },
+  {
+   "claim_id": "LEGACY.G153.OFF_P",
+   "claim": "153-group gate, EYEKB_ACT_OPTIC=0, arm P",
+   "value_as_delivered": "139/153",
+   "status": "VERIFIED",
+   "artifact_paths": [
+    "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g153_AB_OFF_P.json"
+   ],
+   "artifact_sha256": {
+    "g153_AB_OFF_P.json": "4013bff0b980d213406d4b3619acea4cb9f4dbd596bcdd0e9f6128ddcbf1d5ef"
+   },
+   "extraction_rule": "correct,total",
+   "extracted_now": [
+    139,
+    153
+   ],
+   "artifact_matches_claim": true,
+   "generators": [
+    {
+     "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/gate_run.py",
+     "sha256": "a62e22ffb81ead352b9c868e8ba58d3800fa8aef123dcdf131f7d72f3f6aaae3"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py",
+     "sha256": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6"
+    }
+   ],
+   "inputs": [
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+     "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+     "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+     "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+     "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09"
+    }
+   ],
+   "n_inputs_listed": 4,
+   "claimed_in": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/OPTIC_V12_ACTIVATION_AUDIT_20261214.md:121",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/optic_v12_ab_20261214/REPORT_OPTIC_V12_AB_20261214.md:42",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/replay_step2_20261214/REPORT_CLEANROOM_20261214.md:75"
+   ],
+   "evidence": "artefact 12-14 22:15; no earlier origin exists because the OFF arm needs a switch that only this measurement used; rerun 12-15 under the identity-gated runner reproduces the artefact byte-for-byte, run record RUNRECORD_G_OFF.json (core sha, switches, interpreter)",
+   "residual_risk": "historical origin is 12-14, one day before this table; the run record dated 12-15 is new"
+  },
+  {
+   "claim_id": "LEGACY.G153.OFF_A",
+   "claim": "153-group gate, EYEKB_ACT_OPTIC=0, arm A",
+   "value_as_delivered": "138/153",
+   "status": "VERIFIED",
+   "artifact_paths": [
+    "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g153_AB_OFF_A.json"
+   ],
+   "artifact_sha256": {
+    "g153_AB_OFF_A.json": "670f9496eb2c39fb6c8b77eaa8b27f10f75c5abf4d450f5ec0f23a0c9851ed5e"
+   },
+   "extraction_rule": "correct,total",
+   "extracted_now": [
+    138,
+    153
+   ],
+   "artifact_matches_claim": true,
+   "generators": [
+    {
+     "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/gate_run.py",
+     "sha256": "a62e22ffb81ead352b9c868e8ba58d3800fa8aef123dcdf131f7d72f3f6aaae3"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py",
+     "sha256": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6"
+    }
+   ],
+   "inputs": [
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+     "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+     "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+     "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+     "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09"
+    }
+   ],
+   "n_inputs_listed": 4,
+   "claimed_in": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/OPTIC_V12_ACTIVATION_AUDIT_20261214.md:122",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/optic_v12_ab_20261214/REPORT_OPTIC_V12_AB_20261214.md:43",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/replay_step2_20261214/REPORT_CLEANROOM_20261214.md:76"
+   ],
+   "evidence": "same chain as LEGACY.G153.OFF_P",
+   "residual_risk": "same as LEGACY.G153.OFF_P"
+  },
+  {
+   "claim_id": "LEGACY.G82.ALLFOUR",
+   "claim": "82-probe-cluster gate, 59/82 in every configuration",
+   "value_as_delivered": "59/82",
+   "status": "VERIFIED",
+   "artifact_paths": [
+    "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g82_AB_ON_P.json",
+    "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g82_AB_ON_A.json",
+    "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g82_AB_OFF_P.json",
+    "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g82_AB_OFF_A.json"
+   ],
+   "artifact_sha256": {
+    "g82_AB_ON_P.json": "42eae6e2de1221801a2926744dab7a3b370bf522aa68edae3b3e605d6210d356",
+    "g82_AB_ON_A.json": "6e39403594c5e11341ba804b7e6451bf216dc97e69096c5b98fda9055435b9eb",
+    "g82_AB_OFF_P.json": "231e6500a6bf6487f134650679f3618b2b57892637c149982a7dafffb2336cd9",
+    "g82_AB_OFF_A.json": "711e4ff823fbd5d221560faba6f44ebbf3fa0c268bb006595b47051f4f955ea0"
+   },
+   "extraction_rule": "total,n",
+   "extracted_now": [
+    59,
+    82
+   ],
+   "artifact_matches_claim": true,
+   "generators": [
+    {
+     "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/gate_run.py",
+     "sha256": "a62e22ffb81ead352b9c868e8ba58d3800fa8aef123dcdf131f7d72f3f6aaae3"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py",
+     "sha256": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca"
+    }
+   ],
+   "inputs": [
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+     "sha256": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+     "sha256": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+     "sha256": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+     "sha256": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4"
+    }
+   ],
+   "n_inputs_listed": 4,
+   "claimed_in": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/OPTIC_V12_ACTIVATION_AUDIT_20261214.md:114",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/optic_v12_ab_20261214/REPORT_OPTIC_V12_AB_20261214.md:31",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/replay_step2_20261214/REPORT_CLEANROOM_20261214.md:73"
+   ],
+   "evidence": "ON arm byte-identical to the 12-03 artefact; OFF arm reproduced 12-15; all four files give 59/82, so the value does not depend on either switch",
+   "residual_risk": "four files collapse to one number; the per-probe-set split (cn 20/23, tm 10/17, as 10/18, ret 19/24) is in the same files"
+  },
+  {
+   "claim_id": "LEGACY.G153.OPTIC_SOURCE",
+   "claim": "HRA006282_optic_nerve 26 -> 30 of 34 under the switch",
+   "value_as_delivered": "26->30",
+   "status": "VERIFIED",
+   "artifact_paths": [
+    "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g153_AB_OFF_P.json",
+    "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g153_AB_ON_P.json"
+   ],
+   "artifact_sha256": {
+    "g153_AB_OFF_P.json": "4013bff0b980d213406d4b3619acea4cb9f4dbd596bcdd0e9f6128ddcbf1d5ef",
+    "g153_AB_ON_P.json": "d8f57fbafca49ffe99a344dc9bd74151aaf6a81ef331cecac2b1dee9d77bb014"
+   },
+   "extraction_rule": "pair",
+   "extracted_now": [
+    26,
+    30
+   ],
+   "artifact_matches_claim": true,
+   "generators": [
+    {
+     "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/gate_run.py",
+     "sha256": "a62e22ffb81ead352b9c868e8ba58d3800fa8aef123dcdf131f7d72f3f6aaae3"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py",
+     "sha256": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6"
+    }
+   ],
+   "inputs": [
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+     "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+     "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+     "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+     "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09"
+    }
+   ],
+   "n_inputs_listed": 4,
+   "claimed_in": [],
+   "evidence": "the two artefacts above; the delta is their difference, not a separate number",
+   "residual_risk": "per-source denominators differ by source (34 groups here)"
+  },
+  {
+   "claim_id": "LEGACY.G153.DROPS",
+   "claim": "gate_run.py --prev reports DROPS: none",
+   "value_as_delivered": "none",
+   "status": "REPRODUCED_ONLY",
+   "artifact_paths": [
+    "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/GATES_AB_ON.json",
+    "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/GATES_AB_OFF.json"
+   ],
+   "artifact_sha256": {
+    "GATES_AB_ON.json": "aaf8d7717c6ab1b15369a845ee46027639dd68962eed5ab3ed18d45bb3265d77",
+    "GATES_AB_OFF.json": "33ae3d0cf51914652d522b090f5e4471e95027747d0d63383299a892d728caf6"
+   },
+   "extraction_rule": null,
+   "extracted_now": [],
+   "artifact_matches_claim": null,
+   "generators": [
+    {
+     "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/gate_run.py",
+     "sha256": "a62e22ffb81ead352b9c868e8ba58d3800fa8aef123dcdf131f7d72f3f6aaae3"
+    }
+   ],
+   "inputs": [
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+     "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+     "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+     "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+     "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09"
+    }
+   ],
+   "n_inputs_listed": 4,
+   "claimed_in": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/OPTIC_V12_ACTIVATION_AUDIT_20261214.md:124",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/optic_v12_ab_20261214/REPORT_OPTIC_V12_AB_20261214.md:50",
+    "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/REPORT_OPTIC_V12_AB_20261214.md:50"
+   ],
+   "evidence": "the --prev comparison is a transient stdout annotation; no file on disk stores its verdict",
+   "residual_risk": "only re-derivable by rerunning with --prev; the artefacts hold the per-source counts but not the comparison"
+  },
+  {
+   "claim_id": "LEGACY.KEYORDER",
+   "claim": "moving top-level JSON keys changes the 153 gate 143 -> 142 (D002 48 -> 47)",
+   "value_as_delivered": "143->142",
+   "status": "UNRESOLVED",
+   "artifact_paths": [
+    "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/VARIANTS_ORDER.json"
+   ],
+   "artifact_sha256": {
+    "VARIANTS_ORDER.json": "58f185889f57105b32c352c92f0572e170efa62124ba95c8ae814515f46e48cd"
+   },
+   "extraction_rule": "reorder|P|correct",
+   "extracted_now": [
+    142
+   ],
+   "artifact_matches_claim": true,
+   "generators": [],
+   "inputs": [
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+     "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+     "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+     "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+     "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09"
+    }
+   ],
+   "n_inputs_listed": 4,
+   "claimed_in": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/OPTIC_V12_ACTIVATION_AUDIT_20261214.md:135",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/optic_v12_ab_20261214/REPORT_OPTIC_V12_AB_20261214.md:106",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/replay_step2_20261214/REPORT_CLEANROOM_20261214.md:455"
+   ],
+   "evidence": "the artefact is preserved, but no script on disk writes VARIANTS_ORDER.json",
+   "residual_risk": "the claim is real as an artefact, but its generator is missing, so nobody can show which reordering was applied; this is the P1 defect and it must not be quoted until a script exists"
+  },
+  {
+   "claim_id": "LEGACY.ANCHOR.F1_14",
+   "claim": "macro-F1 over 14 leaves 0.7647 -> 0.7997",
+   "value_as_delivered": "0.7647->0.7997",
+   "status": "VERIFIED",
+   "artifact_paths": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/anchor_ab_20261214/ANCHOR_AB_GATES.json"
+   ],
+   "artifact_sha256": {
+    "ANCHOR_AB_GATES.json": "e5be8f66b4079eb6615a6f701d04c0f8197443089324693e0c4983388c0f55a9"
+   },
+   "extraction_rule": "macro_f1_14|before,macro_f1_14|after",
+   "extracted_now": [
+    0.7647,
+    0.7997
+   ],
+   "artifact_matches_claim": true,
+   "generators": [
+    {
+     "ref": "fc00a3f:docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py",
+     "blob_sha256": "1cc2a42829f47cd649245b666e58d83aa7da68ab4024fcb77928dec3a3ccc12b",
+     "bytes": 16227,
+     "working_tree_identical": false,
+     "working_tree_path": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py"
+    }
+   ],
+   "inputs": [
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d0_FAW1_cli/map.json",
+     "sha256": "20588c306e70dd0868519bf2403c8b36dab7e1c94bb3cb57b074643ab123855d"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d1_FAW2_cli/map.json",
+     "sha256": "6b073616c481139a09e5ac760d17c3e4d9e19c5eb4277cb6fce97d3f8d2d987f"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d2_JT06_cli/map.json",
+     "sha256": "7313857bd0f4511edd9796b6f416d0309f1453c1f5e9b70d0e99bfd0bd1eb8d1"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d3_NPC05_cli/map.json",
+     "sha256": "e99b6b721fda3690da0ead559c761568bcd08a124c6c1cf6508c927a7fd10d7f"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d4_TED2_cli/map.json",
+     "sha256": "729cb8990fa0d065feb8916118c6c691fa2da276a41f08a498043c8a6c599f1e"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d5_TTF1_cli/map.json",
+     "sha256": "8784a19b195b56f7dbae5a82299afe22482839fd52cd1fd4154c73e20d1fbb64"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d6_WHN03_cli/map.json",
+     "sha256": "583b76ed89504c1ab2b21cf9fecf5730ea08ea0c9b862db90439759f581bde08"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d7_XZH02_cli/map.json",
+     "sha256": "84da19f261dee3e3851d7cadfcd870bbf195257f0527331be3756be9e76b5f86"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d8_ZWB04_cli/map.json",
+     "sha256": "045295ae3fc68a6f6a2ecb23002740b0c6a6cd3d193690451ac5b1d2c5219314"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/mem_tree_20261211/ref_MEM-v1_counts.h5ad",
+     "sha256": "eee47d796bc080ad3101df95e1470268b7eb7f6e9415383c135e4131a1723b70"
+    }
+   ],
+   "n_inputs_listed": 10,
+   "claimed_in": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/ANCHOR_AB_RESULT_20261214.md:15",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/PREREG_ANCHOR_LAYER_20261214.md:127",
+    "/mnt/D/EyeKB/plans/mem_tree_20261211/ANCHOR_AB_RESULT_20261214.md:15"
+   ],
+   "evidence": "generator pinned to git commit fc00a3f (committed 20:48:08, 37 s after the artefact mtime 20:47:31); rerunning that exact file reproduces all five artefacts byte-for-byte",
+   "residual_risk": "the commit time proves availability, not authorship: a pre-commit copy could in principle have been run"
+  },
+  {
+   "claim_id": "LEGACY.ANCHOR.F1_6",
+   "claim": "macro-F1 over the six-leaf immune subset 0.7287 -> 0.7628",
+   "value_as_delivered": "0.7287->0.7628",
+   "status": "VERIFIED",
+   "artifact_paths": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/anchor_ab_20261214/ANCHOR_AB_GATES.json"
+   ],
+   "artifact_sha256": {
+    "ANCHOR_AB_GATES.json": "e5be8f66b4079eb6615a6f701d04c0f8197443089324693e0c4983388c0f55a9"
+   },
+   "extraction_rule": "macro_f1_dec6|before,macro_f1_dec6|after",
+   "extracted_now": [
+    0.7287,
+    0.7628
+   ],
+   "artifact_matches_claim": true,
+   "generators": [
+    {
+     "ref": "fc00a3f:docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py",
+     "blob_sha256": "1cc2a42829f47cd649245b666e58d83aa7da68ab4024fcb77928dec3a3ccc12b",
+     "bytes": 16227,
+     "working_tree_identical": false,
+     "working_tree_path": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py"
+    }
+   ],
+   "inputs": [
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d0_FAW1_cli/map.json",
+     "sha256": "20588c306e70dd0868519bf2403c8b36dab7e1c94bb3cb57b074643ab123855d"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d1_FAW2_cli/map.json",
+     "sha256": "6b073616c481139a09e5ac760d17c3e4d9e19c5eb4277cb6fce97d3f8d2d987f"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d2_JT06_cli/map.json",
+     "sha256": "7313857bd0f4511edd9796b6f416d0309f1453c1f5e9b70d0e99bfd0bd1eb8d1"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d3_NPC05_cli/map.json",
+     "sha256": "e99b6b721fda3690da0ead559c761568bcd08a124c6c1cf6508c927a7fd10d7f"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d4_TED2_cli/map.json",
+     "sha256": "729cb8990fa0d065feb8916118c6c691fa2da276a41f08a498043c8a6c599f1e"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d5_TTF1_cli/map.json",
+     "sha256": "8784a19b195b56f7dbae5a82299afe22482839fd52cd1fd4154c73e20d1fbb64"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d6_WHN03_cli/map.json",
+     "sha256": "583b76ed89504c1ab2b21cf9fecf5730ea08ea0c9b862db90439759f581bde08"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d7_XZH02_cli/map.json",
+     "sha256": "84da19f261dee3e3851d7cadfcd870bbf195257f0527331be3756be9e76b5f86"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d8_ZWB04_cli/map.json",
+     "sha256": "045295ae3fc68a6f6a2ecb23002740b0c6a6cd3d193690451ac5b1d2c5219314"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/mem_tree_20261211/ref_MEM-v1_counts.h5ad",
+     "sha256": "eee47d796bc080ad3101df95e1470268b7eb7f6e9415383c135e4131a1723b70"
+    }
+   ],
+   "n_inputs_listed": 10,
+   "claimed_in": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/ANCHOR_AB_RESULT_20261214.md:16",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/PREREG_ANCHOR_LAYER_20261214.md:128",
+    "/mnt/D/EyeKB/plans/mem_tree_20261211/ANCHOR_AB_RESULT_20261214.md:16"
+   ],
+   "evidence": "same chain as LEGACY.ANCHOR.F1_14",
+   "residual_risk": "same as LEGACY.ANCHOR.F1_14"
+  },
+  {
+   "claim_id": "LEGACY.ANCHOR.WEIGHTED",
+   "claim": "cell-weighted agreement 0.8195 -> 0.8530",
+   "value_as_delivered": "0.8195->0.8530",
+   "status": "VERIFIED",
+   "artifact_paths": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/anchor_ab_20261214/ANCHOR_AB_GATES.json"
+   ],
+   "artifact_sha256": {
+    "ANCHOR_AB_GATES.json": "e5be8f66b4079eb6615a6f701d04c0f8197443089324693e0c4983388c0f55a9"
+   },
+   "extraction_rule": "cell_weighted_agreement|before,cell_weighted_agreement|after",
+   "extracted_now": [
+    0.8195,
+    0.853
+   ],
+   "artifact_matches_claim": true,
+   "generators": [
+    {
+     "ref": "fc00a3f:docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py",
+     "blob_sha256": "1cc2a42829f47cd649245b666e58d83aa7da68ab4024fcb77928dec3a3ccc12b",
+     "bytes": 16227,
+     "working_tree_identical": false,
+     "working_tree_path": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py"
+    }
+   ],
+   "inputs": [
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d0_FAW1_cli/map.json",
+     "sha256": "20588c306e70dd0868519bf2403c8b36dab7e1c94bb3cb57b074643ab123855d"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d1_FAW2_cli/map.json",
+     "sha256": "6b073616c481139a09e5ac760d17c3e4d9e19c5eb4277cb6fce97d3f8d2d987f"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d2_JT06_cli/map.json",
+     "sha256": "7313857bd0f4511edd9796b6f416d0309f1453c1f5e9b70d0e99bfd0bd1eb8d1"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d3_NPC05_cli/map.json",
+     "sha256": "e99b6b721fda3690da0ead559c761568bcd08a124c6c1cf6508c927a7fd10d7f"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d4_TED2_cli/map.json",
+     "sha256": "729cb8990fa0d065feb8916118c6c691fa2da276a41f08a498043c8a6c599f1e"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d5_TTF1_cli/map.json",
+     "sha256": "8784a19b195b56f7dbae5a82299afe22482839fd52cd1fd4154c73e20d1fbb64"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d6_WHN03_cli/map.json",
+     "sha256": "583b76ed89504c1ab2b21cf9fecf5730ea08ea0c9b862db90439759f581bde08"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d7_XZH02_cli/map.json",
+     "sha256": "84da19f261dee3e3851d7cadfcd870bbf195257f0527331be3756be9e76b5f86"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d8_ZWB04_cli/map.json",
+     "sha256": "045295ae3fc68a6f6a2ecb23002740b0c6a6cd3d193690451ac5b1d2c5219314"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/mem_tree_20261211/ref_MEM-v1_counts.h5ad",
+     "sha256": "eee47d796bc080ad3101df95e1470268b7eb7f6e9415383c135e4131a1723b70"
+    }
+   ],
+   "n_inputs_listed": 10,
+   "claimed_in": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/ANCHOR_AB_RESULT_20261214.md:22",
+    "/mnt/D/EyeKB/plans/eye_mapmycells_20261201/RUN_RECORD.md:63",
+    "/mnt/D/EyeKB/plans/eye_mapmycells_20261201/RUN_RECORD_APPEND.md:13"
+   ],
+   "evidence": "same chain as LEGACY.ANCHOR.F1_14",
+   "residual_risk": "same as LEGACY.ANCHOR.F1_14"
+  },
+  {
+   "claim_id": "LEGACY.ANCHOR.MOVED",
+   "claim": "647 cells moved; 570 fixed, 41 broken, 36 swapped, net +529",
+   "value_as_delivered": "647/570/41/36",
+   "status": "VERIFIED",
+   "artifact_paths": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/anchor_ab_20261214/ANCHOR_AB_MOVES.tsv"
+   ],
+   "artifact_sha256": {
+    "ANCHOR_AB_MOVES.tsv": "90dad065029d2a07f147b7272fd98156e8637b3ca6b4d145c9ec870fd3677ca0"
+   },
+   "extraction_rule": "rows",
+   "extracted_now": [
+    647,
+    570,
+    41,
+    36
+   ],
+   "artifact_matches_claim": true,
+   "generators": [
+    {
+     "ref": "fc00a3f:docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py",
+     "blob_sha256": "1cc2a42829f47cd649245b666e58d83aa7da68ab4024fcb77928dec3a3ccc12b",
+     "bytes": 16227,
+     "working_tree_identical": false,
+     "working_tree_path": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py"
+    }
+   ],
+   "inputs": [
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d0_FAW1_cli/map.json",
+     "sha256": "20588c306e70dd0868519bf2403c8b36dab7e1c94bb3cb57b074643ab123855d"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d1_FAW2_cli/map.json",
+     "sha256": "6b073616c481139a09e5ac760d17c3e4d9e19c5eb4277cb6fce97d3f8d2d987f"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d2_JT06_cli/map.json",
+     "sha256": "7313857bd0f4511edd9796b6f416d0309f1453c1f5e9b70d0e99bfd0bd1eb8d1"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d3_NPC05_cli/map.json",
+     "sha256": "e99b6b721fda3690da0ead559c761568bcd08a124c6c1cf6508c927a7fd10d7f"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d4_TED2_cli/map.json",
+     "sha256": "729cb8990fa0d065feb8916118c6c691fa2da276a41f08a498043c8a6c599f1e"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d5_TTF1_cli/map.json",
+     "sha256": "8784a19b195b56f7dbae5a82299afe22482839fd52cd1fd4154c73e20d1fbb64"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d6_WHN03_cli/map.json",
+     "sha256": "583b76ed89504c1ab2b21cf9fecf5730ea08ea0c9b862db90439759f581bde08"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d7_XZH02_cli/map.json",
+     "sha256": "84da19f261dee3e3851d7cadfcd870bbf195257f0527331be3756be9e76b5f86"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d8_ZWB04_cli/map.json",
+     "sha256": "045295ae3fc68a6f6a2ecb23002740b0c6a6cd3d193690451ac5b1d2c5219314"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/mem_tree_20261211/ref_MEM-v1_counts.h5ad",
+     "sha256": "eee47d796bc080ad3101df95e1470268b7eb7f6e9415383c135e4131a1723b70"
+    }
+   ],
+   "n_inputs_listed": 10,
+   "claimed_in": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/activate_onfibro_20261022/REPORT.md:209",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/cl56_adopt_20261022/REPORT.md:285",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/kb9_ocs_20260927/exec/out/desens_scan_report_20260928.md:26"
+   ],
+   "evidence": "counted from the 647-row move table itself with the rule re-derived here: fixed = engine wrong and layer right; broken = engine right and layer wrong; swap = both wrong. 570+41+36 = 647 exactly",
+   "residual_risk": "the split depends on which column is treated as truth; truth is the registry label, not an outside adjudication"
+  },
+  {
+   "claim_id": "LEGACY.ANCHOR.MYELOID_RECALL",
+   "claim": "myeloid recall 0.0048 -> 0.1200",
+   "value_as_delivered": "0.0048->0.1200",
+   "status": "VERIFIED",
+   "artifact_paths": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/anchor_ab_20261214/ANCHOR_AB_GATES.json"
+   ],
+   "artifact_sha256": {
+    "ANCHOR_AB_GATES.json": "e5be8f66b4079eb6615a6f701d04c0f8197443089324693e0c4983388c0f55a9"
+   },
+   "extraction_rule": "gates|G5_myeloid_recall_rises|detail",
+   "extracted_now": [
+    "0.0048 -> 0.1200"
+   ],
+   "artifact_matches_claim": true,
+   "generators": [
+    {
+     "ref": "fc00a3f:docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py",
+     "blob_sha256": "1cc2a42829f47cd649245b666e58d83aa7da68ab4024fcb77928dec3a3ccc12b",
+     "bytes": 16227,
+     "working_tree_identical": false,
+     "working_tree_path": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py"
+    }
+   ],
+   "inputs": [
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d0_FAW1_cli/map.json",
+     "sha256": "20588c306e70dd0868519bf2403c8b36dab7e1c94bb3cb57b074643ab123855d"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d1_FAW2_cli/map.json",
+     "sha256": "6b073616c481139a09e5ac760d17c3e4d9e19c5eb4277cb6fce97d3f8d2d987f"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d2_JT06_cli/map.json",
+     "sha256": "7313857bd0f4511edd9796b6f416d0309f1453c1f5e9b70d0e99bfd0bd1eb8d1"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d3_NPC05_cli/map.json",
+     "sha256": "e99b6b721fda3690da0ead559c761568bcd08a124c6c1cf6508c927a7fd10d7f"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d4_TED2_cli/map.json",
+     "sha256": "729cb8990fa0d065feb8916118c6c691fa2da276a41f08a498043c8a6c599f1e"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d5_TTF1_cli/map.json",
+     "sha256": "8784a19b195b56f7dbae5a82299afe22482839fd52cd1fd4154c73e20d1fbb64"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d6_WHN03_cli/map.json",
+     "sha256": "583b76ed89504c1ab2b21cf9fecf5730ea08ea0c9b862db90439759f581bde08"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d7_XZH02_cli/map.json",
+     "sha256": "84da19f261dee3e3851d7cadfcd870bbf195257f0527331be3756be9e76b5f86"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d8_ZWB04_cli/map.json",
+     "sha256": "045295ae3fc68a6f6a2ecb23002740b0c6a6cd3d193690451ac5b1d2c5219314"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/mem_tree_20261211/ref_MEM-v1_counts.h5ad",
+     "sha256": "eee47d796bc080ad3101df95e1470268b7eb7f6e9415383c135e4131a1723b70"
+    }
+   ],
+   "n_inputs_listed": 10,
+   "claimed_in": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/ANCHOR_AB_RESULT_20261214.md:18",
+    "/mnt/D/EyeKB/plans/mem_tree_20261211/ANCHOR_AB_RESULT_20261214.md:18"
+   ],
+   "evidence": "same chain as LEGACY.ANCHOR.F1_14",
+   "residual_risk": "the value lives inside a human-readable detail string, not a numeric field"
+  },
+  {
+   "claim_id": "LEGACY.ANCHOR.NK_PRECISION",
+   "claim": "NK precision 0.3569 -> 0.5990, recall after 0.9516",
+   "value_as_delivered": "0.3569->0.5990",
+   "status": "VERIFIED",
+   "artifact_paths": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/anchor_ab_20261214/ANCHOR_AB_GATES.json"
+   ],
+   "artifact_sha256": {
+    "ANCHOR_AB_GATES.json": "e5be8f66b4079eb6615a6f701d04c0f8197443089324693e0c4983388c0f55a9"
+   },
+   "extraction_rule": "gates|G6_nk_precision_rises_recall_above_0.95|detail",
+   "extracted_now": [
+    "precision 0.3569 -> 0.5990; recall -> 0.9516"
+   ],
+   "artifact_matches_claim": true,
+   "generators": [
+    {
+     "ref": "fc00a3f:docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py",
+     "blob_sha256": "1cc2a42829f47cd649245b666e58d83aa7da68ab4024fcb77928dec3a3ccc12b",
+     "bytes": 16227,
+     "working_tree_identical": false,
+     "working_tree_path": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py"
+    }
+   ],
+   "inputs": [
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d0_FAW1_cli/map.json",
+     "sha256": "20588c306e70dd0868519bf2403c8b36dab7e1c94bb3cb57b074643ab123855d"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d1_FAW2_cli/map.json",
+     "sha256": "6b073616c481139a09e5ac760d17c3e4d9e19c5eb4277cb6fce97d3f8d2d987f"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d2_JT06_cli/map.json",
+     "sha256": "7313857bd0f4511edd9796b6f416d0309f1453c1f5e9b70d0e99bfd0bd1eb8d1"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d3_NPC05_cli/map.json",
+     "sha256": "e99b6b721fda3690da0ead559c761568bcd08a124c6c1cf6508c927a7fd10d7f"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d4_TED2_cli/map.json",
+     "sha256": "729cb8990fa0d065feb8916118c6c691fa2da276a41f08a498043c8a6c599f1e"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d5_TTF1_cli/map.json",
+     "sha256": "8784a19b195b56f7dbae5a82299afe22482839fd52cd1fd4154c73e20d1fbb64"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d6_WHN03_cli/map.json",
+     "sha256": "583b76ed89504c1ab2b21cf9fecf5730ea08ea0c9b862db90439759f581bde08"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d7_XZH02_cli/map.json",
+     "sha256": "84da19f261dee3e3851d7cadfcd870bbf195257f0527331be3756be9e76b5f86"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d8_ZWB04_cli/map.json",
+     "sha256": "045295ae3fc68a6f6a2ecb23002740b0c6a6cd3d193690451ac5b1d2c5219314"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/mem_tree_20261211/ref_MEM-v1_counts.h5ad",
+     "sha256": "eee47d796bc080ad3101df95e1470268b7eb7f6e9415383c135e4131a1723b70"
+    }
+   ],
+   "n_inputs_listed": 10,
+   "claimed_in": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/ANCHOR_AB_RESULT_20261214.md:19",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/NK_IDENTITY_CHECK_20261214.md:11",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/PREREG_ANCHOR_LAYER_20261214.md:19"
+   ],
+   "evidence": "same chain as LEGACY.ANCHOR.F1_14",
+   "residual_risk": "same string-field caveat as myeloid recall"
+  },
+  {
+   "claim_id": "LEGACY.ANCHOR.T_TO_NK",
+   "claim": "true T cells called NK fall 648 -> 222",
+   "value_as_delivered": "648->222",
+   "status": "VERIFIED",
+   "artifact_paths": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/anchor_ab_20261214/ANCHOR_AB_GATES.json"
+   ],
+   "artifact_sha256": {
+    "ANCHOR_AB_GATES.json": "e5be8f66b4079eb6615a6f701d04c0f8197443089324693e0c4983388c0f55a9"
+   },
+   "extraction_rule": "gates|G7_t_to_nk_falls|detail",
+   "extracted_now": [
+    "648 -> 222"
+   ],
+   "artifact_matches_claim": true,
+   "generators": [
+    {
+     "ref": "fc00a3f:docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py",
+     "blob_sha256": "1cc2a42829f47cd649245b666e58d83aa7da68ab4024fcb77928dec3a3ccc12b",
+     "bytes": 16227,
+     "working_tree_identical": false,
+     "working_tree_path": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py"
+    }
+   ],
+   "inputs": [
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d0_FAW1_cli/map.json",
+     "sha256": "20588c306e70dd0868519bf2403c8b36dab7e1c94bb3cb57b074643ab123855d"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d1_FAW2_cli/map.json",
+     "sha256": "6b073616c481139a09e5ac760d17c3e4d9e19c5eb4277cb6fce97d3f8d2d987f"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d2_JT06_cli/map.json",
+     "sha256": "7313857bd0f4511edd9796b6f416d0309f1453c1f5e9b70d0e99bfd0bd1eb8d1"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d3_NPC05_cli/map.json",
+     "sha256": "e99b6b721fda3690da0ead559c761568bcd08a124c6c1cf6508c927a7fd10d7f"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d4_TED2_cli/map.json",
+     "sha256": "729cb8990fa0d065feb8916118c6c691fa2da276a41f08a498043c8a6c599f1e"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d5_TTF1_cli/map.json",
+     "sha256": "8784a19b195b56f7dbae5a82299afe22482839fd52cd1fd4154c73e20d1fbb64"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d6_WHN03_cli/map.json",
+     "sha256": "583b76ed89504c1ab2b21cf9fecf5730ea08ea0c9b862db90439759f581bde08"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d7_XZH02_cli/map.json",
+     "sha256": "84da19f261dee3e3851d7cadfcd870bbf195257f0527331be3756be9e76b5f86"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d8_ZWB04_cli/map.json",
+     "sha256": "045295ae3fc68a6f6a2ecb23002740b0c6a6cd3d193690451ac5b1d2c5219314"
+    },
+    {
+     "path": "/mnt/D/EyeKB/plans/mem_tree_20261211/ref_MEM-v1_counts.h5ad",
+     "sha256": "eee47d796bc080ad3101df95e1470268b7eb7f6e9415383c135e4131a1723b70"
+    }
+   ],
+   "n_inputs_listed": 10,
+   "claimed_in": [],
+   "evidence": "same chain as LEGACY.ANCHOR.F1_14",
+   "residual_risk": "648 is the pre-layer count, 222 the post-layer count; 426 of the 647 moves are this flow"
+  },
+  {
+   "claim_id": "LEGACY.MISJUDGE_21",
+   "claim": "21 myeloid cells still misjudged after the layer (13 to T, 8 to NK)",
+   "value_as_delivered": "13+8",
+   "status": "VERIFIED",
+   "artifact_paths": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/anchor_ab_20261214/ANCHOR_AB_G3_ATTRIBUTION.json"
+   ],
+   "artifact_sha256": {
+    "ANCHOR_AB_G3_ATTRIBUTION.json": "6fbfec437bac858bee053f0e4355af75dfab491a7ffefaf515865b834e860e86"
+   },
+   "extraction_rule": "sum",
+   "extracted_now": [
+    21
+   ],
+   "artifact_matches_claim": true,
+   "generators": [
+    {
+     "ref": "fc00a3f:docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py",
+     "blob_sha256": "1cc2a42829f47cd649245b666e58d83aa7da68ab4024fcb77928dec3a3ccc12b",
+     "bytes": 16227,
+     "working_tree_identical": false,
+     "working_tree_path": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py"
+    }
+   ],
+   "inputs": [
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d0_FAW1_cli/map.json",
+     "sha256": "20588c306e70dd0868519bf2403c8b36dab7e1c94bb3cb57b074643ab123855d"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d1_FAW2_cli/map.json",
+     "sha256": "6b073616c481139a09e5ac760d17c3e4d9e19c5eb4277cb6fce97d3f8d2d987f"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d2_JT06_cli/map.json",
+     "sha256": "7313857bd0f4511edd9796b6f416d0309f1453c1f5e9b70d0e99bfd0bd1eb8d1"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d3_NPC05_cli/map.json",
+     "sha256": "e99b6b721fda3690da0ead559c761568bcd08a124c6c1cf6508c927a7fd10d7f"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d4_TED2_cli/map.json",
+     "sha256": "729cb8990fa0d065feb8916118c6c691fa2da276a41f08a498043c8a6c599f1e"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d5_TTF1_cli/map.json",
+     "sha256": "8784a19b195b56f7dbae5a82299afe22482839fd52cd1fd4154c73e20d1fbb64"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d6_WHN03_cli/map.json",
+     "sha256": "583b76ed89504c1ab2b21cf9fecf5730ea08ea0c9b862db90439759f581bde08"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d7_XZH02_cli/map.json",
+     "sha256": "84da19f261dee3e3851d7cadfcd870bbf195257f0527331be3756be9e76b5f86"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d8_ZWB04_cli/map.json",
+     "sha256": "045295ae3fc68a6f6a2ecb23002740b0c6a6cd3d193690451ac5b1d2c5219314"
+    }
+   ],
+   "n_inputs_listed": 9,
+   "claimed_in": [],
+   "evidence": "derived from the attribution table as the two flows whose engine call was macrophage and whose layer call left the myeloid compartment (n=13 to T, n=8 to NK); the artefact is byte-identical under rerun",
+   "residual_risk": "this is an attribution of the layer's residual error, not an independent clinical adjudication"
+  },
+  {
+   "claim_id": "LEGACY.INDIVISIBLE_33",
+   "claim": "33 cells the engine cannot separate (15 macrophage, 12 T, 6 NK)",
+   "value_as_delivered": "15+12+6",
+   "status": "VERIFIED",
+   "artifact_paths": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/anchor_ab_20261214/ANCHOR_AB_MOVES.tsv"
+   ],
+   "artifact_sha256": {
+    "ANCHOR_AB_MOVES.tsv": "90dad065029d2a07f147b7272fd98156e8637b3ca6b4d145c9ec870fd3677ca0"
+   },
+   "extraction_rule": "rows",
+   "extracted_now": [
+    33
+   ],
+   "artifact_matches_claim": true,
+   "generators": [
+    {
+     "ref": "fc00a3f:docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py",
+     "blob_sha256": "1cc2a42829f47cd649245b666e58d83aa7da68ab4024fcb77928dec3a3ccc12b",
+     "bytes": 16227,
+     "working_tree_identical": false,
+     "working_tree_path": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py"
+    }
+   ],
+   "inputs": [
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d0_FAW1_cli/map.json",
+     "sha256": "20588c306e70dd0868519bf2403c8b36dab7e1c94bb3cb57b074643ab123855d"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d1_FAW2_cli/map.json",
+     "sha256": "6b073616c481139a09e5ac760d17c3e4d9e19c5eb4277cb6fce97d3f8d2d987f"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d2_JT06_cli/map.json",
+     "sha256": "7313857bd0f4511edd9796b6f416d0309f1453c1f5e9b70d0e99bfd0bd1eb8d1"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d3_NPC05_cli/map.json",
+     "sha256": "e99b6b721fda3690da0ead559c761568bcd08a124c6c1cf6508c927a7fd10d7f"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d4_TED2_cli/map.json",
+     "sha256": "729cb8990fa0d065feb8916118c6c691fa2da276a41f08a498043c8a6c599f1e"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d5_TTF1_cli/map.json",
+     "sha256": "8784a19b195b56f7dbae5a82299afe22482839fd52cd1fd4154c73e20d1fbb64"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d6_WHN03_cli/map.json",
+     "sha256": "583b76ed89504c1ab2b21cf9fecf5730ea08ea0c9b862db90439759f581bde08"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d7_XZH02_cli/map.json",
+     "sha256": "84da19f261dee3e3851d7cadfcd870bbf195257f0527331be3756be9e76b5f86"
+    },
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d8_ZWB04_cli/map.json",
+     "sha256": "045295ae3fc68a6f6a2ecb23002740b0c6a6cd3d193690451ac5b1d2c5219314"
+    }
+   ],
+   "n_inputs_listed": 9,
+   "claimed_in": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/activate_holefill_20261022/REPORT.md:155",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/activate_holefill_20261022/out/FLIP_MEASUREMENT.md:73",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/activate_holefill_20261022/out/harness/F1_flip_recorded_decls/REPORT.md:43"
+   ],
+   "evidence": "the three flows where the engine was right and the layer moved the cell out of a separable leaf (macrophage->myeloid mixed 15, T->NK 12, NK->T 6) sum to 33 in the move table",
+   "residual_risk": "'indivisible' is an interpretation of those three flows; the table only says the layer disagreed with the engine there"
+  },
+  {
+   "claim_id": "LEGACY.GSE165784.MACRO",
+   "claim": "GSE165784: 83.1% of all cells macrophage; PDR-only myeloid 78.13%",
+   "value_as_delivered": "83.1/78.13",
+   "status": "REPRODUCED_ONLY",
+   "artifact_paths": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/verify_gse165784/VERIFY_GSE165784.json"
+   ],
+   "artifact_sha256": {
+    "VERIFY_GSE165784.json": "89f897632ac94b0695a18495724e37739ef77a2847692c01b7f2d77e944f0603"
+   },
+   "extraction_rule": null,
+   "extracted_now": [],
+   "artifact_matches_claim": null,
+   "generators": [
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/scripts/s14_anchor_verify_gse165784.py",
+     "sha256": "8ece0c03857b54a793581ac811a4cf7ae715ca84cff4bb5178a0db537a52064d"
+    }
+   ],
+   "inputs": [
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work",
+     "sha256": null
+    }
+   ],
+   "n_inputs_listed": 1,
+   "claimed_in": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/COMPOSITION_VS_PUBLISHED_20261214.md:4",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/VERIFY_GSE165784_20261214.md:23",
+    "/mnt/D/EyeKB/plans/evalset/ov2_vocab2_t_93d0da2e/ASTRA_R19_q6vocab2_design_v1.md:37"
+   ],
+   "evidence": "artefact and script both on disk; this table did not rerun the cross-cohort evaluation, so no independent rerun is claimed",
+   "residual_risk": "the two numbers are routinely confused in prose; 83.1% is all-cells and includes a control membrane"
+  },
+  {
+   "claim_id": "LEGACY.PERICYTE_GAP",
+   "claim": "pericyte 2.38% (3.07% after the layer) vs a chart-read 5-8%",
+   "value_as_delivered": "2.38->3.07",
+   "status": "REPRODUCED_ONLY",
+   "artifact_paths": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/COMPOSITION_VS_PUBLISHED_20261214.md"
+   ],
+   "artifact_sha256": {
+    "COMPOSITION_VS_PUBLISHED_20261214.md": "862f10b615145b1a3732261db6d9420a1f1576a8f93da81e4d425fc41ea3f271"
+   },
+   "extraction_rule": null,
+   "extracted_now": [],
+   "artifact_matches_claim": null,
+   "generators": [
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/scripts/s16_pericyte_check.py",
+     "sha256": "7af9992911c6f38f9aeb69ab4ead12d53be754bf0e09617b2bbcddd5d32faf6f"
+    }
+   ],
+   "inputs": [
+    {
+     "path": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/composition_vs_published",
+     "sha256": null
+    }
+   ],
+   "n_inputs_listed": 1,
+   "claimed_in": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/COMPOSITION_VS_PUBLISHED_20261214.md:127",
+    "/mnt/D/EyeKB/plans/FINAL_20261209/demo_gse165784/FEATSPACE_AUDIT_20261210.md:53",
+    "/mnt/D/EyeKB/plans/mem_tree_20261211/COMPOSITION_VS_PUBLISHED_20261214.md:127"
+   ],
+   "evidence": "composition artefacts and the checker script are on disk; no rerun in this table",
+   "residual_risk": "the 5-8% comparator is a chart-read from a published figure, not a table value; the gap is a limitation, not a measurement"
+  }
+ ]
+}

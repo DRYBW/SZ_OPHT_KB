@@ -678,3 +678,25 @@ at the same path, so the ledger row disagreed with the file on disk. The archive
 side-qualified names only, and the verification step now re-hashes every object and compares against
 the ledger instead of trusting the copy. The lesson generalises: an archive that is not re-hashed
 against its own manifest is not evidence.
+
+---
+
+## Addendum 5 (2026-12-15): the pre-Wave-0 numbers now have a source chain
+
+The `UNRESOLVED` entry above (`PRE_WAVE0_RESULTS`) is discharged by
+`REPORT_PROVENANCE_20261215.md` in this directory. Nineteen delivered numbers now have one
+row each: the artefact holding the value and the field it is read from, the generator by
+content hash, the inputs by content hash, and a rerun performed today.
+
+Outcome: 15 VERIFIED, 3 REPRODUCED_ONLY, 1 UNRESOLVED, 0 value/artefact mismatches.
+The single UNRESOLVED row is the key-order claim, whose artefact survives but whose generating
+script does not, and which therefore must not be quoted until a script exists.
+
+Two items in the original table are unchanged for the same reason:
+`W0.FUNCTION_INVENTORY` and `W0.REFEREE_14_5_5` stay `REPRODUCED_ONLY` — a byte-identical
+rerun is not a time record.
+
+`MIGRATION_BASELINE_v1/` in this directory is the migration starting line the review asked for:
+13 reference artefacts with a manifest and a `reproduce.py` that re-runs both chains and compares
+all 13 by hash (13/13 byte-for-byte today, 30 s). The old baseline
+`REGRESSION_BASELINE_153.json` (sha256 `c0ac6a2b9d5b…`) keeps its own identity and is not touched.
