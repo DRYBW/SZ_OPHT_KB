@@ -183,24 +183,42 @@ def main():
             report["failures"].append(ck)
 
     # Cross-configuration direct comparison: each config against its own reference is not the same
-    # claim as "the configurations behave identically to each other".
-    cross = {}
-    for arm in ("P", "A"):
-        a_on = json.load(open(_find(a.out, "ON", f"g153_REPLAY_ON_{arm}.json")))
-        a_off = json.load(open(_find(a.out, "OFF", f"g153_REPLAY_OFF_{arm}.json")))
-        d, _ = compare(a_on["rows"], a_off["rows"], key153)
-        cross[f"g153_{arm}_ON_vs_OFF"] = {"diffs": len(d),
-                                          "verdict": sum(1 for x in d if x["kind"] in ("verdict", "prediction")),
-                                          "ranking": sum(1 for x in d if x["kind"] == "ranking"),
-                                          "keys": [x["key"] for x in d if x["kind"] != "ranking"][:8]}
-        b_on = json.load(open(_find(a.out, "ON", f"g82_REPLAY_ON_{arm}.json")))
-        b_off = json.load(open(_find(a.out, "OFF", f"g82_REPLAY_OFF_{arm}.json")))
-        d2, _ = compare(b_on["rows"], b_off["rows"], key82)
-        cross[f"g82_{arm}_ON_vs_OFF"] = {"diffs": len(d2),
-                                         "verdict": sum(1 for x in d2 if x["kind"] in ("verdict", "prediction")),
-                                         "ranking": sum(1 for x in d2 if x["kind"] == "ranking"),
-                                         "keys": [x["key"] for x in d2][:8]}
+    # claim as "the configurations behave identically to each other". Both axes are reported, because
+    # the earlier report's worst error was on the axis nobody machine-checked: P vs A.
+    def axis_stats(rows_a, rows_b, keyfn):
+        ia, _ = index(rows_a, keyfn)
+        ib, _ = index(rows_b, keyfn)
+        common = set(ia) & set(ib)
+        f2p = sum(1 for k in common if not bool(ia[k]["ok"]) and bool(ib[k]["ok"]))
+        p2f = sum(1 for k in common if bool(ia[k]["ok"]) and not bool(ib[k]["ok"]))
+        ok_a = sum(1 for k in ia if bool(ia[k]["ok"]))
+        ok_b = sum(1 for k in ib if bool(ib[k]["ok"]))
+        flips = f2p + p2f
+        pred = sum(1 for k in common if ia[k]["pred"] != ib[k]["pred"])
+        rank = sum(1 for k in common if [t[0] for t in ia[k]["top3"]] != [t[0] for t in ib[k]["top3"]])
+        return {"ok_a": ok_a, "ok_b": ok_b, "net": ok_b - ok_a, "fail_to_pass": f2p,
+                "pass_to_fail": p2f, "verdict_flips": flips,
+                "parity_holds": (flips - abs(ok_b - ok_a)) % 2 == 0,
+                "label_changes": pred, "ranking_changes": rank,
+                "keys_only_a": len(set(ia) - set(ib)), "keys_only_b": len(set(ib) - set(ia))}
+
+    def rows_of(gate, optic, arm):
+        return json.load(open(_find(a.out, optic, f"{gate}_REPLAY_{optic}_{arm}.json")))["rows"]
+
+    cross, parity = {}, []
+    for gate, keyfn in (("g153", key153), ("g82", key82)):
+        for arm in ("P", "A"):
+            k = f"{gate}_{arm}_ON_vs_OFF"
+            cross[k] = axis_stats(rows_of(gate, "ON", arm), rows_of(gate, "OFF", arm), keyfn)
+            parity.append((k, cross[k]["parity_holds"]))
+        for optic in ("ON", "OFF"):
+            k = f"{gate}_{optic}_P_vs_A"
+            cross[k] = axis_stats(rows_of(gate, optic, "P"), rows_of(gate, optic, "A"), keyfn)
+            parity.append((k, cross[k]["parity_holds"]))
     report["cross_config"] = cross
+    report["parity_checks"] = {k: v for k, v in parity}
+    if not all(v for _k, v in parity):
+        report["failures"].append("parity_violation")
 
     # Self-test uses the ON/P pair.
     onp_ref = json.load(open(os.path.join(refdir, "g153_AB_ON_P.json")))
@@ -216,9 +234,12 @@ def main():
               f"{str(all(e['byte_identical'].values())):>6s} {len(e['diffs']['g153']):>10d} "
               f"{len(e['diffs']['g82']):>9d} {str(e['pass']):>5s}")
     print("\nself-test:", ", ".join(f"{t['test']}={'PASS' if t['pass'] else 'FAIL'}" for t in tests))
-    print("cross-config ON vs OFF:")
+    print("\ncross-config (both axes; parity = (flips - |net|) even):")
     for k, v in cross.items():
-        print(f"  {k}: verdict={v['verdict']} ranking={v['ranking']}")
+        print(f"  {k:26s} ok {v['ok_a']:3d}->{v['ok_b']:3d} net {v['net']:+d} "
+              f"flips {v['verdict_flips']:2d} ({v['fail_to_pass']}/{v['pass_to_fail']}) "
+              f"label {v['label_changes']:2d} rank {v['ranking_changes']:2d} "
+              f"parity={v['parity_holds']}")
     print("\nverdict:", "PASS" if not report["failures"] else "FAIL " + str(report["failures"]))
 
     outp = a.json or os.path.join(a.out, "VERIFY.json")

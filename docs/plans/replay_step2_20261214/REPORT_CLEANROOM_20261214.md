@@ -425,3 +425,257 @@ docker build --no-cache --network none -f Dockerfile.offline -t eyekb-replay:1-o
 bash phase_separation_run.sh --out "$PWD/phases_out_v3"
 python3 fault_injection.py        # H1..H7, exit 0 only if all are caught
 ```
+
+
+---
+
+# ADDENDUM 3 — appended 2026-12-14, correcting a mathematical error in errata F11 and three over-claims
+
+Everything above stays byte-for-byte intact. This section is the correction. **Where F11 and this
+section disagree, this section governs, and F11's P/A numbers must not be quoted.**
+
+## H1 (hard error, supersedes F11) — the P/A table was counting prediction changes as verdict flips
+
+The reviewer's objection is arithmetic, not taste: with equal totals (59/82) and identical key sets,
+let `x` be fail→pass and `y` be pass→fail. Then `x − y = 0`, so `x = y` and the number of flips is
+`x + y = 2x`, which is even. **An odd number of binary verdict flips cannot coexist with equal
+totals.** F11 reported five. Five is odd. F11 was wrong.
+
+The cause: `cross_config_diffs.py` classified any prediction difference as a "verdict" event, so keys
+whose label changed while the pass/fail flag did not were counted as flips. Recomputed from the raw
+row files by `recount_axes.py`, with each column defined once and made disjoint:
+
+| comparison | ok a→b | net | verdict flips (fail→pass / pass→fail) | keys with a label change | keys with a ranking change | keys changed at all |
+|---|---|---|---:|---|---:|---:|---:|
+| GATE153 ON/P vs OFF/P | 143→139 | −4 | **4** (0 / 4) | 4 | 20 | 20 |
+| GATE153 ON/A vs OFF/A | 142→138 | −4 | **4** (0 / 4) | 4 | 20 | 20 |
+| GATE153 P: ON vs OFF | — | — | same as row 1 | | | |
+| GATE82 ON/P vs OFF/P | 59→59 | 0 | **0** | 0 | 1 | 1 |
+| GATE82 ON/A vs OFF/A | 59→59 | 0 | **0** | 0 | 1 | 1 |
+| GATE153 ON/P vs ON/A | 143→142 | −1 | **1** (0 / 1) | 2 | 37 | 37 |
+| GATE153 OFF/P vs OFF/A | 139→138 | −1 | **1** (0 / 1) | 2 | 40 | 40 |
+| GATE82 ON/P vs ON/A | 59→59 | 0 | **2** (1 / 1) | 5 | 26 | 26 |
+| GATE82 OFF/P vs OFF/A | 59→59 | 0 | **2** (1 / 1) | 5 | 26 | 26 |
+
+The parity identity `(flips − |net|) mod 2 == 0` is now asserted inside the script and holds on all
+eight axes: 4−4, 4−4, 0−0, 0−0, 1−1, 1−1, 2−0, 2−0.
+
+What survives from F11, restated correctly:
+
+- On **GATE82 P vs A**, five business keys change label, and **all five end with `Mac_DAM_LAM` as
+  top-1** in the A arm. Only **two** of the five are verdict flips, and they are exactly the
+  offsetting pair the reviewer predicted: `cn/17` Microglia→Mac_DAM_LAM fails under P and passes
+  under A; `ret/5` MG→Mac_DAM_LAM passes under P and fails under A. The other three
+  (`cn/8` APC_MHCII_high, `cn/19` Mac_Tissue, `cn/24` Fibroblast) change label without changing their
+  flag.
+- On **GATE153 P vs A**, two keys change label, both to `Mac_DAM_LAM`: `chen_sclera/Immune Cells`
+  (APC_MHCII_high, flag unchanged) and `shi_GSE157474/Fibroblasts` (Fibroblast, pass→fail). One flip,
+  net −1.
+- The conclusion that the state-guard arm is not a harmless variant holds and is if anything sharper:
+  every single label change on both gates moves toward one label.
+
+Withdrawn by this section: the words "5 verdict changes" for GATE82, "2 verdict changes" for GATE153,
+the `ranking-only` column (it counted all ranking events, including keys already counted as flips),
+and the derived claim "changed keys = flips + ranking-only", which was true of no row.
+
+## H2 (hard error) — `find / -xdev` is not a whole-filesystem count
+
+Addendum 2 G2 says the search for answer files covered the filesystem. `-xdev` stops at filesystem
+boundaries by design, so the correct statement is narrower:
+
+> Inside the phase-1 container, no file named `g153_AB_*` or `g82_AB_*` was found **on the root
+> filesystem**, before or after the tree was laid down. Other mounted filesystems were excluded by
+> `-xdev` and were not searched.
+
+The bound is worth keeping rather than removing, because a search that descends into `/proc` and
+`/sys` is neither fast nor meaningful; but the sentence around it has to say what was searched.
+Unsearched by construction: any volume mounted inside the container, and anything the image carries
+under a path outside the root filesystem's view.
+
+## H3 (over-claim) — `--network none` constrains `RUN`, not the whole build system
+
+Addendum 2 G1 says the runtime "is built with no network". What the evidence supports is:
+
+> The pip installation step of the image build ran with the `RUN` network disabled and with
+> `--no-index`, so no package could be fetched during that step.
+
+Not supported: that the whole build system made no external request. Resolving `FROM`, fetching a
+missing base layer, or a Dockerfile frontend would all happen outside the `RUN` network namespace.
+The base image was already present locally, but "already present" is a local-state observation, not a
+network guarantee.
+
+## H4 (over-claim) — a saved image does not re-create the `FROM` reference
+
+Addendum 2 G1 says the image tarball is "self-sufficient on its own terms, because `docker save`
+carries every layer including the base". Loading that tarball does give a runnable image, but it does
+not necessarily create a *base image object* that `FROM python:3.10-slim@sha256:…` can resolve on the
+loading machine. Correct:
+
+> The saved image tarball can be loaded and run without network. Rebuilding the image from
+> `Dockerfile.offline` additionally requires a local copy of the pinned base image.
+
+The reviewer does not require base-image vendoring for L3, and this report does not claim it.
+
+## H5 — what the reviewer's other findings change in the delivery
+
+Recorded here so they are not lost; none of them is closed by this addendum:
+
+- **H1–H7 are not uniformly driven through the shipped entry point.** H1, H2, H3 and H5 in
+  `fault_injection.py` drive `install_shadow.py` or a purpose-written script rather than
+  `run_phase1.sh`. A fault that the real runner would swallow but my stand-in would not (or the
+  reverse) is therefore untested. Rebuild: every case must enter through `run_phase1.sh` or
+  `run_phase2.sh`.
+- **The original H5 was replaced, not answered.** The reviewer's H5 is "the replay path is pointed at
+  the reference". What was tested is "the reference is absent from the execution package". Those are
+  different claims: the first is a fault that must fail, the second is a property of the package.
+  Both are worth having; only the second has evidence.
+- **The final verifier does not compare P against A.** `verify.py` computes ON-vs-OFF only, so the
+  axis on which this report's most interesting finding lives is absent from the machine-checked
+  verdict. That is why the F11 error survived to a third review.
+- **Totals are recomputed inside `verify.py`, but not by an independent program.** The chain
+  "declared total = rows = sum(ok)" is executed by the same code that judges the replay. An
+  independent recomputation has not been submitted.
+
+## Reproduce this correction
+
+```sh
+python3 recount_axes.py     # all eight axes, disjoint event counts, parity assertion
+```
+
+
+---
+
+# ADDENDUM 4 — appended 2026-12-14, priorities 2 and 3 of the third review
+
+Priorities 1 (recount F11) and 2–3 (restore the original H5, close the two fake-PASS accidents, fix
+the delivery boundary) are implemented below. The reference-provenance chain, priority 4, is **not**
+closed and is not claimed.
+
+## I1 — a run cannot inherit a previous run's success (M2)
+
+The reviewer named two accidents that manufacture a perfect fake PASS:
+
+1. comparing a reference with itself;
+2. reusing an old successful result when this run produced none.
+
+Accident 2 was real in this harness: `run_phase1.sh` wrote into `/out` without clearing it, so a gate
+that exited 0 having written nothing would leave the previous run's files in place and the verifier
+would pass them. Fixed in the runner, not in the verifier:
+
+- `/out/ON` and `/out/OFF` are removed before the gates run;
+- a start stamp is taken;
+- after the run, `stale` counts output files older than the stamp and must be 0;
+- the per-configuration file count must be exactly 5.
+
+Phase-1 log of the accepted run:
+
+```
+PROOF phase1_outputs_on=5 off=5 stale=0
+PROOF phase1_result=ran_without_reading_any_reference_file_and_all_outputs_are_new
+```
+
+Both halves are tested: `M2_gate_exits_0_wrote_nothing` (runner exits 2 on the count check) and
+`M2b_stale_not_cleared` (the clearing step is disabled too; the runner exits 7 on
+`stale_output_survived_this_run`). The second case is the one that matters — with the clearing step
+removed, only the freshness check stands between a silent no-op and a PASS.
+
+## I2 — every fault now enters through the shipped runner
+
+Version 1 of the fault harness drove `install_shadow.py` or purpose-written scripts for H1, H2, H3
+and H5, so a fault that the real runner would swallow could go untested — the reviewer's objection.
+Version 2 enters through `tools/run_phase1.sh` or `tools/run_phase2.sh` in every case. Where a fault
+cannot be expressed from outside, the case runs a **copy of the shipped runner with exactly one
+injected line**, and the injected line is recorded in the result file next to the case that used it.
+
+| case | fault | entry point | exit |
+|---|---|---|---|
+| H1 | execution file removed | shipped `run_phase1.sh` | 1 |
+| H2 | file modified, stale digest kept | shipped `run_phase1.sh` | 1 |
+| M2 | gate exits 0 having written nothing | shipped runner, gate line replaced by `true` | 2 |
+| M2b | same, and outputs not cleared | shipped runner, two injected lines | 7 |
+| H3 | gate fails after install, stale success on disk | shipped runner + one injected corruption | 1 |
+| H4 | OFF arm wired to the ON path | shipped runner (env var dropped) then `run_phase2.sh` | 1 at phase 2 |
+| H5 | replay path pointed at the reference | shipped runner, gate line replaced by `cp` of the answer | 1 |
+| H5b | reference written in place | read-only mount | 1 |
+| H6 | one configuration output missing | shipped `run_phase2.sh` | 1 |
+| H7 | verifier finds a difference | shipped `run_phase2.sh` | 1, `verdict: FAIL` printed |
+
+**The original H5 is now answered rather than replaced.** H5 as the reviewer defined it — the replay
+path is pointed at the reference — is the case that replaces the gate invocation with a copy of the
+answer file. It fails, because the answer file is not in the execution package. H5b adds the
+complement: even with the full package mounted, the reference directory is read-only, so a gate
+cannot rewrite its own answer. What version 1 actually tested (the reference is absent from the
+package) is a property of the package, not a fault; it is still printed by the runner as
+`PROOF reference_files_before=0` / `reference_files_after_install=0`.
+
+## I3 — the P/A axis is now machine-checked, so the F11 error cannot repeat silently
+
+`verify.py` used to compare ON against OFF only. The axis on which the report's worst error lived was
+therefore never checked by the program that prints PASS. It now computes all eight axes — both arms
+for ON-vs-OFF, both optic states for P-vs-A — with disjoint event counts and an arithmetic assertion:
+
+```
+g153_P_ON_vs_OFF   ok 143->139 net -4 flips  4 (0/4) label  4 rank 20 parity=True
+g153_A_ON_vs_OFF   ok 142->138 net -4 flips  4 (0/4) label  4 rank 20 parity=True
+g153_ON_P_vs_A     ok 143->142 net -1 flips  1 (0/1) label  2 rank 37 parity=True
+g153_OFF_P_vs_A    ok 139->138 net -1 flips  1 (0/1) label  2 rank 40 parity=True
+g82_P_ON_vs_OFF    ok  59-> 59 net +0 flips  0 (0/0) label  0 rank  1 parity=True
+g82_A_ON_vs_OFF    ok  59-> 59 net +0 flips  0 (0/0) label  0 rank  1 parity=True
+g82_ON_P_vs_A      ok  59-> 59 net +0 flips  2 (1/1) label  5 rank 26 parity=True
+g82_OFF_P_vs_A     ok  59-> 59 net +0 flips  2 (1/1) label  5 rank 26 parity=True
+```
+
+`parity=True` is `(flips − |net|) mod 2 == 0`. A table like F11's — five flips at net 0 — now fails
+the verifier instead of passing into a report.
+
+## I4 — the headline totals are recomputed by a second program
+
+`tools/recount_totals.py` is a separate file that imports nothing from `verify.py`; it reads the
+sixteen row files (four configurations × two gates × reference and replay), counts rows, counts `ok`,
+checks key uniqueness, and compares against the declared totals. Phase 2 runs it **before** the
+verifier and fails the phase if it fails:
+
+```
+PROOF phase2_recount=files checked 16  failures none
+```
+
+This is independence of *code*, not of *author*: both programs are mine. It removes the failure mode
+where the number and its judge are the same computation, and it does not remove the need for a third
+party (L4).
+
+## I5 — the `find` probe now states its own scope
+
+The runner prints `PROOF reference_scope=root_filesystem_only_xdev_excludes_other_mounts` next to the
+counts, so the bound travels with the number instead of living only in prose that can drift.
+
+## I6 — digests of the accepted delivery
+
+| artefact | sha256 |
+|---|---|
+| `EYEKB_REPLAY_BUNDLE_v1.tar.gz` | `805bcf168ac3e8ae4cc3f0654a45c25d649b4544bc72437f7a6a4476185d6c3f` |
+| `EYEKB_REPLAY_EXEC_v1.tar.gz` | `3a42157a9c922611c0c77d1a1d4965632647deee07f76e8ce5b4aa9638142eca` |
+| `EYEKB_REPLAY_RUNTIME_offline_v1.tar.gz` | `236689a36ddac80c76a1b6bd392763e4b0b39dec640a2c99ad8efcefe5917bd6` |
+| runtime image id | `sha256:ffa610c60bc0ac2a7d712e3e8d0fd4f8fa0bd881b998a4e7e7fb153ee0b85ced` |
+| runtime image id (builder output, unchanged by packaging) | as above |
+
+## I7 — still open after this addendum
+
+- **Reference provenance chain** (priority 4): the eight reference files still have no execution-side
+  provenance beyond their digests and their mtimes relative to the freeze. Not closed.
+- **L4 independent executor**, **L5 cross-platform**: unchanged.
+- **Fault coverage** is H1–H7 plus M2/M2b/H5b. Not covered: host clock, locale, filesystem ordering,
+  disk full, a gate writing outside `--outdir`, two concurrent runs sharing one output directory.
+- **The runner copies used in M2, M2b, H3, H4 and H5 are edited runners.** They prove the *check*
+  works; they do not prove the unedited runner is immune to the same faults, because the unedited
+  runner is what those injections modify.
+- **Wave 3 remains not permitted.** The reviewer's remaining precondition is a controlled-change
+  criterion, not more packaging.
+
+## Reproduce
+
+```sh
+python3 make_bundle.py && python3 make_exec_bundle.py
+bash phase_separation_run.sh --out "$PWD/phases_out_v5"
+python3 fault_injection.py        # 10 cases, exit 0 only if all are caught
+python3 recount_axes.py           # independent recount of all eight axes
+```

@@ -1,0 +1,652 @@
+{
+ "axes": [
+  {
+   "a": "ON/P",
+   "b": "OFF/P",
+   "gate": "g153",
+   "n_a": 153,
+   "n_b": 153,
+   "keys_only_a": 0,
+   "keys_only_b": 0,
+   "ok_a": 143,
+   "ok_b": 139,
+   "net": -4,
+   "fail_to_pass": 0,
+   "pass_to_fail": 4,
+   "verdict_flips_total": 4,
+   "parity_check": true,
+   "pred_all_keys": 4,
+   "pred_only": 0,
+   "rank_all_keys": 20,
+   "rank_only": 16,
+   "changed_keys": 20,
+   "examples_verdict": [
+    [
+     "Chen",
+     "Microglia",
+     "Microglia",
+     44027
+    ],
+    [
+     "Sanes",
+     "Oligodendrocyte",
+     "Oligodendrocyte",
+     45018
+    ],
+    [
+     "Sanes",
+     "Microglia",
+     "Microglia",
+     4035
+    ],
+    [
+     "Chen",
+     "Oligodendrocyte",
+     "Oligodendrocyte",
+     233022
+    ]
+   ],
+   "examples_pred_all": [
+    [
+     [
+      "Chen",
+      "Microglia",
+      "Microglia",
+      44027
+     ],
+     "microglial cell",
+     "AC",
+     [
+      "microglial cell",
+      "AC"
+     ],
+     [
+      "AC",
+      "Astro"
+     ]
+    ],
+    [
+     [
+      "Chen",
+      "Oligodendrocyte",
+      "Oligodendrocyte",
+      233022
+     ],
+     "oligodendrocyte",
+     "HC",
+     [
+      "oligodendrocyte",
+      "HC"
+     ],
+     [
+      "HC",
+      "BC"
+     ]
+    ],
+    [
+     [
+      "Sanes",
+      "Microglia",
+      "Microglia",
+      4035
+     ],
+     "microglial cell",
+     "APC_MHCII_high",
+     [
+      "microglial cell",
+      "APC_MHCII_high"
+     ],
+     [
+      "APC_MHCII_high",
+      "AC"
+     ]
+    ],
+    [
+     [
+      "Sanes",
+      "Oligodendrocyte",
+      "Oligodendrocyte",
+      45018
+     ],
+     "oligodendrocyte",
+     "HC",
+     [
+      "oligodendrocyte",
+      "HC"
+     ],
+     [
+      "HC",
+      "BC"
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "ON/A",
+   "b": "OFF/A",
+   "gate": "g153",
+   "n_a": 153,
+   "n_b": 153,
+   "keys_only_a": 0,
+   "keys_only_b": 0,
+   "ok_a": 142,
+   "ok_b": 138,
+   "net": -4,
+   "fail_to_pass": 0,
+   "pass_to_fail": 4,
+   "verdict_flips_total": 4,
+   "parity_check": true,
+   "pred_all_keys": 4,
+   "pred_only": 0,
+   "rank_all_keys": 20,
+   "rank_only": 16,
+   "changed_keys": 20,
+   "examples_verdict": [
+    [
+     "Chen",
+     "Microglia",
+     "Microglia",
+     44027
+    ],
+    [
+     "Sanes",
+     "Oligodendrocyte",
+     "Oligodendrocyte",
+     45018
+    ],
+    [
+     "Sanes",
+     "Microglia",
+     "Microglia",
+     4035
+    ],
+    [
+     "Chen",
+     "Oligodendrocyte",
+     "Oligodendrocyte",
+     233022
+    ]
+   ],
+   "examples_pred_all": [
+    [
+     [
+      "Chen",
+      "Microglia",
+      "Microglia",
+      44027
+     ],
+     "microglial cell",
+     "AC",
+     [
+      "microglial cell",
+      "AC"
+     ],
+     [
+      "AC",
+      "Astro"
+     ]
+    ],
+    [
+     [
+      "Chen",
+      "Oligodendrocyte",
+      "Oligodendrocyte",
+      233022
+     ],
+     "oligodendrocyte",
+     "HC",
+     [
+      "oligodendrocyte",
+      "HC"
+     ],
+     [
+      "HC",
+      "BC"
+     ]
+    ],
+    [
+     [
+      "Sanes",
+      "Microglia",
+      "Microglia",
+      4035
+     ],
+     "microglial cell",
+     "APC_MHCII_high",
+     [
+      "microglial cell",
+      "APC_MHCII_high"
+     ],
+     [
+      "APC_MHCII_high",
+      "AC"
+     ]
+    ],
+    [
+     [
+      "Sanes",
+      "Oligodendrocyte",
+      "Oligodendrocyte",
+      45018
+     ],
+     "oligodendrocyte",
+     "HC",
+     [
+      "oligodendrocyte",
+      "HC"
+     ],
+     [
+      "HC",
+      "BC"
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "ON/P",
+   "b": "ON/A",
+   "gate": "g153",
+   "n_a": 153,
+   "n_b": 153,
+   "keys_only_a": 0,
+   "keys_only_b": 0,
+   "ok_a": 143,
+   "ok_b": 142,
+   "net": -1,
+   "fail_to_pass": 0,
+   "pass_to_fail": 1,
+   "verdict_flips_total": 1,
+   "parity_check": true,
+   "pred_all_keys": 2,
+   "pred_only": 1,
+   "rank_all_keys": 37,
+   "rank_only": 35,
+   "changed_keys": 37,
+   "examples_verdict": [
+    [
+     "shi_GSE157474",
+     "Fibroblasts",
+     "Fibroblasts",
+     15501
+    ]
+   ],
+   "examples_pred_all": [
+    [
+     [
+      "chen_sclera",
+      "Immune Cells",
+      "Immune Cells",
+      1531
+     ],
+     "APC_MHCII_high",
+     "Mac_DAM_LAM",
+     [
+      "APC_MHCII_high",
+      "T"
+     ],
+     [
+      "Mac_DAM_LAM",
+      "APC_MHCII_high"
+     ]
+    ],
+    [
+     [
+      "shi_GSE157474",
+      "Fibroblasts",
+      "Fibroblasts",
+      15501
+     ],
+     "Fibroblast",
+     "Mac_DAM_LAM",
+     [
+      "Fibroblast",
+      "Plasma"
+     ],
+     [
+      "Mac_DAM_LAM",
+      "Fibroblast"
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "OFF/P",
+   "b": "OFF/A",
+   "gate": "g153",
+   "n_a": 153,
+   "n_b": 153,
+   "keys_only_a": 0,
+   "keys_only_b": 0,
+   "ok_a": 139,
+   "ok_b": 138,
+   "net": -1,
+   "fail_to_pass": 0,
+   "pass_to_fail": 1,
+   "verdict_flips_total": 1,
+   "parity_check": true,
+   "pred_all_keys": 2,
+   "pred_only": 1,
+   "rank_all_keys": 40,
+   "rank_only": 38,
+   "changed_keys": 40,
+   "examples_verdict": [
+    [
+     "shi_GSE157474",
+     "Fibroblasts",
+     "Fibroblasts",
+     15501
+    ]
+   ],
+   "examples_pred_all": [
+    [
+     [
+      "chen_sclera",
+      "Immune Cells",
+      "Immune Cells",
+      1531
+     ],
+     "APC_MHCII_high",
+     "Mac_DAM_LAM",
+     [
+      "APC_MHCII_high",
+      "T"
+     ],
+     [
+      "Mac_DAM_LAM",
+      "APC_MHCII_high"
+     ]
+    ],
+    [
+     [
+      "shi_GSE157474",
+      "Fibroblasts",
+      "Fibroblasts",
+      15501
+     ],
+     "Fibroblast",
+     "Mac_DAM_LAM",
+     [
+      "Fibroblast",
+      "Plasma"
+     ],
+     [
+      "Mac_DAM_LAM",
+      "Fibroblast"
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "ON/P",
+   "b": "OFF/P",
+   "gate": "g82",
+   "n_a": 82,
+   "n_b": 82,
+   "keys_only_a": 0,
+   "keys_only_b": 0,
+   "ok_a": 59,
+   "ok_b": 59,
+   "net": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "verdict_flips_total": 0,
+   "parity_check": true,
+   "pred_all_keys": 0,
+   "pred_only": 0,
+   "rank_all_keys": 1,
+   "rank_only": 1,
+   "changed_keys": 1,
+   "examples_verdict": [],
+   "examples_pred_all": []
+  },
+  {
+   "a": "ON/A",
+   "b": "OFF/A",
+   "gate": "g82",
+   "n_a": 82,
+   "n_b": 82,
+   "keys_only_a": 0,
+   "keys_only_b": 0,
+   "ok_a": 59,
+   "ok_b": 59,
+   "net": 0,
+   "fail_to_pass": 0,
+   "pass_to_fail": 0,
+   "verdict_flips_total": 0,
+   "parity_check": true,
+   "pred_all_keys": 0,
+   "pred_only": 0,
+   "rank_all_keys": 1,
+   "rank_only": 1,
+   "changed_keys": 1,
+   "examples_verdict": [],
+   "examples_pred_all": []
+  },
+  {
+   "a": "ON/P",
+   "b": "ON/A",
+   "gate": "g82",
+   "n_a": 82,
+   "n_b": 82,
+   "keys_only_a": 0,
+   "keys_only_b": 0,
+   "ok_a": 59,
+   "ok_b": 59,
+   "net": 0,
+   "fail_to_pass": 1,
+   "pass_to_fail": 1,
+   "verdict_flips_total": 2,
+   "parity_check": true,
+   "pred_all_keys": 5,
+   "pred_only": 3,
+   "rank_all_keys": 26,
+   "rank_only": 21,
+   "changed_keys": 26,
+   "examples_verdict": [
+    [
+     "cn",
+     "17"
+    ],
+    [
+     "ret",
+     "5"
+    ]
+   ],
+   "examples_pred_all": [
+    [
+     [
+      "cn",
+      "17"
+     ],
+     "Microglia",
+     "Mac_DAM_LAM",
+     [
+      "Microglia",
+      "Schwann"
+     ],
+     [
+      "Mac_DAM_LAM",
+      "Endo_Patho"
+     ]
+    ],
+    [
+     [
+      "cn",
+      "19"
+     ],
+     "Mac_Tissue",
+     "Mac_DAM_LAM",
+     [
+      "Mac_Tissue",
+      "Microglia"
+     ],
+     [
+      "Mac_DAM_LAM",
+      "Mac_Tissue"
+     ]
+    ],
+    [
+     [
+      "cn",
+      "24"
+     ],
+     "Fibroblast",
+     "Mac_DAM_LAM",
+     [
+      "Fibroblast",
+      "Mac_Tissue"
+     ],
+     [
+      "Mac_DAM_LAM",
+      "Fibroblast"
+     ]
+    ],
+    [
+     [
+      "cn",
+      "8"
+     ],
+     "APC_MHCII_high",
+     "Mac_DAM_LAM",
+     [
+      "APC_MHCII_high",
+      "Granulocyte"
+     ],
+     [
+      "Mac_DAM_LAM",
+      "APC_MHCII_high"
+     ]
+    ],
+    [
+     [
+      "ret",
+      "5"
+     ],
+     "MG",
+     "Mac_DAM_LAM",
+     [
+      "MG",
+      "BC"
+     ],
+     [
+      "Mac_DAM_LAM",
+      "MG"
+     ]
+    ]
+   ]
+  },
+  {
+   "a": "OFF/P",
+   "b": "OFF/A",
+   "gate": "g82",
+   "n_a": 82,
+   "n_b": 82,
+   "keys_only_a": 0,
+   "keys_only_b": 0,
+   "ok_a": 59,
+   "ok_b": 59,
+   "net": 0,
+   "fail_to_pass": 1,
+   "pass_to_fail": 1,
+   "verdict_flips_total": 2,
+   "parity_check": true,
+   "pred_all_keys": 5,
+   "pred_only": 3,
+   "rank_all_keys": 26,
+   "rank_only": 21,
+   "changed_keys": 26,
+   "examples_verdict": [
+    [
+     "cn",
+     "17"
+    ],
+    [
+     "ret",
+     "5"
+    ]
+   ],
+   "examples_pred_all": [
+    [
+     [
+      "cn",
+      "17"
+     ],
+     "Microglia",
+     "Mac_DAM_LAM",
+     [
+      "Microglia",
+      "Schwann"
+     ],
+     [
+      "Mac_DAM_LAM",
+      "Endo_Patho"
+     ]
+    ],
+    [
+     [
+      "cn",
+      "19"
+     ],
+     "Mac_Tissue",
+     "Mac_DAM_LAM",
+     [
+      "Mac_Tissue",
+      "Microglia"
+     ],
+     [
+      "Mac_DAM_LAM",
+      "Mac_Tissue"
+     ]
+    ],
+    [
+     [
+      "cn",
+      "24"
+     ],
+     "Fibroblast",
+     "Mac_DAM_LAM",
+     [
+      "Fibroblast",
+      "Mac_Tissue"
+     ],
+     [
+      "Mac_DAM_LAM",
+      "Fibroblast"
+     ]
+    ],
+    [
+     [
+      "cn",
+      "8"
+     ],
+     "APC_MHCII_high",
+     "Mac_DAM_LAM",
+     [
+      "APC_MHCII_high",
+      "Granulocyte"
+     ],
+     [
+      "Mac_DAM_LAM",
+      "APC_MHCII_high"
+     ]
+    ],
+    [
+     [
+      "ret",
+      "5"
+     ],
+     "MG",
+     "Mac_DAM_LAM",
+     [
+      "MG",
+      "BC"
+     ],
+     [
+      "Mac_DAM_LAM",
+      "MG"
+     ]
+    ]
+   ]
+  }
+ ]
+}

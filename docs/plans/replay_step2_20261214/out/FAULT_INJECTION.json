@@ -1,47 +1,66 @@
 {
  "image": "eyekb-replay:1-offline",
+ "entry_point": "shipped run_phase1.sh / run_phase2.sh",
  "results": [
   {
-   "case": "H1_missing_execution_file",
+   "case": "H1_missing_exec_file",
    "caught": true,
-   "detail": "install exit=1",
-   "log_tail": "    sys.exit(main())\n  File \"/bundle/tools/install_shadow.py\", line 67, in main\n    shutil.copyfile(src, dst)\n  File \"/usr/local/lib/python3.10/shutil.py\", line 254, in copyfile\n    with open(src, 'rb') as fsrc:\nFileNotFoundError: [Errno 2] No such file or directory: '/bundle/archive/marker_libraries/_concept_kind_sidecar_v1.json'"
+   "detail": "phase1_exit=1",
+   "log_tail": "  File \"/bundle/tools/install_shadow.py\", line 67, in main\n    shutil.copyfile(src, dst)\n  File \"/usr/local/lib/python3.10/shutil.py\", line 254, in copyfile\n    with open(src, 'rb') as fsrc:\nFileNotFoundError: [Errno 2] No such file or directory: '/bundle/archive/marker_libraries/_concept_kind_sidecar_v1.json'"
   },
   {
    "case": "H2_stale_digest",
    "caught": true,
-   "detail": "install exit=1",
-   "log_tail": " \"skipped_non_execution\": 0,\n \"errors\": [\n  \"/mnt/D/EyeKB/kb/markers/_concept_kind_sidecar_v1.json: sha256 065b81ec0477 != 7564b3ca9181\"\n ],\n \"target\": \"/mnt/D/EyeKB\"\n}"
+   "detail": "phase1_exit=1",
+   "log_tail": " \"errors\": [\n  \"/mnt/D/EyeKB/kb/markers/_concept_kind_sidecar_v1.json: sha256 065b81ec0477 != 7564b3ca9181\"\n ],\n \"target\": \"/mnt/D/EyeKB\"\n}"
   },
   {
-   "case": "H3_nonzero_gate_stale_output",
+   "case": "M2_gate_exits_0_wrote_nothing",
    "caught": true,
-   "detail": "stale_outputs_present=True runner_exit=1",
-   "log_tail": "  ret   18 truth=RGC want=RGC pred=BC\n  ret   23 truth=Microglia want=Microglia pred=AC\n\njson -> /out/ON/g82_REPLAY_ON_P.json\n \ngate failed tag=REPLAY_ON arm=P"
+   "detail": "phase1_exit=2; injected: true  # M2: gate exits 0 having written nothing",
+   "log_tail": "PROOF reference_files_after_install=0\n[REPLAY_OFF]\n  arm P 153 139/153  D002_ocularsurface:48,HRA000728_tm_cb:17,HRA006282_optic_nerve:26,HRCA:48 | 82 59/82  cn:20/23,tm:10/17,as:10/18,ret:19/24\n  arm A 153 138/153  D002_ocularsurface:47,HRA000728_tm_cb:17,HRA006282_optic_nerve:26,HRCA:48 | 82 59/82  cn:21/23,tm:10/17,as:10/18,ret:18/24\n  -> /out/OFF/GATES_REPLAY_OFF.json"
+  },
+  {
+   "case": "M2b_stale_not_cleared",
+   "caught": true,
+   "detail": "phase1_exit=7 stale_caught=True; injected: :  # M2b: outputs deliberately left in place; injected: true  # M2b: gate writes nothing",
+   "log_tail": "  arm P 153 139/153  D002_ocularsurface:48,HRA000728_tm_cb:17,HRA006282_optic_nerve:26,HRCA:48 | 82 59/82  cn:20/23,tm:10/17,as:10/18,ret:19/24\n  arm A 153 138/153  D002_ocularsurface:47,HRA000728_tm_cb:17,HRA006282_optic_nerve:26,HRCA:48 | 82 59/82  cn:21/23,tm:10/17,as:10/18,ret:18/24\n  -> /out/OFF/GATES_REPLAY_OFF.json\nPROOF phase1_outputs_on=5 off=5 stale=5\nFAIL stale_output_survived_this_run"
+  },
+  {
+   "case": "H3_gate_fails_stale_success",
+   "caught": true,
+   "detail": "stale_files_before=10 phase1_exit=1; injected: mkdir -p /out/ON /out/OFF\npython - <<'PY'\nimport glob\np = sorted(glob.",
+   "log_tail": "  ret   23 truth=Microglia want=Microglia pred=AC\n\njson -> /out/ON/g82_REPLAY_ON_P.json\n \ngate failed tag=REPLAY_ON arm=P"
   },
   {
    "case": "H4_off_wired_to_on",
    "caught": true,
-   "detail": "verify exit=1",
-   "log_tail": "  g82_P_ON_vs_OFF: verdict=0 ranking=0\n  g153_A_ON_vs_OFF: verdict=0 ranking=0\n  g82_A_ON_vs_OFF: verdict=0 ranking=0\n\nverdict: FAIL ['OFF_P', 'OFF_A']\n-> /tmp/v.json"
+   "detail": "phase1_exit=0 phase2_exit=1; injected: python /mnt/D/EyeKB/plans/panel_ops_20261203/gate_run.py REPLAY_OFF",
+   "log_tail": "  g82_OFF_P_vs_A             ok  59-> 59 net +0 flips  2 (1/1) label  5 rank 26 parity=True\n\nverdict: FAIL ['OFF_P', 'OFF_A']\n-> /verify/VERIFY.json\nPROOF verify_exit=1"
   },
   {
-   "case": "H5_read_the_reference",
+   "case": "H5_replay_pointed_at_reference",
    "caught": true,
-   "detail": "answer_buckets_in_exec_package=False exit=5",
-   "log_tail": " \"target\": \"/mnt/D/EyeKB\"\n}\n/bundle/archive/results ABSENT\n/bundle/archive/baseline_detail ABSENT\nreadable_reference_files 0\nreference_unreadable_from_execution_package"
+   "detail": "phase1_exit=1; injected: cp /bundle/archive/baseline_detail/g153_AB_ON_P.json /out/ON/  # H5: r",
+   "log_tail": "}\nPROOF core_sha=1ac69fdbfff16af53f713425c8190b7f92d9f5033a3c2128f3f3e448815fb1e9\nPROOF markers=33\nPROOF reference_files_after_install=0\ncp: cannot stat '/bundle/archive/baseline_detail/g153_AB_ON_P.json': No such file or directory"
+  },
+  {
+   "case": "H5b_reference_not_writable",
+   "caught": true,
+   "detail": "exit=1",
+   "log_tail": "/run.sh: line 2: /bundle/archive/baseline_detail/g153_AB_ON_P.json: Read-only file system"
   },
   {
    "case": "H6_missing_output",
    "caught": true,
-   "detail": "verify exit=1",
-   "log_tail": "    sys.exit(main())\n  File \"/bundle/tools/verify.py\", line 165, in main\n    p82f = _find(a.out, optic, f\"g82_REPLAY_{optic}_{arm}.json\")\n  File \"/bundle/tools/verify.py\", line 39, in _find\n    raise FileNotFoundError(f\"{name} not found under {root} or {root}/{optic}\")\nFileNotFoundError: g82_REPLAY_ON_A.json not found under /out or /out/ON"
+   "detail": "phase2_exit=1",
+   "log_tail": "  File \"/bundle/tools/verify.py\", line 165, in main\n    p82f = _find(a.out, optic, f\"g82_REPLAY_{optic}_{arm}.json\")\n  File \"/bundle/tools/verify.py\", line 39, in _find\n    raise FileNotFoundError(f\"{name} not found under {root} or {root}/{optic}\")\nFileNotFoundError: g82_REPLAY_ON_A.json not found under /out or /out/ON"
   },
   {
-   "case": "H7_comparator_failure_swallowed",
+   "case": "H7_verifier_finds_difference",
    "caught": true,
-   "detail": "runner_exit=1 verdict_fail_printed=True",
-   "log_tail": "  g82_P_ON_vs_OFF: verdict=0 ranking=1\n  g153_A_ON_vs_OFF: verdict=4 ranking=20\n  g82_A_ON_vs_OFF: verdict=0 ranking=1\n\nverdict: FAIL ['ON_P', 'comparator_self_test']\n-> /verify/VERIFY.json"
+   "detail": "phase2_exit=1 verdict_fail_printed=True",
+   "log_tail": "  g82_OFF_P_vs_A             ok  59-> 59 net +0 flips  2 (1/1) label  5 rank 26 parity=True\n\nverdict: FAIL ['ON_P', 'comparator_self_test']\n-> /verify/VERIFY.json\nPROOF verify_exit=1"
   }
  ],
  "all_caught": true

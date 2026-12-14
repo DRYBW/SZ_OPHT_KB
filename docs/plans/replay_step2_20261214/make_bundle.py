@@ -170,7 +170,7 @@ def main():
         manifest["files"][bucket] = out
         manifest["counts"][bucket] = len(out)
 
-    for tool in ("install_shadow.py", "verify.py"):
+    for tool in ("install_shadow.py", "verify.py", "recount_totals.py"):
         shutil.copyfile(os.path.join(TOOLS, tool), os.path.join(stage, "tools", tool))
     # The runner lives in the bundle so that a replay needs no host file beyond the package itself.
     for runner in ("run_inside.sh", "run_phase2.sh"):

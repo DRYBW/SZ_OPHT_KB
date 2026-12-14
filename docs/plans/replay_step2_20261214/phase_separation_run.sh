@@ -44,7 +44,9 @@ docker run --rm --network none \
 
 echo
 echo "PROOF phase1_reference_files_before=$(grep -o 'reference_files_before=[0-9]*' "$OUT/RUN_LOG_PHASE1.txt" | cut -d= -f2)"
-echo "PROOF phase1_reference_files_after=$(grep -o 'reference_files_after=[0-9]*' "$OUT/RUN_LOG_PHASE1.txt" | cut -d= -f2)"
+echo "PROOF phase1_reference_files_after_install=$(grep -o 'reference_files_after_install=[0-9]*' "$OUT/RUN_LOG_PHASE1.txt" | cut -d= -f2)"
+echo "PROOF phase1_freshness=$(grep -o 'phase1_outputs_on=.*' "$OUT/RUN_LOG_PHASE1.txt")"
+echo "PROOF phase2_recount=$(grep -o 'files checked [0-9]*  failures .*' "$OUT/RUN_LOG_PHASE2.txt" | head -1)"
 echo "PROOF exec_withheld=$(python3 -c 'import json;print(json.load(open("'"$DIST"'/EXEC_CONTENTS.json"))["withheld"])')"
 echo "PROOF verify_json=$VERIFY_OUT/VERIFY.json"
 python3 - "$VERIFY_OUT/VERIFY.json" <<'PY'
