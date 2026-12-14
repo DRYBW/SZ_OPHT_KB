@@ -162,3 +162,52 @@ either core, and it is the prerequisite for measuring the repository at all.
 
 That change should not be made under the name of investigation, so it is proposed here rather than
 done.
+---
+
+## 11. Errata after review (2026-12-15)
+
+Wave 1 was accepted conditionally, with three documentation defects and one narrowing. Corrections
+below; the text above stands as what was claimed.
+
+**E14 — the headline was stated too absolutely.** "The reference outputs protect one function of
+the serving core and nothing else" is to be replaced by:
+
+> In both reference gates examined, the default import configuration points at the serving core.
+> There is no evidence that the repository core has ever been scored by the same reference gates
+> under a confirmed identity of its own.
+
+The call-site count (query_marker 3, `_load_marker_dbs` 2, `_crosswalk_path` 1 of 58 top-level
+functions) is a statement about the harness's **direct** call sites. `query_marker` reaches other
+functions internally; the count does not claim otherwise.
+
+**E15 — the consequence is what is new, not the fact.** The gates binding to an absolute serving
+path was probably already relied on by Wave 0's bind mount. What Wave 1 adds is the decision-level
+statement: **if only the repository core is changed, both reference scores can stay exactly where
+they are.** 143/153 and 59/82 are therefore not evidence that a migration of the repository core
+succeeded. A test apparatus that cannot see the object it is meant to regress cannot carry that
+object's acceptance.
+
+**E16 — a hard error in one answer.** The machine inventory said "cwd is irrelevant to the gates
+and decisive for the servers". The second half is wrong: each server prioritises the directory
+containing its own `server.py` (`Path(__file__).parent`), so the *started file* decides, not the
+working directory. Corrected in the JSON, with `verification: static; cwd sensitivity was not
+tested at runtime`.
+
+**E17 — evidence types must be distinguished.** Not every conclusion can be pinned to a source
+line: an identity claim is pinned to a hash, a count to a scan, a coverage gap to a derivation.
+`nine_questions` now carries `evidence_type` (`source_location` / `artifact_hash` /
+`inventory_reference` / `derived_finding`) with per-item `evidence_refs` and a `verification`
+field. A `scope_declaration` also records the five categories this round did **not** investigate
+— filesystem writes, network egress, concurrency, cache/state lifecycle, runtime dynamic import —
+because not investigated is not the same as absent.
+
+### What the review released and what it refused
+
+| item | verdict |
+|---|---|
+| Wave 1 investigation | PASS |
+| machine-readable inventory | CONDITIONAL PASS (the three defects above) |
+| gate parameterisation (let the gate choose the core directory) | preregistration approved, **implementation not approved** |
+| repository-side reference baseline | option (a) chosen: score the repository core with the same 153/82 gates and record it as a fourth baseline, explicitly not as an equivalence proof |
+| Wave 2 (interface compatibility) | NO-GO until the repository-side baseline exists |
+| Wave 3 (moving core) | NO-GO |

@@ -1571,40 +1571,218 @@
  },
  "nine_questions": {
   "1_service_entry": {
-   "answer": "mcp_server/server.py, one file per build; each inserts its own directory at sys.path[0] and loads the core next to it",
-   "read_at": "server.py:36 (serving) / server.py:48 (repository)"
+   "answer": "mcp_server/server.py, one file per build; each inserts the directory containing itself at sys.path[0] and loads the core found there",
+   "evidence_type": "source_location",
+   "evidence_refs": [
+    {
+     "file": "mcp_server/server.py",
+     "line": 36,
+     "side": "serving"
+    },
+    {
+     "file": "mcp_server/server.py",
+     "line": 48,
+     "side": "repository"
+    }
+   ],
+   "verification": "static"
   },
   "2_core_identity": {
-   "answer": "serving 1ac69fdbfff16af5... 111,037 B; repository f6e199257e068be5... 125,570 B; siblings byte-identical",
-   "read_at": "targets.serving_core.sha256 / targets.repo_core.sha256"
+   "answer": "serving 111,037 B; repository 125,570 B; the three sibling modules are byte-identical on both sides, so the fork is entirely inside the core",
+   "evidence_type": "artifact_hash",
+   "evidence_refs": [
+    {
+     "file": "mcp_server/eyekb_core.py",
+     "side": "serving",
+     "sha256": "1ac69fdbfff16af53f713425c8190b7f92d9f5033a3c2128f3f3e448815fb1e9"
+    },
+    {
+     "file": "mcp_server/eyekb_core.py",
+     "side": "repository",
+     "sha256": "f6e199257e068be5c3c65ad1ed959cf6592196aee6e8c754fb8c2d8ece48f3ce"
+    }
+   ],
+   "verification": "hashed"
   },
   "3_repo_entries": {
-   "answer": "the repository server loads the repository core; no gate loads the repository core; the serving server additionally imports eyekb_tree_matrix, which the repository does not contain",
-   "read_at": "server.py:44 (serving import, unguarded)"
+   "answer": "the repository server loads the repository core; neither gate loads the repository core; the serving server additionally imports eyekb_tree_matrix, which the repository does not contain",
+   "evidence_type": "source_location",
+   "evidence_refs": [
+    {
+     "file": "mcp_server/server.py",
+     "line": 44,
+     "side": "serving",
+     "note": "import eyekb_tree_matrix as treematrix, unguarded"
+    },
+    {
+     "file": "mcp_server/server.py",
+     "line": 36,
+     "side": "repository",
+     "note": "no tree_matrix import"
+    },
+    {
+     "file": "mcp_server/eyekb_tree_matrix.py",
+     "side": "repository",
+     "note": "file does not exist"
+    }
+   ],
+   "verification": "static"
   },
   "4_import_resolution": {
-   "answer": "two mechanisms: server inserts its own parent dir; both gates hardcode /mnt/D/EyeKB/mcp_server, so cwd is irrelevant to the gates and decisive for the servers",
-   "read_at": "GATE153.py:13 / GATE82.py:20"
+   "answer": "Both servers prioritise the directory that contains their own server.py. Both gates prioritise the literal serving directory. Changing cwd alone does not select a different core under the documented import logic. Corrected on review: an earlier version of this answer said cwd was decisive for the servers, which is wrong.",
+   "evidence_type": "source_location",
+   "evidence_refs": [
+    {
+     "file": "mcp_server/server.py",
+     "line": 36
+    },
+    {
+     "file": "mcp_server/server.py",
+     "line": 48
+    },
+    {
+     "file": "plans/panel_ops_20261203/GATE153.py",
+     "line": 13
+    },
+    {
+     "file": "plans/panel_ops_20261203/GATE82.py",
+     "line": 20
+    }
+   ],
+   "verification": "static; no runtime test of cwd sensitivity was performed"
   },
   "5_data_dependencies": {
-   "answer": "core derives EYEKB_ROOT from __file__.parents[1] and reads kb/ + clients/ beneath it; EYEKB_DB_DIR can override the database directory in both builds; none of these data trees is under version control",
-   "read_at": "eyekb_core.py:21-23, :61"
+   "answer": "the core derives EYEKB_ROOT from __file__.parents[1] and reads kb/ and clients/ beneath it; EYEKB_DB_DIR can override the database directory in both builds; neither data tree is under version control",
+   "evidence_type": "source_location",
+   "evidence_refs": [
+    {
+     "file": "mcp_server/eyekb_core.py",
+     "line": 21,
+     "note": "EYEKB_ROOT"
+    },
+    {
+     "file": "mcp_server/eyekb_core.py",
+     "line": 23,
+     "note": "KB"
+    },
+    {
+     "file": "mcp_server/eyekb_core.py",
+     "line": 61,
+     "note": "EYEKB_DB_DIR"
+    }
+   ],
+   "verification": "static"
   },
   "6_config_dependencies": {
-   "answer": "15 switches in the serving core, 16 in the repository; 9 shared, 6 serving-only (incl. EYEKB_ACT_OPTIC), 7 repository-only (incl. FALLBACK_WIDEN x3)",
-   "read_at": "switch_inventory"
+   "answer": "15 switches read in the serving core, 16 in the repository: 9 shared, 6 serving-only (including EYEKB_ACT_OPTIC), 7 repository-only (including the three FALLBACK_WIDEN switches)",
+   "evidence_type": "inventory_reference",
+   "evidence_refs": [
+    {
+     "ref": "switch_inventory",
+     "note": "one entry per variable, each with the file:line of every read"
+    }
+   ],
+   "verification": "static line scan of os.environ reads; an indirect read through a module-level constant would be missed"
   },
   "7_g153_g82_reach_core": {
-   "answer": "they reach the SERVING core only, via a hardcoded path; the gates exercise query_marker (3 calls), _load_marker_dbs (2) and _crosswalk_path (1) out of 58 top-level functions",
-   "read_at": "GATE153.py:14,121,148,283"
+   "answer": "under the default configuration both gates reach the serving core only, through a hardcoded path; they call query_marker (3 sites), _load_marker_dbs (2) and _crosswalk_path (1). This says nothing about functions those calls reach internally, so it is a statement about the harness's direct call sites, not about every function reached at runtime",
+   "evidence_type": "source_location",
+   "evidence_refs": [
+    {
+     "file": "plans/panel_ops_20261203/GATE153.py",
+     "line": 14
+    },
+    {
+     "file": "plans/panel_ops_20261203/GATE153.py",
+     "line": 121
+    },
+    {
+     "file": "plans/panel_ops_20261203/GATE153.py",
+     "line": 148
+    },
+    {
+     "file": "plans/panel_ops_20261203/GATE153.py",
+     "line": 283
+    },
+    {
+     "file": "plans/panel_ops_20261203/GATE82.py",
+     "line": 22
+    },
+    {
+     "file": "plans/panel_ops_20261203/GATE82.py",
+     "line": 21,
+     "note": "pops EYEKB_SPECIFICITY_RANK at import"
+    },
+    {
+     "file": "plans/panel_ops_20261203/GATE153.py",
+     "line": 169,
+     "note": "monkey-patches kb._load_marker_dbs"
+    }
+   ],
+   "verification": "static"
   },
   "8_anchor_execution": {
-   "answer": "engine not re-run: nine stored fold maps are consumed; anchor_layer.classify is executed from the repository; the 287 MB reference matrix is consumed and has no frozen duplicate",
-   "read_at": "docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py"
+   "answer": "the engine is not re-run: nine stored fold maps are consumed, anchor_layer.classify is executed from the repository, and the 287 MB reference matrix is consumed with no frozen duplicate",
+   "evidence_type": "source_location",
+   "evidence_refs": [
+    {
+     "file": "git:fc00a3f:docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py",
+     "line": 41,
+     "note": "REF = ref_MEM-v1_counts.h5ad"
+    },
+    {
+     "file": "git:fc00a3f:docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py",
+     "line": 42,
+     "note": "FOLD_ROOT = run_tree_work"
+    },
+    {
+     "file": "git:fc00a3f:docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py",
+     "line": 43,
+     "note": "nine fold ids"
+    },
+    {
+     "file": "git:fc00a3f:docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py",
+     "line": 55,
+     "note": "ANCHORS table (self-contained at this revision)"
+    },
+    {
+     "file": "git:fc00a3f:docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py",
+     "line": 162,
+     "note": "reads MEM-LODO-*/map.json"
+    }
+   ],
+   "verification": "static, on the revision that was actually executed in Wave 0 (fc00a3f)"
   },
   "9_coverage_gaps": {
-   "answer": "repository core: zero reference coverage; 6 of 7 public functions: no scored reference; tree-matrix channel: none and module absent from repository; 7 repository-only switches: none",
-   "read_at": "REPORT_WAVE1.md section 8"
+   "answer": "repository core: no reference-output coverage at all; 6 of the 7 public functions: no scored reference; tree-matrix channel: none, and the module is absent from the repository; 7 repository-only switches: none",
+   "evidence_type": "derived_finding",
+   "evidence_refs": [
+    {
+     "ref": "REPORT_WAVE1.md section 8",
+     "derived_from": "1_service_entry, 3_repo_entries, 6_config_dependencies, 7_g153_g82_reach_core"
+    },
+    {
+     "ref": "mcp_server/eyekb_core.py AST",
+     "note": "58 top-level functions, 7 public"
+    }
+   ],
+   "verification": "derived; not an independent observation"
   }
+ },
+ "scope_declaration": {
+  "investigated": {
+   "service_entry_and_static_imports": "yes",
+   "gate_imports_and_direct_calls": "yes",
+   "data_root_and_env_reads": "yes",
+   "gate_mutations_of_module_and_env": "yes"
+  },
+  "not_investigated": {
+   "filesystem_writes_and_persistence": "no",
+   "network_egress": "no",
+   "concurrency_threads_processes": "no",
+   "cross_call_cache_and_state_lifecycle": "no",
+   "dynamic_import_at_runtime": "no (static analysis only)"
+  },
+  "note": "not investigated is not the same as absent"
  }
 }
