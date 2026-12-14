@@ -1,0 +1,210 @@
+{
+ "cohort": "GSE165784",
+ "cells": 10067,
+ "samples": {
+  "RRD-ERM1": 2930,
+  "PDR-ERM-51": 1229,
+  "PDR-ERM-59": 1316,
+  "F47-PDR-ERM": 967,
+  "PDR-FM-0609": 1175,
+  "PDR-ERM-210630": 2450
+ },
+ "engine_overall": {
+  "Immune::macrophage": 8363,
+  "Stromal::myofibroblast": 357,
+  "Immune::T cell": 266,
+  "Vascular::endothelial cell": 264,
+  "Immune::dendritic cell": 247,
+  "Stromal::activated fibroblast": 232,
+  "Mural::pericyte": 170,
+  "Immune::B cell": 93,
+  "Immune::NK cell": 25,
+  "Immune::myeloid (mixed)": 22,
+  "Pigmented::retinal pigment epithelial cell": 18,
+  "Neural::Mueller cell": 6,
+  "Neural::retinal cone cell": 3,
+  "Neural::retinal rod cell": 1
+ },
+ "grouped_pct": {
+  "myeloid (macrophage+myeloid mixed)": {
+   "all": 83.29194397536506,
+   "PDR_only": 78.12806501331092
+  },
+  "stromal (myofibroblast+activated fibroblast)": {
+   "all": 5.850799642395947,
+   "PDR_only": 7.089813647190696
+  },
+  "endothelial": {
+   "all": 2.6224297208701697,
+   "PDR_only": 3.6990332072299283
+  },
+  "pericyte": {
+   "all": 1.6886858051057911,
+   "PDR_only": 2.3819532016253326
+  },
+  "T cell": {
+   "all": 2.642296612694944,
+   "PDR_only": 3.5869412918593246
+  },
+  "dendritic cell": {
+   "all": 2.4535611403595907,
+   "PDR_only": 3.334734482275466
+  },
+  "B/NK": {
+   "all": 1.1721466176616668,
+   "PDR_only": 1.6533557517164075
+  }
+ },
+ "engine_per_sample": {
+  "RRD-ERM1": {
+   "Immune::macrophage": 2796,
+   "Stromal::activated fibroblast": 81,
+   "Pigmented::retinal pigment epithelial cell": 17,
+   "Immune::myeloid (mixed)": 13,
+   "Immune::T cell": 10,
+   "Immune::dendritic cell": 9,
+   "Neural::Mueller cell": 2,
+   "Stromal::myofibroblast": 2
+  },
+  "PDR-ERM-51": {
+   "Immune::macrophage": 905,
+   "Immune::dendritic cell": 97,
+   "Immune::T cell": 69,
+   "Stromal::myofibroblast": 52,
+   "Stromal::activated fibroblast": 35,
+   "Immune::B cell": 30,
+   "Mural::pericyte": 15,
+   "Vascular::endothelial cell": 10,
+   "Immune::NK cell": 9,
+   "Immune::myeloid (mixed)": 6,
+   "Pigmented::retinal pigment epithelial cell": 1
+  },
+  "PDR-ERM-59": {
+   "Immune::macrophage": 1051,
+   "Immune::dendritic cell": 112,
+   "Immune::T cell": 63,
+   "Immune::B cell": 24,
+   "Stromal::myofibroblast": 16,
+   "Stromal::activated fibroblast": 15,
+   "Immune::NK cell": 12,
+   "Mural::pericyte": 10,
+   "Vascular::endothelial cell": 10,
+   "Immune::myeloid (mixed)": 2,
+   "Neural::Mueller cell": 1
+  },
+  "F47-PDR-ERM": {
+   "Immune::macrophage": 645,
+   "Vascular::endothelial cell": 111,
+   "Stromal::myofibroblast": 95,
+   "Immune::T cell": 58,
+   "Immune::dendritic cell": 27,
+   "Mural::pericyte": 15,
+   "Stromal::activated fibroblast": 7,
+   "Immune::B cell": 7,
+   "Immune::NK cell": 2
+  },
+  "PDR-FM-0609": {
+   "Immune::macrophage": 826,
+   "Stromal::myofibroblast": 131,
+   "Mural::pericyte": 91,
+   "Stromal::activated fibroblast": 57,
+   "Vascular::endothelial cell": 43,
+   "Immune::B cell": 13,
+   "Immune::T cell": 12,
+   "Immune::NK cell": 1,
+   "Neural::Mueller cell": 1
+  },
+  "PDR-ERM-210630": {
+   "Immune::macrophage": 2140,
+   "Vascular::endothelial cell": 90,
+   "Stromal::myofibroblast": 61,
+   "Immune::T cell": 54,
+   "Mural::pericyte": 39,
+   "Stromal::activated fibroblast": 37,
+   "Immune::B cell": 19,
+   "Neural::retinal cone cell": 3,
+   "Immune::dendritic cell": 2,
+   "Neural::Mueller cell": 2,
+   "Immune::NK cell": 1,
+   "Immune::myeloid (mixed)": 1,
+   "Neural::retinal rod cell": 1
+  }
+ },
+ "marker_detection_pct": {
+  "query": {
+   "engine_macrophage (GSE165784)": {
+    "TMEM119": 0.0436446251345211,
+    "P2RY12": 0.028219538443142414,
+    "P2RY13": 0.23914863087408825,
+    "GPR34": 0.49910319263422215,
+    "CX3CR1": 0.15735979911515008,
+    "CD68": 0.3574076288413249,
+    "CD163": 0.6873131651321296,
+    "MSR1": 0.8169317230658855,
+    "MRC1": 0.44816453425804137,
+    "C1QA": 0.8664354896568217,
+    "CD14": 0.8797082386703337
+   },
+   "engine_myeloid_mixed (GSE165784)": {
+    "TMEM119": 0.0,
+    "P2RY12": 0.0,
+    "P2RY13": 0.09090909090909091,
+    "GPR34": 0.0,
+    "CX3CR1": 0.18181818181818182,
+    "CD68": 0.0,
+    "CD163": 0.09090909090909091,
+    "MSR1": 0.4090909090909091,
+    "MRC1": 0.045454545454545456,
+    "C1QA": 0.22727272727272727,
+    "CD14": 0.5
+   },
+   "all_cells (GSE165784)": {
+    "TMEM119": 0.0398331181086719,
+    "P2RY12": 0.023641601271481075,
+    "P2RY13": 0.2130724148207013,
+    "GPR34": 0.4207807688487136,
+    "CX3CR1": 0.13827356710042712,
+    "CD68": 0.3082348266613688,
+    "CD163": 0.587960663554187,
+    "MSR1": 0.6961358895400814,
+    "MRC1": 0.3880997317969604,
+    "C1QA": 0.7434190920830436,
+    "CD14": 0.7866295818019271
+   }
+  },
+  "reference": {
+   "MEM-v1 macrophage leaf": {
+    "TMEM119": 0.05944215820759031,
+    "P2RY12": 0.05029721079103795,
+    "P2RY13": 0.14311842706904435,
+    "GPR34": 0.37677183356195704,
+    "CX3CR1": 0.28532235939643347,
+    "CD68": 0.3635116598079561,
+    "CD163": 0.3818015546410608,
+    "MSR1": 0.5733882030178327,
+    "MRC1": 0.2345679012345679,
+    "C1QA": 0.7197073616826704,
+    "CD14": 0.5093735711019661
+   },
+   "MEM-v1 myeloid (mixed) leaf": {
+    "TMEM119": 0.412,
+    "P2RY12": 0.2144,
+    "P2RY13": 0.5,
+    "GPR34": 0.7304,
+    "CX3CR1": 0.664,
+    "CD68": 0.0064,
+    "CD163": 0.9,
+    "MSR1": 0.972,
+    "MRC1": 0.388,
+    "C1QA": 0.9712,
+    "CD14": 0.8808
+   }
+  }
+ },
+ "co_detection_TMEM119_and_P2RY12": {
+  "engine_macrophage_GSE165784": 0.002152337677866794,
+  "MEM-v1_macrophage_leaf": 0.007315957933241884,
+  "MEM-v1_myeloid_mixed_leaf": 0.1336
+ },
+ "note_sample_naming": "obs['sample'] carries 'RRD-ERM1' with disease 'RRD_control', matching the deposited matrix file name GSM5049904_RRD-ERM1_matrix.tsv.gz; the GEO series page titles the same sample 'PVR-FM'. Both denote a non-diabetic fibrotic membrane used as control. The label is left as deposited; it is not resolved here."
+}
