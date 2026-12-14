@@ -13,6 +13,11 @@ percell/
 # Raw files of third-party public data (fetch scripts are kept; data not committed)
 scripts/baselines/data/*.csv
 
+# Build working directories of the tree engine and pre-change backups (not deliverables)
+pipeline/choroid_tree_engine/run_tree_work/
+*.bak-pre-*
+*.pre-2026*
+
 # python
 __pycache__/
 *.pyc

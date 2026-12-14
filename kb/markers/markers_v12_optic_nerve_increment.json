@@ -1,0 +1,499 @@
+{
+ "version": "v12.0-optic-nerve-glia-20261202",
+ "created": "2026-12-02",
+ "scope": "optic nerve / optic disc gliovascular classes: oligodendrocyte (panel repair), oligodendrocyte precursor cell (new class), microglial cell (snRNA-calibrated panel)",
+ "status": "REGISTERED_DEFAULT_OFF",
+ "registered_by": "refmap_plan_20261202 (item-1: fill oligodendrocyte / mural / microglia)",
+ "cl_release": "Cell Ontology (CL) OBO, cl-base.obo mirror (release used at index time)",
+ "markers": {
+  "oligodendrocyte": [
+   "MOG",
+   "MBP",
+   "HMGCS1",
+   "PTGDS",
+   "HMGB1",
+   "MAG",
+   "MOBP",
+   "ACTN2",
+   "CNP",
+   "SOX10",
+   "PLP1",
+   "S100B",
+   "DCC",
+   "CRYAB",
+   "PLA2G4C",
+   "SLC4A8",
+   "LPGAT1",
+   "CHD7"
+  ],
+  "oligodendrocyte precursor cell": [
+   "OLIG2",
+   "GPR17",
+   "PDGFRA",
+   "VCAN",
+   "CSPG4",
+   "BCAN",
+   "SOX10",
+   "TNR",
+   "SERPINE2",
+   "PTPRZ1"
+  ],
+  "microglial cell": [
+   "ITGAX",
+   "TLR7",
+   "TMEM119",
+   "CD86",
+   "ITGAM",
+   "AIF1",
+   "TYROBP",
+   "RUNX1",
+   "MSR1",
+   "CTSB",
+   "TGFBR1",
+   "AXL"
+  ]
+ },
+ "entries": [
+  {
+   "class_name": "oligodendrocyte",
+   "cl_id": "CL:0000128",
+   "tissue": [
+    "optic nerve",
+    "optic disc"
+   ],
+   "markers": [
+    "MOG",
+    "MBP",
+    "HMGCS1",
+    "PTGDS",
+    "HMGB1",
+    "MAG",
+    "MOBP",
+    "ACTN2",
+    "CNP",
+    "SOX10",
+    "PLP1",
+    "S100B",
+    "DCC",
+    "CRYAB",
+    "PLA2G4C",
+    "SLC4A8",
+    "LPGAT1",
+    "CHD7"
+   ],
+   "n_markers": 18,
+   "cov_ge3_dev": 0.9933,
+   "n_target_cells_dev": 1928,
+   "dev_volume": "CX15_optic_nerve_all",
+   "literature_pool_size": 78,
+   "n_literature_chunks": {
+    "oligodendrocyte": 288
+   },
+   "per_gene": [
+    {
+     "gene": "MOG",
+     "det_target": 0.808,
+     "det_other_max": 0.034,
+     "ratio": 23.81,
+     "n_papers": 46,
+     "role": "anchor"
+    },
+    {
+     "gene": "MBP",
+     "det_target": null,
+     "det_other_max": null,
+     "ratio": null,
+     "n_papers": null,
+     "role": "inherited"
+    },
+    {
+     "gene": "HMGCS1",
+     "det_target": null,
+     "det_other_max": null,
+     "ratio": null,
+     "n_papers": null,
+     "role": "inherited"
+    },
+    {
+     "gene": "PTGDS",
+     "det_target": null,
+     "det_other_max": null,
+     "ratio": null,
+     "n_papers": null,
+     "role": "inherited"
+    },
+    {
+     "gene": "HMGB1",
+     "det_target": null,
+     "det_other_max": null,
+     "ratio": null,
+     "n_papers": null,
+     "role": "inherited"
+    },
+    {
+     "gene": "MAG",
+     "det_target": 0.5,
+     "det_other_max": 0.02,
+     "ratio": 24.8,
+     "n_papers": 2,
+     "role": "anchor"
+    },
+    {
+     "gene": "MOBP",
+     "det_target": 0.876,
+     "det_other_max": 0.066,
+     "ratio": 13.22,
+     "n_papers": 0,
+     "role": "support"
+    },
+    {
+     "gene": "ACTN2",
+     "det_target": 0.478,
+     "det_other_max": 0.042,
+     "ratio": 11.45,
+     "n_papers": 0,
+     "role": "anchor"
+    },
+    {
+     "gene": "CNP",
+     "det_target": 0.574,
+     "det_other_max": 0.078,
+     "ratio": 7.39,
+     "n_papers": 2,
+     "role": "support"
+    },
+    {
+     "gene": "SOX10",
+     "det_target": 0.261,
+     "det_other_max": 0.044,
+     "ratio": 5.93,
+     "n_papers": 3,
+     "role": "anchor"
+    },
+    {
+     "gene": "PLP1",
+     "det_target": 0.934,
+     "det_other_max": 0.224,
+     "ratio": 4.17,
+     "n_papers": 0,
+     "role": "support"
+    },
+    {
+     "gene": "S100B",
+     "det_target": 0.434,
+     "det_other_max": 0.106,
+     "ratio": 4.11,
+     "n_papers": 4,
+     "role": "support"
+    },
+    {
+     "gene": "DCC",
+     "det_target": 0.262,
+     "det_other_max": 0.087,
+     "ratio": 3.01,
+     "n_papers": 0,
+     "role": "support"
+    },
+    {
+     "gene": "CRYAB",
+     "det_target": null,
+     "det_other_max": null,
+     "ratio": null,
+     "n_papers": null,
+     "role": "inherited"
+    },
+    {
+     "gene": "PLA2G4C",
+     "det_target": null,
+     "det_other_max": null,
+     "ratio": null,
+     "n_papers": null,
+     "role": "inherited"
+    },
+    {
+     "gene": "SLC4A8",
+     "det_target": null,
+     "det_other_max": null,
+     "ratio": null,
+     "n_papers": null,
+     "role": "inherited"
+    },
+    {
+     "gene": "LPGAT1",
+     "det_target": null,
+     "det_other_max": null,
+     "ratio": null,
+     "n_papers": null,
+     "role": "inherited"
+    },
+    {
+     "gene": "CHD7",
+     "det_target": null,
+     "det_other_max": null,
+     "ratio": null,
+     "n_papers": null,
+     "role": "inherited"
+    }
+   ],
+   "provenance": "Candidate genes are drawn from paragraphs in the project's RAG literature corpus (3,869 papers) that mention this cell type, restricted to genes present in this volume's var. The panel has two segments: an anchor segment (detection <=5% in the strongest neighbour, near-exclusive, tolerating the low nuclear detection inherent to snRNA) and a support segment (ratio >=3 and detection >=0.25). Entries are sorted by ratio descending, capped at 24",
+   "calibration_note": "This panel is calibrated for snRNA counting mode: anchor genes have a naturally low nuclear detection rate (TMEM119 0.046 / CX3CR1 0.193), so the anchor segment is not gated on absolute detection rate. It is gated only on specificity against the nearest neighbour (ratio >=5, neighbour detection <=0.05)",
+   "caveat": "development-set reading: specificity was screened and reported on the same volume, so this is not an unbiased performance estimate"
+  },
+  {
+   "class_name": "oligodendrocyte precursor cell",
+   "cl_id": "CL:0002453",
+   "tissue": [
+    "optic nerve",
+    "optic disc"
+   ],
+   "markers": [
+    "OLIG2",
+    "GPR17",
+    "PDGFRA",
+    "VCAN",
+    "CSPG4",
+    "BCAN",
+    "SOX10",
+    "TNR",
+    "SERPINE2",
+    "PTPRZ1"
+   ],
+   "n_markers": 10,
+   "cov_ge3_dev": 0.9948,
+   "n_target_cells_dev": 1923,
+   "dev_volume": "CX15_optic_nerve_all",
+   "literature_pool_size": 27,
+   "n_literature_chunks": {
+    "oligodendrocyte precursor cell": 90
+   },
+   "per_gene": [
+    {
+     "gene": "OLIG2",
+     "det_target": 0.252,
+     "det_other_max": 0.005,
+     "ratio": 47.72,
+     "n_papers": 4,
+     "role": "anchor"
+    },
+    {
+     "gene": "GPR17",
+     "det_target": 0.159,
+     "det_other_max": 0.004,
+     "ratio": 42.1,
+     "n_papers": 3,
+     "role": "anchor"
+    },
+    {
+     "gene": "PDGFRA",
+     "det_target": 0.739,
+     "det_other_max": 0.034,
+     "ratio": 21.48,
+     "n_papers": 0,
+     "role": "anchor"
+    },
+    {
+     "gene": "VCAN",
+     "det_target": 0.92,
+     "det_other_max": 0.043,
+     "ratio": 21.34,
+     "n_papers": 0,
+     "role": "anchor"
+    },
+    {
+     "gene": "CSPG4",
+     "det_target": 0.328,
+     "det_other_max": 0.02,
+     "ratio": 16.22,
+     "n_papers": 2,
+     "role": "anchor"
+    },
+    {
+     "gene": "BCAN",
+     "det_target": 0.461,
+     "det_other_max": 0.034,
+     "ratio": 13.45,
+     "n_papers": 0,
+     "role": "anchor"
+    },
+    {
+     "gene": "SOX10",
+     "det_target": 0.271,
+     "det_other_max": 0.044,
+     "ratio": 6.2,
+     "n_papers": 2,
+     "role": "anchor"
+    },
+    {
+     "gene": "TNR",
+     "det_target": 0.982,
+     "det_other_max": 0.062,
+     "ratio": 15.76,
+     "n_papers": 0,
+     "role": "support"
+    },
+    {
+     "gene": "SERPINE2",
+     "det_target": 0.375,
+     "det_other_max": 0.087,
+     "ratio": 4.3,
+     "n_papers": 2,
+     "role": "support"
+    },
+    {
+     "gene": "PTPRZ1",
+     "det_target": 0.951,
+     "det_other_max": 0.23,
+     "ratio": 4.13,
+     "n_papers": 0,
+     "role": "support"
+    }
+   ],
+   "provenance": "Candidate genes are drawn from paragraphs in the project's RAG literature corpus (3,869 papers) that mention this cell type, restricted to genes present in this volume's var. The panel has two segments: an anchor segment (detection <=5% in the strongest neighbour, near-exclusive, tolerating the low nuclear detection inherent to snRNA) and a support segment (ratio >=3 and detection >=0.25). Entries are sorted by ratio descending, capped at 24",
+   "calibration_note": "This panel is calibrated for snRNA counting mode: anchor genes have a naturally low nuclear detection rate (TMEM119 0.046 / CX3CR1 0.193), so the anchor segment is not gated on absolute detection rate. It is gated only on specificity against the nearest neighbour (ratio >=5, neighbour detection <=0.05)",
+   "caveat": "development-set reading: specificity was screened and reported on the same volume, so this is not an unbiased performance estimate"
+  },
+  {
+   "class_name": "microglial cell",
+   "cl_id": "CL:0000129",
+   "tissue": [
+    "optic nerve",
+    "optic disc"
+   ],
+   "markers": [
+    "ITGAX",
+    "TLR7",
+    "TMEM119",
+    "CD86",
+    "ITGAM",
+    "AIF1",
+    "TYROBP",
+    "RUNX1",
+    "MSR1",
+    "CTSB",
+    "TGFBR1",
+    "AXL"
+   ],
+   "n_markers": 12,
+   "cov_ge3_dev": 0.9953,
+   "n_target_cells_dev": 1923,
+   "dev_volume": "CX15_optic_nerve_all",
+   "literature_pool_size": 405,
+   "n_literature_chunks": {
+    "microglial cell": 4653
+   },
+   "per_gene": [
+    {
+     "gene": "ITGAX",
+     "det_target": 0.511,
+     "det_other_max": 0.01,
+     "ratio": 51.96,
+     "n_papers": 9,
+     "role": "anchor"
+    },
+    {
+     "gene": "TLR7",
+     "det_target": 0.062,
+     "det_other_max": 0.001,
+     "ratio": 44.79,
+     "n_papers": 5,
+     "role": "anchor"
+    },
+    {
+     "gene": "TMEM119",
+     "det_target": 0.046,
+     "det_other_max": 0.001,
+     "ratio": 35.37,
+     "n_papers": 66,
+     "role": "anchor"
+    },
+    {
+     "gene": "CD86",
+     "det_target": 0.372,
+     "det_other_max": 0.011,
+     "ratio": 34.1,
+     "n_papers": 74,
+     "role": "anchor"
+    },
+    {
+     "gene": "ITGAM",
+     "det_target": 0.291,
+     "det_other_max": 0.013,
+     "ratio": 21.82,
+     "n_papers": 10,
+     "role": "anchor"
+    },
+    {
+     "gene": "AIF1",
+     "det_target": 0.073,
+     "det_other_max": 0.004,
+     "ratio": 20.71,
+     "n_papers": 28,
+     "role": "anchor"
+    },
+    {
+     "gene": "TYROBP",
+     "det_target": 0.141,
+     "det_other_max": 0.007,
+     "ratio": 20.44,
+     "n_papers": 7,
+     "role": "anchor"
+    },
+    {
+     "gene": "RUNX1",
+     "det_target": 0.729,
+     "det_other_max": 0.107,
+     "ratio": 6.79,
+     "n_papers": 8,
+     "role": "support"
+    },
+    {
+     "gene": "MSR1",
+     "det_target": 0.526,
+     "det_other_max": 0.102,
+     "ratio": 5.16,
+     "n_papers": 4,
+     "role": "support"
+    },
+    {
+     "gene": "CTSB",
+     "det_target": 0.695,
+     "det_other_max": 0.177,
+     "ratio": 3.93,
+     "n_papers": 5,
+     "role": "support"
+    },
+    {
+     "gene": "TGFBR1",
+     "det_target": 0.587,
+     "det_other_max": 0.175,
+     "ratio": 3.36,
+     "n_papers": 13,
+     "role": "support"
+    },
+    {
+     "gene": "AXL",
+     "det_target": 0.283,
+     "det_other_max": 0.087,
+     "ratio": 3.25,
+     "n_papers": 9,
+     "role": "support"
+    }
+   ],
+   "provenance": "Candidate genes are drawn from paragraphs in the project's RAG literature corpus (3,869 papers) that mention this cell type, restricted to genes present in this volume's var. The panel has two segments: an anchor segment (detection <=5% in the strongest neighbour, near-exclusive, tolerating the low nuclear detection inherent to snRNA) and a support segment (ratio >=3 and detection >=0.25). Entries are sorted by ratio descending, capped at 24",
+   "calibration_note": "This panel is calibrated for snRNA counting mode: anchor genes have a naturally low nuclear detection rate (TMEM119 0.046 / CX3CR1 0.193), so the anchor segment is not gated on absolute detection rate. It is gated only on specificity against the nearest neighbour (ratio >=5, neighbour detection <=0.05)",
+   "caveat": "development-set reading: specificity was screened and reported on the same volume, so this is not an unbiased performance estimate"
+  }
+ ],
+ "excluded_duplicates_of_production": {
+  "Microglia": "membrane::Microglia (12 genes) remains registered. This entry is the snRNA-calibrated version of the same type and is displayed as optic_nerve_v12::microglial cell under the composite-library rule at load time; the two entries are scored independently"
+ },
+ "build_warnings": [
+  "oligodendrocyte already exists in antseg_v10, but that library's scope_tissues does not include optic nerve. antseg_guard removes it from every optic-nerve query as out_of_declared_tissue_scope (measured n_shared=5, hence demoted). This increment is a reachable copy of that class, not a duplicate registration"
+ ],
+ "scope_tissues": [
+  "optic_nerve",
+  "optic_disc"
+ ],
+ "scope_tissues_provenance": "the tissues declared in each entry's tissue field. This library is not governed by antseg_guard (the guard hard-codes a lookup of markers_v10_antseg_increment.json only)",
+ "activation": "EYEKB_ACT_OPTIC defaults to OFF. Flip the default to ON only after an A/B shows no regression on any source; while OFF, the bytes emitted by the all-composite are identical to those before this change"
+}

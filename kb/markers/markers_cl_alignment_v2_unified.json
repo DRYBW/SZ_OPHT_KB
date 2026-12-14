@@ -9,6 +9,7 @@
  "cl_release": "Cell Ontology (CL) OBO release, name-indexed at build time; term count recorded in cl_terms_loaded",
  "cl_terms_loaded": 3335,
  "convention": "CL preferred name is the shared vocabulary; ids resolved from the release file, never typed from memory",
+ "verdict_vocabulary": {"schema": "verdict_vocab_v1", "frozen": "2026-12-10", "implemented_by": "pipeline/checks/qc_rules.py (RULES inventory)", "concordance_axis": ["exact", "under_specified", "relative", "different_lineage", "abstain", "out_of_domain"], "numerator_rule": "only `exact` counts in the agreement numerator; `under_specified` is its own class (granularity gap, not agreement)", "kb_error_axis": ["over_specification_tissue_incompatible", "over_specification_unsupported", "unsupported_name"], "claim_scope_axis": ["donor_bound", "donor_limited", "cross_sample_supported"], "label_axes": ["cell_type(CL)", "state"]},
  "libraries": {
   "retina": {
    "file": "markers_v4.1_clean.json",

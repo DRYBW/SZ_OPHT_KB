@@ -90,7 +90,8 @@
     "basal cell",
     "transit amplifying cell",
     "progenitor cell",
-    "oligodendrocyte"
+    "oligodendrocyte",
+    "oligodendrocyte precursor cell"
    ],
    "excluded_reason": "ocular surface / corneal identities are foreign to neural retina; contamination, if any, is a QC flag not an identity",
    "excluded_classes_provenance": {
@@ -108,7 +109,8 @@
     "basal cell": "2026-10-20 non-retinal increment (plans/antseg_fill_20261020): class has no legitimate retinal/choroidal identity; excluded so a single shared gene cannot displace a retinal candidate. Withdraw row-by-row if the biology says otherwise.",
     "transit amplifying cell": "2026-10-20 non-retinal increment (plans/antseg_fill_20261020): class has no legitimate retinal/choroidal identity; excluded so a single shared gene cannot displace a retinal candidate. Withdraw row-by-row if the biology says otherwise.",
     "progenitor cell": "2026-10-20 non-retinal increment (plans/antseg_fill_20261020): class has no legitimate retinal/choroidal identity; excluded so a single shared gene cannot displace a retinal candidate. Withdraw row-by-row if the biology says otherwise.",
-    "oligodendrocyte": "2026-10-20 non-retinal increment (plans/antseg_fill_20261020): class has no legitimate retinal/choroidal identity; excluded so a single shared gene cannot displace a retinal candidate. Withdraw row-by-row if the biology says otherwise."
+    "oligodendrocyte": "2026-10-20 non-retinal increment (plans/antseg_fill_20261020): class has no legitimate retinal/choroidal identity; excluded so a single shared gene cannot displace a retinal candidate. Withdraw row-by-row if the biology says otherwise.",
+    "oligodendrocyte precursor cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise."
    }
   },
   "RPE": {
@@ -174,7 +176,8 @@
     "basal cell",
     "transit amplifying cell",
     "progenitor cell",
-    "oligodendrocyte"
+    "oligodendrocyte",
+    "oligodendrocyte precursor cell"
    ],
    "excluded_reason": "RPE preps may carry photoreceptor contamination (see PR-associated row) but never ocular-surface epithelium",
    "excluded_classes_provenance": {
@@ -192,7 +195,8 @@
     "basal cell": "2026-10-20 non-retinal increment (plans/antseg_fill_20261020): class has no legitimate retinal/choroidal identity; excluded so a single shared gene cannot displace a retinal candidate. Withdraw row-by-row if the biology says otherwise.",
     "transit amplifying cell": "2026-10-20 non-retinal increment (plans/antseg_fill_20261020): class has no legitimate retinal/choroidal identity; excluded so a single shared gene cannot displace a retinal candidate. Withdraw row-by-row if the biology says otherwise.",
     "progenitor cell": "2026-10-20 non-retinal increment (plans/antseg_fill_20261020): class has no legitimate retinal/choroidal identity; excluded so a single shared gene cannot displace a retinal candidate. Withdraw row-by-row if the biology says otherwise.",
-    "oligodendrocyte": "2026-10-20 non-retinal increment (plans/antseg_fill_20261020): class has no legitimate retinal/choroidal identity; excluded so a single shared gene cannot displace a retinal candidate. Withdraw row-by-row if the biology says otherwise."
+    "oligodendrocyte": "2026-10-20 non-retinal increment (plans/antseg_fill_20261020): class has no legitimate retinal/choroidal identity; excluded so a single shared gene cannot displace a retinal candidate. Withdraw row-by-row if the biology says otherwise.",
+    "oligodendrocyte precursor cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise."
    }
   },
   "ciliary_body": {
@@ -265,9 +269,17 @@
     "Conj_epithelium_suprabasal",
     "Corneal Endothelium",
     "Keratocytes",
-    "Limbus_Sclera_fibroblast_C1"
+    "Limbus_Sclera_fibroblast_C1",
+    "oligodendrocyte",
+    "oligodendrocyte precursor cell",
+    "microglial cell"
    ],
-   "excluded_reason": "intraocular uveal tissue; neural-retina and ocular-surface identities are foreign"
+   "excluded_reason": "intraocular uveal tissue; neural-retina and ocular-surface identities are foreign",
+   "excluded_classes_provenance": {
+    "oligodendrocyte": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
+    "oligodendrocyte precursor cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
+    "microglial cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise."
+   }
   },
   "trabecular_meshwork": {
    "baseline_entry": "baseline_human_trabecular_meshwork",
@@ -332,9 +344,17 @@
     "Conj_epithelium_suprabasal",
     "Corneal Endothelium",
     "Keratocytes",
-    "Limbus_Sclera_fibroblast_C1"
+    "Limbus_Sclera_fibroblast_C1",
+    "oligodendrocyte",
+    "oligodendrocyte precursor cell",
+    "microglial cell"
    ],
-   "excluded_reason": "angle tissue; neural-retina and ocular-surface identities are foreign"
+   "excluded_reason": "angle tissue; neural-retina and ocular-surface identities are foreign",
+   "excluded_classes_provenance": {
+    "oligodendrocyte": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
+    "oligodendrocyte precursor cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
+    "microglial cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise."
+   }
   },
   "ocular_surface": {
    "baseline_entry": "baseline_human_ocular_surface",
@@ -413,9 +433,17 @@
     "HC",
     "MG",
     "RPE",
-    "Astro"
+    "Astro",
+    "oligodendrocyte",
+    "oligodendrocyte precursor cell",
+    "microglial cell"
    ],
-   "excluded_reason": "cornea/conjunctiva carry no retinal neurons, RPE or retinal glia; surface epithelium rows already cover the legitimate identities"
+   "excluded_reason": "cornea/conjunctiva carry no retinal neurons, RPE or retinal glia; surface epithelium rows already cover the legitimate identities",
+   "excluded_classes_provenance": {
+    "oligodendrocyte": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
+    "oligodendrocyte precursor cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
+    "microglial cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise."
+   }
   },
   "optic_nerve": {
    "baseline_entry": "baseline_human_optic_nerve",
@@ -646,9 +674,17 @@
     "RPE",
     "Astro",
     "Keratocytes",
-    "Limbus_Sclera_fibroblast_C1"
+    "Limbus_Sclera_fibroblast_C1",
+    "oligodendrocyte",
+    "oligodendrocyte precursor cell",
+    "microglial cell"
    ],
-   "excluded_reason": "lacrimal gland; retinal identities foreign. Conjunctival/surface epithelium deliberately NOT excluded — the baseline itself lists a surface-epithelium contaminant row, so it stays nameable and is handled as QC"
+   "excluded_reason": "lacrimal gland; retinal identities foreign. Conjunctival/surface epithelium deliberately NOT excluded — the baseline itself lists a surface-epithelium contaminant row, so it stays nameable and is handled as QC",
+   "excluded_classes_provenance": {
+    "oligodendrocyte": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
+    "oligodendrocyte precursor cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
+    "microglial cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise."
+   }
   },
   "choroid": {
    "baseline_entry": "baseline_human_choroid",
@@ -685,7 +721,9 @@
     "iris pigment epithelial cell",
     "basal cell",
     "transit amplifying cell",
-    "progenitor cell"
+    "progenitor cell",
+    "oligodendrocyte",
+    "oligodendrocyte precursor cell"
    ],
    "excluded_reason": "no inventory built yet; this list is a coarse foreign-identity guard only, NOT an inventory",
    "excluded_classes_provenance": {
@@ -702,7 +740,9 @@
     "iris pigment epithelial cell": "2026-10-20 non-retinal increment (plans/antseg_fill_20261020): class has no legitimate retinal/choroidal identity; excluded so a single shared gene cannot displace a retinal candidate. Withdraw row-by-row if the biology says otherwise.",
     "basal cell": "2026-10-20 non-retinal increment (plans/antseg_fill_20261020): class has no legitimate retinal/choroidal identity; excluded so a single shared gene cannot displace a retinal candidate. Withdraw row-by-row if the biology says otherwise.",
     "transit amplifying cell": "2026-10-20 non-retinal increment (plans/antseg_fill_20261020): class has no legitimate retinal/choroidal identity; excluded so a single shared gene cannot displace a retinal candidate. Withdraw row-by-row if the biology says otherwise.",
-    "progenitor cell": "2026-10-20 non-retinal increment (plans/antseg_fill_20261020): class has no legitimate retinal/choroidal identity; excluded so a single shared gene cannot displace a retinal candidate. Withdraw row-by-row if the biology says otherwise."
+    "progenitor cell": "2026-10-20 non-retinal increment (plans/antseg_fill_20261020): class has no legitimate retinal/choroidal identity; excluded so a single shared gene cannot displace a retinal candidate. Withdraw row-by-row if the biology says otherwise.",
+    "oligodendrocyte": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
+    "oligodendrocyte precursor cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise."
    }
   },
   "conjunctiva": {
@@ -720,9 +760,17 @@
     "HC",
     "MG",
     "RPE",
-    "Astro"
+    "Astro",
+    "oligodendrocyte",
+    "oligodendrocyte precursor cell",
+    "microglial cell"
    ],
-   "excluded_reason": "no inventory built yet; coarse foreign-identity guard only, NOT an inventory"
+   "excluded_reason": "no inventory built yet; coarse foreign-identity guard only, NOT an inventory",
+   "excluded_classes_provenance": {
+    "oligodendrocyte": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
+    "oligodendrocyte precursor cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
+    "microglial cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise."
+   }
   },
   "iris": {
    "baseline_entry": "baseline_human_iris",
@@ -745,9 +793,17 @@
     "Conj_epithelium_suprabasal",
     "Corneal Endothelium",
     "Keratocytes",
-    "Limbus_Sclera_fibroblast_C1"
+    "Limbus_Sclera_fibroblast_C1",
+    "oligodendrocyte",
+    "oligodendrocyte precursor cell",
+    "microglial cell"
    ],
-   "excluded_reason": "no inventory built yet; coarse foreign-identity guard only, NOT an inventory"
+   "excluded_reason": "no inventory built yet; coarse foreign-identity guard only, NOT an inventory",
+   "excluded_classes_provenance": {
+    "oligodendrocyte": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
+    "oligodendrocyte precursor cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
+    "microglial cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise."
+   }
   },
   "lens": {
    "baseline_entry": "baseline_human_lens",
@@ -770,9 +826,17 @@
     "Conj_epithelium_suprabasal",
     "Corneal Endothelium",
     "Keratocytes",
-    "Limbus_Sclera_fibroblast_C1"
+    "Limbus_Sclera_fibroblast_C1",
+    "oligodendrocyte",
+    "oligodendrocyte precursor cell",
+    "microglial cell"
    ],
-   "excluded_reason": "no inventory built yet; coarse foreign-identity guard only, NOT an inventory"
+   "excluded_reason": "no inventory built yet; coarse foreign-identity guard only, NOT an inventory",
+   "excluded_classes_provenance": {
+    "oligodendrocyte": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
+    "oligodendrocyte precursor cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
+    "microglial cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise."
+   }
   },
   "sclera": {
    "baseline_entry": "baseline_human_sclera",
@@ -809,7 +873,10 @@
     "iris pigment epithelial cell",
     "basal cell",
     "transit amplifying cell",
-    "progenitor cell"
+    "progenitor cell",
+    "oligodendrocyte",
+    "oligodendrocyte precursor cell",
+    "microglial cell"
    ],
    "excluded_reason": "no inventory built yet; coarse foreign-identity guard only, NOT an inventory",
    "excluded_classes_provenance": {
@@ -826,7 +893,10 @@
     "iris pigment epithelial cell": "2026-10-20 non-retinal increment (plans/antseg_fill_20261020): class has no legitimate retinal/choroidal identity; excluded so a single shared gene cannot displace a retinal candidate. Withdraw row-by-row if the biology says otherwise.",
     "basal cell": "2026-10-20 non-retinal increment (plans/antseg_fill_20261020): class has no legitimate retinal/choroidal identity; excluded so a single shared gene cannot displace a retinal candidate. Withdraw row-by-row if the biology says otherwise.",
     "transit amplifying cell": "2026-10-20 non-retinal increment (plans/antseg_fill_20261020): class has no legitimate retinal/choroidal identity; excluded so a single shared gene cannot displace a retinal candidate. Withdraw row-by-row if the biology says otherwise.",
-    "progenitor cell": "2026-10-20 non-retinal increment (plans/antseg_fill_20261020): class has no legitimate retinal/choroidal identity; excluded so a single shared gene cannot displace a retinal candidate. Withdraw row-by-row if the biology says otherwise."
+    "progenitor cell": "2026-10-20 non-retinal increment (plans/antseg_fill_20261020): class has no legitimate retinal/choroidal identity; excluded so a single shared gene cannot displace a retinal candidate. Withdraw row-by-row if the biology says otherwise.",
+    "oligodendrocyte": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
+    "oligodendrocyte precursor cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
+    "microglial cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise."
    }
   }
  },
@@ -920,6 +990,65 @@
     "basal cell",
     "transit amplifying cell",
     "progenitor cell"
+   ]
+  }
+ },
+ "optic_nerve_glia_20261202": {
+  "date": "2026-12-02",
+  "what": "exclusion rows for the optic-nerve glia increment (oligodendrocyte / OPC / microglial cell)",
+  "why": "v12 A/B on 5,805,655 cells: without these rows D002 loses 2 groups (Schwann Cells -> oligodendrocyte on SOX10+PLP1); with them 130/153 -> 134/153, no source decreases",
+  "rollback": "delete the added rows or restore the .bak-pre-opticglia copy",
+  "pre_registration": "plans/optic_nerve_fill_20261202/RUN_RECORD_V12.md",
+  "added": {
+   "retina": [
+    "oligodendrocyte precursor cell"
+   ],
+   "RPE": [
+    "oligodendrocyte precursor cell"
+   ],
+   "ciliary_body": [
+    "oligodendrocyte",
+    "oligodendrocyte precursor cell",
+    "microglial cell"
+   ],
+   "trabecular_meshwork": [
+    "oligodendrocyte",
+    "oligodendrocyte precursor cell",
+    "microglial cell"
+   ],
+   "ocular_surface": [
+    "oligodendrocyte",
+    "oligodendrocyte precursor cell",
+    "microglial cell"
+   ],
+   "lacrimal_gland": [
+    "oligodendrocyte",
+    "oligodendrocyte precursor cell",
+    "microglial cell"
+   ],
+   "choroid": [
+    "oligodendrocyte",
+    "oligodendrocyte precursor cell"
+   ],
+   "conjunctiva": [
+    "oligodendrocyte",
+    "oligodendrocyte precursor cell",
+    "microglial cell"
+   ],
+   "iris": [
+    "oligodendrocyte",
+    "oligodendrocyte precursor cell",
+    "microglial cell"
+   ],
+   "lens": [
+    "oligodendrocyte",
+    "oligodendrocyte precursor cell",
+    "microglial cell"
+   ],
+   "sclera": [
+    "oligodendrocyte",
+    "oligodendrocyte precursor cell",
+    "microglial cell"
    ]
   }
  }
