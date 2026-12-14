@@ -1,0 +1,296 @@
+[
+ {
+  "truth": "Immune::T cell",
+  "engine": "Immune::NK cell",
+  "layer": "Immune::T cell",
+  "n": 426,
+  "moved_cells_own_pos_rate": {
+   "CD3D": 1.0,
+   "CD3E": 0.923,
+   "TRAC": 1.0
+  },
+  "kept_cells_own_pos_rate": {
+   "CD3D": 0.596,
+   "CD3E": 0.885,
+   "TRAC": 0.857
+  },
+  "moved_cells_other_neg_rate": {
+   "KLRD1": 0.214,
+   "NCR1": 0.002,
+   "KLRF1": 0.012
+  }
+ },
+ {
+  "truth": "Immune::myeloid (mixed)",
+  "engine": "Immune::macrophage",
+  "layer": "Immune::myeloid (mixed)",
+  "n": 144,
+  "moved_cells_own_pos_rate": {
+   "TMEM119": 1.0,
+   "P2RY12": 1.0
+  },
+  "kept_cells_own_pos_rate": {
+   "TMEM119": 0.96,
+   "P2RY12": 0.96
+  },
+  "moved_cells_other_neg_rate": {}
+ },
+ {
+  "truth": "Immune::macrophage",
+  "engine": "Immune::macrophage",
+  "layer": "Immune::myeloid (mixed)",
+  "n": 15,
+  "moved_cells_own_pos_rate": {
+   "CD68": 0.267,
+   "MSR1": 0.667,
+   "C1QA": 0.667
+  },
+  "kept_cells_own_pos_rate": {
+   "CD68": 0.398,
+   "MSR1": 0.602,
+   "C1QA": 0.783
+  },
+  "moved_cells_other_neg_rate": {
+   "TMEM119": 1.0,
+   "P2RY12": 1.0
+  }
+ },
+ {
+  "truth": "Immune::myeloid (mixed)",
+  "engine": "Immune::macrophage",
+  "layer": "Immune::T cell",
+  "n": 13,
+  "moved_cells_own_pos_rate": {
+   "TMEM119": 1.0,
+   "P2RY12": 1.0
+  },
+  "kept_cells_own_pos_rate": {
+   "TMEM119": 0.96,
+   "P2RY12": 0.96
+  },
+  "moved_cells_other_neg_rate": {}
+ },
+ {
+  "truth": "Immune::T cell",
+  "engine": "Immune::T cell",
+  "layer": "Immune::NK cell",
+  "n": 12,
+  "moved_cells_own_pos_rate": {
+   "CD3D": 0.0,
+   "CD3E": 0.417,
+   "TRAC": 0.167
+  },
+  "kept_cells_own_pos_rate": {
+   "CD3D": 0.596,
+   "CD3E": 0.885,
+   "TRAC": 0.857
+  },
+  "moved_cells_other_neg_rate": {
+   "KLRD1": 0.917,
+   "NCR1": 0.75,
+   "KLRF1": 0.667
+  }
+ },
+ {
+  "truth": "Immune::T cell",
+  "engine": "Immune::NK cell",
+  "layer": "lymphoid_unresolved",
+  "n": 10,
+  "moved_cells_own_pos_rate": {
+   "CD3D": 1.0,
+   "CD3E": 1.0,
+   "TRAC": 1.0
+  },
+  "kept_cells_own_pos_rate": {
+   "CD3D": 0.596,
+   "CD3E": 0.885,
+   "TRAC": 0.857
+  },
+  "moved_cells_other_neg_rate": {
+   "KLRD1": 1.0,
+   "NCR1": 0.5,
+   "KLRF1": 0.7
+  }
+ },
+ {
+  "truth": "Immune::myeloid (mixed)",
+  "engine": "Immune::macrophage",
+  "layer": "Immune::NK cell",
+  "n": 8,
+  "moved_cells_own_pos_rate": {
+   "TMEM119": 1.0,
+   "P2RY12": 1.0
+  },
+  "kept_cells_own_pos_rate": {
+   "TMEM119": 0.96,
+   "P2RY12": 0.96
+  },
+  "moved_cells_other_neg_rate": {}
+ },
+ {
+  "truth": "Immune::NK cell",
+  "engine": "Immune::NK cell",
+  "layer": "Immune::T cell",
+  "n": 6,
+  "moved_cells_own_pos_rate": {
+   "KLRD1": 0.833,
+   "NCR1": 0.0,
+   "KLRF1": 0.0,
+   "FCGR3A": 0.5
+  },
+  "kept_cells_own_pos_rate": {
+   "KLRD1": 0.52,
+   "NCR1": 0.232,
+   "KLRF1": 0.331,
+   "FCGR3A": 0.319
+  },
+  "moved_cells_other_neg_rate": {
+   "CD3D": 1.0,
+   "TRAC": 1.0
+  }
+ },
+ {
+  "truth": "Immune::T cell",
+  "engine": "Immune::T cell",
+  "layer": "lymphoid_unresolved",
+  "n": 3,
+  "moved_cells_own_pos_rate": {
+   "CD3D": 1.0,
+   "CD3E": 1.0,
+   "TRAC": 1.0
+  },
+  "kept_cells_own_pos_rate": {
+   "CD3D": 0.596,
+   "CD3E": 0.885,
+   "TRAC": 0.857
+  },
+  "moved_cells_other_neg_rate": {
+   "KLRD1": 1.0,
+   "NCR1": 0.667,
+   "KLRF1": 0.333
+  }
+ },
+ {
+  "truth": "Immune::NK cell",
+  "engine": "Immune::NK cell",
+  "layer": "lymphoid_unresolved",
+  "n": 3,
+  "moved_cells_own_pos_rate": {
+   "KLRD1": 1.0,
+   "NCR1": 0.333,
+   "KLRF1": 1.0,
+   "FCGR3A": 0.667
+  },
+  "kept_cells_own_pos_rate": {
+   "KLRD1": 0.52,
+   "NCR1": 0.232,
+   "KLRF1": 0.331,
+   "FCGR3A": 0.319
+  },
+  "moved_cells_other_neg_rate": {
+   "CD3D": 1.0,
+   "TRAC": 1.0
+  }
+ },
+ {
+  "truth": "Immune::T cell",
+  "engine": "Immune::NK cell",
+  "layer": "Immune::macrophage",
+  "n": 2,
+  "moved_cells_own_pos_rate": {
+   "CD3D": 1.0,
+   "CD3E": 1.0,
+   "TRAC": 1.0
+  },
+  "kept_cells_own_pos_rate": {
+   "CD3D": 0.596,
+   "CD3E": 0.885,
+   "TRAC": 0.857
+  },
+  "moved_cells_other_neg_rate": {
+   "KLRD1": 1.0,
+   "NCR1": 0.0,
+   "KLRF1": 1.0
+  }
+ },
+ {
+  "truth": "Neural::Mueller cell",
+  "engine": "Immune::macrophage",
+  "layer": "Immune::myeloid (mixed)",
+  "n": 1,
+  "moved_cells_own_pos_rate": {},
+  "kept_cells_own_pos_rate": {},
+  "moved_cells_other_neg_rate": {}
+ },
+ {
+  "truth": "Immune::macrophage",
+  "engine": "Immune::macrophage",
+  "layer": "Immune::NK cell",
+  "n": 1,
+  "moved_cells_own_pos_rate": {
+   "CD68": 1.0,
+   "MSR1": 1.0,
+   "C1QA": 1.0
+  },
+  "kept_cells_own_pos_rate": {
+   "CD68": 0.398,
+   "MSR1": 0.602,
+   "C1QA": 0.783
+  },
+  "moved_cells_other_neg_rate": {
+   "TMEM119": 1.0,
+   "P2RY12": 1.0
+  }
+ },
+ {
+  "truth": "Immune::macrophage",
+  "engine": "Immune::NK cell",
+  "layer": "Immune::T cell",
+  "n": 1,
+  "moved_cells_own_pos_rate": {
+   "CD68": 0.0,
+   "MSR1": 1.0,
+   "C1QA": 1.0
+  },
+  "kept_cells_own_pos_rate": {
+   "CD68": 0.398,
+   "MSR1": 0.602,
+   "C1QA": 0.783
+  },
+  "moved_cells_other_neg_rate": {
+   "TMEM119": 0.0,
+   "P2RY12": 0.0
+  }
+ },
+ {
+  "truth": "Immune::NK cell",
+  "engine": "Immune::NK cell",
+  "layer": "Immune::macrophage",
+  "n": 1,
+  "moved_cells_own_pos_rate": {
+   "KLRD1": 1.0,
+   "NCR1": 0.0,
+   "KLRF1": 1.0,
+   "FCGR3A": 1.0
+  },
+  "kept_cells_own_pos_rate": {
+   "KLRD1": 0.52,
+   "NCR1": 0.232,
+   "KLRF1": 0.331,
+   "FCGR3A": 0.319
+  },
+  "moved_cells_other_neg_rate": {
+   "CD3D": 1.0,
+   "TRAC": 1.0
+  }
+ },
+ {
+  "truth": "Immune::B cell",
+  "engine": "Immune::NK cell",
+  "layer": "Immune::T cell",
+  "n": 1,
+  "moved_cells_own_pos_rate": {},
+  "kept_cells_own_pos_rate": {},
+  "moved_cells_other_neg_rate": {}
+ }
+]

@@ -1,0 +1,67 @@
+{
+ "what_this_is": "offline A/B of the pre-registered anchor layer over the nine stored LODO maps; the engine is not re-run, so the only difference between before and after is the layer",
+ "n_cells": 15783,
+ "n_moved": 647,
+ "macro_f1_14": {
+  "before": 0.7647,
+  "after": 0.7997
+ },
+ "macro_f1_dec6": {
+  "before": 0.7287,
+  "after": 0.7628
+ },
+ "cell_weighted_agreement": {
+  "before": 0.8195,
+  "after": 0.853
+ },
+ "move_counts_truth_perspective": {
+  "Immune::T cell | engine Immune::NK cell -> layer Immune::T cell": 426,
+  "Immune::myeloid (mixed) | engine Immune::macrophage -> layer Immune::myeloid (mixed)": 144,
+  "Immune::macrophage | engine Immune::macrophage -> layer Immune::myeloid (mixed)": 15,
+  "Immune::myeloid (mixed) | engine Immune::macrophage -> layer Immune::T cell": 13,
+  "Immune::T cell | engine Immune::T cell -> layer Immune::NK cell": 12,
+  "Immune::T cell | engine Immune::NK cell -> layer lymphoid_unresolved": 10,
+  "Immune::myeloid (mixed) | engine Immune::macrophage -> layer Immune::NK cell": 8,
+  "Immune::NK cell | engine Immune::NK cell -> layer Immune::T cell": 6,
+  "Immune::T cell | engine Immune::T cell -> layer lymphoid_unresolved": 3,
+  "Immune::NK cell | engine Immune::NK cell -> layer lymphoid_unresolved": 3,
+  "Immune::T cell | engine Immune::NK cell -> layer Immune::macrophage": 2,
+  "Neural::Mueller cell | engine Immune::macrophage -> layer Immune::myeloid (mixed)": 1,
+  "Immune::macrophage | engine Immune::macrophage -> layer Immune::NK cell": 1,
+  "Immune::macrophage | engine Immune::NK cell -> layer Immune::T cell": 1,
+  "Immune::NK cell | engine Immune::NK cell -> layer Immune::macrophage": 1,
+  "Immune::B cell | engine Immune::NK cell -> layer Immune::T cell": 1
+ },
+ "moved_and_now_correct": 570,
+ "moved_and_now_wrong": 77,
+ "cells_fixed_by_layer": 570,
+ "cells_broken_by_layer": 41,
+ "gates": {
+  "G1_macro_f1_14_not_below": {
+   "pass": true,
+   "detail": "0.7647 -> 0.7997"
+  },
+  "G2_macro_f1_dec6_not_below": {
+   "pass": true,
+   "detail": "0.7287 -> 0.7628"
+  },
+  "G3_no_leaf_drops_over_2pp": {
+   "pass": true,
+   "detail": "PASS_ATTRIBUTED: Immune::NK cell:-0.0269 n_lost=10 of 372 with_full_own_negative_core=10 (CD3D+TRAC)",
+   "state": "PASS_ATTRIBUTED"
+  },
+  "G5_myeloid_recall_rises": {
+   "pass": true,
+   "detail": "0.0048 -> 0.1200"
+  },
+  "G6_nk_precision_rises_recall_above_0.95": {
+   "pass": true,
+   "detail": "precision 0.3569 -> 0.5990; recall -> 0.9516"
+  },
+  "G7_t_to_nk_falls": {
+   "pass": true,
+   "detail": "648 -> 222"
+  }
+ },
+ "all_gates_pass": true
+}
