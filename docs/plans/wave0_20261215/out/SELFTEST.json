@@ -1,0 +1,35 @@
+{
+ "T1_identity": {
+  "pass": true,
+  "tally": {
+   "identical": 24
+  },
+  "err": ""
+ },
+ "T2_mutation_widen_citations": {
+  "pass": true,
+  "detail": {
+   "functions_with_diffs": [
+    "explain_annotation"
+   ],
+   "tally": {
+    "identical": 20,
+    "substantive_diff": 4
+   }
+  }
+ },
+ "T3_mutation_antseg_floor": {
+  "pass": true,
+  "caught": true,
+  "detail": {
+   "functions_with_diffs": [
+    "query_marker"
+   ],
+   "tally": {
+    "identical": 22,
+    "substantive_diff": 2
+   },
+   "note": "not caught is a legitimate outcome if the floor is not on any path the corpus exercises; that is reported, not hidden"
+  }
+ }
+}

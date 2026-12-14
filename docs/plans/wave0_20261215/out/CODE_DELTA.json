@@ -1,0 +1,207 @@
+[
+ {
+  "unit": "query_marker",
+  "code_lines": 110,
+  "comment_lines": 42,
+  "docstring_lines": 0,
+  "blank_lines": 0,
+  "code_different": true,
+  "code_sample": [
+   "species=None, volume_id=None, volume_species=None, tissue=None,",
+   "fallback_genes=None, _widen_depth=0):",
+   "species=None, volume_id=None, volume_species=None, tissue=None):",
+   "_org_on = _org_demote_enabled()",
+   "org_demoted = []",
+   "gene_evidence_out_of_scope = {}",
+   "if _gene_evidence_scope_enabled() and str(library or \"all\").strip().lower() == \"all\":",
+   "_ev_reg = _scoped_inc_registry(dbs)",
+   "_ev_key = _tissue_key(tissue)",
+   "_ev_excl = {lib: _inc_scope_excludes(scope, _ev_key) for lib, scope in _ev_reg.items()}",
+   "if any(_ev_excl.values()):",
+   "for _g in gl:",
+   "_keep, _moved = [], []",
+   "for _ct in hits.get(_g, []):"
+  ]
+ },
+ {
+  "unit": "_antseg_guard_split",
+  "code_lines": 52,
+  "comment_lines": 8,
+  "docstring_lines": 1,
+  "blank_lines": 4,
+  "code_different": true,
+  "code_sample": [
+   "def _antseg_guard_split(rank_full, owner_map, tissue, scope_tissues, is_state_entry):",
+   "def _antseg_guard_split(rank_full, owner_map, tissue, scope_tissues, is_state_entry,",
+   "libs=(ANTSEG_LIB_BASENAME,), scope_map=None):",
+   "inc = [r for r in rank_full if _antseg_is_increment(r, owner_map)]",
+   "def _inc_of(r):",
+   "return _antseg_is_increment(r, owner_map, libs)",
+   "def _scopes_of(r):",
+   "if scope_map is not None:",
+   "return scope_map.get(Path(owner_map.get(r[\"cell_type\"], \"\")).name, ())",
+   "return scope_tissues",
+   "inc = [r for r in rank_full if _inc_of(r)]",
+   "status = {\"library\": ANTSEG_LIB_BASENAME, \"min_shared\": ANTSEG_MIN_SHARED,",
+   "_lib_label = libs[0] if len(libs) == 1 else \",\".join(libs)",
+   "status = {\"library\": _lib_label, \"min_shared\": ANTSEG_MIN_SHARED,"
+  ]
+ },
+ {
+  "unit": "get_tissue_composition",
+  "code_lines": 35,
+  "comment_lines": 5,
+  "docstring_lines": 8,
+  "blank_lines": 0,
+  "code_different": true,
+  "code_sample": [
+   "def get_tissue_composition(species, tissue, disease=\"\", development_stage=\"\", detail=\"full\"):",
+   "def get_tissue_composition(species, tissue, disease=\"\", development_stage=\"\"):",
+   "requested = development_stage or \"\"",
+   "want = requested.strip().lower()",
+   "stage_literal = None        # disclosure block; set only when the literal was not a tier name",
+   "if want in STAGE_FOLD:",
+   "want = STAGE_FOLD[want]",
+   "stage_literal = _stage_literal_note(requested, want, True, STAGE_FOLD_RULE[want])",
+   "elif want and want not in STAGE_TIERS:",
+   "want = \"unknown\"",
+   "stage_literal = _stage_literal_note(requested, \"unknown\", False, STAGE_UNRECOGNISED_RULE)",
+   "want = (development_stage or \"\").strip().lower()",
+   "if want == \"postnatal\":",
+   "want = \"developing\""
+  ]
+ },
+ {
+  "unit": "explain_annotation",
+  "code_lines": 18,
+  "comment_lines": 2,
+  "docstring_lines": 9,
+  "blank_lines": 0,
+  "code_different": true,
+  "code_sample": [
+   "matched_by = \"library name\"",
+   "if not exact and want:",
+   "short = _cl_label_lookup().get(want)",
+   "if short:",
+   "exact = [r for r in rows if _link_norm(r.get(\"cell_type\")) == _link_norm(short)]",
+   "if exact:",
+   "matched_by = \"cell ontology label\"",
+   "if exact:",
+   "matched_by = \"partial name\"",
+   "views = [_citation_view(c) for c in cites[:int(top_k)]]",
+   "\"citations\": views,",
+   "\"citations_verified\": sum(1 for v in views if v.get(\"gene_match\")),",
+   "\"citations\": [{\"pmid\": c.get(\"pmid\"), \"title\": c.get(\"title\"),",
+   "\"journal\": c.get(\"journal\"), \"year\": c.get(\"year\"),"
+  ]
+ },
+ {
+  "unit": "get_kb_page",
+  "code_lines": 16,
+  "comment_lines": 0,
+  "docstring_lines": 6,
+  "blank_lines": 0,
+  "code_different": true,
+  "code_sample": [
+   "def get_kb_page(scope, name=\"\", summary=False):",
+   "def get_kb_page(scope, name=\"\"):",
+   "if summary:",
+   "rows = []",
+   "for p in list_kb_pages():",
+   "fname = p[\"file\"] if isinstance(p, dict) else os.path.basename(str(p))",
+   "f = (VK_DIR / fname).resolve()",
+   "ok = f.is_file()",
+   "rows.append({",
+   "\"page\": p.get(\"page\") if isinstance(p, dict) else fname,",
+   "\"scope\": p.get(\"scope\") if isinstance(p, dict) else None,",
+   "\"exists\": ok,",
+   "\"chars\": f.stat().st_size if ok else None,",
+   "\"title\": _first_heading(f) if ok else None,"
+  ]
+ },
+ {
+  "unit": "_load_marker_dbs",
+  "code_lines": 14,
+  "comment_lines": 3,
+  "docstring_lines": 0,
+  "blank_lines": 0,
+  "code_different": true,
+  "code_sample": [
+   "if _onfibro_act_enabled():",
+   "names = names + list(ONFIBRO_DEFAULT_LIBS)  # [ONFIBRO] empty whitelist: appends nothing,",
+   "if _subtype_act_enabled():",
+   "names = names + list(SUBTYPE_DEFAULT_LIBS)  # [SUBTYPE2] empty whitelist: appends nothing,",
+   "if _cl56_act_enabled():",
+   "names = names + list(CL56_DEFAULT_LIBS)  # [CL56] empty whitelist: appends nothing,",
+   "if _optic_v12_act_enabled():",
+   "names = names + list(OPTIC_V12_DEFAULT_LIBS)  # [OPTICV12] optic-nerve glia increment",
+   "if _choroid_v16_act_enabled():",
+   "names = names + list(CHOROID_V16_DEFAULT_LIBS)  # [CHOROIDV16] choroid increment (STEP-C)",
+   "\"face_v6|lacrimal_v6|k9_ocs|retina_v7|retina_dev|antseg_v10|\"",
+   "\"lensiris_v11|holefill_v12|onfibro_v13|subtype_v14|cl56_v15|all, got: \"",
+   "\"face_v6|lacrimal_v6|k9_ocs|retina_v7|retina_dev|antseg_v10|optic_nerve_v12|\"",
+   "\"choroid_v16|all, got: \""
+  ]
+ },
+ {
+  "unit": "_antseg_is_increment",
+  "code_lines": 4,
+  "comment_lines": 0,
+  "docstring_lines": 2,
+  "blank_lines": 0,
+  "code_different": true,
+  "code_sample": [
+   "def _antseg_is_increment(r, owner_map):",
+   "return Path(owner_map.get(r[\"cell_type\"], \"\")).name == ANTSEG_LIB_BASENAME",
+   "def _antseg_is_increment(r, owner_map, libs=(ANTSEG_LIB_BASENAME,)):",
+   "return Path(owner_map.get(r[\"cell_type\"], \"\")).name in libs"
+  ]
+ },
+ {
+  "unit": "_antseg_scope_tissues",
+  "code_lines": 4,
+  "comment_lines": 0,
+  "docstring_lines": 0,
+  "blank_lines": 0,
+  "code_different": true,
+  "code_sample": [
+   "v = db.get(\"scope_tissues\")",
+   "if isinstance(v, list):",
+   "return tuple(str(x).strip().casefold() for x in v if str(x).strip())",
+   "return _declared_scope(db)"
+  ]
+ },
+ {
+  "unit": "_tissue_inventory",
+  "code_lines": 2,
+  "comment_lines": 0,
+  "docstring_lines": 0,
+  "blank_lines": 0,
+  "code_different": true,
+  "code_sample": [
+   "key = (tissue or \"\").strip().casefold().replace(\" \", \"_\")",
+   "key = _tissue_key(tissue)"
+  ]
+ },
+ {
+  "unit": "_tissue_scope_split",
+  "code_lines": 2,
+  "comment_lines": 0,
+  "docstring_lines": 0,
+  "blank_lines": 0,
+  "code_different": true,
+  "code_sample": [
+   "key = (tissue or \"\").strip().casefold().replace(\" \", \"_\")",
+   "key = _tissue_key(tissue)"
+  ]
+ },
+ {
+  "unit": "search_literature",
+  "code_lines": 0,
+  "comment_lines": 0,
+  "docstring_lines": 6,
+  "blank_lines": 0,
+  "code_different": false,
+  "code_sample": []
+ }
+]
