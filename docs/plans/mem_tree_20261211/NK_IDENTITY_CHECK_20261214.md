@@ -77,6 +77,21 @@ the review named for the myeloid leaf (A3).
   per-cluster regression gate before it can touch the 30 registered trees; it is
   not done in this round.
 
+## Response to the review's alternative naming
+
+The review offered a second reading of the same 372 cells: if CD3D/TRAC were high,
+rename the leaf `Immune::cytotoxic lymphocyte` rather than merging it. Measured:
+CD3D 6.5% and TRAC 13.7% inside the NK leaf against 57.0% and 81.4% inside the T
+leaf, with KLRF1 and NCR1 30x and 38x the other way. The premise of that reading
+does not hold, so the rename is **not** adopted. The leaf keeps `Immune::NK cell`
+and the lymphoid granularity is reported as `lymphocyte (T/NK)`.
+
+CD3E alone (21.5%) is the one number that could be read as support for the
+cytotoxic-T reading; it is not, because CD3E transcript is detectable in NK cells
+and the double-positive share (23.39%) has to be read together with the 31.45%
+double-negative cells, i.e. the ambiguity is a depth limit at this assay, not a
+lineage signal.
+
 ## Files
 
 - `scripts/s12_nk_identity_check.py` — the check, pre-registered rules in the docstring
