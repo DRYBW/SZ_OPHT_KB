@@ -645,3 +645,36 @@ python3 classifier_test.py
 python3 module_diff.py out/MODULE_DIFF.json
 python3 selftest.py
 ```
+
+
+## A.11 Experiment objects preserved (new)
+
+`preserve_objects.py` writes an immutable, read-only archive outside the repository:
+
+```
+path      /home/ubuntu/eyekb_wave0_archive_20261215
+objects   19 (0 missing)
+cores     eyekb_core.serving.py     1ac69fdbfff16af53f713425c8190b7f92d9f5033a3c2128f3f3e448815fb1e9
+          eyekb_core.repository.py  f6e199257e068be5c3c65ad1ed959cf6592196aee6e8c754fb8c2d8ece48f3ce
+data      w0_snap_20261215, 375 files, tree_sha256 42c00e0f513eb34b5aae98022e68c1fd3ba945a3f92b868aa960dcaafbbcf70f
+```
+
+The serving core was the priority object; it is now preserved by content, not by reference to a
+mutable directory. `LEDGER.json` records source path, archived path, sha256 and byte count per
+object, and re-hashing all 19 archived objects reproduces every recorded digest, with the snapshot
+verified by recomputing its tree hash from its own per-file manifest (375/375 files).
+
+Archiving is not attribution. Every row in `SOURCE_TABLE.json` is `REPRODUCED_ONLY`: today's
+computation gives the recorded value, but the archive cannot show that the serving core as it stands
+is the build that produced any earlier published number. `VERIFIED` would require a time record,
+run log or output metadata tying a specific build to a specific number, and no such record exists
+for these objects. The table also carries an explicit `UNRESOLVED` entry for every pre-Wave-0 figure
+(143/153, 142/153, 139/153, 138/153, 59/82 and the anchor-layer results), so their absence from the
+table is recorded rather than left to be discovered later.
+
+One defect was found while verifying the archive and is recorded rather than quietly fixed: the
+first build wrote the serving core as `cores/eyekb_core.py` and let the repository core overwrite it
+at the same path, so the ledger row disagreed with the file on disk. The archive was rebuilt with
+side-qualified names only, and the verification step now re-hashes every object and compares against
+the ledger instead of trusting the copy. The lesson generalises: an archive that is not re-hashed
+against its own manifest is not evidence.
