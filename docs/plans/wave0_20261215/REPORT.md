@@ -700,3 +700,27 @@ rerun is not a time record.
 13 reference artefacts with a manifest and a `reproduce.py` that re-runs both chains and compares
 all 13 by hash (13/13 byte-for-byte today, 30 s). The old baseline
 `REGRESSION_BASELINE_153.json` (sha256 `c0ac6a2b9d5b…`) keeps its own identity and is not touched.
+
+---
+
+## Addendum 6 (2026-12-15): corrections after the provenance review
+
+The reviewer accepted the substance and refused four statements. The full errata are in
+`REPORT_PROVENANCE_20261215.md` §7; the net effect on this directory is:
+
+| item | before | after |
+|---|---|---|
+| row grading | 15 VERIFIED / 3 REPRODUCED_ONLY / 1 UNRESOLVED | **15 / 0 / 4** — the three rows had no rerun and were graded down |
+| comparison coverage | "0 mismatches" | 16 rows compared, **3 not compared**, 0 disagreements among those executed |
+| 33 residual cells | "cells the engine cannot separate" | **withdrawn**; 33 = 33/41 of the layer's newly-broken cells, concentrated in three transitions |
+| 426 T cells | a one-way flow | a **net**; 438 left the NK leaf, 12 entered it |
+| evidence dimension | `status` alone | `status` + `historical_execution` (15 INFERRED, 4 UNKNOWN, 0 RECORDED) |
+| `reproduce.py` | restoring a copy could mask a failure | fresh directory, artefacts moved aside, failure copied to `failures/` and the verdict stands; `--selftest` covers missing/differing/identical output |
+| input storage | "self-contained" | outputs travel with the baseline; nine fold maps now have frozen copies; `ref_MEM-v1_counts.h5ad` has **no** frozen duplicate and is recorded as a limitation |
+
+The gate replay was also run in a deliberately polluted parent shell
+(`EYEKB_ACT_OPTIC=0 EYEKB_ANCHOR_LAYER=1 EYEKB_STATE_GUARD=0`): the ON arm still gives 143/153
+with all eight artefacts byte-identical, because `reproduce.py` strips every inherited
+`EYEKB_*` before applying an arm's switches.
+
+Nothing in the thirteen reference artefacts changed: 13/13 still reproduce byte-for-byte.

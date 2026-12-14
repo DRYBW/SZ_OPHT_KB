@@ -169,3 +169,83 @@ Still open, unchanged by this note: Wave 3 (moving `core`) is not released; the 
 defect has no reproducibility script; the 2026-12-03 run has no contemporaneous log.
 
 The next step is the one the review named: Wave 1, entry points and dependencies.
+---
+
+## 7. Errata after review (2026-12-15)
+
+The review accepted the substance and refused four statements. Each correction is listed
+with what it replaces, so the original text above stays readable as what was claimed.
+
+**E1 — three rows were graded too high.** `LEGACY.G153.DROPS`, `LEGACY.GSE165784.MACRO` and
+`LEGACY.PERICYTE_GAP` were `REPRODUCED_ONLY`. None of the three was rerun in this round, so
+none had a reproduced value to stand on: a script that exists and could be run is not a rerun.
+All three are now `UNRESOLVED` with the missing step named. Corrected tally:
+**15 VERIFIED / 0 REPRODUCED_ONLY / 4 UNRESOLVED / 0 MISMATCH**.
+
+**E2 — "0 mismatches" overstated the work.** Of 19 rows, 16 carry an executed comparison and
+**3 carry none** (`artifact_matches_claim = null`). The accurate sentence is: *of the 16 rows
+where a comparison was executed, none disagreed with the delivered value; 3 rows were not
+compared at all.* The row for the key-order claim also extracted only the reordered total;
+it now extracts all four numbers (`143, 142, 48, 47`) from two artefacts.
+
+**E3 — the 21-cell row named the wrong source in prose.** The text said both residual counts
+were "computed from the move table" while the row pointed at `ANCHOR_AB_G3_ATTRIBUTION.json`.
+The count is now taken from `ANCHOR_AB_MOVES.tsv` (truth `myeloid (mixed)`, engine
+`macrophage`, layer T or NK) **and cross-checked against the attribution JSON**; the row is
+VERIFIED only if both agree, which is a two-level chain rather than one file's word.
+
+**E4 — "33 cells the engine cannot separate" is withdrawn.** By construction those cells are
+the ones the engine called *correctly* and the layer moved out, so the evidence contradicts
+the sentence. The supportable statement is: **33 of the 41 newly-broken cells concentrate in
+three transitions — macrophage→myeloid mixed 15, T→NK 12, NK→T 6 — i.e. 33/41 of the layer's
+new errors.** Whether those classes are biologically inseparable needs different evidence.
+
+**E5 — 426 is a net, not a flow.** Counted from the move table: 438 true-T cells left the NK
+leaf (426 to T, 10 to lymphoid_unresolved, 2 to macrophage) and 12 true-T cells entered it
+from T, so 210 + 12 = 222 and the net (648−222=426) equals the T-directed flow only by
+arithmetic coincidence. Quoting 426 as a one-way flow without the 12 is withdrawn.
+
+**E6 — a commit timestamp is not proof of existence.** "A commit timestamp proves the file was
+available at 20:48" is wrong as stated: a commit object records content and a submitter-set
+time. Within a review that sees no sign of timestamp tampering it is corroboration, not proof.
+
+**E7 — the wrong residual risk was recorded for `fc00a3f`.** "A pre-commit copy could in
+principle have been run" is not a risk: a pre-commit copy identical to the blob is the same
+generating object. The risk that remains is that **a different working-tree version, which also
+produces these five artefacts, was the one executed**.
+
+**E8 — §6 was unqualified.** "Closed: the reference outputs now have a source chain" is
+contradicted by this table. The scoped statement is: *the reference outputs have a chain that
+identifies a generating object by content and reproduces the artefacts from it; the historical
+execution attribution is inferred, not recorded.* What remains open is listed in §6 anyway.
+
+**E9 — five generators, not four.** The manifest lists four gate-related scripts and one anchor
+script; `reproduce.py` is a sixth file and now has its own hash in
+`MIGRATION_BASELINE_v1/MANIFEST_ADDENDUM_1.json`.
+
+**E10 — an empty switch list needed a definition.** It means *no EYEKB_\* variable is set at
+all*, not *inherit the caller's*. `reproduce.py` now strips every inherited `EYEKB_*` before
+applying an arm's switches, and the behaviour was tested in a deliberately polluted parent
+shell (`EYEKB_ACT_OPTIC=0 EYEKB_ANCHOR_LAYER=1 EYEKB_STATE_GUARD=0`): the ON arm still gives
+143/153 and all eight gate artefacts stay byte-identical.
+
+**E11 — "self-contained" was overstated.** The **reference outputs** travel with the baseline.
+The inputs do not: they are identified by path and full hash and recovered from the frozen
+archive. An addendum also freezes the nine fold maps (13 MB) into
+`/home/ubuntu/eyekb_prov_20261215/baseline_inputs/`. One input, `ref_MEM-v1_counts.h5ad`
+(287 MB, sha256 `eee47d79…`), has **no frozen duplicate** — only a rebuild recipe (`s3_build_ref.py`
+from GSE245561 and GSE294329) that is not guaranteed byte-identical. That gap is recorded as a
+limitation rather than papered over.
+
+**E12 — the replay checker could be made to pass by restoring a file.** Fixed: the gate chain
+now runs into a fresh temporary directory and requires every output to be newer than the run
+start; the anchor chain moves the five artefacts aside so the run has to create them; a
+mismatch is copied to `failures/<utc>/` before the archived copy is restored, and the failure
+verdict stands after the restore. `reproduce.py --selftest` exercises missing / differing /
+identical output and passes all three.
+
+**E13 — two evidence dimensions, not one.** `status` now answers only "does a rerun from the
+recorded bytes reproduce the value" (`verification_scope = BYTE_IDENTICAL_REPLAY`).
+`historical_execution` answers separately whether that run is known to be the one that produced
+it: 15 rows `INFERRED`, 4 `UNKNOWN`, 0 `RECORDED`. The 2026-12-15 run record covers the
+2026-12-15 run; it cannot be back-dated to the 2026-12-14 or 2026-12-03 executions.

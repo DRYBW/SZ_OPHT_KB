@@ -45,6 +45,12 @@ def main():
         if c["total"] != 19:
             print(f"FAIL: expected 19 rows, got {c['total']}")
             ok = False
+        # the corrected grading: three rows have no rerun, so they cannot be in a reproduced state
+        if (c["REPRODUCED_ONLY"], c["UNRESOLVED"], c["comparisons_not_run"]) != (0, 4, 3):
+            print("FAIL: grade counts changed: "
+                  f"REPRODUCED_ONLY={c['REPRODUCED_ONLY']} UNRESOLVED={c['UNRESOLVED']} "
+                  f"not_run={c['comparisons_not_run']}")
+            ok = False
 
         cases = {
             "value": "a delivered value that the artefact does not support",

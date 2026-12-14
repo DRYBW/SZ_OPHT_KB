@@ -11,14 +11,18 @@
  "environment": {
   "interpreter": "/home/ubuntu/.conda/envs/pipeline_env/bin/python",
   "python_version": "Python 3.10.20",
-  "repo_head": "9c12b648def7ef8668716ea9d330dc0918fe39a7"
+  "repo_head": "8986f637b536830c0e29f5cdb955f0edd5fb28ec"
  },
  "counts": {
   "total": 19,
   "VERIFIED": 15,
-  "REPRODUCED_ONLY": 3,
-  "UNRESOLVED": 1,
-  "artifact_mismatch": 0
+  "REPRODUCED_ONLY": 0,
+  "UNRESOLVED": 4,
+  "artifact_mismatch": 0,
+  "comparisons_executed": 16,
+  "comparisons_not_run": 3,
+  "historical_execution_INFERRED": 15,
+  "historical_execution_UNKNOWN": 4
  },
  "rows": [
   {
@@ -26,6 +30,10 @@
    "claim": "153-group gate, optic activation in shipping state, arm P",
    "value_as_delivered": "143/153",
    "status": "VERIFIED",
+   "verification_scope": "BYTE_IDENTICAL_REPLAY",
+   "historical_execution": "INFERRED",
+   "historical_execution_record": null,
+   "switches": [],
    "artifact_paths": [
     "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g153_AB_ON_P.json"
    ],
@@ -80,6 +88,10 @@
    "claim": "153-group gate, shipping state, arm A (state guard 0)",
    "value_as_delivered": "142/153",
    "status": "VERIFIED",
+   "verification_scope": "BYTE_IDENTICAL_REPLAY",
+   "historical_execution": "INFERRED",
+   "historical_execution_record": null,
+   "switches": [],
    "artifact_paths": [
     "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g153_AB_ON_A.json"
    ],
@@ -134,6 +146,12 @@
    "claim": "153-group gate, EYEKB_ACT_OPTIC=0, arm P",
    "value_as_delivered": "139/153",
    "status": "VERIFIED",
+   "verification_scope": "BYTE_IDENTICAL_REPLAY",
+   "historical_execution": "INFERRED",
+   "historical_execution_record": "RUNRECORD_G_OFF.json (2026-12-15) covers today's run only and cannot be back-dated to the 2026-12-14 origin",
+   "switches": [
+    "EYEKB_ACT_OPTIC=0"
+   ],
    "artifact_paths": [
     "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g153_AB_OFF_P.json"
    ],
@@ -188,6 +206,13 @@
    "claim": "153-group gate, EYEKB_ACT_OPTIC=0, arm A",
    "value_as_delivered": "138/153",
    "status": "VERIFIED",
+   "verification_scope": "BYTE_IDENTICAL_REPLAY",
+   "historical_execution": "INFERRED",
+   "historical_execution_record": "same as LEGACY.G153.OFF_P",
+   "switches": [
+    "EYEKB_ACT_OPTIC=0",
+    "EYEKB_STATE_GUARD=0"
+   ],
    "artifact_paths": [
     "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g153_AB_OFF_A.json"
    ],
@@ -242,6 +267,10 @@
    "claim": "82-probe-cluster gate, 59/82 in every configuration",
    "value_as_delivered": "59/82",
    "status": "VERIFIED",
+   "verification_scope": "BYTE_IDENTICAL_REPLAY",
+   "historical_execution": "INFERRED",
+   "historical_execution_record": "ON arm byte-identical to the 2026-12-03 artefact; OFF arm origin 2026-12-14, reproduced 2026-12-15",
+   "switches": [],
    "artifact_paths": [
     "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g82_AB_ON_P.json",
     "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g82_AB_ON_A.json",
@@ -302,6 +331,13 @@
    "claim": "HRA006282_optic_nerve 26 -> 30 of 34 under the switch",
    "value_as_delivered": "26->30",
    "status": "VERIFIED",
+   "verification_scope": "BYTE_IDENTICAL_REPLAY",
+   "historical_execution": "INFERRED",
+   "historical_execution_record": null,
+   "switches": [
+    "OFF arm EYEKB_ACT_OPTIC=0",
+    "ON arm unset (shipping default)"
+   ],
    "artifact_paths": [
     "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g153_AB_OFF_P.json",
     "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g153_AB_ON_P.json"
@@ -353,7 +389,11 @@
    "claim_id": "LEGACY.G153.DROPS",
    "claim": "gate_run.py --prev reports DROPS: none",
    "value_as_delivered": "none",
-   "status": "REPRODUCED_ONLY",
+   "status": "UNRESOLVED",
+   "verification_scope": "NONE",
+   "historical_execution": "UNKNOWN",
+   "historical_execution_record": null,
+   "switches": [],
    "artifact_paths": [
     "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/GATES_AB_ON.json",
     "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/GATES_AB_OFF.json"
@@ -396,22 +436,31 @@
     "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/REPORT_OPTIC_V12_AB_20261214.md:50"
    ],
    "evidence": "the --prev comparison is a transient stdout annotation; no file on disk stores its verdict",
-   "residual_risk": "only re-derivable by rerunning with --prev; the artefacts hold the per-source counts but not the comparison"
+   "residual_risk": "status forced to UNRESOLVED: no comparison was executed for this row (builder invariant); only re-derivable by rerunning with --prev; the artefacts hold the per-source counts but not the comparison"
   },
   {
    "claim_id": "LEGACY.KEYORDER",
    "claim": "moving top-level JSON keys changes the 153 gate 143 -> 142 (D002 48 -> 47)",
    "value_as_delivered": "143->142",
    "status": "UNRESOLVED",
+   "verification_scope": "NONE",
+   "historical_execution": "UNKNOWN",
+   "historical_execution_record": null,
+   "switches": [],
    "artifact_paths": [
-    "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/VARIANTS_ORDER.json"
+    "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/VARIANTS_ORDER.json",
+    "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g153_AB_ON_P.json"
    ],
    "artifact_sha256": {
-    "VARIANTS_ORDER.json": "58f185889f57105b32c352c92f0572e170efa62124ba95c8ae814515f46e48cd"
+    "VARIANTS_ORDER.json": "58f185889f57105b32c352c92f0572e170efa62124ba95c8ae814515f46e48cd",
+    "g153_AB_ON_P.json": "d8f57fbafca49ffe99a344dc9bd74151aaf6a81ef331cecac2b1dee9d77bb014"
    },
-   "extraction_rule": "reorder|P|correct",
+   "extraction_rule": "keyorder",
    "extracted_now": [
-    142
+    143,
+    142,
+    48,
+    47
    ],
    "artifact_matches_claim": true,
    "generators": [],
@@ -447,6 +496,10 @@
    "claim": "macro-F1 over 14 leaves 0.7647 -> 0.7997",
    "value_as_delivered": "0.7647->0.7997",
    "status": "VERIFIED",
+   "verification_scope": "BYTE_IDENTICAL_REPLAY",
+   "historical_execution": "INFERRED",
+   "historical_execution_record": "generator pinned to git fc00a3f (20:48:08), not a run log",
+   "switches": [],
    "artifact_paths": [
     "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/anchor_ab_20261214/ANCHOR_AB_GATES.json"
    ],
@@ -524,6 +577,10 @@
    "claim": "macro-F1 over the six-leaf immune subset 0.7287 -> 0.7628",
    "value_as_delivered": "0.7287->0.7628",
    "status": "VERIFIED",
+   "verification_scope": "BYTE_IDENTICAL_REPLAY",
+   "historical_execution": "INFERRED",
+   "historical_execution_record": "same as LEGACY.ANCHOR.F1_14",
+   "switches": [],
    "artifact_paths": [
     "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/anchor_ab_20261214/ANCHOR_AB_GATES.json"
    ],
@@ -601,6 +658,10 @@
    "claim": "cell-weighted agreement 0.8195 -> 0.8530",
    "value_as_delivered": "0.8195->0.8530",
    "status": "VERIFIED",
+   "verification_scope": "BYTE_IDENTICAL_REPLAY",
+   "historical_execution": "INFERRED",
+   "historical_execution_record": "same as LEGACY.ANCHOR.F1_14",
+   "switches": [],
    "artifact_paths": [
     "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/anchor_ab_20261214/ANCHOR_AB_GATES.json"
    ],
@@ -678,6 +739,10 @@
    "claim": "647 cells moved; 570 fixed, 41 broken, 36 swapped, net +529",
    "value_as_delivered": "647/570/41/36",
    "status": "VERIFIED",
+   "verification_scope": "BYTE_IDENTICAL_REPLAY",
+   "historical_execution": "INFERRED",
+   "historical_execution_record": "same as LEGACY.ANCHOR.F1_14",
+   "switches": [],
    "artifact_paths": [
     "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/anchor_ab_20261214/ANCHOR_AB_MOVES.tsv"
    ],
@@ -757,6 +822,10 @@
    "claim": "myeloid recall 0.0048 -> 0.1200",
    "value_as_delivered": "0.0048->0.1200",
    "status": "VERIFIED",
+   "verification_scope": "BYTE_IDENTICAL_REPLAY",
+   "historical_execution": "INFERRED",
+   "historical_execution_record": "same as LEGACY.ANCHOR.F1_14",
+   "switches": [],
    "artifact_paths": [
     "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/anchor_ab_20261214/ANCHOR_AB_GATES.json"
    ],
@@ -832,6 +901,10 @@
    "claim": "NK precision 0.3569 -> 0.5990, recall after 0.9516",
    "value_as_delivered": "0.3569->0.5990",
    "status": "VERIFIED",
+   "verification_scope": "BYTE_IDENTICAL_REPLAY",
+   "historical_execution": "INFERRED",
+   "historical_execution_record": "same as LEGACY.ANCHOR.F1_14",
+   "switches": [],
    "artifact_paths": [
     "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/anchor_ab_20261214/ANCHOR_AB_GATES.json"
    ],
@@ -908,6 +981,10 @@
    "claim": "true T cells called NK fall 648 -> 222",
    "value_as_delivered": "648->222",
    "status": "VERIFIED",
+   "verification_scope": "BYTE_IDENTICAL_REPLAY",
+   "historical_execution": "INFERRED",
+   "historical_execution_record": "same as LEGACY.ANCHOR.F1_14",
+   "switches": [],
    "artifact_paths": [
     "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/anchor_ab_20261214/ANCHOR_AB_GATES.json"
    ],
@@ -973,17 +1050,23 @@
    "n_inputs_listed": 10,
    "claimed_in": [],
    "evidence": "same chain as LEGACY.ANCHOR.F1_14",
-   "residual_risk": "648 is the pre-layer count, 222 the post-layer count; 426 of the 647 moves are this flow"
+   "residual_risk": "648 -> 222 is a NET change. Counted separately from the move table: 438 true-T cells left the NK leaf (426 to T, 10 to lymphoid_unresolved, 2 to macrophage) and 12 true-T cells entered it from T, so 210+12 = 222 and the net equals the 426 flow only by arithmetic coincidence. 426 must not be quoted as a one-way flow without the 12"
   },
   {
    "claim_id": "LEGACY.MISJUDGE_21",
    "claim": "21 myeloid cells still misjudged after the layer (13 to T, 8 to NK)",
    "value_as_delivered": "13+8",
    "status": "VERIFIED",
+   "verification_scope": "BYTE_IDENTICAL_REPLAY",
+   "historical_execution": "INFERRED",
+   "historical_execution_record": "same as LEGACY.ANCHOR.F1_14",
+   "switches": [],
    "artifact_paths": [
+    "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/anchor_ab_20261214/ANCHOR_AB_MOVES.tsv",
     "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/anchor_ab_20261214/ANCHOR_AB_G3_ATTRIBUTION.json"
    ],
    "artifact_sha256": {
+    "ANCHOR_AB_MOVES.tsv": "90dad065029d2a07f147b7272fd98156e8637b3ca6b4d145c9ec870fd3677ca0",
     "ANCHOR_AB_G3_ATTRIBUTION.json": "6fbfec437bac858bee053f0e4355af75dfab491a7ffefaf515865b834e860e86"
    },
    "extraction_rule": "sum",
@@ -1040,14 +1123,18 @@
    ],
    "n_inputs_listed": 9,
    "claimed_in": [],
-   "evidence": "derived from the attribution table as the two flows whose engine call was macrophage and whose layer call left the myeloid compartment (n=13 to T, n=8 to NK); the artefact is byte-identical under rerun",
+   "evidence": "derived from the attribution table as the two flows whose engine call was macrophage and whose layer call left the myeloid compartment (n=13 to T, n=8 to NK); the artefact is byte-identical under rerun; cross-checked against the attribution JSON (21), both agree",
    "residual_risk": "this is an attribution of the layer's residual error, not an independent clinical adjudication"
   },
   {
-   "claim_id": "LEGACY.INDIVISIBLE_33",
-   "claim": "33 cells the engine cannot separate (15 macrophage, 12 T, 6 NK)",
+   "claim_id": "LEGACY.NEWLY_BROKEN_33",
+   "claim": "33 of the 41 newly-broken cells concentrate in three class transitions (macrophage->myeloid mixed 15, T->NK 12, NK->T 6)",
    "value_as_delivered": "15+12+6",
    "status": "VERIFIED",
+   "verification_scope": "BYTE_IDENTICAL_REPLAY",
+   "historical_execution": "INFERRED",
+   "historical_execution_record": "same as LEGACY.ANCHOR.F1_14",
+   "switches": [],
    "artifact_paths": [
     "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/anchor_ab_20261214/ANCHOR_AB_MOVES.tsv"
    ],
@@ -1112,14 +1199,18 @@
     "/home/ubuntu/EYEKB_REPO/docs/plans/activate_holefill_20261022/out/FLIP_MEASUREMENT.md:73",
     "/home/ubuntu/EYEKB_REPO/docs/plans/activate_holefill_20261022/out/harness/F1_flip_recorded_decls/REPORT.md:43"
    ],
-   "evidence": "the three flows where the engine was right and the layer moved the cell out of a separable leaf (macrophage->myeloid mixed 15, T->NK 12, NK->T 6) sum to 33 in the move table",
-   "residual_risk": "'indivisible' is an interpretation of those three flows; the table only says the layer disagreed with the engine there"
+   "evidence": "counted from the move table as rows with engine == truth and (truth, layer) in those three transitions; 15+12+6 = 33, which is 33/41 of the newly-broken set",
+   "residual_risk": "this is a count of where the layer's new errors concentrate, NOT evidence that the engine cannot separate these cells: by construction the engine called them correctly, so the claim 'engine cannot separate them' is withdrawn"
   },
   {
    "claim_id": "LEGACY.GSE165784.MACRO",
    "claim": "GSE165784: 83.1% of all cells macrophage; PDR-only myeloid 78.13%",
    "value_as_delivered": "83.1/78.13",
-   "status": "REPRODUCED_ONLY",
+   "status": "UNRESOLVED",
+   "verification_scope": "NONE",
+   "historical_execution": "UNKNOWN",
+   "historical_execution_record": null,
+   "switches": [],
    "artifact_paths": [
     "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/verify_gse165784/VERIFY_GSE165784.json"
    ],
@@ -1147,14 +1238,18 @@
     "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/VERIFY_GSE165784_20261214.md:23",
     "/mnt/D/EyeKB/plans/evalset/ov2_vocab2_t_93d0da2e/ASTRA_R19_q6vocab2_design_v1.md:37"
    ],
-   "evidence": "artefact and script both on disk; this table did not rerun the cross-cohort evaluation, so no independent rerun is claimed",
-   "residual_risk": "the two numbers are routinely confused in prose; 83.1% is all-cells and includes a control membrane"
+   "evidence": "artefact and script both on disk, but this round did not rerun the cross-cohort evaluation, so no rerun is claimed and the row is not in a reproduced state",
+   "residual_risk": "downgraded from REPRODUCED_ONLY on review: an available script is not a rerun. Also, the two numbers are routinely confused in prose; 83.1% is all-cells and includes a control membrane"
   },
   {
    "claim_id": "LEGACY.PERICYTE_GAP",
    "claim": "pericyte 2.38% (3.07% after the layer) vs a chart-read 5-8%",
    "value_as_delivered": "2.38->3.07",
-   "status": "REPRODUCED_ONLY",
+   "status": "UNRESOLVED",
+   "verification_scope": "NONE",
+   "historical_execution": "UNKNOWN",
+   "historical_execution_record": null,
+   "switches": [],
    "artifact_paths": [
     "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/COMPOSITION_VS_PUBLISHED_20261214.md"
    ],
@@ -1182,8 +1277,8 @@
     "/mnt/D/EyeKB/plans/FINAL_20261209/demo_gse165784/FEATSPACE_AUDIT_20261210.md:53",
     "/mnt/D/EyeKB/plans/mem_tree_20261211/COMPOSITION_VS_PUBLISHED_20261214.md:127"
    ],
-   "evidence": "composition artefacts and the checker script are on disk; no rerun in this table",
-   "residual_risk": "the 5-8% comparator is a chart-read from a published figure, not a table value; the gap is a limitation, not a measurement"
+   "evidence": "composition artefacts and the checker script are on disk; this round performed no rerun",
+   "residual_risk": "downgraded from REPRODUCED_ONLY on review: no rerun was performed. The 5-8% comparator is a chart-read from a published figure, not a table value; the gap is a limitation, not a measurement"
   }
  ]
 }

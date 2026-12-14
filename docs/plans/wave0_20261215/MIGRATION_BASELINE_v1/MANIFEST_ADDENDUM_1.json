@@ -1,0 +1,96 @@
+{
+ "what_this_is": "addendum 1 to MANIFEST.json; the manifest itself is unchanged so the baseline keeps its original content identity",
+ "created": "2026-12-15",
+ "manifest_sha256_unchanged": "fc050b6ed522975e436486dd3ec88da1aeac00c0013f5eda378d902c098bc3dc",
+ "A_generator_inventory": {
+  "gate": [
+   "gate_run.py",
+   "GATE153.py",
+   "GATE82.py",
+   "run_gate_guarded.py"
+  ],
+  "anchor": [
+   "s13_anchor_ab_at_fc00a3f.py"
+  ],
+  "n_generator_scripts": 5,
+  "correction": "the report said four generators; the manifest lists five (4 gate-related, 1 anchor). The replay entry itself is a sixth file and is hashed here.",
+  "replay_entry": {
+   "file": "reproduce.py",
+   "sha256": "565f58b7bad2bc5b034d0278c7d37aef54f2543d9384686c0354dd1b28b14d76",
+   "bytes": 9113
+  }
+ },
+ "B_switch_semantics": {
+  "rule": "reproduce.py removes every EYEKB_* variable from the child environment before applying the declared switches for that arm",
+  "empty_list_means": "no EYEKB_* variable is set at all: the shipping default of every switch. It does not mean 'inherit whatever the caller had'.",
+  "tested": {
+   "question": "with EYEKB_ACT_OPTIC=0, EYEKB_ANCHOR_LAYER=1, EYEKB_STATE_GUARD=0 in the parent shell, what does the ON arm give?",
+   "observed": "cleared inherited switches: ['EYEKB_ACT_OPTIC', 'EYEKB_ANCHOR_LAYER', 'EYEKB_STATE_GUARD']; applied: none",
+   "result": "ON arm 143/153 (82: 59/82), OFF arm 139/153, all eight artefacts byte-identical",
+   "meaning": "an inherited switch cannot turn the ON arm into the OFF arm"
+  }
+ },
+ "C_self_containment": {
+  "reference_outputs": "13 artefacts travel with the baseline in MIGRATION_BASELINE_v1/artefacts/",
+  "replay_inputs": "identified by path and full sha256 in MANIFEST.json, and recovered from the frozen copies named in D; the baseline does not carry the 300 MB of input bytes",
+  "scope": "post-process over stored artefacts: does not re-derive evaluation inputs, does not re-run the tree engine, does not establish that a candidate core equals the serving core"
+ },
+ "D_input_archival_mapping": {
+  "npz_parts_and_probe_tsv": {
+   "frozen_copy": "/mnt/D/EyeKB/plans/core_fork_inventory_20261214/FROZEN_ARCHIVE",
+   "note": "evaluation_inputs/ (4 npz) and probe_cache/ (4 tsv) in the frozen archive, hash-verified there"
+  },
+  "fold_maps": {
+   "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d0_FAW1_cli/map.json": {
+    "frozen_copy": "/home/ubuntu/eyekb_prov_20261215/baseline_inputs/fold_maps/MEM-LODO-d0_FAW1_cli/map.json",
+    "sha256": "20588c306e70dd0868519bf2403c8b36dab7e1c94bb3cb57b074643ab123855d"
+   },
+   "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d1_FAW2_cli/map.json": {
+    "frozen_copy": "/home/ubuntu/eyekb_prov_20261215/baseline_inputs/fold_maps/MEM-LODO-d1_FAW2_cli/map.json",
+    "sha256": "6b073616c481139a09e5ac760d17c3e4d9e19c5eb4277cb6fce97d3f8d2d987f"
+   },
+   "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d2_JT06_cli/map.json": {
+    "frozen_copy": "/home/ubuntu/eyekb_prov_20261215/baseline_inputs/fold_maps/MEM-LODO-d2_JT06_cli/map.json",
+    "sha256": "7313857bd0f4511edd9796b6f416d0309f1453c1f5e9b70d0e99bfd0bd1eb8d1"
+   },
+   "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d3_NPC05_cli/map.json": {
+    "frozen_copy": "/home/ubuntu/eyekb_prov_20261215/baseline_inputs/fold_maps/MEM-LODO-d3_NPC05_cli/map.json",
+    "sha256": "e99b6b721fda3690da0ead559c761568bcd08a124c6c1cf6508c927a7fd10d7f"
+   },
+   "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d4_TED2_cli/map.json": {
+    "frozen_copy": "/home/ubuntu/eyekb_prov_20261215/baseline_inputs/fold_maps/MEM-LODO-d4_TED2_cli/map.json",
+    "sha256": "729cb8990fa0d065feb8916118c6c691fa2da276a41f08a498043c8a6c599f1e"
+   },
+   "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d5_TTF1_cli/map.json": {
+    "frozen_copy": "/home/ubuntu/eyekb_prov_20261215/baseline_inputs/fold_maps/MEM-LODO-d5_TTF1_cli/map.json",
+    "sha256": "8784a19b195b56f7dbae5a82299afe22482839fd52cd1fd4154c73e20d1fbb64"
+   },
+   "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d6_WHN03_cli/map.json": {
+    "frozen_copy": "/home/ubuntu/eyekb_prov_20261215/baseline_inputs/fold_maps/MEM-LODO-d6_WHN03_cli/map.json",
+    "sha256": "583b76ed89504c1ab2b21cf9fecf5730ea08ea0c9b862db90439759f581bde08"
+   },
+   "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d7_XZH02_cli/map.json": {
+    "frozen_copy": "/home/ubuntu/eyekb_prov_20261215/baseline_inputs/fold_maps/MEM-LODO-d7_XZH02_cli/map.json",
+    "sha256": "84da19f261dee3e3851d7cadfcd870bbf195257f0527331be3756be9e76b5f86"
+   },
+   "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-LODO-d8_ZWB04_cli/map.json": {
+    "frozen_copy": "/home/ubuntu/eyekb_prov_20261215/baseline_inputs/fold_maps/MEM-LODO-d8_ZWB04_cli/map.json",
+    "sha256": "045295ae3fc68a6f6a2ecb23002740b0c6a6cd3d193690451ac5b1d2c5219314"
+   }
+  },
+  "reference_count_matrix": {
+   "path": "/mnt/D/EyeKB/plans/mem_tree_20261211/ref_MEM-v1_counts.h5ad",
+   "sha256": "eee47d796bc080ad3101df95e1470268b7eb7f6e9415383c135e4131a1723b70",
+   "bytes": 286998990,
+   "frozen_copy": null,
+   "limitation": "single mutable copy under /mnt/D; no frozen duplicate exists. Recoverable only by rebuilding with docs/plans/mem_tree_20261211/scripts/s3_build_ref.py from GSE245561 and GSE294329, and a rebuild is not guaranteed to be byte-identical. The hash above makes tampering detectable but does not make the input recoverable."
+  }
+ },
+ "E_failure_semantics": {
+  "gate_chain": "runs into a fresh temporary directory; every output must be newer than the run start",
+  "anchor_chain": "the five artefacts are moved aside before the run, so the run has to create them",
+  "on_mismatch": "the produced file is copied to failures/<utc>/ before the archived copy is restored; the failure verdict stands after the restore",
+  "archived_copies": "never written by a run",
+  "selftest": "reproduce.py --selftest exercises missing output, differing output and identical output"
+ }
+}

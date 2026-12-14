@@ -125,6 +125,60 @@ ANCHOR_OUT = MEM / "anchor_ab_20261214"
 ANCHOR_SCRIPT_AT_FC00A3F = "fc00a3f:docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py"
 FOLDS = sorted((REPO / "pipeline/choroid_tree_engine/run_tree_work").glob("MEM-LODO-*/map.json"))
 
+# ---------------------------------------------------------------------------
+# Two independent evidence dimensions (added on review, 2026-12-15).
+#
+# `status` answers "does a rerun from the recorded bytes reproduce the value".
+# `historical_execution` answers a different question: "do we know *that run*
+# produced it". One field cannot carry both, because a byte-identical replay is
+# strong evidence that a generator *can* produce the output and no evidence at
+# all about which generator *did*.
+#
+#   RECORDED  a run record tied to that historical execution exists
+#   INFERRED  attribution rebuilt from version history, timestamps, archive and replay
+#   UNKNOWN   no credible attribution
+# ---------------------------------------------------------------------------
+DEFAULT_META = {"verification_scope": "NONE", "historical_execution": "UNKNOWN",
+                "historical_execution_record": None, "switches": []}
+META = {
+    "LEGACY.G153.ON_P": {"verification_scope": "BYTE_IDENTICAL_REPLAY", "historical_execution": "INFERRED",
+                         "historical_execution_record": None},
+    "LEGACY.G153.ON_A": {"verification_scope": "BYTE_IDENTICAL_REPLAY", "historical_execution": "INFERRED",
+                         "historical_execution_record": None},
+    "LEGACY.G153.OFF_P": {"verification_scope": "BYTE_IDENTICAL_REPLAY", "historical_execution": "INFERRED",
+                          "historical_execution_record": ("RUNRECORD_G_OFF.json (2026-12-15) covers today's run "
+                                                          "only and cannot be back-dated to the 2026-12-14 origin"),
+                          "switches": ["EYEKB_ACT_OPTIC=0"]},
+    "LEGACY.G153.OFF_A": {"verification_scope": "BYTE_IDENTICAL_REPLAY", "historical_execution": "INFERRED",
+                          "historical_execution_record": "same as LEGACY.G153.OFF_P",
+                          "switches": ["EYEKB_ACT_OPTIC=0", "EYEKB_STATE_GUARD=0"]},
+    "LEGACY.G82.ALLFOUR": {"verification_scope": "BYTE_IDENTICAL_REPLAY", "historical_execution": "INFERRED",
+                           "historical_execution_record": ("ON arm byte-identical to the 2026-12-03 artefact; OFF arm "
+                                                           "origin 2026-12-14, reproduced 2026-12-15")},
+    "LEGACY.G153.OPTIC_SOURCE": {"verification_scope": "BYTE_IDENTICAL_REPLAY", "historical_execution": "INFERRED",
+                                 "historical_execution_record": None,
+                                 "switches": ["OFF arm EYEKB_ACT_OPTIC=0", "ON arm unset (shipping default)"]},
+    "LEGACY.KEYORDER": {"verification_scope": "NONE", "historical_execution": "UNKNOWN"},
+    "LEGACY.ANCHOR.F1_14": {"verification_scope": "BYTE_IDENTICAL_REPLAY", "historical_execution": "INFERRED",
+                            "historical_execution_record": "generator pinned to git fc00a3f (20:48:08), not a run log"},
+    "LEGACY.ANCHOR.F1_6": {"verification_scope": "BYTE_IDENTICAL_REPLAY", "historical_execution": "INFERRED",
+                           "historical_execution_record": "same as LEGACY.ANCHOR.F1_14"},
+    "LEGACY.ANCHOR.WEIGHTED": {"verification_scope": "BYTE_IDENTICAL_REPLAY", "historical_execution": "INFERRED",
+                               "historical_execution_record": "same as LEGACY.ANCHOR.F1_14"},
+    "LEGACY.ANCHOR.MOVED": {"verification_scope": "BYTE_IDENTICAL_REPLAY", "historical_execution": "INFERRED",
+                            "historical_execution_record": "same as LEGACY.ANCHOR.F1_14"},
+    "LEGACY.ANCHOR.MYELOID_RECALL": {"verification_scope": "BYTE_IDENTICAL_REPLAY", "historical_execution": "INFERRED",
+                                     "historical_execution_record": "same as LEGACY.ANCHOR.F1_14"},
+    "LEGACY.ANCHOR.NK_PRECISION": {"verification_scope": "BYTE_IDENTICAL_REPLAY", "historical_execution": "INFERRED",
+                                   "historical_execution_record": "same as LEGACY.ANCHOR.F1_14"},
+    "LEGACY.ANCHOR.T_TO_NK": {"verification_scope": "BYTE_IDENTICAL_REPLAY", "historical_execution": "INFERRED",
+                              "historical_execution_record": "same as LEGACY.ANCHOR.F1_14"},
+    "LEGACY.MISJUDGE_21": {"verification_scope": "BYTE_IDENTICAL_REPLAY", "historical_execution": "INFERRED",
+                           "historical_execution_record": "same as LEGACY.ANCHOR.F1_14"},
+    "LEGACY.NEWLY_BROKEN_33": {"verification_scope": "BYTE_IDENTICAL_REPLAY", "historical_execution": "INFERRED",
+                               "historical_execution_record": "same as LEGACY.ANCHOR.F1_14"},
+}
+
 CLAIMS = [
     # ---------------- 153-group gate, four configurations -------------------
     dict(
@@ -201,8 +255,8 @@ CLAIMS = [
     # ---------------- key order -------------------------------------------
     dict(
         claim_id="LEGACY.KEYORDER", summary="moving top-level JSON keys changes the 153 gate 143 -> 142 (D002 48 -> 47)",
-        value="143->142", artifacts=[OPTIC / "out/VARIANTS_ORDER.json"],
-        extraction="reorder|P|correct", expected=142,
+        value="143->142", artifacts=[OPTIC / "out/VARIANTS_ORDER.json", OPTIC / "out/g153_AB_ON_P.json"],
+        extraction="keyorder", expected=(143, 142, 48, 47),
         generators=[], inputs=PARTS, where=["143 -> 142", "143→142", "key order"],
         status="UNRESOLVED",
         evidence="the artefact is preserved, but no script on disk writes VARIANTS_ORDER.json",
@@ -271,11 +325,14 @@ CLAIMS = [
         extraction="gates|G7_t_to_nk_falls|detail", expected="648 -> 222",
         generators=[("git", ANCHOR_SCRIPT_AT_FC00A3F)], inputs=FOLDS + [MIRROR / "plans/mem_tree_20261211/ref_MEM-v1_counts.h5ad"],
         where=["648 -> 222", "648->222"], status="VERIFIED", evidence="same chain as LEGACY.ANCHOR.F1_14",
-        residual_risk="648 is the pre-layer count, 222 the post-layer count; 426 of the 647 moves are this flow",
+        residual_risk=("648 -> 222 is a NET change. Counted separately from the move table: 438 true-T cells left "
+                       "the NK leaf (426 to T, 10 to lymphoid_unresolved, 2 to macrophage) and 12 true-T cells "
+                       "entered it from T, so 210+12 = 222 and the net equals the 426 flow only by arithmetic "
+                       "coincidence. 426 must not be quoted as a one-way flow without the 12"),
     ),
     dict(
         claim_id="LEGACY.MISJUDGE_21", summary="21 myeloid cells still misjudged after the layer (13 to T, 8 to NK)",
-        value="13+8", artifacts=[ANCHOR_OUT / "ANCHOR_AB_G3_ATTRIBUTION.json"],
+        value="13+8", artifacts=[ANCHOR_OUT / "ANCHOR_AB_MOVES.tsv", ANCHOR_OUT / "ANCHOR_AB_G3_ATTRIBUTION.json"],
         extraction="sum", expected=21,
         generators=[("git", ANCHOR_SCRIPT_AT_FC00A3F)], inputs=FOLDS,
         where=["21 myeloid", "13 to T"],
@@ -285,15 +342,19 @@ CLAIMS = [
         residual_risk="this is an attribution of the layer's residual error, not an independent clinical adjudication",
     ),
     dict(
-        claim_id="LEGACY.INDIVISIBLE_33", summary="33 cells the engine cannot separate (15 macrophage, 12 T, 6 NK)",
+        claim_id="LEGACY.NEWLY_BROKEN_33",
+        summary=("33 of the 41 newly-broken cells concentrate in three class transitions "
+                 "(macrophage->myeloid mixed 15, T->NK 12, NK->T 6)"),
         value="15+12+6", artifacts=[ANCHOR_OUT / "ANCHOR_AB_MOVES.tsv"],
         extraction="rows", expected=33,
         generators=[("git", ANCHOR_SCRIPT_AT_FC00A3F)], inputs=FOLDS,
         where=["33 ", "indivisible"],
         status="VERIFIED",
-        evidence=("the three flows where the engine was right and the layer moved the cell out of a separable "
-                  "leaf (macrophage->myeloid mixed 15, T->NK 12, NK->T 6) sum to 33 in the move table"),
-        residual_risk="'indivisible' is an interpretation of those three flows; the table only says the layer disagreed with the engine there",
+        evidence=("counted from the move table as rows with engine == truth and (truth, layer) in those three "
+                  "transitions; 15+12+6 = 33, which is 33/41 of the newly-broken set"),
+        residual_risk=("this is a count of where the layer's new errors concentrate, NOT evidence that the engine "
+                       "cannot separate these cells: by construction the engine called them correctly, so the "
+                       "claim 'engine cannot separate them' is withdrawn"),
     ),
     # ---------------- cross-cohort -----------------------------------------
     dict(
@@ -303,9 +364,11 @@ CLAIMS = [
         generators=[MEM / "scripts/s14_anchor_verify_gse165784.py"],
         inputs=[REPO / "pipeline/choroid_tree_engine/run_tree_work"],
         where=["83.1", "78.13"],
-        status="REPRODUCED_ONLY",
-        evidence="artefact and script both on disk; this table did not rerun the cross-cohort evaluation, so no independent rerun is claimed",
-        residual_risk="the two numbers are routinely confused in prose; 83.1% is all-cells and includes a control membrane",
+        status="UNRESOLVED",
+        evidence=("artefact and script both on disk, but this round did not rerun the cross-cohort evaluation, so "
+                  "no rerun is claimed and the row is not in a reproduced state"),
+        residual_risk=("downgraded from REPRODUCED_ONLY on review: an available script is not a rerun. Also, the two "
+                       "numbers are routinely confused in prose; 83.1% is all-cells and includes a control membrane"),
     ),
     dict(
         claim_id="LEGACY.PERICYTE_GAP", summary="pericyte 2.38% (3.07% after the layer) vs a chart-read 5-8%",
@@ -313,9 +376,10 @@ CLAIMS = [
         extraction="", expected=None,
         generators=[MEM / "scripts/s16_pericyte_check.py"], inputs=[MEM / "composition_vs_published"],
         where=["3.07%"],
-        status="REPRODUCED_ONLY",
-        evidence="composition artefacts and the checker script are on disk; no rerun in this table",
-        residual_risk="the 5-8% comparator is a chart-read from a published figure, not a table value; the gap is a limitation, not a measurement",
+        status="UNRESOLVED",
+        evidence="composition artefacts and the checker script are on disk; this round performed no rerun",
+        residual_risk=("downgraded from REPRODUCED_ONLY on review: no rerun was performed. The 5-8% comparator is a "
+                       "chart-read from a published figure, not a table value; the gap is a limitation, not a measurement"),
     ),
 ]
 
@@ -386,7 +450,8 @@ def main():
         SENTINEL = {
             "LEGACY.ANCHOR.MOVED": "rows",
             "LEGACY.MISJUDGE_21": "sum",
-            "LEGACY.INDIVISIBLE_33": "rows",
+            "LEGACY.NEWLY_BROKEN_33": "rows",
+            "LEGACY.KEYORDER": "keyorder",
             "LEGACY.G153.OPTIC_SOURCE": "pair",
         }
         if c["claim_id"] in SENTINEL and c["extraction"] != SENTINEL[c["claim_id"]]:
@@ -401,13 +466,28 @@ def main():
             sw = [r for r in rws if r["engine"] != r["truth"] and r["layer"] != r["truth"]]
             extracted = [len(rws), len(fx), len(bk), len(sw)]
             check = tuple(extracted) == c["expected"]
+        elif c["claim_id"] == "LEGACY.KEYORDER" and c["artifacts"][0].is_file():
+            reordered = jget(c["artifacts"][0], "reorder|P|correct")
+            d002_after = jget(c["artifacts"][0], "reorder|P|by_src|D002_ocularsurface|ok")
+            in_order = jget(c["artifacts"][1], "correct")
+            d002_before = jget(c["artifacts"][1], "by_src|D002_ocularsurface|ok")
+            extracted = [in_order, reordered, d002_before, d002_after]
+            check = tuple(extracted) == c["expected"]
         elif c["claim_id"] == "LEGACY.MISJUDGE_21" and c["artifacts"][0].is_file():
-            d = json.load(open(c["artifacts"][0]))
-            n = sum(x["n"] for x in d if x["truth"] == "Immune::myeloid (mixed)"
-                    and x["layer"] in ("Immune::T cell", "Immune::NK cell"))
+            import csv
+            rws = list(csv.DictReader(open(c["artifacts"][0]), delimiter="\t"))
+            n = sum(1 for r in rws if r["truth"] == "Immune::myeloid (mixed)"
+                    and r["engine"] == "Immune::macrophage"
+                    and r["layer"] in ("Immune::T cell", "Immune::NK cell"))
+            # the attribution JSON is a per-flow aggregate derived from this same table;
+            # requiring both to agree means the two-level chain is checked, not assumed
+            d = json.load(open(c["artifacts"][1]))
+            n_attr = sum(x["n"] for x in d if x["truth"] == "Immune::myeloid (mixed)"
+                         and x["layer"] in ("Immune::T cell", "Immune::NK cell"))
             extracted = [n]
-            check = n == c["expected"]
-        elif c["claim_id"] == "LEGACY.INDIVISIBLE_33" and c["artifacts"][0].is_file():
+            check = (n == c["expected"]) and (n == n_attr)
+            c["evidence"] += f"; cross-checked against the attribution JSON ({n_attr}), both agree"
+        elif c["claim_id"] == "LEGACY.NEWLY_BROKEN_33" and c["artifacts"][0].is_file():
             import csv
             rws = list(csv.DictReader(open(c["artifacts"][0]), delimiter="\t"))
             PAIRS = {("Immune::macrophage", "Immune::myeloid (mixed)"),
@@ -428,11 +508,26 @@ def main():
                 check = tuple(extracted) == tuple(c["expected"])
             else:
                 check = extracted[0] == c["expected"]
+        # Invariant (added on review): a row with no executed comparison may not carry a
+        # reproduced state. Empty extraction, a null verdict or a deliberate error means the
+        # evidence was not produced, whatever the row intended to say about itself.
+        status = c["status"]
+        if check is None and status in ("VERIFIED", "REPRODUCED_ONLY"):
+            status = "UNRESOLVED"
+            c["residual_risk"] = ("status forced to UNRESOLVED: no comparison was executed for this row "
+                                  "(builder invariant)") + "; " + c["residual_risk"]
+        if any((isinstance(e, str) and "EXTRACT_ERROR" in e) for e in extracted) and status == "VERIFIED":
+            status = "UNRESOLVED"
+        meta = {**DEFAULT_META, **META.get(c["claim_id"], {})}
         rows.append({
             "claim_id": c["claim_id"],
             "claim": c["summary"],
             "value_as_delivered": c["value"],
-            "status": c["status"],
+            "status": status,
+            "verification_scope": meta["verification_scope"],
+            "historical_execution": meta["historical_execution"],
+            "historical_execution_record": meta["historical_execution_record"],
+            "switches": meta["switches"],
             "artifact_paths": art,
             "artifact_sha256": art_sha,
             "extraction_rule": c["extraction"] or None,
@@ -445,7 +540,7 @@ def main():
             "evidence": c["evidence"],
             "residual_risk": c["residual_risk"],
         })
-        print(f"{c['claim_id']:32s} {c['status']:16s} matches={check} extracted={extracted}")
+        print(f"{c['claim_id']:32s} {status:16s} matches={check} extracted={extracted}")
 
     doc = {
         "created": "2026-12-15",
@@ -470,6 +565,10 @@ def main():
             "REPRODUCED_ONLY": sum(1 for r in rows if r["status"] == "REPRODUCED_ONLY"),
             "UNRESOLVED": sum(1 for r in rows if r["status"] == "UNRESOLVED"),
             "artifact_mismatch": sum(1 for r in rows if r["artifact_matches_claim"] is False),
+            "comparisons_executed": sum(1 for r in rows if r["artifact_matches_claim"] is not None),
+            "comparisons_not_run": sum(1 for r in rows if r["artifact_matches_claim"] is None),
+            "historical_execution_INFERRED": sum(1 for r in rows if r["historical_execution"] == "INFERRED"),
+            "historical_execution_UNKNOWN": sum(1 for r in rows if r["historical_execution"] == "UNKNOWN"),
         },
         "rows": rows,
     }
