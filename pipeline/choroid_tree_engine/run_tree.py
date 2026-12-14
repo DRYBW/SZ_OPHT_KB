@@ -73,6 +73,116 @@ ENGINE_PARAMS = {
 OFF_TREE_P_DEF = ("1 - mean majorclass bootstrapping_probability "
                   "(same definition as the adata channel of the routing layer)")
 
+# --------------------------------------------------------------------------- #
+# Optional anchor layer (post-process). OFF unless EYEKB_ANCHOR_LAYER=1.
+#
+# Design rules, so that enabling it can never silently change a published number:
+#   * off by default, and when off this module takes no new code path at all;
+#   * only trees that have both curated anchors and measured reference rates are
+#     listed in ANCHOR_LAYER_TREES -- an unlisted tree is passed through and the
+#     reason is recorded, never guessed;
+#   * the engine's own output keys are untouched. The layer adds new keys
+#     (``anchor_layer``, ``cell_top1_counts_layered``, ``top1_layered``) and
+#     ``result_hash`` still identifies the unlayered engine result.
+# --------------------------------------------------------------------------- #
+ANCHOR_LAYER_ENV = "EYEKB_ANCHOR_LAYER"
+ANCHOR_CLUSTER_KEY_ENV = "EYEKB_ANCHOR_CLUSTER_KEY"
+ANCHOR_CLUSTER_KEY_DEFAULT = "leiden"
+ANCHOR_LAYER_TREES = {"MEM-v1"}
+
+
+def anchor_layer_enabled():
+    """True only for the documented on-values; anything else (including unset) is off."""
+    return os.environ.get(ANCHOR_LAYER_ENV, "0").strip().lower() in ("1", "true", "yes")
+
+
+def _detection_matrix(adata, genes):
+    """(n_cells x n_genes) int8 matrix of counts>0. Zeros survive log1p, so this is
+    the same set on raw counts and on log2CPM."""
+    import numpy as np
+
+    var = list(map(str, adata.var_names))
+    vindex = {g: i for i, g in enumerate(var)}
+    present = [g for g in genes if g in vindex]
+    missing = [g for g in genes if g not in vindex]
+    det = np.zeros((adata.n_obs, len(present)), dtype="int8")
+    X = adata.X
+    for j, g in enumerate(present):
+        col = X[:, vindex[g]]
+        arr = col.toarray().ravel() if hasattr(col, "toarray") else np.asarray(col).ravel()
+        det[:, j] = (arr > 0).astype("int8")
+    return det, present, missing
+
+
+def apply_anchor_layer(tree_id, adata, map_json_path, out_dir):
+    """Apply the frozen anchor layer to one engine result. Never raises upward.
+
+    Returns a dict that is informative in every branch: a non-applied layer still
+    reports why (tree not registered / anchor genes missing / no cluster key).
+    """
+    from anchor_layer import (  # local import: keeps the off path free of the dep
+        ANCHORS, apply_layer, demote_weak_clusters, summarize,
+    )
+
+    if tree_id not in ANCHOR_LAYER_TREES:
+        return {"enabled": True, "applied": False,
+                "reason": "tree_not_registered_for_layer",
+                "trees_with_layer": sorted(ANCHOR_LAYER_TREES)}
+
+    genes = sorted({g for a in ANCHORS.values() for g in a["pos"] + a["neg"]})
+    det, present, missing = _detection_matrix(adata, genes)
+    if missing:
+        return {"enabled": True, "applied": False, "reason": "anchor_genes_missing",
+                "missing": missing, "present": present}
+
+    obs_ids = list(map(str, adata.obs_names))
+    row_of = {c: i for i, c in enumerate(obs_ids)}
+
+    res = json.load(open(map_json_path))
+    tt = res["taxonomy_tree"]
+    hlev = list(tt.get("hierarchy") or [k for k, v in tt.items()
+                                        if isinstance(v, dict) and k != "metadata"])
+    leaf_lv = hlev[-1]
+    engine_all = {str(r["cell_id"]): r[leaf_lv]["assignment"] for r in res["results"]}
+    engine = {c: engine_all[c] for c in obs_ids if c in engine_all}
+    if not engine:
+        return {"enabled": True, "applied": False, "reason": "no_engine_cell_ids_match"}
+
+    new_leaves, moves, silent = apply_layer(engine, det, genes, row_of)
+
+    # Cluster-level guard: only if the matrix carries a cluster column.
+    key = os.environ.get(ANCHOR_CLUSTER_KEY_ENV, ANCHOR_CLUSTER_KEY_DEFAULT).strip()
+    demotions, cluster_note = [], f"skipped: no obs['{key}']"
+    if key and key in adata.obs.columns:
+        cluster_of = {c: str(v) for c, v in zip(obs_ids, adata.obs[key].astype(str))}
+        new_leaves, demotions = demote_weak_clusters(new_leaves, det, genes, row_of, cluster_of)
+        cluster_note = f"applied on obs['{key}']"
+
+    s = summarize(moves)
+    counts = collections.Counter(new_leaves.values())
+    paths = {}
+    if moves or demotions:
+        p = os.path.join(out_dir, "anchor_layer_moves.tsv")
+        with open(p, "w") as fh:
+            fh.write("cell_id\tengine\tlayer\treason\n")
+            for m in moves:
+                fh.write(f"{m['cell_id']}\t{m['engine']}\t{m['layer']}\t{m['reason']}\n")
+        paths["moves_tsv"] = p
+    n_changed = sum(1 for c, lf in new_leaves.items() if lf != engine.get(c))
+
+    return {
+        "enabled": True, "applied": True,
+        "n_cells_matched": len(engine), "n_cells_unmatched": len(obs_ids) - len(engine),
+        "n_changed": n_changed, "n_changed_by_cell_pass": s["n_moved"],
+        "by_move": s["by_move"], "into_sinks": s["into_sinks"],
+        "n_cells_silent": silent, "cluster_demotion": cluster_note,
+        "cluster_demotions": demotions,
+        "cell_top1_counts_layered": dict(sorted(counts.items())),
+        "top1_layered": sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[0][0],
+        "paths": paths,
+        "anchor_genes": present,
+    }
+
 
 # --------------------------------------------------------------------------- #
 # Registry lookup by tree_id (no tissue/species/stage inference)
@@ -379,6 +489,16 @@ def run_tree(tree_id, adata, n_cells=None, rng_seed=RNG_SEED_FROZEN,
     })
     if not keep_workdir and workdir is None:
         pass  # keep the small qm/map json for later inspection; --clean removes it
+    if anchor_layer_enabled():
+        try:
+            lay = apply_anchor_layer(row["tree_id"], sub, mp, tmp)
+        except Exception as e:  # a failed layer must never take the engine result down
+            lay = {"enabled": True, "applied": False,
+                   "reason": f"layer_error:{type(e).__name__}:{e}"}
+        out["anchor_layer"] = lay
+        if lay.get("applied"):
+            out["cell_top1_counts_layered"] = lay["cell_top1_counts_layered"]
+            out["top1_layered"] = lay["top1_layered"]
     return out
 
 
@@ -401,7 +521,12 @@ def main():
     ap.add_argument("--workdir", default=None)
     ap.add_argument("--out", default=None, help="write the result json here")
     ap.add_argument("--clean", action="store_true", help="delete the workdir afterwards")
+    ap.add_argument("--anchor-layer", action="store_true",
+                    help="force the anchor layer on for this run (same as EYEKB_ANCHOR_LAYER=1; "
+                         "off by default, applied only to trees registered for it)")
     a = ap.parse_args()
+    if a.anchor_layer:
+        os.environ[ANCHOR_LAYER_ENV] = "1"
     out = run_tree(a.tree_id, a.adata, n_cells=a.n_cells, rng_seed=a.rng_seed,
                    workdir=a.workdir, n_processors=a.n_processors,
                    tag="cli")
