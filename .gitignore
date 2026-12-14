@@ -53,3 +53,10 @@ docs/plans/replay_step2_20261214/dist/EYEKB_REPLAY_BUNDLE_v1/
 docs/plans/replay_step2_20261214/dist/*.tar.gz
 docs/plans/replay_step2_20261214/cleanroom_out/
 docs/plans/replay_step2_20261214/dist/*RUNTIME*.tar.gz
+
+# Staged bundle directories (rebuilt by make_bundle.py / make_exec_bundle.py) and run scratch
+docs/plans/replay_step2_20261214/dist/EYEKB_REPLAY_EXEC_v1/
+docs/plans/replay_step2_20261214/phases_out*/
+# Wheel cache for the offline runtime build: 30 MB of third-party binaries, pinned by
+# WHEELS_SHA256.txt and re-downloadable; the digests are what is committed.
+docs/plans/replay_step2_20261214/wheels/

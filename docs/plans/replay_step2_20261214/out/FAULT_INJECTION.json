@@ -1,0 +1,48 @@
+{
+ "image": "eyekb-replay:1-offline",
+ "results": [
+  {
+   "case": "H1_missing_execution_file",
+   "caught": true,
+   "detail": "install exit=1",
+   "log_tail": "    sys.exit(main())\n  File \"/bundle/tools/install_shadow.py\", line 67, in main\n    shutil.copyfile(src, dst)\n  File \"/usr/local/lib/python3.10/shutil.py\", line 254, in copyfile\n    with open(src, 'rb') as fsrc:\nFileNotFoundError: [Errno 2] No such file or directory: '/bundle/archive/marker_libraries/_concept_kind_sidecar_v1.json'"
+  },
+  {
+   "case": "H2_stale_digest",
+   "caught": true,
+   "detail": "install exit=1",
+   "log_tail": " \"skipped_non_execution\": 0,\n \"errors\": [\n  \"/mnt/D/EyeKB/kb/markers/_concept_kind_sidecar_v1.json: sha256 065b81ec0477 != 7564b3ca9181\"\n ],\n \"target\": \"/mnt/D/EyeKB\"\n}"
+  },
+  {
+   "case": "H3_nonzero_gate_stale_output",
+   "caught": true,
+   "detail": "stale_outputs_present=True runner_exit=1",
+   "log_tail": "  ret   18 truth=RGC want=RGC pred=BC\n  ret   23 truth=Microglia want=Microglia pred=AC\n\njson -> /out/ON/g82_REPLAY_ON_P.json\n \ngate failed tag=REPLAY_ON arm=P"
+  },
+  {
+   "case": "H4_off_wired_to_on",
+   "caught": true,
+   "detail": "verify exit=1",
+   "log_tail": "  g82_P_ON_vs_OFF: verdict=0 ranking=0\n  g153_A_ON_vs_OFF: verdict=0 ranking=0\n  g82_A_ON_vs_OFF: verdict=0 ranking=0\n\nverdict: FAIL ['OFF_P', 'OFF_A']\n-> /tmp/v.json"
+  },
+  {
+   "case": "H5_read_the_reference",
+   "caught": true,
+   "detail": "answer_buckets_in_exec_package=False exit=5",
+   "log_tail": " \"target\": \"/mnt/D/EyeKB\"\n}\n/bundle/archive/results ABSENT\n/bundle/archive/baseline_detail ABSENT\nreadable_reference_files 0\nreference_unreadable_from_execution_package"
+  },
+  {
+   "case": "H6_missing_output",
+   "caught": true,
+   "detail": "verify exit=1",
+   "log_tail": "    sys.exit(main())\n  File \"/bundle/tools/verify.py\", line 165, in main\n    p82f = _find(a.out, optic, f\"g82_REPLAY_{optic}_{arm}.json\")\n  File \"/bundle/tools/verify.py\", line 39, in _find\n    raise FileNotFoundError(f\"{name} not found under {root} or {root}/{optic}\")\nFileNotFoundError: g82_REPLAY_ON_A.json not found under /out or /out/ON"
+  },
+  {
+   "case": "H7_comparator_failure_swallowed",
+   "caught": true,
+   "detail": "runner_exit=1 verdict_fail_printed=True",
+   "log_tail": "  g82_P_ON_vs_OFF: verdict=0 ranking=1\n  g153_A_ON_vs_OFF: verdict=4 ranking=20\n  g82_A_ON_vs_OFF: verdict=0 ranking=1\n\nverdict: FAIL ['ON_P', 'comparator_self_test']\n-> /verify/VERIFY.json"
+  }
+ ],
+ "all_caught": true
+}

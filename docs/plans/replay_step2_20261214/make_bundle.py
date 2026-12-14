@@ -49,22 +49,45 @@ directory or the original Conda environment.
 | `MANIFEST.json` | per-file sha256 and role (`execution` / `reference` / `historical`) |
 | `tools/install_shadow.py` | lays out the tree from the archive and re-verifies every digest |
 | `tools/verify.py` | structure + equality + comparator self-test |
+| `tools/run_phase2.sh` | the phase-2 entry point (verify only, never runs a gate) |
 | `ENVIRONMENT_SPEC.json` | the runtime the readings were produced with, and how this container differs |
 | `SHA256SUMS` | digest of every file in the bundle |
+
+## Two packages, one freeze
+
+The delivery is split by phase so that a gate never shares a filesystem with the answers it will be
+judged against:
+
+- `EYEKB_REPLAY_EXEC_v1` — **execution files only** (phase 1). No `reference`, no `historical`.
+  Its `MANIFEST.json` records what was withheld and `FULL_MANIFEST_SHA256` points at this bundle's
+  manifest, so the two packages are two views of one freeze.
+- `EYEKB_REPLAY_BUNDLE_v1` — this package (phase 2). Adds `reference` and `historical`, read-only.
 
 ## Run
 
 ```sh
-python tools/install_shadow.py --bundle . --target /mnt/D/EyeKB
-# ON  configuration (production default)
-python /mnt/D/EyeKB/plans/panel_ops_20261203/gate_run.py REPLAY_ON  --outdir /out/ON
-# OFF configuration (EYEKB_ACT_OPTIC=0)
-EYEKB_ACT_OPTIC=0 python /mnt/D/EyeKB/plans/panel_ops_20261203/gate_run.py REPLAY_OFF --outdir /out/OFF
-python tools/verify.py --out /out --bundle .
+# phase 1 — container A: execution package only, no network
+docker run --rm --network none \\
+  --mount type=bind,src=EYEKB_REPLAY_EXEC_v1,dst=/bundle,readonly \\
+  --mount type=bind,src=$OUT,dst=/out IMAGE bash /bundle/tools/run_phase1.sh
+
+# phase 2 — container B: fresh, verifier only, no network, no gate
+docker run --rm --network none \\
+  --mount type=bind,src=EYEKB_REPLAY_BUNDLE_v1,dst=/bundle,readonly \\
+  --mount type=bind,src=$OUT,dst=/out,readonly \\
+  --mount type=bind,src=$VERIFY,dst=/verify IMAGE bash /bundle/tools/run_phase2.sh
 ```
 
 `gate_run.py` writes both arms (P = production default, A = `EYEKB_STATE_GUARD=0`) per invocation, so
-two invocations produce the four configurations.
+two invocations in phase 1 produce the four configurations.
+
+## Building the runtime without network
+
+`runtime/Dockerfile.offline` installs from the pinned wheel set in `runtime/wheels/` with
+`pip --no-index --find-links`, and the build itself runs as `docker build --network none`. Wheel
+digests are in `runtime/WHEELS_SHA256.txt`. The same runtime is also delivered as a fixed image
+tarball outside this package (`EYEKB_REPLAY_RUNTIME_offline_v1.tar.gz`, sha256 recorded in the run
+report) for executors who would rather not build at all.
 
 ## Expected
 
@@ -150,10 +173,21 @@ def main():
     for tool in ("install_shadow.py", "verify.py"):
         shutil.copyfile(os.path.join(TOOLS, tool), os.path.join(stage, "tools", tool))
     # The runner lives in the bundle so that a replay needs no host file beyond the package itself.
-    shutil.copyfile(os.path.join(HERE, "cleanroom/run_inside.sh"),
-                    os.path.join(stage, "tools", "run_inside.sh"))
+    for runner in ("run_inside.sh", "run_phase2.sh"):
+        shutil.copyfile(os.path.join(HERE, "cleanroom", runner),
+                        os.path.join(stage, "tools", runner))
 
     # Environment record: what produced the numbers, and what this container is.
+    # The runtime is shipped twice over: as a fixed image tarball (separately, too large) and as the
+    # wheel set + Dockerfile that rebuild it with `--network none`. Shipping the inputs means a third
+    # party can rebuild rather than trust our tag.
+    rt = os.path.join(stage, "runtime")
+    os.makedirs(os.path.join(rt, "wheels"), exist_ok=True)
+    shutil.copyfile(os.path.join(HERE, "Dockerfile.offline"), os.path.join(rt, "Dockerfile.offline"))
+    shutil.copyfile(os.path.join(HERE, "WHEELS_SHA256.txt"), os.path.join(rt, "WHEELS_SHA256.txt"))
+    for w in sorted(os.listdir(os.path.join(HERE, "wheels"))):
+        if w.endswith(".whl"):
+            shutil.copyfile(os.path.join(HERE, "wheels", w), os.path.join(rt, "wheels", w))
     env = json.load(open(os.path.join(REPO,
         "docs/plans/core_fork_inventory_20261214/out/FREEZE_MANIFEST_20261214.json")))["environment"]
     spec = {

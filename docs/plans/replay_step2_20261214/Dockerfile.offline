@@ -1,0 +1,12 @@
+FROM python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+
+# Offline rebuild of the replay runtime. The wheel set in ./wheels was captured once with network
+# access and is now pinned by digest in WHEELS_SHA256.txt; the build itself runs with
+# `docker build --network none`, so no package can be fetched, substituted or silently upgraded.
+COPY wheels/ /wheels
+RUN pip install --no-index --no-cache-dir --find-links=/wheels numpy==2.2.6 pandas==2.3.3
+
+# Record the exact interpreter so the run record can quote it.
+RUN python -c "import sys, numpy, pandas; print(sys.version.split()[0], numpy.__version__, pandas.__version__)"
+
+WORKDIR /work
