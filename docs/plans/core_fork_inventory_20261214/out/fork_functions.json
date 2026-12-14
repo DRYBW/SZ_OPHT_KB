@@ -1,0 +1,153 @@
+{
+ "runtime_core": "/mnt/D/EyeKB/mcp_server/eyekb_core.py",
+ "runtime_core_sha1": "e5c432ac4733fa2bf0cd2b70521b0a7c1e12f7aa",
+ "runtime_core_present_in_repo_object_db": false,
+ "repo_snapshot": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py",
+ "repo_last_commit_touching_core": "84db94e|2026-10-29|Report near-miss candidates when a marker query abstains",
+ "functions": {
+  "runtime_only": [
+   "_base",
+   "_choroid_v16_act_enabled",
+   "_declared_scope",
+   "_gene_evidence_scope_enabled",
+   "_inc_of",
+   "_inc_scope_excludes",
+   "_inc_scope_map",
+   "_key",
+   "_optic_v12_act_enabled",
+   "_org_demote_enabled",
+   "_scoped_inc_registry",
+   "_scopes_of",
+   "_specrank_enabled",
+   "_specrank_split",
+   "_tissue_alias_enabled",
+   "_tissue_key"
+  ],
+  "repo_only": [
+   "_abstain_reason_enabled",
+   "_citation_view",
+   "_cl56_act_enabled",
+   "_cl_label_lookup",
+   "_composition_answer_view",
+   "_fallback_widen_enabled",
+   "_fallback_widen_floor",
+   "_first_heading",
+   "_gene_index",
+   "_is_incumbent",
+   "_onfibro_act_enabled",
+   "_production_lib_basenames",
+   "_stage_literal_note",
+   "_subtype_act_enabled"
+  ],
+  "shared_count": 46,
+  "runtime_count": 62,
+  "repo_count": 60
+ },
+ "keyword_hits": {
+  "onfibro": {
+   "repo": 17,
+   "runtime": 0
+  },
+  "cl56": {
+   "repo": 18,
+   "runtime": 0
+  },
+  "subtype_v14": {
+   "repo": 5,
+   "runtime": 0
+  },
+  "subtype": {
+   "repo": 21,
+   "runtime": 2
+  },
+  "abstain": {
+   "repo": 11,
+   "runtime": 1
+  },
+  "composition": {
+   "repo": 22,
+   "runtime": 18
+  },
+  "citation": {
+   "repo": 19,
+   "runtime": 8
+  },
+  "fallback_widen": {
+   "repo": 13,
+   "runtime": 0
+  },
+  "specrank": {
+   "repo": 0,
+   "runtime": 10
+  },
+  "tissue_alias": {
+   "repo": 0,
+   "runtime": 5
+  },
+  "org_demote": {
+   "repo": 0,
+   "runtime": 6
+  },
+  "optic_nerve_v12": {
+   "repo": 0,
+   "runtime": 4
+  },
+  "choroid_v16": {
+   "repo": 0,
+   "runtime": 8
+  },
+  "inc_scope": {
+   "repo": 0,
+   "runtime": 9
+  },
+  "gene_evidence_scope": {
+   "repo": 0,
+   "runtime": 6
+  },
+  "preprint": {
+   "repo": 0,
+   "runtime": 4
+  },
+  "same_study": {
+   "repo": 0,
+   "runtime": 0
+  }
+ },
+ "closest_committed_versions": [
+  {
+   "commit": "dd382db",
+   "date": "2026-10-20",
+   "lines": 1590,
+   "similarity": 0.8641
+  },
+  {
+   "commit": "68f4d7a",
+   "date": "2026-10-21",
+   "lines": 1632,
+   "similarity": 0.8541
+  },
+  {
+   "commit": "af83ca6",
+   "date": "2026-10-21",
+   "lines": 1830,
+   "similarity": 0.8538
+  },
+  {
+   "commit": "32fd0ec",
+   "date": "2026-10-20",
+   "lines": 1578,
+   "similarity": 0.8524
+  },
+  {
+   "commit": "f286ff9",
+   "date": "2026-10-20",
+   "lines": 1588,
+   "similarity": 0.8501
+  }
+ ],
+ "how_checked": {
+  "runtime in git": "git hash-object <live core>; git cat-file -e <sha1>",
+  "functions": "regex ^\\s*def (\\w+) over both files",
+  "similarity": "difflib.SequenceMatcher over lines vs every commit of mcp_server/eyekb_core.py"
+ }
+}
