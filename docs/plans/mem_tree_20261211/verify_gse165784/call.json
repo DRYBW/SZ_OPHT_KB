@@ -1,0 +1,79 @@
+{
+ "status": "ok",
+ "mode": "adata",
+ "tree_id": "MEM-v1",
+ "rng_seed": 20261201,
+ "n_cells": 10067,
+ "top1": "Immune::macrophage",
+ "runner_up": "Immune::myeloid (mixed)",
+ "raw": {
+  "p_top1": 0.9255945167378563,
+  "p_top1_mean_aggregate": 0.9183570577133208,
+  "p_major": 0.9921486043508492,
+  "off_tree_p": 0.007851395649150827,
+  "mean_avg_correlation": 0.40148739400071404,
+  "p_top1_min": 0.29,
+  "p_top1_max": 1.0,
+  "sum_p_top1": 9317.96,
+  "sum_p_major": 9987.96
+ },
+ "cell_top1_counts": {
+  "Immune::B cell": 93,
+  "Immune::NK cell": 25,
+  "Immune::T cell": 266,
+  "Immune::dendritic cell": 247,
+  "Immune::macrophage": 8363,
+  "Immune::myeloid (mixed)": 22,
+  "Mural::pericyte": 170,
+  "Neural::Mueller cell": 6,
+  "Neural::retinal cone cell": 3,
+  "Neural::retinal rod cell": 1,
+  "Pigmented::retinal pigment epithelial cell": 18,
+  "Stromal::activated fibroblast": 232,
+  "Stromal::myofibroblast": 357,
+  "Vascular::endothelial cell": 264
+ },
+ "tree_levels": [
+  "lineage",
+  "cell_type"
+ ],
+ "input_digest": "2c099da42dd0bc9dfac681a6a4c0990da8b4866b6b72ed346d3678eb644ad806",
+ "p_top1": 0.9256,
+ "p_top1_def": "mean bootstrapping_probability at this level across cells (a single cell gives that cell's probability)",
+ "off_tree_p": 0.0079,
+ "off_tree_p_def": "1 - mean majorclass bootstrapping_probability (same definition as the adata channel of the routing layer)",
+ "runner_up_def": "modal runner_up_assignment[0] among cells whose top1 is the call (ties broken alphabetically)",
+ "result_hash": "2dcbae1da4ee9b67cb8b7308f8e4fe8a5ada642f2d6fec8e11b6cfefed2d9d95",
+ "engine": {
+  "rng_seed": 20261201,
+  "params": {
+   "normalization": "raw",
+   "bootstrap_iteration": 100,
+   "bootstrap_factor": 0.5,
+   "min_markers": 10,
+   "n_runners_up": 5,
+   "algorithm": "hierarchical",
+   "n_per_utility": 30
+  },
+  "n_processors": 8,
+  "precomp": "/mnt/D/EyeKB/plans/mem_tree_20261211/precomp_MEM-v1.h5",
+  "markers": "/mnt/D/EyeKB/plans/mem_tree_20261211/refmarkers_MEM-v1/reference_markers.h5",
+  "markers_declared_stats": "/mnt/D/EyeKB/plans/mem_tree_20261211/precomp_MEM-v1.h5"
+ },
+ "input": {
+  "n_cells": 10067,
+  "n_genes": 31160,
+  "input_max": 30106.0,
+  "input_norm": "input_max>30 -> converted from counts to log2CPM",
+  "input_digest": "2c099da42dd0bc9dfac681a6a4c0990da8b4866b6b72ed346d3678eb644ad806"
+ },
+ "timings": {
+  "query_markers_s": 22.5341,
+  "from_specified_markers_s": 7.645,
+  "engine_s": 30.1791,
+  "total_s": 37.8723
+ },
+ "workdir": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-v1_cli",
+ "map_json": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work/MEM-v1_cli/map.json",
+ "id_match": "exact"
+}

@@ -1,0 +1,221 @@
+{
+ "what_this_is": "behaviour of the MEM-v1 tree with and without the anchor layer on GSE165784, a cohort absent from the reference object; not an accuracy figure because no author-level per-cell annotation exists for this cohort here",
+ "cohort": {
+  "cells": 10067,
+  "samples": [
+   "F47-PDR-ERM",
+   "PDR-ERM-210630",
+   "PDR-ERM-51",
+   "PDR-ERM-59",
+   "PDR-FM-0609",
+   "RRD-ERM1"
+  ],
+  "clusters": 16
+ },
+ "reference_contains_this_cohort": false,
+ "anchor_genes_present": [
+  "C1QA",
+  "CD3D",
+  "CD3E",
+  "CD68",
+  "FCGR3A",
+  "KLRD1",
+  "KLRF1",
+  "MSR1",
+  "NCR1",
+  "P2RY12",
+  "TMEM119",
+  "TRAC"
+ ],
+ "anchor_genes_missing": [],
+ "engine_leaf_distribution": {
+  "Immune::macrophage": 8363,
+  "Stromal::myofibroblast": 357,
+  "Immune::T cell": 266,
+  "Vascular::endothelial cell": 264,
+  "Immune::dendritic cell": 247,
+  "Stromal::activated fibroblast": 232,
+  "Mural::pericyte": 170,
+  "Immune::B cell": 93,
+  "Immune::NK cell": 25,
+  "Immune::myeloid (mixed)": 22,
+  "Pigmented::retinal pigment epithelial cell": 18,
+  "Neural::Mueller cell": 6,
+  "Neural::retinal cone cell": 3,
+  "Neural::retinal rod cell": 1
+ },
+ "layer_leaf_distribution": {
+  "Immune::macrophage": 7888,
+  "myeloid_unresolved": 457,
+  "Stromal::myofibroblast": 357,
+  "Immune::T cell": 268,
+  "Vascular::endothelial cell": 264,
+  "Immune::dendritic cell": 247,
+  "Stromal::activated fibroblast": 232,
+  "Mural::pericyte": 170,
+  "Immune::B cell": 93,
+  "Immune::myeloid (mixed)": 39,
+  "Immune::NK cell": 24,
+  "Pigmented::retinal pigment epithelial cell": 18,
+  "Neural::Mueller cell": 6,
+  "Neural::retinal cone cell": 3,
+  "Neural::retinal rod cell": 1
+ },
+ "n_engine_calls_overruled": 22,
+ "overrule_share_pct": 0.22,
+ "n_cells_demoted_by_cluster_rule": 457,
+ "cluster_demotion_share_pct": 4.54,
+ "total_cells_changed": 479,
+ "total_changed_share_pct": 4.76,
+ "cluster_demotions": [
+  {
+   "cluster": "2",
+   "leaf": "Immune::macrophage",
+   "n_cells": 457,
+   "cluster_share_of_cluster": 0.754,
+   "observed_pos_rate": {
+    "CD68": 0.317,
+    "MSR1": 0.249,
+    "C1QA": 0.241
+   },
+   "observed_mean": 0.269,
+   "bar_mean": 0.275,
+   "below_bar_on": [
+    "MSR1",
+    "C1QA"
+   ],
+   "to": "myeloid_unresolved"
+  }
+ ],
+ "n_cells_left_silent": 484,
+ "silent_share_pct": 4.81,
+ "by_move": {
+  "Immune::macrophage -> Immune::myeloid (mixed)": 17,
+  "Immune::NK cell -> Immune::T cell": 3,
+  "Immune::T cell -> Immune::NK cell": 1,
+  "Immune::macrophage -> Immune::NK cell": 1
+ },
+ "into_sinks": {},
+ "moved_by_leiden_cluster": {
+  "8": {
+   "Immune::macrophage -> Immune::myeloid (mixed)": 7
+  },
+  "7": {
+   "Immune::macrophage -> Immune::myeloid (mixed)": 6
+  },
+  "4": {
+   "Immune::NK cell -> Immune::T cell": 3,
+   "Immune::T cell -> Immune::NK cell": 1
+  },
+  "9": {
+   "Immune::macrophage -> Immune::myeloid (mixed)": 2
+  },
+  "3": {
+   "Immune::macrophage -> Immune::myeloid (mixed)": 1
+  },
+  "10": {
+   "Immune::macrophage -> Immune::NK cell": 1
+  },
+  "5": {
+   "Immune::macrophage -> Immune::myeloid (mixed)": 1
+  }
+ },
+ "moved_by_sample": {
+  "PDR-ERM-210630": {
+   "Immune::macrophage -> Immune::myeloid (mixed)": 12,
+   "Immune::macrophage -> Immune::NK cell": 1
+  },
+  "PDR-ERM-59": {
+   "Immune::NK cell -> Immune::T cell": 2,
+   "Immune::macrophage -> Immune::myeloid (mixed)": 4
+  },
+  "PDR-ERM-51": {
+   "Immune::NK cell -> Immune::T cell": 1,
+   "Immune::T cell -> Immune::NK cell": 1
+  },
+  "F47-PDR-ERM": {
+   "Immune::macrophage -> Immune::myeloid (mixed)": 1
+  }
+ },
+ "anchor_evidence_per_move": [
+  {
+   "engine": "Immune::macrophage",
+   "layer": "Immune::myeloid (mixed)",
+   "n": 17,
+   "engine_leaf_pos_rate": {
+    "CD68": 0.471,
+    "MSR1": 0.941,
+    "C1QA": 1.0
+   },
+   "engine_leaf_neg_rate": {
+    "TMEM119": 1.0,
+    "P2RY12": 1.0
+   },
+   "layer_leaf_pos_rate": {
+    "TMEM119": 1.0,
+    "P2RY12": 1.0
+   }
+  },
+  {
+   "engine": "Immune::NK cell",
+   "layer": "Immune::T cell",
+   "n": 3,
+   "engine_leaf_pos_rate": {
+    "KLRD1": 0.333,
+    "NCR1": 0.0,
+    "KLRF1": 0.0,
+    "FCGR3A": 0.0
+   },
+   "engine_leaf_neg_rate": {
+    "CD3D": 1.0,
+    "TRAC": 1.0
+   },
+   "layer_leaf_pos_rate": {
+    "CD3D": 1.0,
+    "CD3E": 1.0,
+    "TRAC": 1.0
+   }
+  },
+  {
+   "engine": "Immune::T cell",
+   "layer": "Immune::NK cell",
+   "n": 1,
+   "engine_leaf_pos_rate": {
+    "CD3D": 1.0,
+    "CD3E": 1.0,
+    "TRAC": 0.0
+   },
+   "engine_leaf_neg_rate": {
+    "KLRD1": 1.0,
+    "NCR1": 0.0,
+    "KLRF1": 1.0
+   },
+   "layer_leaf_pos_rate": {
+    "KLRD1": 1.0,
+    "NCR1": 0.0,
+    "KLRF1": 1.0,
+    "FCGR3A": 1.0
+   }
+  },
+  {
+   "engine": "Immune::macrophage",
+   "layer": "Immune::NK cell",
+   "n": 1,
+   "engine_leaf_pos_rate": {
+    "CD68": 1.0,
+    "MSR1": 1.0,
+    "C1QA": 1.0
+   },
+   "engine_leaf_neg_rate": {
+    "TMEM119": 1.0,
+    "P2RY12": 1.0
+   },
+   "layer_leaf_pos_rate": {
+    "KLRD1": 1.0,
+    "NCR1": 0.0,
+    "KLRF1": 0.0,
+    "FCGR3A": 1.0
+   }
+  }
+ ]
+}

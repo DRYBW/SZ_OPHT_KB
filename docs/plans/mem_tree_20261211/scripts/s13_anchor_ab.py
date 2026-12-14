@@ -50,33 +50,11 @@ GENES = ["TMEM119", "P2RY12", "GPR34", "SALL1", "CD68", "MSR1", "C1QA",
          "CD3D", "CD3E", "TRAC", "KLRD1", "NCR1", "KLRF1", "FCGR3A",
          "PTPRC", "NKG7", "GNLY", "PRF1", "CD163"]
 
-# Frozen anchor sets. Positive = at least one gene detected. Negative = a
-# violation requires at least two of the listed genes detected at once.
-ANCHORS = {
-    "Immune::myeloid (mixed)": {
-        "pos": ["TMEM119", "P2RY12"],
-        "neg": [],
-        "lineage": "myeloid_unresolved",
-    },
-    "Immune::macrophage": {
-        "pos": ["CD68", "MSR1", "C1QA"],
-        "neg": ["TMEM119", "P2RY12"],
-        "lineage": "myeloid_unresolved",
-    },
-    "Immune::T cell": {
-        "pos": ["CD3D", "CD3E", "TRAC"],
-        "neg": ["KLRD1", "NCR1", "KLRF1"],
-        "lineage": "lymphoid_unresolved",
-    },
-    "Immune::NK cell": {
-        "pos": ["KLRD1", "NCR1", "KLRF1", "FCGR3A"],
-        # CD3E is deliberately NOT in the negative set: NK cells carry a CD3E
-        # transcript background (22% in our own NK leaf) so a CD3E hit is not
-        # counter-evidence. The TCR-complex core (CD3D + TRAC) is.
-        "neg": ["CD3D", "TRAC"],
-        "lineage": "lymphoid_unresolved",
-    },
-}
+# The anchor table lives in the production module and is imported here, so the
+# construction-set run and the cross-cohort run cannot drift apart.
+import sys as _sys
+_sys.path.insert(0, "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine")
+from anchor_layer import ANCHORS, classify  # noqa: E402
 
 BASELINE = {
     "macro_f1_14": 0.7647,
@@ -120,34 +98,8 @@ def load_detection():
 
 
 def anchor_test(vec, leaf):
-    """Return (verdict, score, reason) for one cell against one leaf's anchor set.
-
-    The verdict has three states, and the distinction is the point of the layer:
-
-      "support"  -- the cell carries at least one required-positive gene, and does
-                    not carry two or more of the negative genes;
-      "refute"   -- the cell carries two or more of the negative genes, i.e. it
-                    shows the *other* lineage's markers (a positive counter-signal);
-      "silent"   -- the cell carries neither: no anchor gene detected at all. This
-                    is drop-out, not counter-evidence.
-
-    A silent cell must never be moved. Treating "not detected" as "not this type"
-    is exactly the hard-boolean mistake that pushes true cells into the sink when
-    the assay is shallow; the review named it explicitly for activated microglia.
-    """
-    if leaf not in ANCHORS:
-        return "support", 0, "no_anchor_set"
-    a = ANCHORS[leaf]
-    pos_hits = sum(int(vec[GENES.index(g)]) for g in a["pos"])
-    neg_hits = sum(int(vec[GENES.index(g)]) for g in a["neg"])
-    if neg_hits >= 2:
-        # the other lineage's core markers, both detected: a real refutation
-        return "refute", pos_hits - neg_hits, "negative_violation:%d" % neg_hits
-    if pos_hits >= 2:
-        return "strong_support", pos_hits, "pass:%d" % pos_hits
-    if pos_hits == 1:
-        return "support", pos_hits, "pass:1"
-    return "silent", 0, "no_signal"
+    """Thin wrapper over the production classifier (single source of truth)."""
+    return classify(vec, leaf, GENES)
 
 
 def main():
@@ -187,7 +139,7 @@ def main():
                 cand.sort(key=lambda x: (x[0], x[1], x[2]))
                 new = cand[0][2]
             else:
-                new = ANCHORS[got]["lineage"]
+                new = ANCHORS[got]["sink"]
             after[cid] = new
             moves.append({"cell_id": cid, "donor": dn, "truth": truth[i],
                           "engine": got, "layer": new, "reason": why})

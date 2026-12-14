@@ -104,3 +104,26 @@ comparable to `LODO_SUMMARY.json`.
 | overall cell-weighted agreement | 0.8195 | `LODO_SUMMARY.json` -> `micro_cell_weighted` |
 | fold-then-leaf macro | 0.8018 | `LODO_SUMMARY.json` -> `macro_fold_then_leaf` |
 | decision-relevant agreement | 4792/6585 = 0.7277 | `DECLARATION_MEM-v1_reference_only.md` §10.1 (recomputed from the per-leaf recalls) |
+
+---
+
+## Addendum 2026-12-14: implementation deviation and its correction
+
+This design says the layer "re-decides each cluster". The first implementation
+re-decided each **cell** only. On the construction set the two are indistinguishable,
+because the weak cluster there had cells that could be individually refuted; on the
+independent cohort GSE165784 the difference is 22 cells versus 479.
+
+Corrected by adding `demote_weak_clusters` to `anchor_layer.py`. The cluster rule is
+frozen here, after the deviation was found:
+
+* a cluster must hold at least 20 cells;
+* one leaf call must dominate it (>= 50% of its cells);
+* the mean detection of that leaf's positive anchors inside the cluster must fall
+  below half of the mean measured on the leaf's own reference cells.
+
+Result and its threshold margin: `VERIFY_GSE165784_20261214.md` and
+`ANCHOR_AB_RESULT_20261214.md`. The construction-set numbers in this file were
+recomputed after the refactor and are unchanged (n_moved 647, macro-F1 0.7997 /
+0.7628, all gates pass), so the layer's table and the production module cannot
+drift apart.
