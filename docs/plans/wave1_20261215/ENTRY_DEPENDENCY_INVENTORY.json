@@ -1,0 +1,1610 @@
+{
+ "created": "2026-12-15",
+ "what_this_is": "Wave 1 entry/dependency inventory: which entry point loads which file, what it reads at import time, which switches decide behaviour, and whether the replay harness actually passes through the object that is to be migrated",
+ "method": "files parsed with ast + line scan; nothing imported, nothing executed",
+ "repo_head": "744ab970fe3f9b5f1c5ccb53894e7d32ca880662",
+ "targets": {
+  "serving_core": {
+   "path": "/mnt/D/EyeKB/mcp_server/eyekb_core.py",
+   "sha256": "1ac69fdbfff16af53f713425c8190b7f92d9f5033a3c2128f3f3e448815fb1e9",
+   "bytes": 111037,
+   "imports": [
+    {
+     "module": "gzip",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:14"
+    },
+    {
+     "module": "json",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:15"
+    },
+    {
+     "module": "os",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:16"
+    },
+    {
+     "module": "re",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:17"
+    },
+    {
+     "module": "sys",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:18"
+    },
+    {
+     "module": "pathlib",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:19"
+    },
+    {
+     "module": "softflags",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:30"
+    },
+    {
+     "module": "species_route",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:35"
+    },
+    {
+     "module": "rewrite_cn",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:40"
+    },
+    {
+     "module": "stage3_retrieve",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:51"
+    }
+   ],
+   "sys_path": [
+    {
+     "line": "sys.path.insert(0, str(CLIENTS / \"ocularkb\" / \"rag\" / \"scripts\"))",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:50"
+    }
+   ],
+   "env_reads": [
+    {
+     "var": "EYEKB_DB_DIR",
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:61"
+    },
+    {
+     "var": "EYEKB_ACT_V6",
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:300"
+    },
+    {
+     "var": "EYEKB_ACT_K9",
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:309"
+    },
+    {
+     "var": "EYEKB_ACT_OPTIC",
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:332"
+    },
+    {
+     "var": "EYEKB_ACT_CHOROID",
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:338"
+    },
+    {
+     "var": "EYEKB_ACT_ANTSEG",
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:362"
+    },
+    {
+     "var": "EYEKB_GENE_EVIDENCE_SCOPE",
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:491"
+    },
+    {
+     "var": "EYEKB_KB_ANTIUNION",
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:583"
+    },
+    {
+     "var": "EYEKB_SPECIFICITY_RANK",
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:646"
+    },
+    {
+     "var": "EYEKB_CL_KEY",
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:693"
+    },
+    {
+     "var": "EYEKB_TISSUE_ALIAS",
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:804"
+    },
+    {
+     "var": "EYEKB_TISSUE_SCOPE",
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:824"
+    },
+    {
+     "var": "EYEKB_KBGOV_B5",
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:927"
+    },
+    {
+     "var": "EYEKB_STATE_GUARD",
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:1081"
+    },
+    {
+     "var": "EYEKB_ORG_GENE_DEMOTE",
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:1224"
+    }
+   ],
+   "module_level_calls": [
+    {
+     "call": "sys.path.insert(0, str(CLIENTS / 'ocularkb' / 'rag' / 'scripts'))",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:50"
+    }
+   ],
+   "hardcoded_roots": [
+    {
+     "line": "EYEKB_ROOT = Path(__file__).resolve().parents[1]          # /mnt/D/EyeKB",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:21"
+    },
+    {
+     "line": "OCULARKB_RAG = Path(\"/mnt/D/OcularKB/ocularkb/rag\")",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:46"
+    }
+   ],
+   "mutates_imported_module": []
+  },
+  "repo_core": {
+   "path": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py",
+   "sha256": "f6e199257e068be5c3c65ad1ed959cf6592196aee6e8c754fb8c2d8ece48f3ce",
+   "bytes": 125570,
+   "imports": [
+    {
+     "module": "gzip",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:14"
+    },
+    {
+     "module": "json",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:15"
+    },
+    {
+     "module": "os",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:16"
+    },
+    {
+     "module": "re",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:17"
+    },
+    {
+     "module": "sys",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:18"
+    },
+    {
+     "module": "pathlib",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:19"
+    },
+    {
+     "module": "softflags",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:30"
+    },
+    {
+     "module": "species_route",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:35"
+    },
+    {
+     "module": "rewrite_cn",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:40"
+    },
+    {
+     "module": "stage3_retrieve",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:51"
+    }
+   ],
+   "sys_path": [
+    {
+     "line": "sys.path.insert(0, str(CLIENTS / \"ocularkb\" / \"rag\" / \"scripts\"))",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:50"
+    }
+   ],
+   "env_reads": [
+    {
+     "var": "EYEKB_DB_DIR",
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:61"
+    },
+    {
+     "var": "EYEKB_ACT_V6",
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:378"
+    },
+    {
+     "var": "EYEKB_ACT_K9",
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:387"
+    },
+    {
+     "var": "EYEKB_ACT_ONFIBRO",
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:424"
+    },
+    {
+     "var": "EYEKB_ACT_SUBTYPE",
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:444"
+    },
+    {
+     "var": "EYEKB_ACT_CL56",
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:465"
+    },
+    {
+     "var": "EYEKB_ACT_ANTSEG",
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:489"
+    },
+    {
+     "var": "EYEKB_KB_ANTIUNION",
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:647"
+    },
+    {
+     "var": "EYEKB_CL_KEY",
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:700"
+    },
+    {
+     "var": "EYEKB_TISSUE_SCOPE",
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:808"
+    },
+    {
+     "var": "EYEKB_ABSTAIN_REASON",
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:819"
+    },
+    {
+     "var": "EYEKB_FALLBACK_WIDEN",
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:834"
+    },
+    {
+     "var": "EYEKB_FALLBACK_WIDEN_DENY_TISSUES",
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:838"
+    },
+    {
+     "var": "EYEKB_FALLBACK_WIDEN_MIN_SHARED",
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:845"
+    },
+    {
+     "var": "EYEKB_KBGOV_B5",
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:949"
+    },
+    {
+     "var": "EYEKB_STATE_GUARD",
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:1108"
+    }
+   ],
+   "module_level_calls": [
+    {
+     "call": "sys.path.insert(0, str(CLIENTS / 'ocularkb' / 'rag' / 'scripts'))",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:50"
+    }
+   ],
+   "hardcoded_roots": [
+    {
+     "line": "EYEKB_ROOT = Path(__file__).resolve().parents[1]          # /mnt/D/EyeKB",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:21"
+    },
+    {
+     "line": "OCULARKB_RAG = Path(\"/mnt/D/OcularKB/ocularkb/rag\")",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:46"
+    }
+   ],
+   "mutates_imported_module": []
+  },
+  "serving_server": {
+   "path": "/mnt/D/EyeKB/mcp_server/server.py",
+   "sha256": "6a12f7aceb95b5bdffab4bb4288c5fe003e05d0930c2b2865202038fb5dba36a",
+   "bytes": 39457,
+   "imports": [
+    {
+     "module": "sys",
+     "read_at": "/mnt/D/EyeKB/mcp_server/server.py:33"
+    },
+    {
+     "module": "pathlib",
+     "read_at": "/mnt/D/EyeKB/mcp_server/server.py:34"
+    },
+    {
+     "module": "eyekb_core",
+     "read_at": "/mnt/D/EyeKB/mcp_server/server.py:37"
+    },
+    {
+     "module": "eyekb_states",
+     "read_at": "/mnt/D/EyeKB/mcp_server/server.py:38"
+    },
+    {
+     "module": "calllog",
+     "read_at": "/mnt/D/EyeKB/mcp_server/server.py:39"
+    },
+    {
+     "module": "eyekb_tree_matrix",
+     "read_at": "/mnt/D/EyeKB/mcp_server/server.py:44"
+    },
+    {
+     "module": "mcp.server",
+     "read_at": "/mnt/D/EyeKB/mcp_server/server.py:46"
+    }
+   ],
+   "sys_path": [
+    {
+     "line": "sys.path.insert(0, str(Path(__file__).resolve().parent))",
+     "read_at": "/mnt/D/EyeKB/mcp_server/server.py:36"
+    }
+   ],
+   "env_reads": [],
+   "module_level_calls": [
+    {
+     "call": "sys.path.insert(0, str(Path(__file__).resolve().parent))",
+     "read_at": "/mnt/D/EyeKB/mcp_server/server.py:36"
+    },
+    {
+     "call": "app.tool()(query_disease_state)",
+     "read_at": "/mnt/D/EyeKB/mcp_server/server.py:438"
+    },
+    {
+     "call": "app.tool()(annotate_disease_state)",
+     "read_at": "/mnt/D/EyeKB/mcp_server/server.py:508"
+    },
+    {
+     "call": "app.tool()(annotate_matrix)",
+     "read_at": "/mnt/D/EyeKB/mcp_server/server.py:576"
+    }
+   ],
+   "hardcoded_roots": [],
+   "mutates_imported_module": []
+  },
+  "repo_server": {
+   "path": "/home/ubuntu/EYEKB_REPO/mcp_server/server.py",
+   "sha256": "d6fe0edd778c9e206ed0869cc0ba1b18291c75318ade9ef0b8c37f080a3f1e28",
+   "bytes": 52244,
+   "imports": [
+    {
+     "module": "json",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/server.py:42"
+    },
+    {
+     "module": "os",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/server.py:43"
+    },
+    {
+     "module": "re",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/server.py:44"
+    },
+    {
+     "module": "sys",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/server.py:45"
+    },
+    {
+     "module": "pathlib",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/server.py:46"
+    },
+    {
+     "module": "eyekb_core",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/server.py:49"
+    },
+    {
+     "module": "eyekb_states",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/server.py:50"
+    },
+    {
+     "module": "calllog",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/server.py:51"
+    },
+    {
+     "module": "corpus_stats",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/server.py:52"
+    },
+    {
+     "module": "mcp.server",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/server.py:56"
+    },
+    {
+     "module": "mcp.types",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/server.py:57"
+    },
+    {
+     "module": "ontology_layer",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/server.py:177"
+    }
+   ],
+   "sys_path": [
+    {
+     "line": "sys.path.insert(0, str(Path(__file__).resolve().parent))",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/server.py:48"
+    }
+   ],
+   "env_reads": [
+    {
+     "var": "EYEKB_DEFAULT_DETAIL",
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/server.py:274"
+    }
+   ],
+   "module_level_calls": [
+    {
+     "call": "sys.path.insert(0, str(Path(__file__).resolve().parent))",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/server.py:48"
+    },
+    {
+     "call": "app.tool()(annotate_disease_state)",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/server.py:901"
+    }
+   ],
+   "hardcoded_roots": [],
+   "mutates_imported_module": []
+  },
+  "serving_states": {
+   "path": "/mnt/D/EyeKB/mcp_server/eyekb_states.py",
+   "sha256": "431074a4dcbcfef8be3b27a0037fe664f170bd01d67eb6e25c43f46a972b9128",
+   "bytes": 76200,
+   "imports": [
+    {
+     "module": "json",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_states.py:25"
+    },
+    {
+     "module": "os",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_states.py:26"
+    },
+    {
+     "module": "hashlib",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_states.py:136"
+    },
+    {
+     "module": "eyekb_core",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_states.py:1403"
+    },
+    {
+     "module": "hashlib",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_states.py:1459"
+    },
+    {
+     "module": "sys",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_states.py:1555"
+    }
+   ],
+   "sys_path": [],
+   "env_reads": [
+    {
+     "var": "EYEKB_STATES_V2_FILE",
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_states.py:147"
+    }
+   ],
+   "module_level_calls": [],
+   "hardcoded_roots": [],
+   "mutates_imported_module": []
+  },
+  "repo_states": {
+   "path": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_states.py",
+   "sha256": "b4c35eaa3518ca5d7678149d568ce7d02bc2bc16e1d5f03232095bef8b5c6851",
+   "bytes": 77403,
+   "imports": [
+    {
+     "module": "json",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_states.py:25"
+    },
+    {
+     "module": "os",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_states.py:26"
+    },
+    {
+     "module": "hashlib",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_states.py:136"
+    },
+    {
+     "module": "eyekb_core",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_states.py:1413"
+    },
+    {
+     "module": "hashlib",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_states.py:1473"
+    },
+    {
+     "module": "sys",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_states.py:1579"
+    }
+   ],
+   "sys_path": [],
+   "env_reads": [
+    {
+     "var": "EYEKB_STATES_V2_FILE",
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_states.py:147"
+    }
+   ],
+   "module_level_calls": [],
+   "hardcoded_roots": [],
+   "mutates_imported_module": []
+  },
+  "serving_tree_matrix": {
+   "path": "/mnt/D/EyeKB/mcp_server/eyekb_tree_matrix.py",
+   "sha256": "e03b51fae52002ca49770a0714d94d2347d6c4cbdf49ddaac1d84ab635344eb9",
+   "bytes": 17315,
+   "imports": [
+    {
+     "module": "__future__",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_tree_matrix.py:16"
+    },
+    {
+     "module": "csv",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_tree_matrix.py:18"
+    },
+    {
+     "module": "json",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_tree_matrix.py:19"
+    },
+    {
+     "module": "os",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_tree_matrix.py:20"
+    },
+    {
+     "module": "subprocess",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_tree_matrix.py:21"
+    },
+    {
+     "module": "sys",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_tree_matrix.py:22"
+    },
+    {
+     "module": "tempfile",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_tree_matrix.py:23"
+    },
+    {
+     "module": "time",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_tree_matrix.py:24"
+    }
+   ],
+   "sys_path": [],
+   "env_reads": [
+    {
+     "var": "EYEKB_ANNOTATE_MATRIX",
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_tree_matrix.py:79"
+    }
+   ],
+   "module_level_calls": [],
+   "hardcoded_roots": [
+    {
+     "line": "TREE_DIR = \"/mnt/D/EyeKB/plans/tree_expand_20261203\"",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_tree_matrix.py:27"
+    },
+    {
+     "line": "SIDECAR_DIR = \"/mnt/D/EyeKB/plans/w7_leaf_cl_20261206\"",
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_tree_matrix.py:29"
+    }
+   ],
+   "mutates_imported_module": []
+  },
+  "repo_tree_matrix": {
+   "path": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_tree_matrix.py",
+   "missing": true
+  },
+  "gate153": {
+   "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py",
+   "sha256": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+   "bytes": 16206,
+   "imports": [
+    {
+     "module": "sys",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:11"
+    },
+    {
+     "module": "numpy",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:12"
+    },
+    {
+     "module": "eyekb_core",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:14"
+    },
+    {
+     "module": "glob",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:173"
+    }
+   ],
+   "sys_path": [
+    {
+     "line": "sys.path.insert(0, \"/mnt/D/EyeKB/mcp_server\")",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:13"
+    }
+   ],
+   "env_reads": [],
+   "module_level_calls": [
+    {
+     "call": "sys.path.insert(0, '/mnt/D/EyeKB/mcp_server')",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:13"
+    },
+    {
+     "call": "t2g('Corneal Endothelium', ['corneal endothelial cell', 'Corneal Endothelium'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:40"
+    },
+    {
+     "call": "t2g('Fibroblasts', ['fibroblast', 'keratocyte'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:41"
+    },
+    {
+     "call": "t2g('Endothelium', ['capillary endothelial cell', 'endothelial cell of artery', 'endothelial cell of lymphatic vessel', ",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:42"
+    },
+    {
+     "call": "t2g('Melanocytes', ['melanocyte'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:45"
+    },
+    {
+     "call": "t2g('Pericytes', ['pericyte'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:45"
+    },
+    {
+     "call": "t2g('Smooth Muscle Cells', ['smooth muscle cell', 'vascular associated smooth muscle cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:46"
+    },
+    {
+     "call": "t2g('Schwann Cells', ['Schwann cell', 'myelinating Schwann cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:47"
+    },
+    {
+     "call": "t2g('Epithelium', ['conjunctival epithelial cell', 'epithelial cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:48"
+    },
+    {
+     "call": "t2g('Immune Cells', ['macrophage', 'monocyte', 'lymphocyte', 'B cell', 'mast cell', 'T cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:49"
+    },
+    {
+     "call": "t2g('TM', ['trabecular meshwork cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:50"
+    },
+    {
+     "call": "t2g('CM', ['ciliary muscle cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:50"
+    },
+    {
+     "call": "t2g('NPCE', ['non-pigmented ciliary epithelial cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:51"
+    },
+    {
+     "call": "t2g('PCE', ['pigmented ciliary epithelial cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:51"
+    },
+    {
+     "call": "t2g('Oligodendrocyte', ['oligodendrocyte'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:52"
+    },
+    {
+     "call": "t2g('OPC', ['oligodendrocyte precursor cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:52"
+    },
+    {
+     "call": "t2g('Mural_cell', ['vascular associated smooth muscle cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:53"
+    },
+    {
+     "call": "t2g('Astro', ['Astrocyte', 'astrocyte', 'retinal astrocyte'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:56"
+    },
+    {
+     "call": "t2g('Epithelium', ['Epithelium'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:57"
+    },
+    {
+     "call": "t2g('Fibroblasts', ['Fibroblasts', 'Fibroblast'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:57"
+    },
+    {
+     "call": "t2g('Endothelium', ['Endothelium', 'Endothelial_cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:58"
+    },
+    {
+     "call": "t2g('Melanocytes', ['Melanocytes', 'Melanocyte'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:59"
+    },
+    {
+     "call": "t2g('Pericytes', ['Pericytes', 'Pericyte'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:59"
+    },
+    {
+     "call": "t2g('Smooth Muscle Cells', ['Smooth Muscle Cells', 'Smooth_Muscle'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:60"
+    },
+    {
+     "call": "t2g('Schwann Cells', ['Schwann Cells', 'Schwann Cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:61"
+    },
+    {
+     "call": "t2g('Immune Cells', ['Immune Cells', 'Immune Cell', 'Macrophage', 'Macrophages', 'Immune'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:62"
+    },
+    {
+     "call": "t2g('TM', ['TM', 'Trabecular_Meshwork'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:63"
+    },
+    {
+     "call": "t2g('PCE', ['CB_PCE', 'PCE'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:63"
+    },
+    {
+     "call": "t2g('NPCE', ['CB_NPCE', 'NPCE'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:63"
+    },
+    {
+     "call": "t2g('CM', ['Ciliary_Muscle', 'CM'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:64"
+    },
+    {
+     "call": "t2g('Oligodendrocyte', ['Oligodendrocyte'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:64"
+    },
+    {
+     "call": "t2g('OPC', ['OPC', 'Oligodendrocyte_precursor_cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:65"
+    },
+    {
+     "call": "t2g('Mural_cell', ['Mural_cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:65"
+    },
+    {
+     "call": "t2g('Lens', ['Lens', 'lens epithelial cell', 'lens fiber cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:66"
+    },
+    {
+     "call": "t2g('Progenitor', ['progenitor cell', 'Progenitor'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:66"
+    },
+    {
+     "call": "T2G_M.update({'Schwann Cells': 'Schwann Cells', 'Pericytes': 'Pericytes', 'Fibroblasts': 'Fibroblasts', 'Melanocytes': '",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:69"
+    },
+    {
+     "call": "k2g('Corneal Endothelium', ['Corneal Endothelium'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:77"
+    },
+    {
+     "call": "k2g('Fibroblasts', ['Fibroblast', 'Keratocytes', 'Limbus_Sclera_fibroblast_C1', 'Myofibroblast'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:78"
+    },
+    {
+     "call": "k2g('Endothelium', ['Endo', 'Endo_Patho'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:79"
+    },
+    {
+     "call": "k2g('Melanocytes', ['Melanocyte'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:79"
+    },
+    {
+     "call": "k2g('Pericytes', ['Pericyte'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:80"
+    },
+    {
+     "call": "k2g('Smooth Muscle Cells', ['SMC'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:80"
+    },
+    {
+     "call": "k2g('Schwann Cells', ['Schwann'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:80"
+    },
+    {
+     "call": "k2g('Epithelium', ['corneal epithelial cell', 'conjunctival epithelial cell', 'basal cell', 'goblet cell', 'transit ampl",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:81"
+    },
+    {
+     "call": "k2g('Immune Cells', ['B', 'T', 'NK', 'Plasma', 'Granulocyte', 'Mono_Classical', 'Mono_Nonclassical', 'Mac_Tissue', 'Mac_",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:84"
+    },
+    {
+     "call": "k2g('TM', ['trabecular meshwork cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:87"
+    },
+    {
+     "call": "k2g('CM', ['ciliary muscle cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:87"
+    },
+    {
+     "call": "k2g('NPCE', ['non-pigmented ciliary epithelial cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:88"
+    },
+    {
+     "call": "k2g('PCE', ['pigmented ciliary epithelial cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:88"
+    },
+    {
+     "call": "k2g('Astro', ['Astro'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:91"
+    },
+    {
+     "call": "k2g('Oligodendrocyte', ['Oligodendrocyte', 'oligodendrocyte'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:91"
+    },
+    {
+     "call": "k2g('OPC', ['OPC', 'Oligodendrocyte_precursor_cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:92"
+    },
+    {
+     "call": "k2g('Mural_cell', ['Mural_cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:92"
+    },
+    {
+     "call": "k2g('Lens', ['lens epithelial cell', 'lens fiber cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:93"
+    },
+    {
+     "call": "k2g('Progenitor', ['progenitor cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:93"
+    },
+    {
+     "call": "k2g('Microglia', ['Microglia', 'Micro'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:94"
+    },
+    {
+     "call": "KB2G.setdefault('mural cell', 'Mural_cell')",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:100"
+    },
+    {
+     "call": "load_dbs()",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:144"
+    },
+    {
+     "call": "print(f\"groups={tot}  correct={cor}  acc={cor / max(tot, 1):.4f}   (TOPN={TOPN}, {('MERGED' if MERGED else 'ORIG')} t2g,",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:300"
+    },
+    {
+     "call": "print(f\"\\n{'src':30s} {'groups':>6s} {'ok':>5s} {'acc':>7s} {'cells':>10s}\")",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:301"
+    },
+    {
+     "call": "print(f\"\\n{'study':34s} {'groups':>6s} {'ok':>5s} {'acc':>7s}\")",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:308"
+    },
+    {
+     "call": "print(f'studies={len(bys)}')",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:314"
+    },
+    {
+     "call": "print(f\"\\n{'group':26s} {'g':>3s} {'ok':>3s} {'cells':>10s}  common-wrong\")",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:316"
+    }
+   ],
+   "hardcoded_roots": [],
+   "mutates_imported_module": [
+    {
+     "line": "kb._CROSSWALK = {\"loaded\": True, \"data\": _cw}",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:155"
+    },
+    {
+     "line": "kb._load_marker_dbs = lambda library=\"all\": (PATCHED if (library or \"all\").lower() == \"all\" else _orig(library))",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:170"
+    }
+   ]
+  },
+  "gate82": {
+   "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py",
+   "sha256": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+   "bytes": 6080,
+   "imports": [
+    {
+     "module": "sys",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:17"
+    },
+    {
+     "module": "pandas",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:18"
+    },
+    {
+     "module": "eyekb_core",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:22"
+    }
+   ],
+   "sys_path": [
+    {
+     "line": "sys.path.insert(0, \"/mnt/D/EyeKB/mcp_server\")",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:20"
+    }
+   ],
+   "env_reads": [
+    {
+     "var": "EYEKB_SPECIFICITY_RANK",
+     "default": "popped (unset for the run)",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:21"
+    }
+   ],
+   "module_level_calls": [
+    {
+     "call": "sys.path.insert(0, '/mnt/D/EyeKB/mcp_server')",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:20"
+    },
+    {
+     "call": "os.environ.pop('EYEKB_SPECIFICITY_RANK', None)",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:21"
+    },
+    {
+     "call": "k2('Corneal Endothelium', ['Corneal Endothelium'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:43"
+    },
+    {
+     "call": "k2('Fibroblasts', ['Fibroblast', 'Keratocytes', 'Limbus_Sclera_fibroblast_C1', 'Myofibroblast'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:44"
+    },
+    {
+     "call": "k2('Endothelium', ['Endo', 'Endo_Patho'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:45"
+    },
+    {
+     "call": "k2('Melanocytes', ['Melanocyte'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:45"
+    },
+    {
+     "call": "k2('Pericytes', ['Pericyte'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:46"
+    },
+    {
+     "call": "k2('Smooth Muscle Cells', ['SMC'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:46"
+    },
+    {
+     "call": "k2('Schwann Cells', ['Schwann'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:46"
+    },
+    {
+     "call": "k2('Epithelium', ['corneal epithelial cell', 'conjunctival epithelial cell', 'basal cell', 'goblet cell', 'transit ampli",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:47"
+    },
+    {
+     "call": "k2('Immune Cells', ['B', 'T', 'NK', 'Plasma', 'Granulocyte', 'Mono_Classical', 'Mono_Nonclassical', 'Mac_Tissue', 'Mac_D",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:50"
+    },
+    {
+     "call": "k2('TM', ['trabecular meshwork cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:53"
+    },
+    {
+     "call": "k2('CM', ['ciliary muscle cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:53"
+    },
+    {
+     "call": "k2('NPCE', ['non-pigmented ciliary epithelial cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:54"
+    },
+    {
+     "call": "k2('PCE', ['pigmented ciliary epithelial cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:54"
+    },
+    {
+     "call": "k2('Astro', ['Astro'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:57"
+    },
+    {
+     "call": "k2('Oligodendrocyte', ['Oligodendrocyte', 'oligodendrocyte'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:58"
+    },
+    {
+     "call": "k2('OPC', ['OPC', 'Oligodendrocyte_precursor_cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:59"
+    },
+    {
+     "call": "k2('Mural_cell', ['Mural_cell'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:60"
+    },
+    {
+     "call": "k2('Microglia', ['Microglia', 'Micro'])",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:61"
+    },
+    {
+     "call": "print(f'82簇四套探针门（B0，collapse={COLLAPSE}）')",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:122"
+    },
+    {
+     "call": "print(f'TOTAL {tot_c}/{tot_n} = {tot_c / max(tot_n, 1):.4f}')",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:126"
+    }
+   ],
+   "hardcoded_roots": [
+    {
+     "line": "CACHE = \"/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache\"",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:24"
+    }
+   ],
+   "mutates_imported_module": [
+    {
+     "line": "kb._load_marker_dbs = lambda library=\"all\": (PATCHED if (library or \"all\").lower() == \"all\" else _orig(library))",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:91"
+    }
+   ]
+  },
+  "gate_run": {
+   "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/gate_run.py",
+   "sha256": "a62e22ffb81ead352b9c868e8ba58d3800fa8aef123dcdf131f7d72f3f6aaae3",
+   "bytes": 4228,
+   "imports": [
+    {
+     "module": "sys",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/gate_run.py:11"
+    }
+   ],
+   "sys_path": [],
+   "env_reads": [],
+   "module_level_calls": [
+    {
+     "call": "os.makedirs(OUTDIR, exist_ok=True)",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/gate_run.py:32"
+    },
+    {
+     "call": "json.dump(res, open(outp, 'w'), ensure_ascii=False, indent=1)",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/gate_run.py:60"
+    },
+    {
+     "call": "print(f'[{TAG}]')",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/gate_run.py:70"
+    },
+    {
+     "call": "print(f'  -> {outp}')",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/gate_run.py:107"
+    }
+   ],
+   "hardcoded_roots": [
+    {
+     "line": "PARTS = \"/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/\"",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/gate_run.py:14"
+    }
+   ],
+   "mutates_imported_module": []
+  },
+  "guarded_runner": {
+   "path": "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/run_gate_guarded.py",
+   "sha256": "72d9baf9ec1608d776c845cb8f6c692719b7c0c8246f23fceb8d88718b9cf102",
+   "bytes": 5638,
+   "imports": [
+    {
+     "module": "argparse",
+     "read_at": "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/run_gate_guarded.py:20"
+    },
+    {
+     "module": "hashlib",
+     "read_at": "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/run_gate_guarded.py:21"
+    },
+    {
+     "module": "json",
+     "read_at": "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/run_gate_guarded.py:22"
+    },
+    {
+     "module": "os",
+     "read_at": "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/run_gate_guarded.py:23"
+    },
+    {
+     "module": "subprocess",
+     "read_at": "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/run_gate_guarded.py:24"
+    },
+    {
+     "module": "sys",
+     "read_at": "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/run_gate_guarded.py:25"
+    },
+    {
+     "module": "time",
+     "read_at": "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/run_gate_guarded.py:26"
+    },
+    {
+     "module": "hashlib",
+     "read_at": "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/run_gate_guarded.py:34"
+    },
+    {
+     "module": "eyekb_core",
+     "read_at": "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/run_gate_guarded.py:36"
+    }
+   ],
+   "sys_path": [
+    {
+     "line": "sys.path.insert(0, \"%(core_dir)s\")",
+     "read_at": "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/run_gate_guarded.py:35"
+    }
+   ],
+   "env_reads": [
+    {
+     "var": "EYEKB_* (prefix scan)",
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/run_gate_guarded.py:80"
+    }
+   ],
+   "module_level_calls": [],
+   "hardcoded_roots": [
+    {
+     "line": "MIRROR = \"/mnt/D/EyeKB\"",
+     "read_at": "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/run_gate_guarded.py:29"
+    }
+   ],
+   "mutates_imported_module": []
+  },
+  "anchor_script_head": {
+   "path": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py",
+   "sha256": "51bf39d31c9868b37357729bf7445e76a4f0f962888417a544cf792aaa312f70",
+   "bytes": 14186,
+   "imports": [
+    {
+     "module": "__future__",
+     "read_at": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py:29"
+    },
+    {
+     "module": "json",
+     "read_at": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py:31"
+    },
+    {
+     "module": "os",
+     "read_at": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py:32"
+    },
+    {
+     "module": "collections",
+     "read_at": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py:33"
+    },
+    {
+     "module": "pathlib",
+     "read_at": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py:34"
+    },
+    {
+     "module": "h5py",
+     "read_at": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py:36"
+    },
+    {
+     "module": "numpy",
+     "read_at": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py:37"
+    },
+    {
+     "module": "sys",
+     "read_at": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py:55"
+    },
+    {
+     "module": "anchor_layer",
+     "read_at": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py:57"
+    }
+   ],
+   "sys_path": [
+    {
+     "line": "_sys.path.insert(0, \"/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine\")",
+     "read_at": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py:56"
+    }
+   ],
+   "env_reads": [],
+   "module_level_calls": [
+    {
+     "call": "_sys.path.insert(0, '/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine')",
+     "read_at": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py:56"
+    }
+   ],
+   "hardcoded_roots": [
+    {
+     "line": "W = Path(\"/mnt/D/EyeKB/plans/mem_tree_20261211\")",
+     "read_at": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py:39"
+    },
+    {
+     "line": "FOLD_ROOT = Path(\"/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work\")",
+     "read_at": "/home/ubuntu/EYEKB_REPO/docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py:42"
+    }
+   ],
+   "mutates_imported_module": []
+  },
+  "anchor_layer": {
+   "path": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/anchor_layer.py",
+   "sha256": "a55ddc1b8be2087b46fe9856333b27211070aac1ff5b613d1c0a88c2fdf84832",
+   "bytes": 8740,
+   "imports": [
+    {
+     "module": "anchor_layer",
+     "read_at": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/anchor_layer.py:37"
+    },
+    {
+     "module": "__future__",
+     "read_at": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/anchor_layer.py:44"
+    },
+    {
+     "module": "collections",
+     "read_at": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/anchor_layer.py:46"
+    },
+    {
+     "module": "numpy",
+     "read_at": "/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/anchor_layer.py:48"
+    }
+   ],
+   "sys_path": [],
+   "env_reads": [],
+   "module_level_calls": [],
+   "hardcoded_roots": [],
+   "mutates_imported_module": []
+  },
+  "anchor_script_fc00a3f": {
+   "path": "git:fc00a3f:s13_anchor_ab.py",
+   "sha256": null,
+   "bytes": 16227,
+   "imports": [
+    {
+     "module": "__future__",
+     "read_at": "git:fc00a3f:s13_anchor_ab.py:29"
+    },
+    {
+     "module": "json",
+     "read_at": "git:fc00a3f:s13_anchor_ab.py:31"
+    },
+    {
+     "module": "os",
+     "read_at": "git:fc00a3f:s13_anchor_ab.py:32"
+    },
+    {
+     "module": "collections",
+     "read_at": "git:fc00a3f:s13_anchor_ab.py:33"
+    },
+    {
+     "module": "pathlib",
+     "read_at": "git:fc00a3f:s13_anchor_ab.py:34"
+    },
+    {
+     "module": "h5py",
+     "read_at": "git:fc00a3f:s13_anchor_ab.py:36"
+    },
+    {
+     "module": "numpy",
+     "read_at": "git:fc00a3f:s13_anchor_ab.py:37"
+    }
+   ],
+   "sys_path": [],
+   "env_reads": [],
+   "module_level_calls": [],
+   "hardcoded_roots": [
+    {
+     "line": "W = Path(\"/mnt/D/EyeKB/plans/mem_tree_20261211\")",
+     "read_at": "git:fc00a3f:s13_anchor_ab.py:39"
+    },
+    {
+     "line": "FOLD_ROOT = Path(\"/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree_work\")",
+     "read_at": "git:fc00a3f:s13_anchor_ab.py:42"
+    }
+   ],
+   "mutates_imported_module": []
+  }
+ },
+ "switch_inventory": {
+  "EYEKB_DB_DIR": {
+   "serving_core": [
+    {
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:61"
+    }
+   ],
+   "repo_core": [
+    {
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:61"
+    }
+   ]
+  },
+  "EYEKB_ACT_V6": {
+   "serving_core": [
+    {
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:300"
+    }
+   ],
+   "repo_core": [
+    {
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:378"
+    }
+   ]
+  },
+  "EYEKB_ACT_K9": {
+   "serving_core": [
+    {
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:309"
+    }
+   ],
+   "repo_core": [
+    {
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:387"
+    }
+   ]
+  },
+  "EYEKB_ACT_OPTIC": {
+   "serving_core": [
+    {
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:332"
+    }
+   ]
+  },
+  "EYEKB_ACT_CHOROID": {
+   "serving_core": [
+    {
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:338"
+    }
+   ]
+  },
+  "EYEKB_ACT_ANTSEG": {
+   "serving_core": [
+    {
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:362"
+    }
+   ],
+   "repo_core": [
+    {
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:489"
+    }
+   ]
+  },
+  "EYEKB_GENE_EVIDENCE_SCOPE": {
+   "serving_core": [
+    {
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:491"
+    }
+   ]
+  },
+  "EYEKB_KB_ANTIUNION": {
+   "serving_core": [
+    {
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:583"
+    }
+   ],
+   "repo_core": [
+    {
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:647"
+    }
+   ]
+  },
+  "EYEKB_SPECIFICITY_RANK": {
+   "serving_core": [
+    {
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:646"
+    }
+   ]
+  },
+  "EYEKB_CL_KEY": {
+   "serving_core": [
+    {
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:693"
+    }
+   ],
+   "repo_core": [
+    {
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:700"
+    }
+   ]
+  },
+  "EYEKB_TISSUE_ALIAS": {
+   "serving_core": [
+    {
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:804"
+    }
+   ]
+  },
+  "EYEKB_TISSUE_SCOPE": {
+   "serving_core": [
+    {
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:824"
+    }
+   ],
+   "repo_core": [
+    {
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:808"
+    }
+   ]
+  },
+  "EYEKB_KBGOV_B5": {
+   "serving_core": [
+    {
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:927"
+    }
+   ],
+   "repo_core": [
+    {
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:949"
+    }
+   ]
+  },
+  "EYEKB_STATE_GUARD": {
+   "serving_core": [
+    {
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:1081"
+    }
+   ],
+   "repo_core": [
+    {
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:1108"
+    }
+   ]
+  },
+  "EYEKB_ORG_GENE_DEMOTE": {
+   "serving_core": [
+    {
+     "default": null,
+     "read_at": "/mnt/D/EyeKB/mcp_server/eyekb_core.py:1224"
+    }
+   ]
+  },
+  "EYEKB_ACT_ONFIBRO": {
+   "repo_core": [
+    {
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:424"
+    }
+   ]
+  },
+  "EYEKB_ACT_SUBTYPE": {
+   "repo_core": [
+    {
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:444"
+    }
+   ]
+  },
+  "EYEKB_ACT_CL56": {
+   "repo_core": [
+    {
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:465"
+    }
+   ]
+  },
+  "EYEKB_ABSTAIN_REASON": {
+   "repo_core": [
+    {
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:819"
+    }
+   ]
+  },
+  "EYEKB_FALLBACK_WIDEN": {
+   "repo_core": [
+    {
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:834"
+    }
+   ]
+  },
+  "EYEKB_FALLBACK_WIDEN_DENY_TISSUES": {
+   "repo_core": [
+    {
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:838"
+    }
+   ]
+  },
+  "EYEKB_FALLBACK_WIDEN_MIN_SHARED": {
+   "repo_core": [
+    {
+     "default": null,
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py:845"
+    }
+   ]
+  }
+ },
+ "core_loaders": {
+  "serving_server": {
+   "sys_path": [
+    {
+     "line": "sys.path.insert(0, str(Path(__file__).resolve().parent))",
+     "read_at": "/mnt/D/EyeKB/mcp_server/server.py:36"
+    }
+   ],
+   "read_at": [
+    "/mnt/D/EyeKB/mcp_server/server.py:37"
+   ]
+  },
+  "repo_server": {
+   "sys_path": [
+    {
+     "line": "sys.path.insert(0, str(Path(__file__).resolve().parent))",
+     "read_at": "/home/ubuntu/EYEKB_REPO/mcp_server/server.py:48"
+    }
+   ],
+   "read_at": [
+    "/home/ubuntu/EYEKB_REPO/mcp_server/server.py:49"
+   ]
+  },
+  "serving_states": {
+   "sys_path": [],
+   "read_at": [
+    "/mnt/D/EyeKB/mcp_server/eyekb_states.py:1403"
+   ]
+  },
+  "repo_states": {
+   "sys_path": [],
+   "read_at": [
+    "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_states.py:1413"
+   ]
+  },
+  "gate153": {
+   "sys_path": [
+    {
+     "line": "sys.path.insert(0, \"/mnt/D/EyeKB/mcp_server\")",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:13"
+    }
+   ],
+   "read_at": [
+    "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py:14"
+   ]
+  },
+  "gate82": {
+   "sys_path": [
+    {
+     "line": "sys.path.insert(0, \"/mnt/D/EyeKB/mcp_server\")",
+     "read_at": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:20"
+    }
+   ],
+   "read_at": [
+    "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py:22"
+   ]
+  },
+  "guarded_runner": {
+   "sys_path": [
+    {
+     "line": "sys.path.insert(0, \"%(core_dir)s\")",
+     "read_at": "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/run_gate_guarded.py:35"
+    }
+   ],
+   "read_at": [
+    "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/run_gate_guarded.py:36"
+   ]
+  }
+ },
+ "nine_questions": {
+  "1_service_entry": {
+   "answer": "mcp_server/server.py, one file per build; each inserts its own directory at sys.path[0] and loads the core next to it",
+   "read_at": "server.py:36 (serving) / server.py:48 (repository)"
+  },
+  "2_core_identity": {
+   "answer": "serving 1ac69fdbfff16af5... 111,037 B; repository f6e199257e068be5... 125,570 B; siblings byte-identical",
+   "read_at": "targets.serving_core.sha256 / targets.repo_core.sha256"
+  },
+  "3_repo_entries": {
+   "answer": "the repository server loads the repository core; no gate loads the repository core; the serving server additionally imports eyekb_tree_matrix, which the repository does not contain",
+   "read_at": "server.py:44 (serving import, unguarded)"
+  },
+  "4_import_resolution": {
+   "answer": "two mechanisms: server inserts its own parent dir; both gates hardcode /mnt/D/EyeKB/mcp_server, so cwd is irrelevant to the gates and decisive for the servers",
+   "read_at": "GATE153.py:13 / GATE82.py:20"
+  },
+  "5_data_dependencies": {
+   "answer": "core derives EYEKB_ROOT from __file__.parents[1] and reads kb/ + clients/ beneath it; EYEKB_DB_DIR can override the database directory in both builds; none of these data trees is under version control",
+   "read_at": "eyekb_core.py:21-23, :61"
+  },
+  "6_config_dependencies": {
+   "answer": "15 switches in the serving core, 16 in the repository; 9 shared, 6 serving-only (incl. EYEKB_ACT_OPTIC), 7 repository-only (incl. FALLBACK_WIDEN x3)",
+   "read_at": "switch_inventory"
+  },
+  "7_g153_g82_reach_core": {
+   "answer": "they reach the SERVING core only, via a hardcoded path; the gates exercise query_marker (3 calls), _load_marker_dbs (2) and _crosswalk_path (1) out of 58 top-level functions",
+   "read_at": "GATE153.py:14,121,148,283"
+  },
+  "8_anchor_execution": {
+   "answer": "engine not re-run: nine stored fold maps are consumed; anchor_layer.classify is executed from the repository; the 287 MB reference matrix is consumed and has no frozen duplicate",
+   "read_at": "docs/plans/mem_tree_20261211/scripts/s13_anchor_ab.py"
+  },
+  "9_coverage_gaps": {
+   "answer": "repository core: zero reference coverage; 6 of 7 public functions: no scored reference; tree-matrix channel: none and module absent from repository; 7 repository-only switches: none",
+   "read_at": "REPORT_WAVE1.md section 8"
+  }
+ }
+}
