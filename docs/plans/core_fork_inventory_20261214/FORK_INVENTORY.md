@@ -10,7 +10,7 @@ Status: **finding, not a fix.** No file was merged, copied into `mcp_server/`, o
 
 | statement | evidence |
 |---|---|
-| the core that serves production is not in this repository | `git hash-object` on the runtime file gives `e5c432ac…`; `git cat-file -e e5c432ac…` → **not in the object database**, i.e. no commit has ever contained this file |
+| the core that serves production is **not recoverable from this repository** | `git hash-object` on the runtime file gives blob oid `e5c432ac…`; `git cat-file -e e5c432ac…` → **not present in this repository's object database**, so no checkout of it can produce this file. (This rules out recovery from this repository; it does not by itself exclude a copy in some other clone or an already-pruned unreachable object.) |
 | this repository's core has not been touched since **2026-10-29** | `git log -1 -- mcp_server/eyekb_core.py` → `84db94e 2026-10-29 Report near-miss candidates when a marker query abstains` |
 | the runtime core forked from this repository around **2026-10-20/21** | closest committed version by line similarity is `dd382db` (2026-10-20, 1,590 lines) at **0.864**; every later commit is further away |
 | the runtime core has been patched in place since then | 62 functions vs 60, only 46 in common |
@@ -59,7 +59,8 @@ Regenerate with `diff_fork.py` (every number below is its output; `out/fork_func
    (`plans/panel_ops_20261203/GATE153.py`) has `/mnt/D/EyeKB/mcp_server` hard-coded in its `sys.path`.
 2. **One PI-signed activation has never run.** `onfibro_v13` is on the default `all` route in the
    repository (`ONFIBRO_DEFAULT_LIBS = ("onfibro_v13",)`, PI-signed 2026-10-22) and the runtime core
-   contains no reference to it at all. This is already logged elsewhere as "activated in the source
+   contains no occurrence of the name — which establishes that the runtime has no explicit
+   registration path for it, not that no other loading path could ever have reached that file. This is already logged elsewhere as "activated in the source
    repository, never in effect at runtime"; the fork inventory shows it is not an accident of one
    wave but a structural property — production has not received any repository commit since
    2026-10-29. The other three repository-only registrations (`cl56`, `subtype_v14`,
@@ -90,14 +91,17 @@ Chinese comments (the repository's text is English-only), and translating those 
 byte identity that makes a snapshot worth having. Publishing the runtime core therefore needs an
 English migration wave performed **on the file that is destined for `mcp_server/`**, not on a copy —
 which is one more argument for closing the fork rather than mirroring it. The authoritative bytes are
-identified by `sha256 1ac69fdb…` in `out/fork_functions.json` (`runtime_core_sha1`).
+identified by two independent digests in `out/fork_functions.json`: `runtime_core_sha256 = 1ac69fdb…`
+(SHA-256 of the bytes) and `runtime_core_git_blob_oid = e5c432ac…` (git's SHA-1 blob id, which is what
+`cat-file` answers to). The repository core carries the same pair as `repo_core_sha256` /
+`repo_core_git_blob_oid`.
 
 ## 5. Options
 
 | option | cost / risk | what it buys |
 |---|---|---|
 | **1. Inventory only (done today)** | none | the fork is documented and regenerable; it stops being invisible |
-| **2. Declare runtime canonical, then re-land the repository-only waves one at a time** | 4 re-lands, each needing a 153/82 gate; only `onfibro_v13` changes behaviour today, the other three are default-off | one engine instead of two; production gains the optic-nerve fibroblast carrier; the repository becomes the source of truth again |
+| **2. Declare runtime canonical, then re-land the repository-only waves one at a time** | 4 re-lands as a **floor** — 46 shared function names do not prove equal implementations, so the real work order is set by the semantic diff; only `onfibro_v13` changes behaviour today, the other three are default-off | one engine instead of two; production gains the optic-nerve fibroblast carrier; the repository becomes the source of truth again |
 | **3. Declare repository canonical, push it to production** | immediate regression: loses specrank, tissue-alias, ORG demotion, the scope guard, v12 and v16 | nothing — this is strictly worse than today |
 | **4. Commit the runtime file to the repository every week and never reconcile** | near zero | stops the gap from growing, leaves two engines |
 
@@ -121,5 +125,34 @@ be closed first.
 | fork point ≈ 2026-10-20 | `diff_fork.py`: difflib ratio of the runtime file against all 37 committed versions; max 0.864 at `dd382db` |
 | 16 runtime-only / 14 repo-only functions | `diff_fork.py` regex over both files; lists printed in `out/fork_functions.json` |
 | capability keyword counts | same script, case-insensitive regex counts, table quoted verbatim |
-| runtime file identity | `sha256sum /mnt/D/EyeKB/mcp_server/eyekb_core.py` → `1ac69fdb…`, recorded as `runtime_core_sha1` in `out/fork_functions.json` |
+| runtime file identity | `sha256sum` → `1ac69fdb…` (`runtime_core_sha256`); `git hash-object` → `e5c432ac…` (`runtime_core_git_blob_oid`). The two digest families are recorded in separate fields |
 | CJK count in the runtime file | `grep -cP '[\x{4e00}-\x{9fff}]'` → 41 lines of 2,000 |
+
+## 7. Corrections from an independent review (2026-12-14, `gpt-6.3-astra`)
+
+An external reviewer read this note together with the optic-nerve A/B report. Five of its objections
+were checkable and are recorded here; the ones it got right have been applied rather than argued.
+
+| objection | verdict | what changed |
+|---|---|---|
+| the provenance row confuses two digest families — the JSON field named `runtime_core_sha1` holds git's SHA-1 blob id `e5c432ac…`, while the text called it `sha256` | **correct, real defect in this note** | split into `runtime_core_git_blob_oid` / `runtime_core_sha256` / `repo_core_git_blob_oid` / `repo_core_sha256` in both the JSON and §1/§4/§6 |
+| "never been in git" is stronger than `git cat-file -e` can support | **correct** | retitled to "not recoverable from this repository", with the residual possibilities (another clone, a pruned unreachable object) written into the row |
+| keyword counts cannot prove a capability never took effect through another path | **correct** | the `onfibro_v13` sentence now says "no explicit registration path", not "never ran" |
+| migrating to English is not a reason to delay freezing the bytes | **correct, and this note took the wrong side of that trade** | the archive now lives outside the repository, in `plans/core_fork_inventory_20261214/FROZEN_ARCHIVE/` on the mirror, with a SHA-256 manifest committed instead of the bytes |
+| treating "four re-lands" as the whole reconciliation cost is unsupported — 46 shared function names do not prove equal implementations | **correct** | the cost estimate in §5 is explicitly marked as a floor, pending the semantic diff in the reviewer's step 3 |
+
+Two further objections concern the A/B report rather than this note: that the paired bootstrap adds
+nothing beyond the four known flips (verified numerically: `1-(149/153)^153 = 0.98263` against the
+measured 0.98195), and that the phrase "the scoring path resolves ties by dictionary order" is an
+untested hypothesis. Both are accepted; the mechanism is now an open question with a named experiment,
+not a conclusion.
+
+The reviewer's terminal rulings, quoted in its own words:
+
+- the runtime implementation may serve as the **behavioural baseline** for a migration, but the
+  repository must become the **single authoritative source**; neither side may overwrite the other;
+- optic-nerve v12 **stays on** — the evidence supports the product decision, not a generalisation claim;
+- the JSON-order sensitivity is a **P1 correctness defect**: freeze first, then an independent A/B, and
+  no direct edit to the runtime;
+- if only one thing is done: **freeze a production baseline that a third party can replay in a clean
+  environment**, because every other item depends on it.

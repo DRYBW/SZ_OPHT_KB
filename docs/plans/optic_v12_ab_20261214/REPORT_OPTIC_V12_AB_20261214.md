@@ -153,3 +153,46 @@ unmodified there per the append-only rule:
    entry point. `gate_run.py` + `parts/*.npz` were present; option A never needed a re-download.
 2. "the A/B is unverified": it is now verified to the extent a post-hoc run can verify it. The gap
    that remains is the missing pre-registration, not the measurement.
+## 8. Independent review, and what it changed here (2026-12-14)
+
+The report and the core-fork inventory were sent to an external reviewer (`gpt-6.3-astra`) for a
+terminal ruling. Its verdict on the activation: **keep v12 on**, and that verdict is about the
+product decision only — not about generalisation. Four of its objections apply to this document and
+are accepted; they are recorded here rather than argued.
+
+1. **The bootstrap was carrying too much weight.** With four discordant pairs all one way and 149
+   unchanged, an ordinary per-group bootstrap gives a positive-resample probability of
+   `1-(149/153)^153 = 0.9826`, which is what the measured 0.98195 is. So the interval is a restatement
+   of the four flips, not independent evidence, and it must not be read as "98.2% probability the
+   library works". The exact McNemar test on those four discordant pairs is p=0.0625 one-sided
+   (p=0.125 two-sided), and even that assumes group independence, which the clustering below
+   contradicts.
+2. **The four gains are clustered.** All four come from one coverage source, two studies, two cell
+   types. Resampling groups cannot manufacture cross-study generalisation. "No source decreasing" is
+   a statement about the reported strata; it is not "no query regressed".
+3. **"Other libraries changed the floor" is unproven.** It is a plausible explanation for 130→134
+   versus 139→143, but no reconstruction of the 2026-12-02 configuration was performed. Write
+   "the absolute counts are not comparable across the two dates; the delta is", not "the floor moved
+   because of other libraries".
+4. **"differs only by Monte-Carlo noise" overstates.** The difference is compatible with Monte-Carlo
+   noise, but the original seed and resample count were never on disk, so it cannot be confirmed.
+
+Two additions to the harness, both in this directory:
+
+- `run_gate_guarded.py` — pins the evaluation object. It probes, in a child process with the arm's
+  exact environment, which core file was imported, its SHA-256 and which marker libraries were
+  actually loaded; refuses to run on an identity mismatch; records every `EYEKB_*` variable in
+  effect; and re-checks the core digest after the run. This exists because both mistakes made today
+  — a leaked `EYEKB_ACT_OPTIC=0` and a wrong entry point — are invisible to the gates themselves.
+  Verified both ways: correct digest → runs (`RUNRECORD_G_ON.json`, arm P 143/153, 82 59/82);
+  wrong digest → refused with exit code 2.
+- `FREEZE_MANIFEST_20261214.json` (in `../core_fork_inventory_20261214/out/`) — byte-level freeze of
+  53 files: the runtime core and its five backups, 33 marker libraries in their original key order,
+  the crosswalk, the two gates and the baseline, the four npz inputs, and both arms' outputs. The
+  archive itself sits outside the repository because the runtime core carries Chinese comments and
+  translating it would destroy the byte identity that makes a freeze useful.
+
+What this document still may not be used to say: that the original activation experiment was
+reproduced (its absolute counts and configuration were not recovered); that v12 was pre-registered;
+that v12 generalises across studies; that the new OPC class improved OPC identification; or that no
+query regressed.

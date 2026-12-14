@@ -1,0 +1,459 @@
+{
+ "purpose": "Byte-level freeze of the engine and inputs behind the 2026-12-14 153/82 gate numbers",
+ "rule": "copies are byte-identical; nothing translated, re-serialised or reordered",
+ "created": "2026-12-14T22:35:58",
+ "mirror_root": "/mnt/D/EyeKB",
+ "repository": {
+  "head": "96f585d2c31dd48ee15144ae964a75e23b7a10df",
+  "head_subject": "Inventory the production-vs-repository core fork: the engine that serves queries has never been committed",
+  "dirty": true,
+  "core_last_commit": "84db94e 2026-10-29 Report near-miss candidates when a marker query abstains"
+ },
+ "environment": {
+  "python": "3.10.20",
+  "executable": "/home/ubuntu/.conda/envs/pipeline_env/bin/python",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "numpy": "2.2.6",
+  "eyekb_switches_in_env": {},
+  "note": "a leaked EYEKB_ACT_OPTIC in a shell produced two invalid arms on 2026-12-14; the switch state is part of the measurement and is frozen here for that reason"
+ },
+ "buckets": {
+  "runtime_core": [
+   {
+    "source": "/mnt/D/EyeKB/mcp_server/eyekb_core.py",
+    "size_bytes": 111037,
+    "mtime_iso": "2026-12-03T14:36:06",
+    "sha256": "1ac69fdbfff16af53f713425c8190b7f92d9f5033a3c2128f3f3e448815fb1e9",
+    "archived_as": "runtime_core/eyekb_core.py",
+    "archived_sha256": "1ac69fdbfff16af53f713425c8190b7f92d9f5033a3c2128f3f3e448815fb1e9"
+   },
+   {
+    "source": "/mnt/D/EyeKB/mcp_server/eyekb_core.py.bak-20261206-treewire",
+    "size_bytes": 111037,
+    "mtime_iso": "2026-12-03T14:36:06",
+    "sha256": "1ac69fdbfff16af53f713425c8190b7f92d9f5033a3c2128f3f3e448815fb1e9",
+    "archived_as": "runtime_core/eyekb_core.py.bak-20261206-treewire",
+    "archived_sha256": "1ac69fdbfff16af53f713425c8190b7f92d9f5033a3c2128f3f3e448815fb1e9"
+   },
+   {
+    "source": "/mnt/D/EyeKB/mcp_server/eyekb_core.py.bak-pre-geneevidence",
+    "size_bytes": 105596,
+    "mtime_iso": "2026-12-03T10:36:22",
+    "sha256": "7589fa180110f70a7300198e2df137a17484295c3e8d96dc07ef3ac9d594a7cb",
+    "archived_as": "runtime_core/eyekb_core.py.bak-pre-geneevidence",
+    "archived_sha256": "7589fa180110f70a7300198e2df137a17484295c3e8d96dc07ef3ac9d594a7cb"
+   },
+   {
+    "source": "/mnt/D/EyeKB/mcp_server/eyekb_core.py.bak-pre-orgdemote",
+    "size_bytes": 99672,
+    "mtime_iso": "2026-12-02T22:44:08",
+    "sha256": "e054aac4785205f7b90b306b8480da79dbbbfee02d56641ddcbdea74e10b751d",
+    "archived_as": "runtime_core/eyekb_core.py.bak-pre-orgdemote",
+    "archived_sha256": "e054aac4785205f7b90b306b8480da79dbbbfee02d56641ddcbdea74e10b751d"
+   },
+   {
+    "source": "/mnt/D/EyeKB/mcp_server/eyekb_core.py.bak-pre-tissuealias",
+    "size_bytes": 98947,
+    "mtime_iso": "2026-12-02T22:43:55",
+    "sha256": "189d895b1ce3f97ba5f61086116ca9f4cb3aceef92433a08160fd3ebf4852000",
+    "archived_as": "runtime_core/eyekb_core.py.bak-pre-tissuealias",
+    "archived_sha256": "189d895b1ce3f97ba5f61086116ca9f4cb3aceef92433a08160fd3ebf4852000"
+   },
+   {
+    "source": "/mnt/D/EyeKB/mcp_server/eyekb_core.py.bak-20261202-specrank",
+    "size_bytes": 93785,
+    "mtime_iso": "2026-12-02T19:01:32",
+    "sha256": "959e6b619e92867b5a35d348c59bbffc53fa5cb7829a4fa466904e62a32deba6",
+    "archived_as": "runtime_core/eyekb_core.py.bak-20261202-specrank",
+    "archived_sha256": "959e6b619e92867b5a35d348c59bbffc53fa5cb7829a4fa466904e62a32deba6"
+   }
+  ],
+  "marker_libraries": [
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/_concept_kind_sidecar_v1.json",
+    "size_bytes": 16926,
+    "mtime_iso": "2026-10-20T21:55:59",
+    "sha256": "7564b3ca918159d03f28909f8c4127ea8cd75038d7662fdf973634d80f0e883c",
+    "archived_as": "marker_libraries/_concept_kind_sidecar_v1.json",
+    "archived_sha256": "7564b3ca918159d03f28909f8c4127ea8cd75038d7662fdf973634d80f0e883c"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/_k9_ocs_rules_overlay_v1.json",
+    "size_bytes": 122169,
+    "mtime_iso": "2026-10-20T21:55:59",
+    "sha256": "87c06f71b430343d4ad9a5c3de504d868922cc7f8be79b07f1103c0305ee4d3b",
+    "archived_as": "marker_libraries/_k9_ocs_rules_overlay_v1.json",
+    "archived_sha256": "87c06f71b430343d4ad9a5c3de504d868922cc7f8be79b07f1103c0305ee4d3b"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/_raggap_c_linkbackfill_v1.json",
+    "size_bytes": 338105,
+    "mtime_iso": "2026-10-20T21:55:59",
+    "sha256": "c3d02f8c95f1c4b74424c2c29a40d45c93dc817432656d44e5e76506cd190e02",
+    "archived_as": "marker_libraries/_raggap_c_linkbackfill_v1.json",
+    "archived_sha256": "c3d02f8c95f1c4b74424c2c29a40d45c93dc817432656d44e5e76506cd190e02"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/_raggap_errata_v1.json",
+    "size_bytes": 9718,
+    "mtime_iso": "2026-10-20T21:55:59",
+    "sha256": "8778a8081335ed17358912e16a251f712c2654efbf158171b3e374abb413f2f4",
+    "archived_as": "marker_libraries/_raggap_errata_v1.json",
+    "archived_sha256": "8778a8081335ed17358912e16a251f712c2654efbf158171b3e374abb413f2f4"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_cl_alignment_v1.json",
+    "size_bytes": 20199,
+    "mtime_iso": "2026-10-20T21:55:59",
+    "sha256": "64f077e8ce91ad07892d66b2ec4ec6d54d27e31ccf36fbab123d8741a4b8ddc3",
+    "archived_as": "marker_libraries/markers_cl_alignment_v1.json",
+    "archived_sha256": "64f077e8ce91ad07892d66b2ec4ec6d54d27e31ccf36fbab123d8741a4b8ddc3"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_cl_alignment_v2_unified.json",
+    "size_bytes": 24175,
+    "mtime_iso": "2026-12-11T01:18:49",
+    "sha256": "cd05ad71ae779e24e38dfa5074c3517e47baead0ea10c16d6c41eda240d0c93f",
+    "archived_as": "marker_libraries/markers_cl_alignment_v2_unified.json",
+    "archived_sha256": "cd05ad71ae779e24e38dfa5074c3517e47baead0ea10c16d6c41eda240d0c93f"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_k9_ocs_increment.json",
+    "size_bytes": 27850,
+    "mtime_iso": "2026-12-02T22:41:23",
+    "sha256": "e4ee0a868f012bc2d91699543936e998701dbdc6ab92ab3b8e82699e28838e8e",
+    "archived_as": "marker_libraries/markers_k9_ocs_increment.json",
+    "archived_sha256": "e4ee0a868f012bc2d91699543936e998701dbdc6ab92ab3b8e82699e28838e8e"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_membrane_v1.json",
+    "size_bytes": 201312,
+    "mtime_iso": "2026-12-11T17:41:41",
+    "sha256": "a5ec3b324820ecc582a8cbbbf819db5b33b89db02bcaf512cdcc6f54aeab5045",
+    "archived_as": "marker_libraries/markers_membrane_v1.json",
+    "archived_sha256": "a5ec3b324820ecc582a8cbbbf819db5b33b89db02bcaf512cdcc6f54aeab5045"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_states_v1_disease.json",
+    "size_bytes": 25152,
+    "mtime_iso": "2026-11-16T18:25:06",
+    "sha256": "09e702d2d565e97f18835a182d54da6b4306d43aba04b4af34a7047af002f14d",
+    "archived_as": "marker_libraries/markers_states_v1_disease.json",
+    "archived_sha256": "09e702d2d565e97f18835a182d54da6b4306d43aba04b4af34a7047af002f14d"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_states_v2.10_disease.json",
+    "size_bytes": 789718,
+    "mtime_iso": "2026-11-19T22:05:56",
+    "sha256": "e029d18a3ca0d5110b38959e8dac60c42e71753b8e08028f98e633d0c77dbaed",
+    "archived_as": "marker_libraries/markers_states_v2.10_disease.json",
+    "archived_sha256": "e029d18a3ca0d5110b38959e8dac60c42e71753b8e08028f98e633d0c77dbaed"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_states_v2.1_disease.json",
+    "size_bytes": 294450,
+    "mtime_iso": "2026-11-17T05:16:30",
+    "sha256": "e905457864767ef518778a548216d7ef95ca8618fd15fb58e269314f9a6aa38d",
+    "archived_as": "marker_libraries/markers_states_v2.1_disease.json",
+    "archived_sha256": "e905457864767ef518778a548216d7ef95ca8618fd15fb58e269314f9a6aa38d"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_states_v2.2_disease.json",
+    "size_bytes": 354467,
+    "mtime_iso": "2026-11-17T05:26:00",
+    "sha256": "3abd3e0e5392c741dbd8d69a89bfbe387cd691c9075e3844d42728863cc98811",
+    "archived_as": "marker_libraries/markers_states_v2.2_disease.json",
+    "archived_sha256": "3abd3e0e5392c741dbd8d69a89bfbe387cd691c9075e3844d42728863cc98811"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_states_v2.3_disease.json",
+    "size_bytes": 405973,
+    "mtime_iso": "2026-11-17T05:32:15",
+    "sha256": "6fff0ce016f7924c3588e9ba170ec77275a9a8cfef7c5e513de916bf6c74fc14",
+    "archived_as": "marker_libraries/markers_states_v2.3_disease.json",
+    "archived_sha256": "6fff0ce016f7924c3588e9ba170ec77275a9a8cfef7c5e513de916bf6c74fc14"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_states_v2.4_disease.json",
+    "size_bytes": 429292,
+    "mtime_iso": "2026-11-17T05:41:20",
+    "sha256": "17302270097e925830d54401bf80a34dba40a0326ea1d6ccd42b2fa40716cf20",
+    "archived_as": "marker_libraries/markers_states_v2.4_disease.json",
+    "archived_sha256": "17302270097e925830d54401bf80a34dba40a0326ea1d6ccd42b2fa40716cf20"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_states_v2.5_disease.json",
+    "size_bytes": 537920,
+    "mtime_iso": "2026-11-17T05:48:22",
+    "sha256": "aa9ee1bf2835a6d056215e5f80f6da2c8f6a8a31664c5783490400f10c0d1bec",
+    "archived_as": "marker_libraries/markers_states_v2.5_disease.json",
+    "archived_sha256": "aa9ee1bf2835a6d056215e5f80f6da2c8f6a8a31664c5783490400f10c0d1bec"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_states_v2.6_disease.json",
+    "size_bytes": 556234,
+    "mtime_iso": "2026-11-18T11:36:52",
+    "sha256": "dad29924642ebba6e8cb45178065162e0d3607341c15983ed142ba63ba5d5b9a",
+    "archived_as": "marker_libraries/markers_states_v2.6_disease.json",
+    "archived_sha256": "dad29924642ebba6e8cb45178065162e0d3607341c15983ed142ba63ba5d5b9a"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_states_v2.7_disease.json",
+    "size_bytes": 591842,
+    "mtime_iso": "2026-11-18T17:00:46",
+    "sha256": "6969c46c88d8729f495059efeb9b846cc0cac3d5c247afb9292d700c41b4b5ae",
+    "archived_as": "marker_libraries/markers_states_v2.7_disease.json",
+    "archived_sha256": "6969c46c88d8729f495059efeb9b846cc0cac3d5c247afb9292d700c41b4b5ae"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_states_v2.8_disease.json",
+    "size_bytes": 657773,
+    "mtime_iso": "2026-11-19T12:21:14",
+    "sha256": "449bf70f89b3a129aa2f5e5ce3b701a9494faf170f75924c9034de7e48b85096",
+    "archived_as": "marker_libraries/markers_states_v2.8_disease.json",
+    "archived_sha256": "449bf70f89b3a129aa2f5e5ce3b701a9494faf170f75924c9034de7e48b85096"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_states_v2.9_disease.json",
+    "size_bytes": 788154,
+    "mtime_iso": "2026-11-19T17:47:57",
+    "sha256": "19749eb62778ede540c3811ee1bf9be659a33085b87f0f11ea4b1f54542e1bc8",
+    "archived_as": "marker_libraries/markers_states_v2.9_disease.json",
+    "archived_sha256": "19749eb62778ede540c3811ee1bf9be659a33085b87f0f11ea4b1f54542e1bc8"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_states_v2_disease.json",
+    "size_bytes": 294695,
+    "mtime_iso": "2026-11-17T00:58:02",
+    "sha256": "385dc81cef853010da695f3e8026cc5f5b76b9c9e28f386418bd00a2661474d9",
+    "archived_as": "marker_libraries/markers_states_v2_disease.json",
+    "archived_sha256": "385dc81cef853010da695f3e8026cc5f5b76b9c9e28f386418bd00a2661474d9"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_v10_antseg_increment.json",
+    "size_bytes": 25315,
+    "mtime_iso": "2026-12-03T10:23:31",
+    "sha256": "ef7fd259dc46cc6a82187d05b0f19516d127867ef0b426489a28980ba6c8f24b",
+    "archived_as": "marker_libraries/markers_v10_antseg_increment.json",
+    "archived_sha256": "ef7fd259dc46cc6a82187d05b0f19516d127867ef0b426489a28980ba6c8f24b"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_v11_lensiris_increment.json",
+    "size_bytes": 7441,
+    "mtime_iso": "2026-10-28T17:12:58",
+    "sha256": "cf4120f4147ff2ad45ef3a8a4c47df8acdad46b6065102e9c88767d651d3d411",
+    "archived_as": "marker_libraries/markers_v11_lensiris_increment.json",
+    "archived_sha256": "cf4120f4147ff2ad45ef3a8a4c47df8acdad46b6065102e9c88767d651d3d411"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_v12_optic_nerve_increment.json",
+    "size_bytes": 11814,
+    "mtime_iso": "2026-12-03T10:23:31",
+    "sha256": "0421b6fe24d2c3166b3cab18d64d44f563103a09aa71d565892c7855ee38144e",
+    "archived_as": "marker_libraries/markers_v12_optic_nerve_increment.json",
+    "archived_sha256": "0421b6fe24d2c3166b3cab18d64d44f563103a09aa71d565892c7855ee38144e"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_v16_choroid_increment.json",
+    "size_bytes": 11536,
+    "mtime_iso": "2026-12-03T10:35:41",
+    "sha256": "f3616046a9fc62f49c02339bd3cd5449e8f9ec10b86169cab6b9becea2568cde",
+    "archived_as": "marker_libraries/markers_v16_choroid_increment.json",
+    "archived_sha256": "f3616046a9fc62f49c02339bd3cd5449e8f9ec10b86169cab6b9becea2568cde"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+    "size_bytes": 4331,
+    "mtime_iso": "2026-10-20T21:55:59",
+    "sha256": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+    "archived_as": "marker_libraries/markers_v4.1_clean.json",
+    "archived_sha256": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_v5_retina_interneuron.json",
+    "size_bytes": 93831,
+    "mtime_iso": "2026-10-20T21:55:59",
+    "sha256": "2caaa0248af576e08f8a29ac0e4e702f470a1c142eb443273665052349f26585",
+    "archived_as": "marker_libraries/markers_v5_retina_interneuron.json",
+    "archived_sha256": "2caaa0248af576e08f8a29ac0e4e702f470a1c142eb443273665052349f26585"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_v6_face_increment.json",
+    "size_bytes": 11763,
+    "mtime_iso": "2026-12-02T22:41:23",
+    "sha256": "f23126c5ad36667090d5762cc7ad1fe517e1c4e19572c74a77898b6c7140add2",
+    "archived_as": "marker_libraries/markers_v6_face_increment.json",
+    "archived_sha256": "f23126c5ad36667090d5762cc7ad1fe517e1c4e19572c74a77898b6c7140add2"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_v6_lacrimal_increment.json",
+    "size_bytes": 15275,
+    "mtime_iso": "2026-10-20T21:55:59",
+    "sha256": "f1a6eb83e77d20bc8c8dd9481cd272491b408e0cfceca03ab8502ecb33133e0e",
+    "archived_as": "marker_libraries/markers_v6_lacrimal_increment.json",
+    "archived_sha256": "f1a6eb83e77d20bc8c8dd9481cd272491b408e0cfceca03ab8502ecb33133e0e"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_v6_retina_repair.json",
+    "size_bytes": 60351,
+    "mtime_iso": "2026-10-20T21:55:59",
+    "sha256": "43cbdbd832783ddfdada84d1c14ac18fc8b249fe6b2495fdc5f5de44c9537719",
+    "archived_as": "marker_libraries/markers_v6_retina_repair.json",
+    "archived_sha256": "43cbdbd832783ddfdada84d1c14ac18fc8b249fe6b2495fdc5f5de44c9537719"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_v7_panel_increment.json",
+    "size_bytes": 62757,
+    "mtime_iso": "2026-10-20T21:55:59",
+    "sha256": "12686b05d1a6047b5df3dc6a62d0d206ac444d42994302c3c9d6dbb99fa5053c",
+    "archived_as": "marker_libraries/markers_v7_panel_increment.json",
+    "archived_sha256": "12686b05d1a6047b5df3dc6a62d0d206ac444d42994302c3c9d6dbb99fa5053c"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_v8_dev_retina.json",
+    "size_bytes": 37960,
+    "mtime_iso": "2026-10-02T00:15:53",
+    "sha256": "40d23beaa523704b1de20e6d52220736e7d89f08f967a049b742b4cd06907e56",
+    "archived_as": "marker_libraries/markers_v8_dev_retina.json",
+    "archived_sha256": "40d23beaa523704b1de20e6d52220736e7d89f08f967a049b742b4cd06907e56"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/markers_v9_dev_retina.json",
+    "size_bytes": 28755,
+    "mtime_iso": "2026-10-20T21:55:59",
+    "sha256": "0b60cd127fc39482eca07d377bb80fcf15def02278a091ec7089ca29b983a775",
+    "archived_as": "marker_libraries/markers_v9_dev_retina.json",
+    "archived_sha256": "0b60cd127fc39482eca07d377bb80fcf15def02278a091ec7089ca29b983a775"
+   },
+   {
+    "source": "/mnt/D/EyeKB/kb/markers/ortholog_bridge_v1.json",
+    "size_bytes": 387,
+    "mtime_iso": "2026-11-19T22:46:30",
+    "sha256": "8332f0e6fc57a226bd3a1a2d08dbad81ce05be51d0b75a618f41641f5c2f0f5f",
+    "archived_as": "marker_libraries/ortholog_bridge_v1.json",
+    "archived_sha256": "8332f0e6fc57a226bd3a1a2d08dbad81ce05be51d0b75a618f41641f5c2f0f5f"
+   }
+  ],
+  "crosswalk_and_baselines": [
+   {
+    "source": "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+    "size_bytes": 68892,
+    "mtime_iso": "2026-12-02T22:33:08",
+    "sha256": "dc51795f24ebae06d9b3200b10eb07c7b11d5e9a1ef24231043017843d2531c7",
+    "archived_as": "crosswalk_and_baselines/_tissue_class_crosswalk_v1.json",
+    "archived_sha256": "dc51795f24ebae06d9b3200b10eb07c7b11d5e9a1ef24231043017843d2531c7"
+   }
+  ],
+  "evaluation_harness": [
+   {
+    "source": "/mnt/D/EyeKB/plans/panel_ops_20261203/gate_run.py",
+    "size_bytes": 4228,
+    "mtime_iso": "2026-12-03T10:19:17",
+    "sha256": "a62e22ffb81ead352b9c868e8ba58d3800fa8aef123dcdf131f7d72f3f6aaae3",
+    "archived_as": "evaluation_harness/gate_run.py",
+    "archived_sha256": "a62e22ffb81ead352b9c868e8ba58d3800fa8aef123dcdf131f7d72f3f6aaae3"
+   },
+   {
+    "source": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py",
+    "size_bytes": 16206,
+    "mtime_iso": "2026-12-03T10:16:32",
+    "sha256": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+    "archived_as": "evaluation_harness/GATE153.py",
+    "archived_sha256": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6"
+   },
+   {
+    "source": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py",
+    "size_bytes": 6080,
+    "mtime_iso": "2026-12-03T10:16:52",
+    "sha256": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+    "archived_as": "evaluation_harness/GATE82.py",
+    "archived_sha256": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca"
+   },
+   {
+    "source": "/mnt/D/EyeKB/plans/panel_ops_20261203/REGRESSION_BASELINE_153.json",
+    "size_bytes": 44165,
+    "mtime_iso": "2026-12-03T10:16:38",
+    "sha256": "c0ac6a2b9d5bd9b6682b29a528c146c7b6d25980715a837f1d6eff2e9b494e73",
+    "archived_as": "evaluation_harness/REGRESSION_BASELINE_153.json",
+    "archived_sha256": "c0ac6a2b9d5bd9b6682b29a528c146c7b6d25980715a837f1d6eff2e9b494e73"
+   }
+  ],
+  "evaluation_inputs": [
+   {
+    "source": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+    "size_bytes": 16291353,
+    "mtime_iso": "2026-12-02T22:19:43",
+    "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+    "archived_as": "evaluation_inputs/part_0.npz",
+    "archived_sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564"
+   },
+   {
+    "source": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+    "size_bytes": 5386843,
+    "mtime_iso": "2026-12-02T22:21:54",
+    "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+    "archived_as": "evaluation_inputs/part_1.npz",
+    "archived_sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2"
+   },
+   {
+    "source": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+    "size_bytes": 11958123,
+    "mtime_iso": "2026-12-02T22:25:04",
+    "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+    "archived_as": "evaluation_inputs/part_2.npz",
+    "archived_sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41"
+   },
+   {
+    "source": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+    "size_bytes": 14327490,
+    "mtime_iso": "2026-12-02T22:27:10",
+    "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+    "archived_as": "evaluation_inputs/part_3.npz",
+    "archived_sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09"
+   }
+  ],
+  "results": [
+   {
+    "source": "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/GATES_AB_ON.json",
+    "size_bytes": 4219,
+    "mtime_iso": "2026-12-14T22:15:52",
+    "sha256": "aaf8d7717c6ab1b15369a845ee46027639dd68962eed5ab3ed18d45bb3265d77",
+    "archived_as": "results/GATES_AB_ON.json",
+    "archived_sha256": "aaf8d7717c6ab1b15369a845ee46027639dd68962eed5ab3ed18d45bb3265d77"
+   },
+   {
+    "source": "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/GATES_AB_OFF.json",
+    "size_bytes": 4220,
+    "mtime_iso": "2026-12-14T22:15:27",
+    "sha256": "33ae3d0cf51914652d522b090f5e4471e95027747d0d63383299a892d728caf6",
+    "archived_as": "results/GATES_AB_OFF.json",
+    "archived_sha256": "33ae3d0cf51914652d522b090f5e4471e95027747d0d63383299a892d728caf6"
+   },
+   {
+    "source": "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/FAILED_ON.txt",
+    "size_bytes": 3021,
+    "mtime_iso": "2026-12-14T22:16:17",
+    "sha256": "e6253cfd2ebccf0eac2ccacff38efef169db8f72716d5907e1e8cf401095c51d",
+    "archived_as": "results/FAILED_ON.txt",
+    "archived_sha256": "e6253cfd2ebccf0eac2ccacff38efef169db8f72716d5907e1e8cf401095c51d"
+   },
+   {
+    "source": "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/FAILED_OFF.txt",
+    "size_bytes": 3835,
+    "mtime_iso": "2026-12-14T22:16:06",
+    "sha256": "c38b09b4a92d09c598d0f28528bc1b875c513ffcbef5bb886036db7437b8d76d",
+    "archived_as": "results/FAILED_OFF.txt",
+    "archived_sha256": "c38b09b4a92d09c598d0f28528bc1b875c513ffcbef5bb886036db7437b8d76d"
+   },
+   {
+    "source": "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/PAIRED_BOOTSTRAP.json",
+    "size_bytes": 563,
+    "mtime_iso": "2026-12-14T22:16:51",
+    "sha256": "2a025b7e61216a0738f45584d2a12a78edac407c208b58a58f5f725ffcd5b688",
+    "archived_as": "results/PAIRED_BOOTSTRAP.json",
+    "archived_sha256": "2a025b7e61216a0738f45584d2a12a78edac407c208b58a58f5f725ffcd5b688"
+   }
+  ]
+ },
+ "missing": []
+}

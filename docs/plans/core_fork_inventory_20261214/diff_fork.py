@@ -13,6 +13,7 @@ Every number in FORK_INVENTORY.md comes from here; re-run to refresh.
 import argparse
 import collections
 import difflib
+import hashlib
 import json
 import os
 import re
@@ -54,6 +55,9 @@ def main():
         kw[k] = {"repo": len(re.findall(k, repo_src, re.I)), "runtime": len(re.findall(k, live_src, re.I))}
 
     live_sha1 = blob_sha1(a.live)
+    live_sha256 = hashlib.sha256(open(a.live, "rb").read()).hexdigest()
+    repo_sha1 = blob_sha1(a.repo)
+    repo_sha256 = hashlib.sha256(open(a.repo, "rb").read()).hexdigest()
     exists = subprocess.run(["git", "cat-file", "-e", live_sha1], cwd=a.git_repo,
                             capture_output=True).returncode == 0
 
@@ -79,9 +83,12 @@ def main():
 
     res = {
         "runtime_core": a.live,
-        "runtime_core_sha1": live_sha1,
+        "runtime_core_git_blob_oid": live_sha1,
+        "runtime_core_sha256": live_sha256,
         "runtime_core_present_in_repo_object_db": exists,
-        "repo_snapshot": a.repo,
+        "repo_core": a.repo,
+        "repo_core_git_blob_oid": repo_sha1,
+        "repo_core_sha256": repo_sha256,
         "repo_last_commit_touching_core": last_repo_commit,
         "functions": {
             "runtime_only": sorted(d_live - d_repo),
@@ -101,7 +108,9 @@ def main():
     os.makedirs(os.path.dirname(a.json) or ".", exist_ok=True)
     json.dump(res, open(a.json, "w"), ensure_ascii=False, indent=1)
 
-    print("runtime core in repo object DB:", exists)
+    print("runtime core git blob oid:", live_sha1, "(in repo object DB:", exists, ")")
+    print("runtime core sha256:", live_sha256)
+    print("repo core sha256:", repo_sha256)
     print("last repo commit touching the core:", last_repo_commit)
     print("functions: runtime %d, repo %d, shared %d" % (len(d_live), len(d_repo), len(shared)))
     print("runtime only (%d): %s" % (len(res["functions"]["runtime_only"]), ", ".join(res["functions"]["runtime_only"])))
