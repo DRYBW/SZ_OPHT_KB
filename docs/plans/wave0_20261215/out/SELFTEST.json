@@ -15,7 +15,8 @@
    "tally": {
     "identical": 20,
     "substantive_diff": 4
-   }
+   },
+   "mutation": "cites[:int(top_k)] -> cites[:int(top_k) + 1]"
   }
  },
  "T3_mutation_antseg_floor": {
@@ -29,7 +30,8 @@
     "identical": 22,
     "substantive_diff": 2
    },
-   "note": "not caught is a legitimate outcome if the floor is not on any path the corpus exercises; that is reported, not hidden"
+   "mutation": "ANTSEG_MIN_SHARED 2 -> 4",
+   "note": "this is a fixed acceptance mutation: not being caught is a FAIL, not an exploratory null result"
   }
  }
 }

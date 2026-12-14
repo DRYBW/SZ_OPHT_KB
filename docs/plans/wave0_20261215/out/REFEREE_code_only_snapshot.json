@@ -1,0 +1,1462 @@
+{
+ "core_a": "/tmp/w0s/A/mcp_server/eyekb_core.py",
+ "core_b": "/tmp/w0s/B/mcp_server/eyekb_core.py",
+ "tag_a": "live",
+ "tag_b": "repo",
+ "n_calls": 24,
+ "tally": {
+  "identical": 14,
+  "additive_only": 5,
+  "substantive_diff": 5
+ },
+ "by_function": {
+  "get_tissue_composition": {
+   "identical": 5,
+   "additive_only": 3
+  },
+  "get_kb_page": {
+   "identical": 3
+  },
+  "query_marker": {
+   "substantive_diff": 3,
+   "identical": 2
+  },
+  "explain_annotation": {
+   "additive_only": 2,
+   "identical": 1,
+   "substantive_diff": 2
+  },
+  "search_literature": {
+   "identical": 2
+  },
+  "list_kb_pages": {
+   "identical": 1
+  }
+ },
+ "rows": [
+  {
+   "i": 0,
+   "function": "get_tissue_composition",
+   "kwargs": {
+    "species": "human",
+    "tissue": "RPE",
+    "disease": "",
+    "development_stage": ""
+   },
+   "has_additions": false,
+   "has_removals": false,
+   "has_text_diff": false,
+   "has_substantive_diff": false,
+   "text_only": false,
+   "verdict": "identical",
+   "n_diff_paths": 0,
+   "diffs": []
+  },
+  {
+   "i": 1,
+   "function": "get_tissue_composition",
+   "kwargs": {
+    "species": "human",
+    "tissue": "RPE",
+    "disease": "",
+    "development_stage": "adult"
+   },
+   "has_additions": false,
+   "has_removals": false,
+   "has_text_diff": false,
+   "has_substantive_diff": false,
+   "text_only": false,
+   "verdict": "identical",
+   "n_diff_paths": 0,
+   "diffs": []
+  },
+  {
+   "i": 2,
+   "function": "get_tissue_composition",
+   "kwargs": {
+    "species": "human",
+    "tissue": "RPE",
+    "disease": "",
+    "development_stage": "fetal"
+   },
+   "has_additions": false,
+   "has_removals": false,
+   "has_text_diff": false,
+   "has_substantive_diff": false,
+   "text_only": false,
+   "verdict": "identical",
+   "n_diff_paths": 0,
+   "diffs": []
+  },
+  {
+   "i": 3,
+   "function": "get_tissue_composition",
+   "kwargs": {
+    "species": "human",
+    "tissue": "RPE",
+    "disease": "",
+    "development_stage": "developing"
+   },
+   "has_additions": false,
+   "has_removals": false,
+   "has_text_diff": false,
+   "has_substantive_diff": false,
+   "text_only": false,
+   "verdict": "identical",
+   "n_diff_paths": 0,
+   "diffs": []
+  },
+  {
+   "i": 4,
+   "function": "get_tissue_composition",
+   "kwargs": {
+    "species": "human",
+    "tissue": "RPE",
+    "disease": "",
+    "development_stage": "postnatal"
+   },
+   "has_additions": true,
+   "has_removals": false,
+   "has_text_diff": false,
+   "has_substantive_diff": false,
+   "text_only": false,
+   "verdict": "additive_only",
+   "n_diff_paths": 1,
+   "diffs": [
+    {
+     "path": "$.stage_literal",
+     "kind": "only_in_b",
+     "b": "{\"requested\": \"postnatal\", \"recognised_literal\": true, \"tier\": \"developing\", \"flag\": \"stage_literal_folded\", \"accepted_literals\": [\"\", \"fetal\", \"adult\", \"develo...(258 chars)"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "function": "get_tissue_composition",
+   "kwargs": {
+    "species": "human",
+    "tissue": "RPE",
+    "disease": "",
+    "development_stage": "unknown"
+   },
+   "has_additions": false,
+   "has_removals": false,
+   "has_text_diff": false,
+   "has_substantive_diff": false,
+   "text_only": false,
+   "verdict": "identical",
+   "n_diff_paths": 0,
+   "diffs": []
+  },
+  {
+   "i": 6,
+   "function": "get_tissue_composition",
+   "kwargs": {
+    "species": "human",
+    "tissue": "RPE",
+    "disease": "",
+    "development_stage": "organoid"
+   },
+   "has_additions": true,
+   "has_removals": false,
+   "has_text_diff": false,
+   "has_substantive_diff": false,
+   "text_only": false,
+   "verdict": "additive_only",
+   "n_diff_paths": 1,
+   "diffs": [
+    {
+     "path": "$.stage_literal",
+     "kind": "only_in_b",
+     "b": "{\"requested\": \"organoid\", \"recognised_literal\": false, \"tier\": \"unknown\", \"flag\": \"unrecognised_development_stage_literal\", \"accepted_literals\": [\"\", \"fetal\", \"...(401 chars)"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "function": "get_tissue_composition",
+   "kwargs": {
+    "species": "human",
+    "tissue": "RPE",
+    "disease": "",
+    "development_stage": "Organoid_Day30"
+   },
+   "has_additions": true,
+   "has_removals": false,
+   "has_text_diff": false,
+   "has_substantive_diff": false,
+   "text_only": false,
+   "verdict": "additive_only",
+   "n_diff_paths": 1,
+   "diffs": [
+    {
+     "path": "$.stage_literal",
+     "kind": "only_in_b",
+     "b": "{\"requested\": \"Organoid_Day30\", \"recognised_literal\": false, \"tier\": \"unknown\", \"flag\": \"unrecognised_development_stage_literal\", \"accepted_literals\": [\"\", \"fet...(407 chars)"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "function": "get_kb_page",
+   "kwargs": {
+    "scope": "index",
+    "name": ""
+   },
+   "has_additions": false,
+   "has_removals": false,
+   "has_text_diff": false,
+   "has_substantive_diff": false,
+   "text_only": false,
+   "verdict": "identical",
+   "n_diff_paths": 0,
+   "diffs": []
+  },
+  {
+   "i": 9,
+   "function": "get_kb_page",
+   "kwargs": {
+    "scope": "scope",
+    "name": ""
+   },
+   "has_additions": false,
+   "has_removals": false,
+   "has_text_diff": false,
+   "has_substantive_diff": false,
+   "text_only": false,
+   "verdict": "identical",
+   "n_diff_paths": 0,
+   "diffs": []
+  },
+  {
+   "i": 10,
+   "function": "get_kb_page",
+   "kwargs": {
+    "scope": "catalogue",
+    "name": ""
+   },
+   "has_additions": false,
+   "has_removals": false,
+   "has_text_diff": false,
+   "has_substantive_diff": false,
+   "text_only": false,
+   "verdict": "identical",
+   "n_diff_paths": 0,
+   "diffs": []
+  },
+  {
+   "i": 11,
+   "function": "query_marker",
+   "kwargs": {
+    "genes": [
+     "RPE65",
+     "BEST1",
+     "TTR",
+     "SERPINF1",
+     "CD3D",
+     "TRAC",
+     "KLRF1",
+     "NCR1",
+     "PTPRC"
+    ],
+    "library": "all"
+   },
+   "has_additions": true,
+   "has_removals": true,
+   "has_text_diff": false,
+   "has_substantive_diff": true,
+   "text_only": false,
+   "verdict": "substantive_diff",
+   "n_diff_paths": 5,
+   "diffs": [
+    {
+     "path": "$.antseg_guard.library",
+     "kind": "id_text_diff",
+     "key": "library",
+     "a": "\"markers_v10_antseg_increment.json,markers_v16_choroid_increment.json\"",
+     "b": "\"markers_v10_antseg_increment.json\""
+    },
+    {
+     "path": "$.gene_evidence_out_of_scope",
+     "kind": "only_in_a",
+     "a": "{\"PTPRC\": [{\"cell_type\": \"mast cell\", \"library\": \"markers_v10_antseg_increment.json\", \"declared_scope\": [\"cornea\", \"conjunctiv\", \"ocular_surface\", \"lens\", \"iris...(190 chars)"
+    },
+    {
+     "path": "$.gene_to_celltypes.PTPRC[len]",
+     "kind": "len_diff",
+     "a": 0,
+     "b": 1
+    },
+    {
+     "path": "$.provenance.conflicts[len]",
+     "kind": "len_diff",
+     "a": 26,
+     "b": 25
+    },
+    {
+     "path": "$.provenance.files[len]",
+     "kind": "len_diff",
+     "a": 9,
+     "b": 7
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "function": "query_marker",
+   "kwargs": {
+    "genes": [
+     "GFAP",
+     "VIM",
+     "S100B",
+     "AQP4",
+     "MPZ",
+     "PLP1",
+     "MBP",
+     "SOX10"
+    ],
+    "library": "all"
+   },
+   "has_additions": true,
+   "has_removals": true,
+   "has_text_diff": false,
+   "has_substantive_diff": true,
+   "text_only": false,
+   "verdict": "substantive_diff",
+   "n_diff_paths": 20,
+   "diffs": [
+    {
+     "path": "$.antseg_guard.library",
+     "kind": "id_text_diff",
+     "key": "library",
+     "a": "\"markers_v10_antseg_increment.json,markers_v16_choroid_increment.json\"",
+     "b": "\"markers_v10_antseg_increment.json\""
+    },
+    {
+     "path": "$.celltype_ranking[len]",
+     "kind": "len_diff",
+     "a": 8,
+     "b": 6
+    },
+    {
+     "path": "$.celltype_ranking[3].cell_type",
+     "kind": "id_text_diff",
+     "key": "cell_type",
+     "a": "\"optic_nerve_v12::oligodendrocyte\"",
+     "b": "\"MG\""
+    },
+    {
+     "path": "$.celltype_ranking[3].library",
+     "kind": "id_text_diff",
+     "key": "library",
+     "a": "\"<EYEKB_ROOT>/kb/markers/markers_v12_optic_nerve_increment.json\"",
+     "b": "\"<EYEKB_ROOT>/kb/markers/markers_v4.1_clean.json\""
+    },
+    {
+     "path": "$.celltype_ranking[3].n_shared",
+     "kind": "value_diff[int]",
+     "key": "n_shared",
+     "a": "4",
+     "b": "2"
+    },
+    {
+     "path": "$.celltype_ranking[3].shared_genes[len]",
+     "kind": "len_diff",
+     "a": 4,
+     "b": 2
+    },
+    {
+     "path": "$.celltype_ranking[3].shared_genes[0]",
+     "kind": "id_text_diff",
+     "key": "shared_genes",
+     "a": "\"S100B\"",
+     "b": "\"VIM\""
+    },
+    {
+     "path": "$.celltype_ranking[3].shared_genes[1]",
+     "kind": "id_text_diff",
+     "key": "shared_genes",
+     "a": "\"PLP1\"",
+     "b": "\"S100B\""
+    },
+    {
+     "path": "$.celltype_ranking[4].cell_type",
+     "kind": "id_text_diff",
+     "key": "cell_type",
+     "a": "\"MG\"",
+     "b": "\"retina_interneuron::MG\""
+    },
+    {
+     "path": "$.celltype_ranking[4].library",
+     "kind": "id_text_diff",
+     "key": "library",
+     "a": "\"<EYEKB_ROOT>/kb/markers/markers_v4.1_clean.json\"",
+     "b": "\"<EYEKB_ROOT>/kb/markers/markers_v5_retina_interneuron.json\""
+    },
+    {
+     "path": "$.celltype_ranking[5].cell_type",
+     "kind": "id_text_diff",
+     "key": "cell_type",
+     "a": "\"retina_interneuron::MG\"",
+     "b": "\"retina_v6::Astro\""
+    },
+    {
+     "path": "$.celltype_ranking[5].library",
+     "kind": "id_text_diff",
+     "key": "library",
+     "a": "\"<EYEKB_ROOT>/kb/markers/markers_v5_retina_interneuron.json\"",
+     "b": "\"<EYEKB_ROOT>/kb/markers/markers_v6_retina_repair.json\""
+    },
+    {
+     "path": "$.celltype_ranking[5].shared_genes[0]",
+     "kind": "id_text_diff",
+     "key": "shared_genes",
+     "a": "\"VIM\"",
+     "b": "\"GFAP\""
+    },
+    {
+     "path": "$.gene_evidence_out_of_scope",
+     "kind": "only_in_a",
+     "a": "{\"S100B\": [{\"cell_type\": \"oligodendrocyte\", \"library\": \"markers_v10_antseg_increment.json\", \"declared_scope\": [\"cornea\", \"conjunctiv\", \"ocular_surface\", \"lens\",...(1544 chars)"
+    },
+    {
+     "path": "$.gene_to_celltypes.MBP[len]",
+     "kind": "len_diff",
+     "a": 1,
+     "b": 2
+    },
+    {
+     "path": "$.gene_to_celltypes.PLP1[len]",
+     "kind": "len_diff",
+     "a": 1,
+     "b": 2
+    },
+    {
+     "path": "$.gene_to_celltypes.S100B[len]",
+     "kind": "len_diff",
+     "a": 6,
+     "b": 7
+    },
+    {
+     "path": "$.gene_to_celltypes.SOX10[len]",
+     "kind": "len_diff",
+     "a": 1,
+     "b": 2
+    },
+    {
+     "path": "$.provenance.conflicts[len]",
+     "kind": "len_diff",
+     "a": 26,
+     "b": 25
+    },
+    {
+     "path": "$.provenance.files[len]",
+     "kind": "len_diff",
+     "a": 9,
+     "b": 7
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "function": "query_marker",
+   "kwargs": {
+    "genes": [
+     "CD68",
+     "C1QA",
+     "C1QB",
+     "MSR1",
+     "TMEM119",
+     "P2RY12",
+     "CD14",
+     "LYZ"
+    ],
+    "library": "all"
+   },
+   "has_additions": true,
+   "has_removals": true,
+   "has_text_diff": false,
+   "has_substantive_diff": true,
+   "text_only": false,
+   "verdict": "substantive_diff",
+   "n_diff_paths": 13,
+   "diffs": [
+    {
+     "path": "$.celltype_ranking[len]",
+     "kind": "len_diff",
+     "a": 7,
+     "b": 6
+    },
+    {
+     "path": "$.celltype_ranking[3].cell_type",
+     "kind": "id_text_diff",
+     "key": "cell_type",
+     "a": "\"microglial cell\"",
+     "b": "\"Micro\""
+    },
+    {
+     "path": "$.celltype_ranking[3].library",
+     "kind": "id_text_diff",
+     "key": "library",
+     "a": "\"<EYEKB_ROOT>/kb/markers/markers_v12_optic_nerve_increment.json\"",
+     "b": "\"<EYEKB_ROOT>/kb/markers/markers_v4.1_clean.json\""
+    },
+    {
+     "path": "$.celltype_ranking[3].n_shared",
+     "kind": "value_diff[int]",
+     "key": "n_shared",
+     "a": "2",
+     "b": "1"
+    },
+    {
+     "path": "$.celltype_ranking[3].shared_genes[len]",
+     "kind": "len_diff",
+     "a": 2,
+     "b": 1
+    },
+    {
+     "path": "$.celltype_ranking[3].shared_genes[0]",
+     "kind": "id_text_diff",
+     "key": "shared_genes",
+     "a": "\"MSR1\"",
+     "b": "\"C1QB\""
+    },
+    {
+     "path": "$.celltype_ranking[4].cell_type",
+     "kind": "id_text_diff",
+     "key": "cell_type",
+     "a": "\"Micro\"",
+     "b": "\"retina_interneuron::Micro\""
+    },
+    {
+     "path": "$.celltype_ranking[4].library",
+     "kind": "id_text_diff",
+     "key": "library",
+     "a": "\"<EYEKB_ROOT>/kb/markers/markers_v4.1_clean.json\"",
+     "b": "\"<EYEKB_ROOT>/kb/markers/markers_v5_retina_interneuron.json\""
+    },
+    {
+     "path": "$.celltype_ranking[5].cell_type",
+     "kind": "id_text_diff",
+     "key": "cell_type",
+     "a": "\"retina_interneuron::Micro\"",
+     "b": "\"retina_v6::Micro\""
+    },
+    {
+     "path": "$.celltype_ranking[5].library",
+     "kind": "id_text_diff",
+     "key": "library",
+     "a": "\"<EYEKB_ROOT>/kb/markers/markers_v5_retina_interneuron.json\"",
+     "b": "\"<EYEKB_ROOT>/kb/markers/markers_v6_retina_repair.json\""
+    },
+    {
+     "path": "$.gene_evidence_out_of_scope",
+     "kind": "only_in_a",
+     "a": "{\"MSR1\": [{\"cell_type\": \"microglial cell\", \"library\": \"markers_v12_optic_nerve_increment.json\", \"declared_scope\": [\"optic_nerve\", \"optic_disc\"]}], \"TMEM119\": [{...(295 chars)"
+    },
+    {
+     "path": "$.provenance.conflicts[len]",
+     "kind": "len_diff",
+     "a": 26,
+     "b": 25
+    },
+    {
+     "path": "$.provenance.files[len]",
+     "kind": "len_diff",
+     "a": 9,
+     "b": 7
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "function": "query_marker",
+   "kwargs": {
+    "genes": [
+     "RPE65",
+     "BEST1",
+     "TTR",
+     "SERPINF1",
+     "CD3D",
+     "TRAC",
+     "KLRF1",
+     "NCR1",
+     "PTPRC"
+    ],
+    "library": "retina"
+   },
+   "has_additions": false,
+   "has_removals": false,
+   "has_text_diff": false,
+   "has_substantive_diff": false,
+   "text_only": false,
+   "verdict": "identical",
+   "n_diff_paths": 0,
+   "diffs": []
+  },
+  {
+   "i": 15,
+   "function": "query_marker",
+   "kwargs": {
+    "genes": [
+     "RPE65",
+     "BEST1",
+     "TTR",
+     "SERPINF1",
+     "CD3D",
+     "TRAC",
+     "KLRF1",
+     "NCR1",
+     "PTPRC"
+    ],
+    "library": "antseg_v10"
+   },
+   "has_additions": false,
+   "has_removals": false,
+   "has_text_diff": false,
+   "has_substantive_diff": false,
+   "text_only": false,
+   "verdict": "identical",
+   "n_diff_paths": 0,
+   "diffs": []
+  },
+  {
+   "i": 16,
+   "function": "explain_annotation",
+   "kwargs": {
+    "cell_type": "RPE",
+    "tissue": "retina",
+    "top_k": 5
+   },
+   "has_additions": true,
+   "has_removals": false,
+   "has_text_diff": false,
+   "has_substantive_diff": false,
+   "text_only": false,
+   "verdict": "additive_only",
+   "n_diff_paths": 64,
+   "diffs": [
+    {
+     "path": "$.entries[0].citations[0].evidence_locator",
+     "kind": "only_in_b",
+     "b": "\"paragraph:17 @ 6. Proliferation and Plasticity of Retinal Pigment Epithelium Cells > 6.4. Differentiation of Stem/Progenitor Cells from the Retinal Pigment Epi...(195 chars)"
+    },
+    {
+     "path": "$.entries[0].citations[0].evidence_source",
+     "kind": "only_in_b",
+     "b": "\"corpus search\""
+    },
+    {
+     "path": "$.entries[0].citations[0].gene_match",
+     "kind": "only_in_b",
+     "b": "True"
+    },
+    {
+     "path": "$.entries[0].citations[0].genes_in_text",
+     "kind": "only_in_b",
+     "b": "[\"BEST1\", \"LRAT\", \"MITF\", \"RPE65\", \"TTR\"]"
+    },
+    {
+     "path": "$.entries[0].citations[1].evidence_locator",
+     "kind": "only_in_b",
+     "b": "\"paragraph:3 @ Results > Clustering analysis highlights 12 subpopulations of RPE cells\""
+    },
+    {
+     "path": "$.entries[0].citations[1].evidence_source",
+     "kind": "only_in_b",
+     "b": "\"corpus search\""
+    },
+    {
+     "path": "$.entries[0].citations[1].gene_match",
+     "kind": "only_in_b",
+     "b": "True"
+    },
+    {
+     "path": "$.entries[0].citations[1].genes_in_text",
+     "kind": "only_in_b",
+     "b": "[\"BEST1\", \"LRAT\", \"MITF\", \"RPE65\", \"TTR\"]"
+    },
+    {
+     "path": "$.entries[0].citations[2].evidence_locator",
+     "kind": "only_in_b",
+     "b": "\"paragraph:6 @ Methods > Immunocytochemistry of RPE cells\""
+    },
+    {
+     "path": "$.entries[0].citations[2].evidence_source",
+     "kind": "only_in_b",
+     "b": "\"corpus search\""
+    },
+    {
+     "path": "$.entries[0].citations[2].gene_match",
+     "kind": "only_in_b",
+     "b": "True"
+    },
+    {
+     "path": "$.entries[0].citations[2].genes_in_text",
+     "kind": "only_in_b",
+     "b": "[\"BEST1\", \"LRAT\", \"RPE65\", \"TTR\"]"
+    },
+    {
+     "path": "$.entries[0].citations[3].evidence_locator",
+     "kind": "only_in_b",
+     "b": "\"paragraph:4 @ Discussion\""
+    },
+    {
+     "path": "$.entries[0].citations[3].evidence_source",
+     "kind": "only_in_b",
+     "b": "\"corpus search\""
+    },
+    {
+     "path": "$.entries[0].citations[3].gene_match",
+     "kind": "only_in_b",
+     "b": "True"
+    },
+    {
+     "path": "$.entries[0].citations[3].genes_in_text",
+     "kind": "only_in_b",
+     "b": "[\"BEST1\", \"LRAT\", \"RPE65\"]"
+    },
+    {
+     "path": "$.entries[0].citations[4].evidence_locator",
+     "kind": "only_in_b",
+     "b": "\"paragraph:6 @ Materials and methods > Immunofluorescence staining\""
+    },
+    {
+     "path": "$.entries[0].citations[4].evidence_source",
+     "kind": "only_in_b",
+     "b": "\"corpus search\""
+    },
+    {
+     "path": "$.entries[0].citations[4].gene_match",
+     "kind": "only_in_b",
+     "b": "True"
+    },
+    {
+     "path": "$.entries[0].citations[4].genes_in_text",
+     "kind": "only_in_b",
+     "b": "[\"BEST1\", \"RPE65\", \"TTR\"]"
+    },
+    {
+     "path": "$.entries[0].citations_verified",
+     "kind": "only_in_b",
+     "b": "5"
+    },
+    {
+     "path": "$.entries[1].citations[0].evidence_locator",
+     "kind": "only_in_b",
+     "b": "\"paragraph:17 @ 6. Proliferation and Plasticity of Retinal Pigment Epithelium Cells > 6.4. Differentiation of Stem/Progenitor Cells from the Retinal Pigment Epi...(195 chars)"
+    },
+    {
+     "path": "$.entries[1].citations[0].evidence_source",
+     "kind": "only_in_b",
+     "b": "\"corpus search\""
+    },
+    {
+     "path": "$.entries[1].citations[0].gene_match",
+     "kind": "only_in_b",
+     "b": "True"
+    },
+    {
+     "path": "$.entries[1].citations[0].genes_in_text",
+     "kind": "only_in_b",
+     "b": "[\"BEST1\", \"LRAT\", \"MITF\", \"RPE65\", \"TTR\"]"
+    },
+    {
+     "path": "$.entries[1].citations[1].evidence_locator",
+     "kind": "only_in_b",
+     "b": "\"paragraph:3 @ Results > Clustering analysis highlights 12 subpopulations of RPE cells\""
+    },
+    {
+     "path": "$.entries[1].citations[1].evidence_source",
+     "kind": "only_in_b",
+     "b": "\"corpus search\""
+    },
+    {
+     "path": "$.entries[1].citations[1].gene_match",
+     "kind": "only_in_b",
+     "b": "True"
+    },
+    {
+     "path": "$.entries[1].citations[1].genes_in_text",
+     "kind": "only_in_b",
+     "b": "[\"BEST1\", \"LRAT\", \"MITF\", \"RPE65\", \"TTR\"]"
+    },
+    {
+     "path": "$.entries[1].citations[2].evidence_locator",
+     "kind": "only_in_b",
+     "b": "\"paragraph:6 @ Methods > Immunocytochemistry of RPE cells\""
+    },
+    {
+     "path": "$.entries[1].citations[2].evidence_source",
+     "kind": "only_in_b",
+     "b": "\"corpus search\""
+    },
+    {
+     "path": "$.entries[1].citations[2].gene_match",
+     "kind": "only_in_b",
+     "b": "True"
+    },
+    {
+     "path": "$.entries[1].citations[2].genes_in_text",
+     "kind": "only_in_b",
+     "b": "[\"BEST1\", \"LRAT\", \"RPE65\", \"TTR\"]"
+    },
+    {
+     "path": "$.entries[1].citations[3].evidence_locator",
+     "kind": "only_in_b",
+     "b": "\"paragraph:4 @ Discussion\""
+    },
+    {
+     "path": "$.entries[1].citations[3].evidence_source",
+     "kind": "only_in_b",
+     "b": "\"corpus search\""
+    },
+    {
+     "path": "$.entries[1].citations[3].gene_match",
+     "kind": "only_in_b",
+     "b": "True"
+    },
+    {
+     "path": "$.entries[1].citations[3].genes_in_text",
+     "kind": "only_in_b",
+     "b": "[\"BEST1\", \"LRAT\", \"RPE65\"]"
+    },
+    {
+     "path": "$.entries[1].citations[4].evidence_locator",
+     "kind": "only_in_b",
+     "b": "\"paragraph:6 @ Materials and methods > Immunofluorescence staining\""
+    },
+    {
+     "path": "$.entries[1].citations[4].evidence_source",
+     "kind": "only_in_b",
+     "b": "\"corpus search\""
+    },
+    {
+     "path": "$.entries[1].citations[4].gene_match",
+     "kind": "only_in_b",
+     "b": "True"
+    },
+    {
+     "path": "$.entries[1].citations[4].genes_in_text",
+     "kind": "only_in_b",
+     "b": "[\"BEST1\", \"RPE65\", \"TTR\"]"
+    },
+    {
+     "path": "$.entries[1].citations_verified",
+     "kind": "only_in_b",
+     "b": "5"
+    },
+    {
+     "path": "$.entries[2].citations[0].evidence_locator",
+     "kind": "only_in_b",
+     "b": "\"paragraph:10 @ 4. Molecular and Functional Heterogeneity of the Retinal Pigment Epithelium > 4.2. Molecular Heterogeneity of Mammalian Retinal Pigment Epitheli...(169 chars)"
+    },
+    {
+     "path": "$.entries[2].citations[0].evidence_source",
+     "kind": "only_in_b",
+     "b": "\"corpus search\""
+    },
+    {
+     "path": "$.entries[2].citations[0].gene_match",
+     "kind": "only_in_b",
+     "b": "True"
+    },
+    {
+     "path": "$.entries[2].citations[0].genes_in_text",
+     "kind": "only_in_b",
+     "b": "[\"BEST1\", \"LRAT\", \"RPE65\", \"TTR\"]"
+    },
+    {
+     "path": "$.entries[2].citations[1].evidence_locator",
+     "kind": "only_in_b",
+     "b": "\"paragraph:6 @ Methods > Immunocytochemistry of RPE cells\""
+    },
+    {
+     "path": "$.entries[2].citations[1].evidence_source",
+     "kind": "only_in_b",
+     "b": "\"corpus search\""
+    },
+    {
+     "path": "$.entries[2].citations[1].gene_match",
+     "kind": "only_in_b",
+     "b": "True"
+    },
+    {
+     "path": "$.entries[2].citations[1].genes_in_text",
+     "kind": "only_in_b",
+     "b": "[\"BEST1\", \"LRAT\", \"RPE65\", \"TTR\"]"
+    },
+    {
+     "path": "$.entries[2].citations[2].evidence_locator",
+     "kind": "only_in_b",
+     "b": "\"paragraph:3 @ Results > Clustering analysis highlights 12 subpopulations of RPE cells\""
+    },
+    {
+     "path": "$.entries[2].citations[2].evidence_source",
+     "kind": "only_in_b",
+     "b": "\"corpus search\""
+    },
+    {
+     "path": "$.entries[2].citations[2].gene_match",
+     "kind": "only_in_b",
+     "b": "True"
+    },
+    {
+     "path": "$.entries[2].citations[2].genes_in_text",
+     "kind": "only_in_b",
+     "b": "[\"BEST1\", \"LRAT\", \"RPE65\", \"TTR\"]"
+    },
+    {
+     "path": "$.entries[2].citations[3].evidence_locator",
+     "kind": "only_in_b",
+     "b": "\"paragraph:4 @ Discussion\""
+    },
+    {
+     "path": "$.entries[2].citations[3].evidence_source",
+     "kind": "only_in_b",
+     "b": "\"corpus search\""
+    },
+    {
+     "path": "$.entries[2].citations[3].gene_match",
+     "kind": "only_in_b",
+     "b": "True"
+    },
+    {
+     "path": "$.entries[2].citations[3].genes_in_text",
+     "kind": "only_in_b",
+     "b": "[\"BEST1\", \"LRAT\", \"RPE65\"]"
+    },
+    {
+     "path": "$.entries[2].citations[4].evidence_locator",
+     "kind": "only_in_b",
+     "b": "\"paragraph:6 @ Materials and methods > Immunofluorescence staining\""
+    },
+    {
+     "path": "$.entries[2].citations[4].evidence_source",
+     "kind": "only_in_b",
+     "b": "\"corpus search\""
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "function": "explain_annotation",
+   "kwargs": {
+    "cell_type": "Muller glia",
+    "tissue": "retina",
+    "top_k": 5
+   },
+   "has_additions": false,
+   "has_removals": false,
+   "has_text_diff": false,
+   "has_substantive_diff": false,
+   "text_only": false,
+   "verdict": "identical",
+   "n_diff_paths": 0,
+   "diffs": []
+  },
+  {
+   "i": 18,
+   "function": "explain_annotation",
+   "kwargs": {
+    "cell_type": "Fibroblast",
+    "tissue": "retina",
+    "top_k": 5
+   },
+   "has_additions": true,
+   "has_removals": false,
+   "has_text_diff": false,
+   "has_substantive_diff": false,
+   "text_only": false,
+   "verdict": "additive_only",
+   "n_diff_paths": 31,
+   "diffs": [
+    {
+     "path": "$.entries[0].citations[0].evidence_locator",
+     "kind": "only_in_b",
+     "b": "\"paragraph:4 @ Results > scRNA-Seq atlas of human developing eyes and retinas\""
+    },
+    {
+     "path": "$.entries[0].citations[0].evidence_source",
+     "kind": "only_in_b",
+     "b": "\"corpus search\""
+    },
+    {
+     "path": "$.entries[0].citations[0].gene_match",
+     "kind": "only_in_b",
+     "b": "True"
+    },
+    {
+     "path": "$.entries[0].citations[0].genes_in_text",
+     "kind": "only_in_b",
+     "b": "[\"COL1A1\", \"COL3A1\", \"DCN\"]"
+    },
+    {
+     "path": "$.entries[0].citations[1].evidence_locator",
+     "kind": "only_in_b",
+     "b": "\"paragraph:4 @ Results > Construction of a Single‐Cell Regulatory Atlas of the Developing Human Eye\""
+    },
+    {
+     "path": "$.entries[0].citations[1].evidence_source",
+     "kind": "only_in_b",
+     "b": "\"corpus search\""
+    },
+    {
+     "path": "$.entries[0].citations[1].gene_match",
+     "kind": "only_in_b",
+     "b": "True"
+    },
+    {
+     "path": "$.entries[0].citations[1].genes_in_text",
+     "kind": "only_in_b",
+     "b": "[\"DCN\", \"PTGDS\"]"
+    },
+    {
+     "path": "$.entries[0].citations[2].evidence_locator",
+     "kind": "only_in_b",
+     "b": "\"paragraph:28 @ Acknowledgments\""
+    },
+    {
+     "path": "$.entries[0].citations[2].evidence_source",
+     "kind": "only_in_b",
+     "b": "\"corpus search\""
+    },
+    {
+     "path": "$.entries[0].citations[2].gene_match",
+     "kind": "only_in_b",
+     "b": "True"
+    },
+    {
+     "path": "$.entries[0].citations[2].genes_in_text",
+     "kind": "only_in_b",
+     "b": "[\"DCN\"]"
+    },
+    {
+     "path": "$.entries[0].citations[3].evidence_locator",
+     "kind": "only_in_b",
+     "b": "\"paragraph:60 @ STAR★Methods > Quantification and Statistical Analysis > Single-cell RNA sequencing analysis > Multiplet removal\""
+    },
+    {
+     "path": "$.entries[0].citations[3].evidence_source",
+     "kind": "only_in_b",
+     "b": "\"corpus search\""
+    },
+    {
+     "path": "$.entries[0].citations[3].gene_match",
+     "kind": "only_in_b",
+     "b": "True"
+    },
+    {
+     "path": "$.entries[0].citations[3].genes_in_text",
+     "kind": "only_in_b",
+     "b": "[\"COL1A2\"]"
+    },
+    {
+     "path": "$.entries[0].citations[4].gene_match",
+     "kind": "only_in_b",
+     "b": "False"
+    },
+    {
+     "path": "$.entries[0].citations[4].note",
+     "kind": "only_in_b",
+     "b": "\"topical match only — this paper is about the cell type but its text does not name the marker genes used here, so they should not be expected in it\""
+    },
+    {
+     "path": "$.entries[0].citations_verified",
+     "kind": "only_in_b",
+     "b": "4"
+    },
+    {
+     "path": "$.entries[1].citations[0].gene_match",
+     "kind": "only_in_b",
+     "b": "False"
+    },
+    {
+     "path": "$.entries[1].citations[0].note",
+     "kind": "only_in_b",
+     "b": "\"topical match only — this paper is about the cell type but its text does not name the marker genes used here, so they should not be expected in it\""
+    },
+    {
+     "path": "$.entries[1].citations[1].gene_match",
+     "kind": "only_in_b",
+     "b": "False"
+    },
+    {
+     "path": "$.entries[1].citations[1].note",
+     "kind": "only_in_b",
+     "b": "\"topical match only — this paper is about the cell type but its text does not name the marker genes used here, so they should not be expected in it\""
+    },
+    {
+     "path": "$.entries[1].citations[2].gene_match",
+     "kind": "only_in_b",
+     "b": "False"
+    },
+    {
+     "path": "$.entries[1].citations[2].note",
+     "kind": "only_in_b",
+     "b": "\"topical match only — this paper is about the cell type but its text does not name the marker genes used here, so they should not be expected in it\""
+    },
+    {
+     "path": "$.entries[1].citations[3].gene_match",
+     "kind": "only_in_b",
+     "b": "False"
+    },
+    {
+     "path": "$.entries[1].citations[3].note",
+     "kind": "only_in_b",
+     "b": "\"topical match only — this paper is about the cell type but its text does not name the marker genes used here, so they should not be expected in it\""
+    },
+    {
+     "path": "$.entries[1].citations[4].gene_match",
+     "kind": "only_in_b",
+     "b": "False"
+    },
+    {
+     "path": "$.entries[1].citations[4].note",
+     "kind": "only_in_b",
+     "b": "\"topical match only — this paper is about the cell type but its text does not name the marker genes used here, so they should not be expected in it\""
+    },
+    {
+     "path": "$.entries[1].citations_verified",
+     "kind": "only_in_b",
+     "b": "0"
+    },
+    {
+     "path": "$.matched_by",
+     "kind": "only_in_b",
+     "b": "\"library name\""
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "function": "explain_annotation",
+   "kwargs": {
+    "cell_type": "Macrophage",
+    "tissue": "retina",
+    "top_k": 5
+   },
+   "has_additions": true,
+   "has_removals": true,
+   "has_text_diff": false,
+   "has_substantive_diff": true,
+   "text_only": false,
+   "verdict": "substantive_diff",
+   "n_diff_paths": 6,
+   "diffs": [
+    {
+     "path": "$.available",
+     "kind": "only_in_a",
+     "a": "[\"AC\", \"APC_MHCII_high\", \"Anatomical macula (posterior pole)\", \"Anterior hyaloid membrane and patellar fossa\", \"Aqueous humour secretion\", \"Aqueous outflow resi...(3686 chars)"
+    },
+    {
+     "path": "$.discipline",
+     "kind": "only_in_b",
+     "b": "\"evidence disclosure only — not an input to any score, weighting or ranking\""
+    },
+    {
+     "path": "$.entries",
+     "kind": "only_in_b",
+     "b": "[{\"entry_id\": \"membrane::Mac_Tissue\", \"cell_type\": \"Mac_Tissue\", \"library\": \"membrane\", \"key_markers\": [\"SELENOP\", \"MRC1\", \"FOLR2\", \"LYVE1\", \"CD163\", \"C1QA\", \"C...(3787 chars)"
+    },
+    {
+     "path": "$.found",
+     "kind": "value_diff[bool]",
+     "key": "found",
+     "a": "False",
+     "b": "True"
+    },
+    {
+     "path": "$.matched_by",
+     "kind": "only_in_b",
+     "b": "\"cell ontology label\""
+    },
+    {
+     "path": "$.n_matches",
+     "kind": "only_in_b",
+     "b": "1"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "function": "explain_annotation",
+   "kwargs": {
+    "cell_type": "T cell",
+    "tissue": "retina",
+    "top_k": 5
+   },
+   "has_additions": true,
+   "has_removals": true,
+   "has_text_diff": true,
+   "has_substantive_diff": true,
+   "text_only": false,
+   "verdict": "substantive_diff",
+   "n_diff_paths": 33,
+   "diffs": [
+    {
+     "path": "$.entries[len]",
+     "kind": "len_diff",
+     "a": 2,
+     "b": 1
+    },
+    {
+     "path": "$.entries[0].cell_type",
+     "kind": "id_text_diff",
+     "key": "cell_type",
+     "a": "\"goblet cell\"",
+     "b": "\"T\""
+    },
+    {
+     "path": "$.entries[0].citations[len]",
+     "kind": "len_diff",
+     "a": 1,
+     "b": 5
+    },
+    {
+     "path": "$.entries[0].citations[0].evidence_locator",
+     "kind": "only_in_b",
+     "b": "\"paragraph:60 @ STAR★Methods > Quantification and Statistical Analysis > Single-cell RNA sequencing analysis > Multiplet removal\""
+    },
+    {
+     "path": "$.entries[0].citations[0].evidence_source",
+     "kind": "only_in_b",
+     "b": "\"corpus search\""
+    },
+    {
+     "path": "$.entries[0].citations[0].gene_match",
+     "kind": "only_in_b",
+     "b": "True"
+    },
+    {
+     "path": "$.entries[0].citations[0].genes_in_text",
+     "kind": "only_in_b",
+     "b": "[\"CD2\"]"
+    },
+    {
+     "path": "$.entries[0].citations[0].journal",
+     "kind": "id_text_diff",
+     "key": "journal",
+     "a": "\"Computational and structural biotechnology journal\"",
+     "b": "\"Cell\""
+    },
+    {
+     "path": "$.entries[0].citations[0].pmid",
+     "kind": "id_text_diff",
+     "key": "pmid",
+     "a": "\"40520596\"",
+     "b": "\"32946783\""
+    },
+    {
+     "path": "$.entries[0].citations[0].relevance",
+     "kind": "value_diff[float]",
+     "key": "relevance",
+     "a": "0.7178",
+     "b": "0.7966"
+    },
+    {
+     "path": "$.entries[0].citations[0].snippet",
+     "kind": "id_text_diff",
+     "key": "snippet",
+     "a": "\"Table 2 Gene Gene description Single-cell RNA cell specific Count FARS2 Phenylalanyl-tRNA synthetase 2, mitochondrial astrocytes, early spermatids, excitatory ...(202 chars)",
+     "b": "\"The cell-type transcriptome atlas of developed organoids and adult human retinas allows mapping of disease-associated genes to particular cell types. Single-ce...(202 chars)"
+    },
+    {
+     "path": "$.entries[0].citations[0].tissues",
+     "kind": "id_text_diff",
+     "key": "tissues",
+     "a": "\"retina\"",
+     "b": "\"RPE,choroid,retina\""
+    },
+    {
+     "path": "$.entries[0].citations[0].title",
+     "kind": "text_diff",
+     "key": "title",
+     "a": "\"Evolution is in the details: Regulatory differences in modern human and Neanderthal\"",
+     "b": "\"Cell Types of the Human Retina and Its Organoids at Single-Cell Resolution.\""
+    },
+    {
+     "path": "$.entries[0].citations[0].year",
+     "kind": "id_text_diff",
+     "key": "year",
+     "a": "\"2025\"",
+     "b": "\"2020\""
+    },
+    {
+     "path": "$.entries[0].citations_verified",
+     "kind": "only_in_b",
+     "b": "1"
+    },
+    {
+     "path": "$.entries[0].entry_id",
+     "kind": "id_text_diff",
+     "key": "entry_id",
+     "a": "\"antseg_v10::goblet cell\"",
+     "b": "\"membrane::T\""
+    },
+    {
+     "path": "$.entries[0].key_markers[0]",
+     "kind": "id_text_diff",
+     "key": "key_markers",
+     "a": "\"MUC5AC\"",
+     "b": "\"CD3D\""
+    },
+    {
+     "path": "$.entries[0].key_markers[1]",
+     "kind": "id_text_diff",
+     "key": "key_markers",
+     "a": "\"MUC4\"",
+     "b": "\"CD3E\""
+    },
+    {
+     "path": "$.entries[0].key_markers[2]",
+     "kind": "id_text_diff",
+     "key": "key_markers",
+     "a": "\"MUC16\"",
+     "b": "\"CD3G\""
+    },
+    {
+     "path": "$.entries[0].key_markers[3]",
+     "kind": "id_text_diff",
+     "key": "key_markers",
+     "a": "\"CREB1\"",
+     "b": "\"CD2\""
+    },
+    {
+     "path": "$.entries[0].key_markers[4]",
+     "kind": "id_text_diff",
+     "key": "key_markers",
+     "a": "\"KRT19\"",
+     "b": "\"TRAC\""
+    },
+    {
+     "path": "$.entries[0].key_markers[5]",
+     "kind": "id_text_diff",
+     "key": "key_markers",
+     "a": "\"KRT7\"",
+     "b": "\"TRBC2\""
+    },
+    {
+     "path": "$.entries[0].key_markers[6]",
+     "kind": "id_text_diff",
+     "key": "key_markers",
+     "a": "\"AGR2\"",
+     "b": "\"IL7R\""
+    },
+    {
+     "path": "$.entries[0].key_markers[7]",
+     "kind": "id_text_diff",
+     "key": "key_markers",
+     "a": "\"KLF4\"",
+     "b": "\"CCL5\""
+    },
+    {
+     "path": "$.entries[0].library",
+     "kind": "id_text_diff",
+     "key": "library",
+     "a": "\"antseg_v10\"",
+     "b": "\"membrane\""
+    },
+    {
+     "path": "$.entries[0].mcp_route",
+     "kind": "id_text_diff",
+     "key": "mcp_route",
+     "a": "\"query_marker(cell_type='goblet cell', library='antseg_v10')\"",
+     "b": "\"query_marker(cell_type='T', library='membrane')\""
+    },
+    {
+     "path": "$.entries[0].n_genes",
+     "kind": "value_diff[int]",
+     "key": "n_genes",
+     "a": "20",
+     "b": "11"
+    },
+    {
+     "path": "$.entries[0].wiki_pages[0]",
+     "kind": "id_text_diff",
+     "key": "wiki_pages",
+     "a": "\"composition/EXPECTED_COMPOSITION_v0.md\"",
+     "b": "\"baselines/RPE.md\""
+    },
+    {
+     "path": "$.entries[0].wiki_pages[1]",
+     "kind": "id_text_diff",
+     "key": "wiki_pages",
+     "a": "\"link_registry/out/ANNOTATION_EVIDENCE_APPENDIX_v1.md\"",
+     "b": "\"baselines/_STAGE_DISCLOSURE.md\""
+    },
+    {
+     "path": "$.entries[0].wiki_pages[2]",
+     "kind": "id_text_diff",
+     "key": "wiki_pages",
+     "a": "\"vk_literature_index/INCLUSIONS_RECENT.md\"",
+     "b": "\"baselines/choroid.md\""
+    },
+    {
+     "path": "$.entries[0].wiki_pages[3]",
+     "kind": "id_text_diff",
+     "key": "wiki_pages",
+     "a": "\"vk_literature_index/tissue-conjunctiva.md\"",
+     "b": "\"baselines/ciliary_body.md\""
+    },
+    {
+     "path": "$.matched_by",
+     "kind": "only_in_b",
+     "b": "\"cell ontology label\""
+    },
+    {
+     "path": "$.n_matches",
+     "kind": "value_diff[int]",
+     "key": "n_matches",
+     "a": "2",
+     "b": "1"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "function": "search_literature",
+   "kwargs": {
+    "cell_type": "RPE",
+    "top_k": 3
+   },
+   "has_additions": false,
+   "has_removals": false,
+   "has_text_diff": false,
+   "has_substantive_diff": false,
+   "text_only": false,
+   "verdict": "identical",
+   "n_diff_paths": 0,
+   "diffs": []
+  },
+  {
+   "i": 22,
+   "function": "search_literature",
+   "kwargs": {
+    "cell_type": "Fibroblast",
+    "top_k": 3
+   },
+   "has_additions": false,
+   "has_removals": false,
+   "has_text_diff": false,
+   "has_substantive_diff": false,
+   "text_only": false,
+   "verdict": "identical",
+   "n_diff_paths": 0,
+   "diffs": []
+  },
+  {
+   "i": 23,
+   "function": "list_kb_pages",
+   "kwargs": {},
+   "has_additions": false,
+   "has_removals": false,
+   "has_text_diff": false,
+   "has_substantive_diff": false,
+   "text_only": false,
+   "verdict": "identical",
+   "n_diff_paths": 0,
+   "diffs": []
+  }
+ ]
+}

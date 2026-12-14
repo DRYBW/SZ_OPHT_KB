@@ -78,7 +78,8 @@ def main():
             hit = [row["function"] for row in r2["rows"] if row["verdict"] != "identical"]
             caught2 = "explain_annotation" in hit
             detail2 = {"functions_with_diffs": sorted(set(hit)),
-                       "tally": r2["tally"]}
+                       "tally": r2["tally"],
+                       "mutation": "cites[:int(top_k)] -> cites[:int(top_k) + 1]"}
         else:
             detail2 = err2
     results["T2_mutation_widen_citations"] = {"pass": caught2, "detail": detail2}
@@ -87,7 +88,9 @@ def main():
     m = re.search(r"^ANTSEG_MIN_SHARED\s*=\s*(\d+)", src, re.M)
     caught3, detail3 = False, "ANTSEG_MIN_SHARED not found in the repo build"
     if m:
-        m3 = src.replace(m.group(0), f"ANTSEG_MIN_SHARED = {int(m.group(1)) + 2}")
+        before = int(m.group(1))
+        after = before + 2
+        m3 = src.replace(m.group(0), f"ANTSEG_MIN_SHARED = {after}")
         mp = os.path.join(WORK, "mut3", "mcp_server", "eyekb_core.py")
         os.makedirs(os.path.dirname(mp), exist_ok=True)
         open(mp, "w", encoding="utf-8").write(m3)
@@ -103,10 +106,11 @@ def main():
             hit = [row["function"] for row in r3["rows"] if row["verdict"] != "identical"]
             caught3 = bool(hit)
             detail3 = {"functions_with_diffs": sorted(set(hit)), "tally": r3["tally"],
-                       "note": "not caught is a legitimate outcome if the floor is not on any "
-                               "path the corpus exercises; that is reported, not hidden"}
+                       "mutation": f"ANTSEG_MIN_SHARED {before} -> {after}",
+                       "note": "this is a fixed acceptance mutation: not being caught is a FAIL, "
+                               "not an exploratory null result"}
         else:
-            detail3 = err3
+            detail3 = {"mutation": f"ANTSEG_MIN_SHARED {before} -> {after}", "error": err3}
     results["T3_mutation_antseg_floor"] = {"pass": bool(caught3), "caught": bool(caught3),
                                           "detail": detail3}
 
@@ -115,7 +119,9 @@ def main():
     for k, v in results.items():
         print(f"{k}: pass={v['pass']}  {json.dumps({kk: vv for kk, vv in v.items() if kk != 'pass'}, ensure_ascii=False)[:300]}")
 
-    ok = results["T1_identity"]["pass"] and results["T2_mutation_widen_citations"]["pass"]
+    # every check here is a fixed acceptance check: failure means the referee is not fit to be
+    # used for migration acceptance, so none of them may be treated as an exploratory null result
+    ok = all(v["pass"] for v in results.values())
     print("\nSELFTEST", "PASS" if ok else "FAIL")
     sys.exit(0 if ok else 1)
 

@@ -1,0 +1,2471 @@
+{
+ "core_A": "/tmp/w0/A/mcp_server/eyekb_core.py",
+ "core_B": "/tmp/w0/C/mcp_server/eyekb_core.py",
+ "consts_A": {
+  "ANTSEG_MIN_SHARED": 2,
+  "ANTSEG_MARGIN": 2,
+  "SCOPED_INC_LIBS": [
+   "markers_v10_antseg_increment.json",
+   "markers_v16_choroid_increment.json"
+  ],
+  "has_production_lib_basenames": false
+ },
+ "consts_B": {
+  "ANTSEG_MIN_SHARED": 2,
+  "ANTSEG_MARGIN": 2,
+  "SCOPED_INC_LIBS": [
+   "markers_v10_antseg_increment.json",
+   "markers_v16_choroid_increment.json"
+  ],
+  "has_production_lib_basenames": false
+ },
+ "constants_identical": true,
+ "rows": [
+  {
+   "case": "rpe_panel",
+   "kwargs": {
+    "genes": [
+     "RPE65",
+     "BEST1",
+     "TTR",
+     "SERPINF1",
+     "RPE65",
+     "TYR",
+     "PMEL"
+    ],
+    "library": "all"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": null
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": null
+   },
+   "A_floor": 2,
+   "B_floor": 2,
+   "floor_differs": false,
+   "A_n_ranked": 5,
+   "B_n_ranked": 5,
+   "A_n_demoted": 2,
+   "B_n_demoted": 2
+  },
+  {
+   "case": "rpe_panel@cornea",
+   "kwargs": {
+    "genes": [
+     "RPE65",
+     "BEST1",
+     "TTR",
+     "SERPINF1",
+     "RPE65",
+     "TYR",
+     "PMEL"
+    ],
+    "library": "all",
+    "tissue": "cornea"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "cornea",
+    "best_incumbent_n_shared": 2
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "cornea",
+    "best_incumbent_n_shared": 2
+   },
+   "A_floor": 4,
+   "B_floor": 4,
+   "floor_differs": false,
+   "A_n_ranked": 2,
+   "B_n_ranked": 2,
+   "A_n_demoted": 2,
+   "B_n_demoted": 2
+  },
+  {
+   "case": "rpe_panel@retina",
+   "kwargs": {
+    "genes": [
+     "RPE65",
+     "BEST1",
+     "TTR",
+     "SERPINF1",
+     "RPE65",
+     "TYR",
+     "PMEL"
+    ],
+    "library": "all",
+    "tissue": "retina"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "retina"
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "retina"
+   },
+   "A_floor": 2,
+   "B_floor": 2,
+   "floor_differs": false,
+   "A_n_ranked": 5,
+   "B_n_ranked": 5,
+   "A_n_demoted": 1,
+   "B_n_demoted": 1
+  },
+  {
+   "case": "rpe_panel@conjunctiva",
+   "kwargs": {
+    "genes": [
+     "RPE65",
+     "BEST1",
+     "TTR",
+     "SERPINF1",
+     "RPE65",
+     "TYR",
+     "PMEL"
+    ],
+    "library": "all",
+    "tissue": "conjunctiva"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "conjunctiva",
+    "best_incumbent_n_shared": 4
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "conjunctiva",
+    "best_incumbent_n_shared": 4
+   },
+   "A_floor": 6,
+   "B_floor": 6,
+   "floor_differs": false,
+   "A_n_ranked": 5,
+   "B_n_ranked": 5,
+   "A_n_demoted": 2,
+   "B_n_demoted": 2
+  },
+  {
+   "case": "rpe_panel@iris",
+   "kwargs": {
+    "genes": [
+     "RPE65",
+     "BEST1",
+     "TTR",
+     "SERPINF1",
+     "RPE65",
+     "TYR",
+     "PMEL"
+    ],
+    "library": "all",
+    "tissue": "iris"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "iris",
+    "best_incumbent_n_shared": 4
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "iris",
+    "best_incumbent_n_shared": 4
+   },
+   "A_floor": 6,
+   "B_floor": 6,
+   "floor_differs": false,
+   "A_n_ranked": 5,
+   "B_n_ranked": 5,
+   "A_n_demoted": 2,
+   "B_n_demoted": 2
+  },
+  {
+   "case": "rpe_panel@lens",
+   "kwargs": {
+    "genes": [
+     "RPE65",
+     "BEST1",
+     "TTR",
+     "SERPINF1",
+     "RPE65",
+     "TYR",
+     "PMEL"
+    ],
+    "library": "all",
+    "tissue": "lens"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "lens",
+    "best_incumbent_n_shared": 4
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "lens",
+    "best_incumbent_n_shared": 4
+   },
+   "A_floor": 6,
+   "B_floor": 6,
+   "floor_differs": false,
+   "A_n_ranked": 5,
+   "B_n_ranked": 5,
+   "A_n_demoted": 2,
+   "B_n_demoted": 2
+  },
+  {
+   "case": "rpe_panel@choroid",
+   "kwargs": {
+    "genes": [
+     "RPE65",
+     "BEST1",
+     "TTR",
+     "SERPINF1",
+     "RPE65",
+     "TYR",
+     "PMEL"
+    ],
+    "library": "all",
+    "tissue": "choroid"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "choroid",
+    "best_incumbent_n_shared": 4
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "choroid",
+    "best_incumbent_n_shared": 4
+   },
+   "A_floor": 6,
+   "B_floor": 6,
+   "floor_differs": false,
+   "A_n_ranked": 5,
+   "B_n_ranked": 5,
+   "A_n_demoted": 2,
+   "B_n_demoted": 2
+  },
+  {
+   "case": "rpe_panel@optic_nerve",
+   "kwargs": {
+    "genes": [
+     "RPE65",
+     "BEST1",
+     "TTR",
+     "SERPINF1",
+     "RPE65",
+     "TYR",
+     "PMEL"
+    ],
+    "library": "all",
+    "tissue": "optic nerve"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "optic nerve"
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "optic nerve"
+   },
+   "A_floor": 2,
+   "B_floor": 2,
+   "floor_differs": false,
+   "A_n_ranked": 5,
+   "B_n_ranked": 5,
+   "A_n_demoted": 1,
+   "B_n_demoted": 1
+  },
+  {
+   "case": "cornea_panel",
+   "kwargs": {
+    "genes": [
+     "KRT3",
+     "KRT12",
+     "PAX6",
+     "TP63",
+     "KRT15",
+     "AQP5",
+     "CDH1"
+    ],
+    "library": "all"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": null
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": null
+   },
+   "A_floor": 2,
+   "B_floor": 2,
+   "floor_differs": false,
+   "A_n_ranked": 2,
+   "B_n_ranked": 2,
+   "A_n_demoted": 11,
+   "B_n_demoted": 11
+  },
+  {
+   "case": "cornea_panel@cornea",
+   "kwargs": {
+    "genes": [
+     "KRT3",
+     "KRT12",
+     "PAX6",
+     "TP63",
+     "KRT15",
+     "AQP5",
+     "CDH1"
+    ],
+    "library": "all",
+    "tissue": "cornea"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "cornea",
+    "best_incumbent_n_shared": 2
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "cornea",
+    "best_incumbent_n_shared": 2
+   },
+   "A_floor": 4,
+   "B_floor": 4,
+   "floor_differs": false,
+   "A_n_ranked": 6,
+   "B_n_ranked": 6,
+   "A_n_demoted": 7,
+   "B_n_demoted": 7
+  },
+  {
+   "case": "cornea_panel@retina",
+   "kwargs": {
+    "genes": [
+     "KRT3",
+     "KRT12",
+     "PAX6",
+     "TP63",
+     "KRT15",
+     "AQP5",
+     "CDH1"
+    ],
+    "library": "all",
+    "tissue": "retina"
+   },
+   "A_guard": null,
+   "B_guard": null,
+   "A_floor": null,
+   "B_floor": null,
+   "floor_differs": false,
+   "A_n_ranked": 0,
+   "B_n_ranked": 0,
+   "A_n_demoted": 0,
+   "B_n_demoted": 0
+  },
+  {
+   "case": "cornea_panel@conjunctiva",
+   "kwargs": {
+    "genes": [
+     "KRT3",
+     "KRT12",
+     "PAX6",
+     "TP63",
+     "KRT15",
+     "AQP5",
+     "CDH1"
+    ],
+    "library": "all",
+    "tissue": "conjunctiva"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "conjunctiva",
+    "best_incumbent_n_shared": 2
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "conjunctiva",
+    "best_incumbent_n_shared": 2
+   },
+   "A_floor": 4,
+   "B_floor": 4,
+   "floor_differs": false,
+   "A_n_ranked": 6,
+   "B_n_ranked": 6,
+   "A_n_demoted": 7,
+   "B_n_demoted": 7
+  },
+  {
+   "case": "cornea_panel@iris",
+   "kwargs": {
+    "genes": [
+     "KRT3",
+     "KRT12",
+     "PAX6",
+     "TP63",
+     "KRT15",
+     "AQP5",
+     "CDH1"
+    ],
+    "library": "all",
+    "tissue": "iris"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "iris",
+    "best_incumbent_n_shared": 2
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "iris",
+    "best_incumbent_n_shared": 2
+   },
+   "A_floor": 4,
+   "B_floor": 4,
+   "floor_differs": false,
+   "A_n_ranked": 6,
+   "B_n_ranked": 6,
+   "A_n_demoted": 7,
+   "B_n_demoted": 7
+  },
+  {
+   "case": "cornea_panel@lens",
+   "kwargs": {
+    "genes": [
+     "KRT3",
+     "KRT12",
+     "PAX6",
+     "TP63",
+     "KRT15",
+     "AQP5",
+     "CDH1"
+    ],
+    "library": "all",
+    "tissue": "lens"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "lens",
+    "best_incumbent_n_shared": 2
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "lens",
+    "best_incumbent_n_shared": 2
+   },
+   "A_floor": 4,
+   "B_floor": 4,
+   "floor_differs": false,
+   "A_n_ranked": 6,
+   "B_n_ranked": 6,
+   "A_n_demoted": 7,
+   "B_n_demoted": 7
+  },
+  {
+   "case": "cornea_panel@choroid",
+   "kwargs": {
+    "genes": [
+     "KRT3",
+     "KRT12",
+     "PAX6",
+     "TP63",
+     "KRT15",
+     "AQP5",
+     "CDH1"
+    ],
+    "library": "all",
+    "tissue": "choroid"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "choroid"
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "choroid"
+   },
+   "A_floor": 2,
+   "B_floor": 2,
+   "floor_differs": false,
+   "A_n_ranked": 2,
+   "B_n_ranked": 2,
+   "A_n_demoted": 11,
+   "B_n_demoted": 11
+  },
+  {
+   "case": "cornea_panel@optic_nerve",
+   "kwargs": {
+    "genes": [
+     "KRT3",
+     "KRT12",
+     "PAX6",
+     "TP63",
+     "KRT15",
+     "AQP5",
+     "CDH1"
+    ],
+    "library": "all",
+    "tissue": "optic nerve"
+   },
+   "A_guard": null,
+   "B_guard": null,
+   "A_floor": null,
+   "B_floor": null,
+   "floor_differs": false,
+   "A_n_ranked": 0,
+   "B_n_ranked": 0,
+   "A_n_demoted": 0,
+   "B_n_demoted": 0
+  },
+  {
+   "case": "conjunctiva_panel",
+   "kwargs": {
+    "genes": [
+     "KRT13",
+     "KRT4",
+     "MUC5AC",
+     "TFF1",
+     "KRT19",
+     "AQP3"
+    ],
+    "library": "all"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": null
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": null
+   },
+   "A_floor": 2,
+   "B_floor": 2,
+   "floor_differs": false,
+   "A_n_ranked": 2,
+   "B_n_ranked": 2,
+   "A_n_demoted": 4,
+   "B_n_demoted": 4
+  },
+  {
+   "case": "conjunctiva_panel@cornea",
+   "kwargs": {
+    "genes": [
+     "KRT13",
+     "KRT4",
+     "MUC5AC",
+     "TFF1",
+     "KRT19",
+     "AQP3"
+    ],
+    "library": "all",
+    "tissue": "cornea"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "cornea",
+    "best_incumbent_n_shared": 3
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "cornea",
+    "best_incumbent_n_shared": 3
+   },
+   "A_floor": 5,
+   "B_floor": 5,
+   "floor_differs": false,
+   "A_n_ranked": 2,
+   "B_n_ranked": 2,
+   "A_n_demoted": 4,
+   "B_n_demoted": 4
+  },
+  {
+   "case": "conjunctiva_panel@retina",
+   "kwargs": {
+    "genes": [
+     "KRT13",
+     "KRT4",
+     "MUC5AC",
+     "TFF1",
+     "KRT19",
+     "AQP3"
+    ],
+    "library": "all",
+    "tissue": "retina"
+   },
+   "A_guard": null,
+   "B_guard": null,
+   "A_floor": null,
+   "B_floor": null,
+   "floor_differs": false,
+   "A_n_ranked": 0,
+   "B_n_ranked": 0,
+   "A_n_demoted": 0,
+   "B_n_demoted": 0
+  },
+  {
+   "case": "conjunctiva_panel@conjunctiva",
+   "kwargs": {
+    "genes": [
+     "KRT13",
+     "KRT4",
+     "MUC5AC",
+     "TFF1",
+     "KRT19",
+     "AQP3"
+    ],
+    "library": "all",
+    "tissue": "conjunctiva"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "conjunctiva",
+    "best_incumbent_n_shared": 3
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "conjunctiva",
+    "best_incumbent_n_shared": 3
+   },
+   "A_floor": 5,
+   "B_floor": 5,
+   "floor_differs": false,
+   "A_n_ranked": 2,
+   "B_n_ranked": 2,
+   "A_n_demoted": 4,
+   "B_n_demoted": 4
+  },
+  {
+   "case": "conjunctiva_panel@iris",
+   "kwargs": {
+    "genes": [
+     "KRT13",
+     "KRT4",
+     "MUC5AC",
+     "TFF1",
+     "KRT19",
+     "AQP3"
+    ],
+    "library": "all",
+    "tissue": "iris"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "iris",
+    "best_incumbent_n_shared": 3
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "iris",
+    "best_incumbent_n_shared": 3
+   },
+   "A_floor": 5,
+   "B_floor": 5,
+   "floor_differs": false,
+   "A_n_ranked": 2,
+   "B_n_ranked": 2,
+   "A_n_demoted": 4,
+   "B_n_demoted": 4
+  },
+  {
+   "case": "conjunctiva_panel@lens",
+   "kwargs": {
+    "genes": [
+     "KRT13",
+     "KRT4",
+     "MUC5AC",
+     "TFF1",
+     "KRT19",
+     "AQP3"
+    ],
+    "library": "all",
+    "tissue": "lens"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "lens",
+    "best_incumbent_n_shared": 3
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "lens",
+    "best_incumbent_n_shared": 3
+   },
+   "A_floor": 5,
+   "B_floor": 5,
+   "floor_differs": false,
+   "A_n_ranked": 2,
+   "B_n_ranked": 2,
+   "A_n_demoted": 4,
+   "B_n_demoted": 4
+  },
+  {
+   "case": "conjunctiva_panel@choroid",
+   "kwargs": {
+    "genes": [
+     "KRT13",
+     "KRT4",
+     "MUC5AC",
+     "TFF1",
+     "KRT19",
+     "AQP3"
+    ],
+    "library": "all",
+    "tissue": "choroid"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "choroid"
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "choroid"
+   },
+   "A_floor": 2,
+   "B_floor": 2,
+   "floor_differs": false,
+   "A_n_ranked": 2,
+   "B_n_ranked": 2,
+   "A_n_demoted": 4,
+   "B_n_demoted": 4
+  },
+  {
+   "case": "conjunctiva_panel@optic_nerve",
+   "kwargs": {
+    "genes": [
+     "KRT13",
+     "KRT4",
+     "MUC5AC",
+     "TFF1",
+     "KRT19",
+     "AQP3"
+    ],
+    "library": "all",
+    "tissue": "optic nerve"
+   },
+   "A_guard": null,
+   "B_guard": null,
+   "A_floor": null,
+   "B_floor": null,
+   "floor_differs": false,
+   "A_n_ranked": 0,
+   "B_n_ranked": 0,
+   "A_n_demoted": 0,
+   "B_n_demoted": 0
+  },
+  {
+   "case": "iris_lens_panel",
+   "kwargs": {
+    "genes": [
+     "CRYAA",
+     "CRYBB2",
+     "MIP",
+     "PAX6",
+     "SLC45A2",
+     "DCT",
+     "TYRP1"
+    ],
+    "library": "all"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": null
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": null
+   },
+   "A_floor": 2,
+   "B_floor": 2,
+   "floor_differs": false,
+   "A_n_ranked": 1,
+   "B_n_ranked": 1,
+   "A_n_demoted": 11,
+   "B_n_demoted": 11
+  },
+  {
+   "case": "iris_lens_panel@cornea",
+   "kwargs": {
+    "genes": [
+     "CRYAA",
+     "CRYBB2",
+     "MIP",
+     "PAX6",
+     "SLC45A2",
+     "DCT",
+     "TYRP1"
+    ],
+    "library": "all",
+    "tissue": "cornea"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "cornea",
+    "best_incumbent_n_shared": 2
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "cornea",
+    "best_incumbent_n_shared": 2
+   },
+   "A_floor": 4,
+   "B_floor": 4,
+   "floor_differs": false,
+   "A_n_ranked": 1,
+   "B_n_ranked": 1,
+   "A_n_demoted": 11,
+   "B_n_demoted": 11
+  },
+  {
+   "case": "iris_lens_panel@retina",
+   "kwargs": {
+    "genes": [
+     "CRYAA",
+     "CRYBB2",
+     "MIP",
+     "PAX6",
+     "SLC45A2",
+     "DCT",
+     "TYRP1"
+    ],
+    "library": "all",
+    "tissue": "retina"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "retina"
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "retina"
+   },
+   "A_floor": 2,
+   "B_floor": 2,
+   "floor_differs": false,
+   "A_n_ranked": 1,
+   "B_n_ranked": 1,
+   "A_n_demoted": 1,
+   "B_n_demoted": 1
+  },
+  {
+   "case": "iris_lens_panel@conjunctiva",
+   "kwargs": {
+    "genes": [
+     "CRYAA",
+     "CRYBB2",
+     "MIP",
+     "PAX6",
+     "SLC45A2",
+     "DCT",
+     "TYRP1"
+    ],
+    "library": "all",
+    "tissue": "conjunctiva"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "conjunctiva",
+    "best_incumbent_n_shared": 2
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "conjunctiva",
+    "best_incumbent_n_shared": 2
+   },
+   "A_floor": 4,
+   "B_floor": 4,
+   "floor_differs": false,
+   "A_n_ranked": 1,
+   "B_n_ranked": 1,
+   "A_n_demoted": 11,
+   "B_n_demoted": 11
+  },
+  {
+   "case": "iris_lens_panel@iris",
+   "kwargs": {
+    "genes": [
+     "CRYAA",
+     "CRYBB2",
+     "MIP",
+     "PAX6",
+     "SLC45A2",
+     "DCT",
+     "TYRP1"
+    ],
+    "library": "all",
+    "tissue": "iris"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "iris",
+    "best_incumbent_n_shared": 2
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "iris",
+    "best_incumbent_n_shared": 2
+   },
+   "A_floor": 4,
+   "B_floor": 4,
+   "floor_differs": false,
+   "A_n_ranked": 1,
+   "B_n_ranked": 1,
+   "A_n_demoted": 11,
+   "B_n_demoted": 11
+  },
+  {
+   "case": "iris_lens_panel@lens",
+   "kwargs": {
+    "genes": [
+     "CRYAA",
+     "CRYBB2",
+     "MIP",
+     "PAX6",
+     "SLC45A2",
+     "DCT",
+     "TYRP1"
+    ],
+    "library": "all",
+    "tissue": "lens"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "lens",
+    "best_incumbent_n_shared": 2
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "lens",
+    "best_incumbent_n_shared": 2
+   },
+   "A_floor": 4,
+   "B_floor": 4,
+   "floor_differs": false,
+   "A_n_ranked": 1,
+   "B_n_ranked": 1,
+   "A_n_demoted": 11,
+   "B_n_demoted": 11
+  },
+  {
+   "case": "iris_lens_panel@choroid",
+   "kwargs": {
+    "genes": [
+     "CRYAA",
+     "CRYBB2",
+     "MIP",
+     "PAX6",
+     "SLC45A2",
+     "DCT",
+     "TYRP1"
+    ],
+    "library": "all",
+    "tissue": "choroid"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "choroid",
+    "best_incumbent_n_shared": 2
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "choroid",
+    "best_incumbent_n_shared": 2
+   },
+   "A_floor": 4,
+   "B_floor": 4,
+   "floor_differs": false,
+   "A_n_ranked": 1,
+   "B_n_ranked": 1,
+   "A_n_demoted": 11,
+   "B_n_demoted": 11
+  },
+  {
+   "case": "iris_lens_panel@optic_nerve",
+   "kwargs": {
+    "genes": [
+     "CRYAA",
+     "CRYBB2",
+     "MIP",
+     "PAX6",
+     "SLC45A2",
+     "DCT",
+     "TYRP1"
+    ],
+    "library": "all",
+    "tissue": "optic nerve"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "optic nerve"
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "optic nerve"
+   },
+   "A_floor": 2,
+   "B_floor": 2,
+   "floor_differs": false,
+   "A_n_ranked": 1,
+   "B_n_ranked": 1,
+   "A_n_demoted": 1,
+   "B_n_demoted": 1
+  },
+  {
+   "case": "mixed_surface",
+   "kwargs": {
+    "genes": [
+     "KRT12",
+     "KRT3",
+     "RPE65",
+     "CRYAA",
+     "MUC5AC",
+     "TP63"
+    ],
+    "library": "all"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": null
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": null
+   },
+   "A_floor": 2,
+   "B_floor": 2,
+   "floor_differs": false,
+   "A_n_ranked": 4,
+   "B_n_ranked": 4,
+   "A_n_demoted": 6,
+   "B_n_demoted": 6
+  },
+  {
+   "case": "mixed_surface@cornea",
+   "kwargs": {
+    "genes": [
+     "KRT12",
+     "KRT3",
+     "RPE65",
+     "CRYAA",
+     "MUC5AC",
+     "TP63"
+    ],
+    "library": "all",
+    "tissue": "cornea"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "cornea",
+    "best_incumbent_n_shared": 1
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "cornea",
+    "best_incumbent_n_shared": 1
+   },
+   "A_floor": 3,
+   "B_floor": 3,
+   "floor_differs": false,
+   "A_n_ranked": 4,
+   "B_n_ranked": 4,
+   "A_n_demoted": 3,
+   "B_n_demoted": 3
+  },
+  {
+   "case": "mixed_surface@retina",
+   "kwargs": {
+    "genes": [
+     "KRT12",
+     "KRT3",
+     "RPE65",
+     "CRYAA",
+     "MUC5AC",
+     "TP63"
+    ],
+    "library": "all",
+    "tissue": "retina"
+   },
+   "A_guard": null,
+   "B_guard": null,
+   "A_floor": null,
+   "B_floor": null,
+   "floor_differs": false,
+   "A_n_ranked": 3,
+   "B_n_ranked": 3,
+   "A_n_demoted": 0,
+   "B_n_demoted": 0
+  },
+  {
+   "case": "mixed_surface@conjunctiva",
+   "kwargs": {
+    "genes": [
+     "KRT12",
+     "KRT3",
+     "RPE65",
+     "CRYAA",
+     "MUC5AC",
+     "TP63"
+    ],
+    "library": "all",
+    "tissue": "conjunctiva"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "conjunctiva",
+    "best_incumbent_n_shared": 1
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "conjunctiva",
+    "best_incumbent_n_shared": 1
+   },
+   "A_floor": 3,
+   "B_floor": 3,
+   "floor_differs": false,
+   "A_n_ranked": 7,
+   "B_n_ranked": 7,
+   "A_n_demoted": 3,
+   "B_n_demoted": 3
+  },
+  {
+   "case": "mixed_surface@iris",
+   "kwargs": {
+    "genes": [
+     "KRT12",
+     "KRT3",
+     "RPE65",
+     "CRYAA",
+     "MUC5AC",
+     "TP63"
+    ],
+    "library": "all",
+    "tissue": "iris"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "iris",
+    "best_incumbent_n_shared": 1
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "iris",
+    "best_incumbent_n_shared": 1
+   },
+   "A_floor": 3,
+   "B_floor": 3,
+   "floor_differs": false,
+   "A_n_ranked": 7,
+   "B_n_ranked": 7,
+   "A_n_demoted": 3,
+   "B_n_demoted": 3
+  },
+  {
+   "case": "mixed_surface@lens",
+   "kwargs": {
+    "genes": [
+     "KRT12",
+     "KRT3",
+     "RPE65",
+     "CRYAA",
+     "MUC5AC",
+     "TP63"
+    ],
+    "library": "all",
+    "tissue": "lens"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "lens",
+    "best_incumbent_n_shared": 1
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "lens",
+    "best_incumbent_n_shared": 1
+   },
+   "A_floor": 3,
+   "B_floor": 3,
+   "floor_differs": false,
+   "A_n_ranked": 7,
+   "B_n_ranked": 7,
+   "A_n_demoted": 3,
+   "B_n_demoted": 3
+  },
+  {
+   "case": "mixed_surface@choroid",
+   "kwargs": {
+    "genes": [
+     "KRT12",
+     "KRT3",
+     "RPE65",
+     "CRYAA",
+     "MUC5AC",
+     "TP63"
+    ],
+    "library": "all",
+    "tissue": "choroid"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "choroid"
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "choroid"
+   },
+   "A_floor": 2,
+   "B_floor": 2,
+   "floor_differs": false,
+   "A_n_ranked": 4,
+   "B_n_ranked": 4,
+   "A_n_demoted": 6,
+   "B_n_demoted": 6
+  },
+  {
+   "case": "mixed_surface@optic_nerve",
+   "kwargs": {
+    "genes": [
+     "KRT12",
+     "KRT3",
+     "RPE65",
+     "CRYAA",
+     "MUC5AC",
+     "TP63"
+    ],
+    "library": "all",
+    "tissue": "optic nerve"
+   },
+   "A_guard": null,
+   "B_guard": null,
+   "A_floor": null,
+   "B_floor": null,
+   "floor_differs": false,
+   "A_n_ranked": 3,
+   "B_n_ranked": 3,
+   "A_n_demoted": 0,
+   "B_n_demoted": 0
+  },
+  {
+   "case": "single_gene_each",
+   "kwargs": {
+    "genes": [
+     "KRT12",
+     "RPE65",
+     "CRYAA",
+     "MUC5AC",
+     "TYR",
+     "PAX6"
+    ],
+    "library": "all"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": null
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": null
+   },
+   "A_floor": 2,
+   "B_floor": 2,
+   "floor_differs": false,
+   "A_n_ranked": 4,
+   "B_n_ranked": 4,
+   "A_n_demoted": 12,
+   "B_n_demoted": 12
+  },
+  {
+   "case": "single_gene_each@cornea",
+   "kwargs": {
+    "genes": [
+     "KRT12",
+     "RPE65",
+     "CRYAA",
+     "MUC5AC",
+     "TYR",
+     "PAX6"
+    ],
+    "library": "all",
+    "tissue": "cornea"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "cornea",
+    "best_incumbent_n_shared": 1
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "cornea",
+    "best_incumbent_n_shared": 1
+   },
+   "A_floor": 3,
+   "B_floor": 3,
+   "floor_differs": false,
+   "A_n_ranked": 1,
+   "B_n_ranked": 1,
+   "A_n_demoted": 12,
+   "B_n_demoted": 12
+  },
+  {
+   "case": "single_gene_each@retina",
+   "kwargs": {
+    "genes": [
+     "KRT12",
+     "RPE65",
+     "CRYAA",
+     "MUC5AC",
+     "TYR",
+     "PAX6"
+    ],
+    "library": "all",
+    "tissue": "retina"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "retina"
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "retina"
+   },
+   "A_floor": 2,
+   "B_floor": 2,
+   "floor_differs": false,
+   "A_n_ranked": 4,
+   "B_n_ranked": 4,
+   "A_n_demoted": 1,
+   "B_n_demoted": 1
+  },
+  {
+   "case": "single_gene_each@conjunctiva",
+   "kwargs": {
+    "genes": [
+     "KRT12",
+     "RPE65",
+     "CRYAA",
+     "MUC5AC",
+     "TYR",
+     "PAX6"
+    ],
+    "library": "all",
+    "tissue": "conjunctiva"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "conjunctiva",
+    "best_incumbent_n_shared": 1
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "conjunctiva",
+    "best_incumbent_n_shared": 1
+   },
+   "A_floor": 3,
+   "B_floor": 3,
+   "floor_differs": false,
+   "A_n_ranked": 4,
+   "B_n_ranked": 4,
+   "A_n_demoted": 12,
+   "B_n_demoted": 12
+  },
+  {
+   "case": "single_gene_each@iris",
+   "kwargs": {
+    "genes": [
+     "KRT12",
+     "RPE65",
+     "CRYAA",
+     "MUC5AC",
+     "TYR",
+     "PAX6"
+    ],
+    "library": "all",
+    "tissue": "iris"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "iris",
+    "best_incumbent_n_shared": 1
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "iris",
+    "best_incumbent_n_shared": 1
+   },
+   "A_floor": 3,
+   "B_floor": 3,
+   "floor_differs": false,
+   "A_n_ranked": 4,
+   "B_n_ranked": 4,
+   "A_n_demoted": 12,
+   "B_n_demoted": 12
+  },
+  {
+   "case": "single_gene_each@lens",
+   "kwargs": {
+    "genes": [
+     "KRT12",
+     "RPE65",
+     "CRYAA",
+     "MUC5AC",
+     "TYR",
+     "PAX6"
+    ],
+    "library": "all",
+    "tissue": "lens"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "lens",
+    "best_incumbent_n_shared": 1
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "lens",
+    "best_incumbent_n_shared": 1
+   },
+   "A_floor": 3,
+   "B_floor": 3,
+   "floor_differs": false,
+   "A_n_ranked": 4,
+   "B_n_ranked": 4,
+   "A_n_demoted": 12,
+   "B_n_demoted": 12
+  },
+  {
+   "case": "single_gene_each@choroid",
+   "kwargs": {
+    "genes": [
+     "KRT12",
+     "RPE65",
+     "CRYAA",
+     "MUC5AC",
+     "TYR",
+     "PAX6"
+    ],
+    "library": "all",
+    "tissue": "choroid"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "choroid",
+    "best_incumbent_n_shared": 1
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "choroid",
+    "best_incumbent_n_shared": 1
+   },
+   "A_floor": 3,
+   "B_floor": 3,
+   "floor_differs": false,
+   "A_n_ranked": 4,
+   "B_n_ranked": 4,
+   "A_n_demoted": 12,
+   "B_n_demoted": 12
+  },
+  {
+   "case": "single_gene_each@optic_nerve",
+   "kwargs": {
+    "genes": [
+     "KRT12",
+     "RPE65",
+     "CRYAA",
+     "MUC5AC",
+     "TYR",
+     "PAX6"
+    ],
+    "library": "all",
+    "tissue": "optic nerve"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "optic nerve"
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "optic nerve"
+   },
+   "A_floor": 2,
+   "B_floor": 2,
+   "floor_differs": false,
+   "A_n_ranked": 4,
+   "B_n_ranked": 4,
+   "A_n_demoted": 1,
+   "B_n_demoted": 1
+  },
+  {
+   "case": "optic_glia_panel",
+   "kwargs": {
+    "genes": [
+     "GFAP",
+     "VIM",
+     "S100B",
+     "AQP4",
+     "MPZ",
+     "PLP1",
+     "MBP",
+     "SOX10",
+     "OLIG1",
+     "OLIG2"
+    ],
+    "library": "all"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": null
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": null
+   },
+   "A_floor": 2,
+   "B_floor": 2,
+   "floor_differs": false,
+   "A_n_ranked": 8,
+   "B_n_ranked": 8,
+   "A_n_demoted": 1,
+   "B_n_demoted": 1
+  },
+  {
+   "case": "optic_glia_panel@cornea",
+   "kwargs": {
+    "genes": [
+     "GFAP",
+     "VIM",
+     "S100B",
+     "AQP4",
+     "MPZ",
+     "PLP1",
+     "MBP",
+     "SOX10",
+     "OLIG1",
+     "OLIG2"
+    ],
+    "library": "all",
+    "tissue": "cornea"
+   },
+   "A_guard": null,
+   "B_guard": null,
+   "A_floor": null,
+   "B_floor": null,
+   "floor_differs": false,
+   "A_n_ranked": 1,
+   "B_n_ranked": 1,
+   "A_n_demoted": 0,
+   "B_n_demoted": 0
+  },
+  {
+   "case": "optic_glia_panel@retina",
+   "kwargs": {
+    "genes": [
+     "GFAP",
+     "VIM",
+     "S100B",
+     "AQP4",
+     "MPZ",
+     "PLP1",
+     "MBP",
+     "SOX10",
+     "OLIG1",
+     "OLIG2"
+    ],
+    "library": "all",
+    "tissue": "retina"
+   },
+   "A_guard": null,
+   "B_guard": null,
+   "A_floor": null,
+   "B_floor": null,
+   "floor_differs": false,
+   "A_n_ranked": 6,
+   "B_n_ranked": 6,
+   "A_n_demoted": 0,
+   "B_n_demoted": 0
+  },
+  {
+   "case": "optic_glia_panel@conjunctiva",
+   "kwargs": {
+    "genes": [
+     "GFAP",
+     "VIM",
+     "S100B",
+     "AQP4",
+     "MPZ",
+     "PLP1",
+     "MBP",
+     "SOX10",
+     "OLIG1",
+     "OLIG2"
+    ],
+    "library": "all",
+    "tissue": "conjunctiva"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "conjunctiva",
+    "best_incumbent_n_shared": 5
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "conjunctiva",
+    "best_incumbent_n_shared": 5
+   },
+   "A_floor": 7,
+   "B_floor": 7,
+   "floor_differs": false,
+   "A_n_ranked": 8,
+   "B_n_ranked": 8,
+   "A_n_demoted": 1,
+   "B_n_demoted": 1
+  },
+  {
+   "case": "optic_glia_panel@iris",
+   "kwargs": {
+    "genes": [
+     "GFAP",
+     "VIM",
+     "S100B",
+     "AQP4",
+     "MPZ",
+     "PLP1",
+     "MBP",
+     "SOX10",
+     "OLIG1",
+     "OLIG2"
+    ],
+    "library": "all",
+    "tissue": "iris"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "iris",
+    "best_incumbent_n_shared": 5
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "iris",
+    "best_incumbent_n_shared": 5
+   },
+   "A_floor": 7,
+   "B_floor": 7,
+   "floor_differs": false,
+   "A_n_ranked": 8,
+   "B_n_ranked": 8,
+   "A_n_demoted": 1,
+   "B_n_demoted": 1
+  },
+  {
+   "case": "optic_glia_panel@lens",
+   "kwargs": {
+    "genes": [
+     "GFAP",
+     "VIM",
+     "S100B",
+     "AQP4",
+     "MPZ",
+     "PLP1",
+     "MBP",
+     "SOX10",
+     "OLIG1",
+     "OLIG2"
+    ],
+    "library": "all",
+    "tissue": "lens"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "lens",
+    "best_incumbent_n_shared": 5
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope",
+    "tissue": "lens",
+    "best_incumbent_n_shared": 5
+   },
+   "A_floor": 7,
+   "B_floor": 7,
+   "floor_differs": false,
+   "A_n_ranked": 8,
+   "B_n_ranked": 8,
+   "A_n_demoted": 1,
+   "B_n_demoted": 1
+  },
+  {
+   "case": "optic_glia_panel@choroid",
+   "kwargs": {
+    "genes": [
+     "GFAP",
+     "VIM",
+     "S100B",
+     "AQP4",
+     "MPZ",
+     "PLP1",
+     "MBP",
+     "SOX10",
+     "OLIG1",
+     "OLIG2"
+    ],
+    "library": "all",
+    "tissue": "choroid"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "choroid"
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "choroid"
+   },
+   "A_floor": 2,
+   "B_floor": 2,
+   "floor_differs": false,
+   "A_n_ranked": 8,
+   "B_n_ranked": 8,
+   "A_n_demoted": 1,
+   "B_n_demoted": 1
+  },
+  {
+   "case": "optic_glia_panel@optic_nerve",
+   "kwargs": {
+    "genes": [
+     "GFAP",
+     "VIM",
+     "S100B",
+     "AQP4",
+     "MPZ",
+     "PLP1",
+     "MBP",
+     "SOX10",
+     "OLIG1",
+     "OLIG2"
+    ],
+    "library": "all",
+    "tissue": "optic nerve"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "optic nerve"
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "optic nerve"
+   },
+   "A_floor": 2,
+   "B_floor": 2,
+   "floor_differs": false,
+   "A_n_ranked": 8,
+   "B_n_ranked": 8,
+   "A_n_demoted": 1,
+   "B_n_demoted": 1
+  },
+  {
+   "case": "choroid_panel",
+   "kwargs": {
+    "genes": [
+     "DCN",
+     "APOD",
+     "CYP1B1",
+     "COL8A2",
+     "SLC38A1",
+     "PECAM1",
+     "CDH5"
+    ],
+    "library": "all"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": null
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": null
+   },
+   "A_floor": 2,
+   "B_floor": 2,
+   "floor_differs": false,
+   "A_n_ranked": 2,
+   "B_n_ranked": 2,
+   "A_n_demoted": 2,
+   "B_n_demoted": 2
+  },
+  {
+   "case": "choroid_panel@cornea",
+   "kwargs": {
+    "genes": [
+     "DCN",
+     "APOD",
+     "CYP1B1",
+     "COL8A2",
+     "SLC38A1",
+     "PECAM1",
+     "CDH5"
+    ],
+    "library": "all",
+    "tissue": "cornea"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "cornea",
+    "best_incumbent_n_shared": 2
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "cornea",
+    "best_incumbent_n_shared": 2
+   },
+   "A_floor": 4,
+   "B_floor": 4,
+   "floor_differs": false,
+   "A_n_ranked": 2,
+   "B_n_ranked": 2,
+   "A_n_demoted": 2,
+   "B_n_demoted": 2
+  },
+  {
+   "case": "choroid_panel@retina",
+   "kwargs": {
+    "genes": [
+     "DCN",
+     "APOD",
+     "CYP1B1",
+     "COL8A2",
+     "SLC38A1",
+     "PECAM1",
+     "CDH5"
+    ],
+    "library": "all",
+    "tissue": "retina"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "retina"
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "retina"
+   },
+   "A_floor": 2,
+   "B_floor": 2,
+   "floor_differs": false,
+   "A_n_ranked": 2,
+   "B_n_ranked": 2,
+   "A_n_demoted": 1,
+   "B_n_demoted": 1
+  },
+  {
+   "case": "choroid_panel@conjunctiva",
+   "kwargs": {
+    "genes": [
+     "DCN",
+     "APOD",
+     "CYP1B1",
+     "COL8A2",
+     "SLC38A1",
+     "PECAM1",
+     "CDH5"
+    ],
+    "library": "all",
+    "tissue": "conjunctiva"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "conjunctiva",
+    "best_incumbent_n_shared": 2
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "conjunctiva",
+    "best_incumbent_n_shared": 2
+   },
+   "A_floor": 4,
+   "B_floor": 4,
+   "floor_differs": false,
+   "A_n_ranked": 2,
+   "B_n_ranked": 2,
+   "A_n_demoted": 2,
+   "B_n_demoted": 2
+  },
+  {
+   "case": "choroid_panel@iris",
+   "kwargs": {
+    "genes": [
+     "DCN",
+     "APOD",
+     "CYP1B1",
+     "COL8A2",
+     "SLC38A1",
+     "PECAM1",
+     "CDH5"
+    ],
+    "library": "all",
+    "tissue": "iris"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "iris",
+    "best_incumbent_n_shared": 2
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "iris",
+    "best_incumbent_n_shared": 2
+   },
+   "A_floor": 4,
+   "B_floor": 4,
+   "floor_differs": false,
+   "A_n_ranked": 2,
+   "B_n_ranked": 2,
+   "A_n_demoted": 2,
+   "B_n_demoted": 2
+  },
+  {
+   "case": "choroid_panel@lens",
+   "kwargs": {
+    "genes": [
+     "DCN",
+     "APOD",
+     "CYP1B1",
+     "COL8A2",
+     "SLC38A1",
+     "PECAM1",
+     "CDH5"
+    ],
+    "library": "all",
+    "tissue": "lens"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "lens",
+    "best_incumbent_n_shared": 2
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "lens",
+    "best_incumbent_n_shared": 2
+   },
+   "A_floor": 4,
+   "B_floor": 4,
+   "floor_differs": false,
+   "A_n_ranked": 2,
+   "B_n_ranked": 2,
+   "A_n_demoted": 2,
+   "B_n_demoted": 2
+  },
+  {
+   "case": "choroid_panel@choroid",
+   "kwargs": {
+    "genes": [
+     "DCN",
+     "APOD",
+     "CYP1B1",
+     "COL8A2",
+     "SLC38A1",
+     "PECAM1",
+     "CDH5"
+    ],
+    "library": "all",
+    "tissue": "choroid"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "choroid",
+    "best_incumbent_n_shared": 2
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "in_scope_partial",
+    "tissue": "choroid",
+    "best_incumbent_n_shared": 2
+   },
+   "A_floor": 4,
+   "B_floor": 4,
+   "floor_differs": false,
+   "A_n_ranked": 2,
+   "B_n_ranked": 2,
+   "A_n_demoted": 2,
+   "B_n_demoted": 2
+  },
+  {
+   "case": "choroid_panel@optic_nerve",
+   "kwargs": {
+    "genes": [
+     "DCN",
+     "APOD",
+     "CYP1B1",
+     "COL8A2",
+     "SLC38A1",
+     "PECAM1",
+     "CDH5"
+    ],
+    "library": "all",
+    "tissue": "optic nerve"
+   },
+   "A_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "optic nerve"
+   },
+   "B_guard": {
+    "library": "markers_v10_antseg_increment.json,markers_v16_choroid_increment.json",
+    "min_shared": 2,
+    "margin": 2,
+    "applies_to": "increment_classes_only",
+    "status": "out_of_scope",
+    "tissue": "optic nerve"
+   },
+   "A_floor": 2,
+   "B_floor": 2,
+   "floor_differs": false,
+   "A_n_ranked": 2,
+   "B_n_ranked": 2,
+   "A_n_demoted": 1,
+   "B_n_demoted": 1
+  }
+ ]
+}

@@ -1,0 +1,278 @@
+{
+ "rows": [
+  {
+   "case": "C01",
+   "description": "two deep nested responses identical",
+   "pass": true,
+   "verdict": {
+    "has_additions": false,
+    "has_removals": false,
+    "has_text_diff": false,
+    "has_substantive_diff": false,
+    "text_only": false,
+    "verdict": "identical"
+   },
+   "note": "no difference and verdict identical",
+   "kinds": [],
+   "paths": []
+  },
+  {
+   "case": "C02",
+   "description": "one optional field added on side B",
+   "pass": true,
+   "verdict": {
+    "has_additions": true,
+    "has_removals": false,
+    "has_text_diff": false,
+    "has_substantive_diff": false,
+    "text_only": false,
+    "verdict": "additive_only"
+   },
+   "note": "additive, no substantive, direction only_in_b",
+   "kinds": [
+    "only_in_b"
+   ],
+   "paths": [
+    "$.lvl1.lvl2.optional_note"
+   ]
+  },
+  {
+   "case": "C03",
+   "description": "one optional field removed from side B",
+   "pass": true,
+   "verdict": {
+    "has_additions": false,
+    "has_removals": true,
+    "has_text_diff": false,
+    "has_substantive_diff": false,
+    "text_only": false,
+    "verdict": "additive_only"
+   },
+   "note": "additive, no substantive, direction only_in_a",
+   "kinds": [
+    "only_in_a"
+   ],
+   "paths": [
+    "$.lvl1.lvl2.optional_note"
+   ]
+  },
+  {
+   "case": "C04",
+   "description": "a required field removed from side B",
+   "pass": true,
+   "verdict": {
+    "has_additions": false,
+    "has_removals": true,
+    "has_text_diff": false,
+    "has_substantive_diff": false,
+    "text_only": false,
+    "verdict": "additive_only"
+   },
+   "note": "flagged as a missing key; the caller decides it is a contract break",
+   "kinds": [
+    "only_in_a"
+   ],
+   "paths": [
+    "$.entries"
+   ]
+  },
+  {
+   "case": "C05",
+   "description": "prose field reworded",
+   "pass": true,
+   "verdict": {
+    "has_additions": false,
+    "has_removals": false,
+    "has_text_diff": true,
+    "has_substantive_diff": false,
+    "text_only": true,
+    "verdict": "text_only"
+   },
+   "note": "text difference only, under a declared prose key",
+   "kinds": [
+    "text_diff"
+   ],
+   "paths": [
+    "$.lvl1.lvl2.note"
+   ]
+  },
+  {
+   "case": "C05b",
+   "description": "identity field differs under a non-prose key",
+   "pass": true,
+   "verdict": {
+    "has_additions": false,
+    "has_removals": false,
+    "has_text_diff": false,
+    "has_substantive_diff": true,
+    "text_only": false,
+    "verdict": "substantive_diff"
+   },
+   "note": "identity text is substantive, not prose",
+   "kinds": [
+    "id_text_diff"
+   ],
+   "paths": [
+    "$.entries[0].cell_type"
+   ]
+  },
+  {
+   "case": "C06",
+   "description": "a score changes but the order does not",
+   "pass": true,
+   "verdict": {
+    "has_additions": false,
+    "has_removals": false,
+    "has_text_diff": false,
+    "has_substantive_diff": true,
+    "text_only": false,
+    "verdict": "substantive_diff"
+   },
+   "note": "numeric difference is substantive",
+   "kinds": [
+    "value_diff[int]"
+   ],
+   "paths": [
+    "$.entries[0].n_shared"
+   ]
+  },
+  {
+   "case": "C07",
+   "description": "same scores, order swapped",
+   "pass": true,
+   "verdict": {
+    "has_additions": false,
+    "has_removals": false,
+    "has_text_diff": false,
+    "has_substantive_diff": true,
+    "text_only": false,
+    "verdict": "substantive_diff"
+   },
+   "note": "order swap surfaces as an identity difference at position 0",
+   "kinds": [
+    "id_text_diff"
+   ],
+   "paths": [
+    "$.celltype_ranking[0].cell_type",
+    "$.celltype_ranking[1].cell_type"
+   ]
+  },
+  {
+   "case": "C08",
+   "description": "top candidate identity changes",
+   "pass": true,
+   "verdict": {
+    "has_additions": false,
+    "has_removals": false,
+    "has_text_diff": false,
+    "has_substantive_diff": true,
+    "text_only": false,
+    "verdict": "substantive_diff"
+   },
+   "note": "substantive at the head of the ranking",
+   "kinds": [
+    "id_text_diff"
+   ],
+   "paths": [
+    "$.celltype_ranking[0].cell_type"
+   ]
+  },
+  {
+   "case": "C09",
+   "description": "addition + text change + numeric change at once",
+   "pass": true,
+   "verdict": {
+    "has_additions": true,
+    "has_removals": false,
+    "has_text_diff": true,
+    "has_substantive_diff": true,
+    "text_only": false,
+    "verdict": "substantive_diff"
+   },
+   "note": "all three independent flags true at the same time",
+   "kinds": [
+    "only_in_b",
+    "text_diff",
+    "value_diff[int]"
+   ],
+   "paths": [
+    "$.entries[0].n_shared",
+    "$.extra",
+    "$.note"
+   ]
+  },
+  {
+   "case": "C10",
+   "description": "one side raises, the other returns",
+   "pass": true,
+   "note": "referee.py records this as raise_diff/raise_same before classification; walk() is never called. Not exercised here."
+  },
+  {
+   "case": "C11",
+   "description": "false versus 0",
+   "pass": true,
+   "verdict": {
+    "has_additions": false,
+    "has_removals": false,
+    "has_text_diff": false,
+    "has_substantive_diff": true,
+    "text_only": false,
+    "verdict": "substantive_diff"
+   },
+   "note": "type difference, not a value difference",
+   "kinds": [
+    "type_diff"
+   ],
+   "paths": [
+    "$.flag"
+   ]
+  },
+  {
+   "case": "C12",
+   "description": "true versus 1",
+   "pass": true,
+   "verdict": {
+    "has_additions": false,
+    "has_removals": false,
+    "has_text_diff": false,
+    "has_substantive_diff": true,
+    "text_only": false,
+    "verdict": "substantive_diff"
+   },
+   "note": "type difference",
+   "kinds": [
+    "type_diff"
+   ],
+   "paths": [
+    "$.flag"
+   ]
+  },
+  {
+   "case": "C13",
+   "description": "list grows; length change is visible",
+   "pass": true,
+   "verdict": {
+    "has_additions": true,
+    "has_removals": true,
+    "has_text_diff": false,
+    "has_substantive_diff": true,
+    "text_only": false,
+    "verdict": "substantive_diff"
+   },
+   "note": "length difference reported",
+   "kinds": [
+    "len_diff"
+   ],
+   "paths": [
+    "$.xs[len]"
+   ]
+  },
+  {
+   "case": "C14",
+   "description": "A and B swapped reverses the direction",
+   "pass": true,
+   "note": "forward run reports only_in_b, reversed run reports only_in_a"
+  }
+ ],
+ "pass": true
+}

@@ -1,0 +1,695 @@
+{
+ "repo": {
+  "file": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py",
+  "module_bindings": 64,
+  "other_statements": 4,
+  "lines": 2218
+ },
+ "live": {
+  "file": "/mnt/D/EyeKB/mcp_server/eyekb_core.py",
+  "module_bindings": 58,
+  "other_statements": 4,
+  "lines": 2000
+ },
+ "n_bindings_union": 70,
+ "n_identical": 51,
+ "n_changed_or_one_sided": 19,
+ "only_repo": [
+  "CL56_DEFAULT_LIBS",
+  "CL_ALIGNMENT",
+  "GENE_PAPER_INDEX",
+  "ONFIBRO_DEFAULT_LIBS",
+  "STAGE_ACCEPTED_LITERALS",
+  "STAGE_FOLD",
+  "STAGE_FOLD_RULE",
+  "STAGE_TIERS",
+  "STAGE_UNRECOGNISED_RULE",
+  "SUBTYPE_DEFAULT_LIBS",
+  "_cl_label_cache",
+  "_gene_index_cache"
+ ],
+ "only_live": [
+  "CHOROID_LIB_BASENAME",
+  "CHOROID_V16_DEFAULT_LIBS",
+  "OPTIC_V12_DEFAULT_LIBS",
+  "ORG_GENE_DEMOTE",
+  "SCOPED_INC_LIBS",
+  "_TISSUE_ALIAS"
+ ],
+ "changed": [
+  {
+   "name": "MARKER_LIBS",
+   "status": "changed",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  }
+ ],
+ "other_statements_only_repo": [],
+ "other_statements_only_live": [],
+ "rows": [
+  {
+   "name": "ANTSEG_DEFAULT_LIBS",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": [
+    "antseg_v10"
+   ],
+   "live_members": [
+    "antseg_v10"
+   ],
+   "used_by_public": []
+  },
+  {
+   "name": "ANTSEG_LIB_BASENAME",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": [
+    "query_marker"
+   ]
+  },
+  {
+   "name": "ANTSEG_MARGIN",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "ANTSEG_MIN_SHARED",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "BASELINES_DIR",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": [
+    "get_tissue_composition",
+    "get_tissue_composition@live"
+   ]
+  },
+  {
+   "name": "CHOROID_LIB_BASENAME",
+   "status": "only_live",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "CHOROID_V16_DEFAULT_LIBS",
+   "status": "only_live",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": [
+    "choroid_v16"
+   ],
+   "used_by_public": []
+  },
+  {
+   "name": "CL56_DEFAULT_LIBS",
+   "status": "only_repo",
+   "kind": "assign",
+   "repo_members": [],
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "CLIENTS",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "CL_ALIGNMENT",
+   "status": "only_repo",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "CL_LABELMAP_FILE",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "CONCEPT_KIND_SIDECAR",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "CROSSWALK_PATH",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "DEFAULT_DB_DIR",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "DEV_PANEL_FILE",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "EYEKB_ROOT",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "GENE_PAPER_INDEX",
+   "status": "only_repo",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "K9_DEFAULT_LIBS",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": [
+    "k9_ocs"
+   ],
+   "live_members": [
+    "k9_ocs"
+   ],
+   "used_by_public": []
+  },
+  {
+   "name": "KB",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "KBGOV_AMBIG",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": [
+    "GLUL",
+    "VIM",
+    "CLU"
+   ],
+   "live_members": [
+    "GLUL",
+    "VIM",
+    "CLU"
+   ],
+   "used_by_public": []
+  },
+  {
+   "name": "KBGOV_T_FROZEN",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "KBGOV_VOCAB",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "LINK_REGISTRY",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": [
+    "explain_annotation",
+    "explain_annotation@live"
+   ]
+  },
+  {
+   "name": "MARKER_DIR",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "MARKER_JSON",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "MARKER_LIBS",
+   "status": "changed",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "OCULARKB_RAG",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "ONFIBRO_DEFAULT_LIBS",
+   "status": "only_repo",
+   "kind": "assign",
+   "repo_members": [
+    "onfibro_v13"
+   ],
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "OPTIC_V12_DEFAULT_LIBS",
+   "status": "only_live",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": [
+    "optic_nerve_v12"
+   ],
+   "used_by_public": []
+  },
+  {
+   "name": "ORG_GENE_DEMOTE",
+   "status": "only_live",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": [
+    "query_marker@live"
+   ]
+  },
+  {
+   "name": "POINTER_YAML",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "PRIORS_DIR",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "Path",
+   "status": "identical",
+   "kind": "import",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": [
+    "query_marker",
+    "query_marker@live"
+   ]
+  },
+  {
+   "name": "REASON_SIDECAR",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "SCOPED_INC_LIBS",
+   "status": "only_live",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": [
+    "query_marker@live"
+   ]
+  },
+  {
+   "name": "STAGE_ACCEPTED_LITERALS",
+   "status": "only_repo",
+   "kind": "assign",
+   "repo_members": [
+    "",
+    "fetal",
+    "adult",
+    "developing",
+    "unknown",
+    "postnatal",
+    "any"
+   ],
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "STAGE_FOLD",
+   "status": "only_repo",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": [
+    "get_tissue_composition"
+   ]
+  },
+  {
+   "name": "STAGE_FOLD_RULE",
+   "status": "only_repo",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": [
+    "get_tissue_composition"
+   ]
+  },
+  {
+   "name": "STAGE_TIERS",
+   "status": "only_repo",
+   "kind": "assign",
+   "repo_members": [
+    "fetal",
+    "adult",
+    "developing",
+    "unknown"
+   ],
+   "live_members": null,
+   "used_by_public": [
+    "get_tissue_composition"
+   ]
+  },
+  {
+   "name": "STAGE_UNRECOGNISED_RULE",
+   "status": "only_repo",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": [
+    "get_tissue_composition"
+   ]
+  },
+  {
+   "name": "SUBTYPE_DEFAULT_LIBS",
+   "status": "only_repo",
+   "kind": "assign",
+   "repo_members": [],
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "V6_DEFAULT_LIBS",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": [
+    "retina_v6",
+    "face_v6"
+   ],
+   "live_members": [
+    "retina_v6",
+    "face_v6"
+   ],
+   "used_by_public": []
+  },
+  {
+   "name": "VK_DIR",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": [
+    "get_kb_page",
+    "get_kb_page@live",
+    "list_kb_pages",
+    "list_kb_pages@live"
+   ]
+  },
+  {
+   "name": "_CJK_RE",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "_CL_LABELMAP_CACHE",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "_CROSSWALK",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "_DROP",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "_KBGOV_RE_GM",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "_KBGOV_RE_LETTER",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "_KBGOV_RE_RIK",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "_KBGOV_RE_TITLE",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "_PAGE_RE_OK",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": [
+    "get_kb_page",
+    "get_kb_page@live"
+   ]
+  },
+  {
+   "name": "_REASON_SIDECAR_V1",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "_REASON_SIDECAR_V20",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "_TISSUE_ALIAS",
+   "status": "only_live",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "_WS_RE",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "_ck_cache",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "_cl_label_cache",
+   "status": "only_repo",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "_gene_index_cache",
+   "status": "only_repo",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "_kbgov_voc_cache",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "_link_cache",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "_reason_cache",
+   "status": "identical",
+   "kind": "assign",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "_s3",
+   "status": "identical",
+   "kind": "import",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": [
+    "search_literature",
+    "search_literature@live"
+   ]
+  },
+  {
+   "name": "_sf",
+   "status": "identical",
+   "kind": "import",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": [
+    "query_marker",
+    "query_marker@live"
+   ]
+  },
+  {
+   "name": "_species_route",
+   "status": "identical",
+   "kind": "import",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "gzip",
+   "status": "identical",
+   "kind": "import",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "json",
+   "status": "identical",
+   "kind": "import",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "os",
+   "status": "identical",
+   "kind": "import",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": [
+    "get_kb_page",
+    "get_kb_page@live",
+    "query_marker@live"
+   ]
+  },
+  {
+   "name": "re",
+   "status": "identical",
+   "kind": "import",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  },
+  {
+   "name": "sys",
+   "status": "identical",
+   "kind": "import",
+   "repo_members": null,
+   "live_members": null,
+   "used_by_public": []
+  }
+ ]
+}

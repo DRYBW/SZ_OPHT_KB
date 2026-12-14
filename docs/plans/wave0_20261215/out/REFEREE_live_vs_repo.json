@@ -5,7 +5,8 @@
  "tag_b": "repo",
  "n_calls": 24,
  "tally": {
-  "substantive_diff": 24
+  "substantive_diff": 22,
+  "identical": 2
  },
  "by_function": {
   "get_tissue_composition": {
@@ -15,7 +16,8 @@
    "substantive_diff": 3
   },
   "query_marker": {
-   "substantive_diff": 5
+   "substantive_diff": 3,
+   "identical": 2
   },
   "explain_annotation": {
    "substantive_diff": 5
@@ -37,11 +39,13 @@
     "disease": "",
     "development_stage": ""
    },
-   "additive": true,
-   "text_only": true,
-   "substantive": true,
+   "has_additions": true,
+   "has_removals": true,
+   "has_text_diff": true,
+   "has_substantive_diff": true,
+   "text_only": false,
    "verdict": "substantive_diff",
-   "n_diff_paths": 73,
+   "n_diff_paths": 78,
    "diffs": [
     {
      "path": "$.anchor.registry_row",
@@ -191,10 +195,17 @@
      "b": "\"GEO GSE158629 — Single-Cell RNA Sequencing Reveals the Heterogeneity of the Human RPE (abstract includes descriptions of rod/cone/TF+SPP1/stem cell candidate c...(169 chars)"
     },
     {
+     "path": "$.provenance.RPE_LOCAL.computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.provenance.RPE_LOCAL.label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -205,10 +216,17 @@
      "b": "\"Canonical RPE: RPE65/BEST1/TTR/SERPINF1 core\""
     },
     {
+     "path": "$.rows[0].sources_resolved[0].computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.rows[0].sources_resolved[0].label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -226,10 +244,17 @@
      "b": "\"Identity = marker-inferred (C), partially anchored by author's cluster descriptions (B)\""
     },
     {
+     "path": "$.rows[1].sources_resolved[0].computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.rows[1].sources_resolved[0].label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -247,10 +272,17 @@
      "b": "\"Identity = marker-inferred (C), partially anchored by author's cluster descriptions (B)\""
     },
     {
+     "path": "$.rows[2].sources_resolved[0].computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.rows[2].sources_resolved[0].label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -268,10 +300,17 @@
      "b": "\"Identity = marker-inferred (C), partially anchored by author's cluster descriptions (B)\""
     },
     {
+     "path": "$.rows[3].sources_resolved[0].computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.rows[3].sources_resolved[0].label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -289,10 +328,17 @@
      "b": "\"Identity = marker-inferred (C), partially anchored by author's cluster descriptions (B)\""
     },
     {
+     "path": "$.rows[4].sources_resolved[0].computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.rows[4].sources_resolved[0].label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -301,13 +347,6 @@
      "key": "label",
      "a": "\"GEO GSE158629 — Single-Cell RNA Sequencing Reveals the Heterogeneity of the Human RPE (摘要含 rod/cone/TF+SPP1/干细胞候选簇描述)\"",
      "b": "\"GEO GSE158629 — Single-Cell RNA Sequencing Reveals the Heterogeneity of the Human RPE (abstract includes descriptions of rod/cone/TF+SPP1/stem cell candidate c...(169 chars)"
-    },
-    {
-     "path": "$.source_file",
-     "kind": "id_text_diff",
-     "key": "source_file",
-     "a": "\"/mnt/D/EyeKB/kb/baselines/RPE.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/baselines/RPE.json\""
     },
     {
      "path": "$.stage_axis.adult_rule",
@@ -423,31 +462,6 @@
      "path": "$.t2_fields.disease_stage",
      "kind": "only_in_b",
      "b": "\"normal (healthy donors; no disease column in processed file metadata)\""
-    },
-    {
-     "path": "$.t2_fields.dissociation_method",
-     "kind": "only_in_b",
-     "b": "\"RPE isolation from fresh enucleated eyes (GEO Methods; processing files lack dissociation reagent columns, details not recorded)\""
-    },
-    {
-     "path": "$.t2_fields.donor_count",
-     "kind": "only_in_b",
-     "b": "\"4 (donor1=10x, donor2-4=ICELL8 —— platform fully bundled with donors, tech stratification=descriptive) —— KB2c: cells_meta lacks age column, this entry organis...(328 chars)"
-    },
-    {
-     "path": "$.t2_fields.enrichment_step",
-     "kind": "only_in_b",
-     "b": "\"Mechanical + enzymatic dissociation enrichment of RPE layer (tissue level); no fluorescence sorting records —— the dissociation protocol itself constitutes 'en...(170 chars)"
-    },
-    {
-     "path": "$.t2_fields.evidence_source",
-     "kind": "only_in_b",
-     "b": "\"Local empirical recalculation (A: proportions; RData→CSV export script export_rpe_meta.R) + GEO record author cluster descriptions (B: rod/cone/TF+SPP1/stem ce...(206 chars)"
-    },
-    {
-     "path": "$.t2_fields.sampling_material",
-     "kind": "only_in_b",
-     "b": "\"Human freshly isolated RPE monolayer cells (4 adult human donor eyes, stage=Fresh; GEO: 'RPE cells were isolated from four adult human donor eyes')\""
     }
    ]
   },
@@ -460,11 +474,13 @@
     "disease": "",
     "development_stage": "adult"
    },
-   "additive": true,
-   "text_only": true,
-   "substantive": true,
+   "has_additions": true,
+   "has_removals": true,
+   "has_text_diff": true,
+   "has_substantive_diff": true,
+   "text_only": false,
    "verdict": "substantive_diff",
-   "n_diff_paths": 73,
+   "n_diff_paths": 78,
    "diffs": [
     {
      "path": "$.anchor.registry_row",
@@ -614,10 +630,17 @@
      "b": "\"GEO GSE158629 — Single-Cell RNA Sequencing Reveals the Heterogeneity of the Human RPE (abstract includes descriptions of rod/cone/TF+SPP1/stem cell candidate c...(169 chars)"
     },
     {
+     "path": "$.provenance.RPE_LOCAL.computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.provenance.RPE_LOCAL.label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -628,10 +651,17 @@
      "b": "\"Canonical RPE: RPE65/BEST1/TTR/SERPINF1 core\""
     },
     {
+     "path": "$.rows[0].sources_resolved[0].computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.rows[0].sources_resolved[0].label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -649,10 +679,17 @@
      "b": "\"Identity = marker-inferred (C), partially anchored by author's cluster descriptions (B)\""
     },
     {
+     "path": "$.rows[1].sources_resolved[0].computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.rows[1].sources_resolved[0].label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -670,10 +707,17 @@
      "b": "\"Identity = marker-inferred (C), partially anchored by author's cluster descriptions (B)\""
     },
     {
+     "path": "$.rows[2].sources_resolved[0].computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.rows[2].sources_resolved[0].label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -691,10 +735,17 @@
      "b": "\"Identity = marker-inferred (C), partially anchored by author's cluster descriptions (B)\""
     },
     {
+     "path": "$.rows[3].sources_resolved[0].computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.rows[3].sources_resolved[0].label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -712,10 +763,17 @@
      "b": "\"Identity = marker-inferred (C), partially anchored by author's cluster descriptions (B)\""
     },
     {
+     "path": "$.rows[4].sources_resolved[0].computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.rows[4].sources_resolved[0].label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -724,13 +782,6 @@
      "key": "label",
      "a": "\"GEO GSE158629 — Single-Cell RNA Sequencing Reveals the Heterogeneity of the Human RPE (摘要含 rod/cone/TF+SPP1/干细胞候选簇描述)\"",
      "b": "\"GEO GSE158629 — Single-Cell RNA Sequencing Reveals the Heterogeneity of the Human RPE (abstract includes descriptions of rod/cone/TF+SPP1/stem cell candidate c...(169 chars)"
-    },
-    {
-     "path": "$.source_file",
-     "kind": "id_text_diff",
-     "key": "source_file",
-     "a": "\"/mnt/D/EyeKB/kb/baselines/RPE.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/baselines/RPE.json\""
     },
     {
      "path": "$.stage_axis.adult_rule",
@@ -846,31 +897,6 @@
      "path": "$.t2_fields.disease_stage",
      "kind": "only_in_b",
      "b": "\"normal (healthy donors; no disease column in processed file metadata)\""
-    },
-    {
-     "path": "$.t2_fields.dissociation_method",
-     "kind": "only_in_b",
-     "b": "\"RPE isolation from fresh enucleated eyes (GEO Methods; processing files lack dissociation reagent columns, details not recorded)\""
-    },
-    {
-     "path": "$.t2_fields.donor_count",
-     "kind": "only_in_b",
-     "b": "\"4 (donor1=10x, donor2-4=ICELL8 —— platform fully bundled with donors, tech stratification=descriptive) —— KB2c: cells_meta lacks age column, this entry organis...(328 chars)"
-    },
-    {
-     "path": "$.t2_fields.enrichment_step",
-     "kind": "only_in_b",
-     "b": "\"Mechanical + enzymatic dissociation enrichment of RPE layer (tissue level); no fluorescence sorting records —— the dissociation protocol itself constitutes 'en...(170 chars)"
-    },
-    {
-     "path": "$.t2_fields.evidence_source",
-     "kind": "only_in_b",
-     "b": "\"Local empirical recalculation (A: proportions; RData→CSV export script export_rpe_meta.R) + GEO record author cluster descriptions (B: rod/cone/TF+SPP1/stem ce...(206 chars)"
-    },
-    {
-     "path": "$.t2_fields.sampling_material",
-     "kind": "only_in_b",
-     "b": "\"Human freshly isolated RPE monolayer cells (4 adult human donor eyes, stage=Fresh; GEO: 'RPE cells were isolated from four adult human donor eyes')\""
     }
    ]
   },
@@ -883,11 +909,13 @@
     "disease": "",
     "development_stage": "fetal"
    },
-   "additive": false,
-   "text_only": true,
-   "substantive": true,
+   "has_additions": false,
+   "has_removals": false,
+   "has_text_diff": true,
+   "has_substantive_diff": true,
+   "text_only": false,
    "verdict": "substantive_diff",
-   "n_diff_paths": 38,
+   "n_diff_paths": 37,
    "diffs": [
     {
      "path": "$.concept.candidates[0].desc",
@@ -1147,13 +1175,6 @@
      "key": "usage_redline",
      "a": "\"本条目所有候选不得并入任何 adult 条; 引用本条目必须连带'需 fetal 参考管线, 现役引擎不适用'声明。\"",
      "b": "\"All candidates in this entry must not be merged into any adult entry; citing this entry must include the statement 'requires fetal reference pipeline, current ...(185 chars)"
-    },
-    {
-     "path": "$.source_file",
-     "kind": "id_text_diff",
-     "key": "source_file",
-     "a": "\"/mnt/D/EyeKB/kb/baselines/fetal_development_transitions.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/baselines/fetal_development_transitions.json\""
     }
    ]
   },
@@ -1166,9 +1187,289 @@
     "disease": "",
     "development_stage": "developing"
    },
-   "additive": false,
-   "text_only": true,
-   "substantive": true,
+   "has_additions": false,
+   "has_removals": false,
+   "has_text_diff": true,
+   "has_substantive_diff": true,
+   "text_only": false,
+   "verdict": "substantive_diff",
+   "n_diff_paths": 37,
+   "diffs": [
+    {
+     "path": "$.concept.candidates[0].desc",
+     "kind": "text_diff",
+     "key": "desc",
+     "a": "\"人胎视网膜 multiome ~22万核\"",
+     "b": "\"Human fetal retina multiome ~220k nuclei\""
+    },
+    {
+     "path": "$.concept.candidates[0].note",
+     "kind": "text_diff",
+     "key": "note",
+     "a": "\"指令条款4 首选候选; 入基线前需 fetal 参考管线任务\"",
+     "b": "\"Instruction clause 4 preferred candidate; requires fetal reference pipeline task before baseline inclusion\""
+    },
+    {
+     "path": "$.concept.candidates[1].desc",
+     "kind": "text_diff",
+     "key": "desc",
+     "a": "\"人胎视网膜 (fetal)\"",
+     "b": "\"Human fetal retina (fetal)\""
+    },
+    {
+     "path": "$.concept.candidates[1].local",
+     "kind": "id_text_diff",
+     "key": "local",
+     "a": "\"待核\"",
+     "b": "\"To be verified\""
+    },
+    {
+     "path": "$.concept.candidates[1].note",
+     "kind": "text_diff",
+     "key": "note",
+     "a": "\"指令条款4 列名\"",
+     "b": "\"Instruction clause 4 named column\""
+    },
+    {
+     "path": "$.concept.candidates[2].desc",
+     "kind": "text_diff",
+     "key": "desc",
+     "a": "\"人胎视网膜发育 (fetal)\"",
+     "b": "\"Human fetal retinal development (fetal)\""
+    },
+    {
+     "path": "$.concept.candidates[2].local",
+     "kind": "id_text_diff",
+     "key": "local",
+     "a": "\"待核\"",
+     "b": "\"To be verified\""
+    },
+    {
+     "path": "$.concept.candidates[2].note",
+     "kind": "text_diff",
+     "key": "note",
+     "a": "\"指令条款4 列名\"",
+     "b": "\"Instruction clause 4 named column\""
+    },
+    {
+     "path": "$.concept.candidates[3].desc",
+     "kind": "text_diff",
+     "key": "desc",
+     "a": "\"视网膜类器官\"",
+     "b": "\"Retinal organoids\""
+    },
+    {
+     "path": "$.concept.candidates[3].local",
+     "kind": "id_text_diff",
+     "key": "local",
+     "a": "\"待核\"",
+     "b": "\"To be verified\""
+    },
+    {
+     "path": "$.concept.candidates[3].note",
+     "kind": "text_diff",
+     "key": "note",
+     "a": "\"类器官≠胎儿组织, 也≠成人; 单列\"",
+     "b": "\"Organoids ≠ fetal tissue, also ≠ adult; listed separately\""
+    },
+    {
+     "path": "$.concept.candidates[3].tier",
+     "kind": "id_text_diff",
+     "key": "tier",
+     "a": "\"organoid→unknown+旗标 (裁定 Q1)\"",
+     "b": "\"organoid→unknown+flag (adjudication Q1)\""
+    },
+    {
+     "path": "$.concept.candidates[4].desc",
+     "kind": "text_diff",
+     "key": "desc",
+     "a": "\"类器官集\"",
+     "b": "\"Organoid set\""
+    },
+    {
+     "path": "$.concept.candidates[4].local",
+     "kind": "id_text_diff",
+     "key": "local",
+     "a": "\"待核\"",
+     "b": "\"To be verified\""
+    },
+    {
+     "path": "$.concept.candidates[4].note",
+     "kind": "text_diff",
+     "key": "note",
+     "a": "\"指令条款4 列名\"",
+     "b": "\"Instruction clause 4 named column\""
+    },
+    {
+     "path": "$.concept.candidates[4].tier",
+     "kind": "id_text_diff",
+     "key": "tier",
+     "a": "\"organoid→unknown+旗标\"",
+     "b": "\"organoid→unknown+flag\""
+    },
+    {
+     "path": "$.concept.candidates[5].desc",
+     "kind": "text_diff",
+     "key": "desc",
+     "a": "\"类器官/多组学\"",
+     "b": "\"Organoid/multi-omics\""
+    },
+    {
+     "path": "$.concept.candidates[5].local",
+     "kind": "id_text_diff",
+     "key": "local",
+     "a": "\"待核\"",
+     "b": "\"To be verified\""
+    },
+    {
+     "path": "$.concept.candidates[5].note",
+     "kind": "text_diff",
+     "key": "note",
+     "a": "\"08-28 盘点实为 snATAC/多组学 ATAC 组分 — 转换前须重核平台口径\"",
+     "b": "\"The 08-28 inventory was actually snATAC/multi-omics ATAC components — platform scope must be re-verified before conversion\""
+    },
+    {
+     "path": "$.concept.candidates[5].tier",
+     "kind": "id_text_diff",
+     "key": "tier",
+     "a": "\"organoid→unknown+旗标\"",
+     "b": "\"organoid→unknown+flag\""
+    },
+    {
+     "path": "$.concept.current_facts.engine_applicability",
+     "kind": "id_text_diff",
+     "key": "engine_applicability",
+     "a": "\"现役判读引擎 (OcularKB M3 等) 训练/适用域=成人组织 —— 现役引擎不适用 fetal/发育期样本, 对这类材料必须弃权 (评估层 E4=OOD_严格, 指令条款3); 需另建 fetal 参考管线后方可立组成条目\"",
+     "b": "\"Current reading engines (OcularKB M3, etc.) training/applicability domain = adult tissue — current engines are not applicable to fetal/developmental samples; a...(356 chars)"
+    },
+    {
+     "path": "$.concept.current_facts.nonadult_in_filled_sources",
+     "kind": "id_text_diff",
+     "key": "nonadult_in_filled_sources",
+     "a": "\"newborn/儿童/青少年供者 (逐行见 _STAGE_DISCLOSURE.md), 已从 adult 主档剔除; 未来 developing 基线的本地素材\"",
+     "b": "\"newborn/child/adolescent donors (see _STAGE_DISCLOSURE.md line-by-line), removed from the adult master file; local material for future developing baselines\""
+    },
+    {
+     "path": "$.concept.development_stage_prohibition",
+     "kind": "id_text_diff",
+     "key": "development_stage_prohibition",
+     "a": "\"KB3 禁令 (PI 红线 2026-09-23): 发育期数据不得进成人基线统计池, 反之亦然 —— 同一组织胎儿≠成人, adult/fetal 不互为参照。\"",
+     "b": "\"KB3 Prohibition (PI Red Line 2026-09-23): Developmental data must not enter adult baseline statistical pool, and vice versa — same tissue fetal ≠ adult, adult/...(201 chars)"
+    },
+    {
+     "path": "$.concept.generator",
+     "kind": "id_text_diff",
+     "key": "generator",
+     "a": "\"build_baselines.py (KB1v2 t_16c3e020; KB2c 发育轴单列 t_be336eee)\"",
+     "b": "\"build_baselines.py (KB1v2 t_16c3e020; KB2c developmental axis single column t_be336eee)\""
+    },
+    {
+     "path": "$.concept.kb3_anchor_verification.anchors[0].evidence",
+     "kind": "id_text_diff",
+     "key": "evidence",
+     "a": "\"/mnt/D/OcularKB/data/GSE268630/gse268630_cellxgene.h5ad (226,506 细胞, portal 注释含 majorclass/subclass/development_stage/donor_id); GSM 面 25 单样本矩阵在盘\"",
+     "b": "\"/mnt/D/OcularKB/data/GSE268630/gse268630_cellxgene.h5ad (226,506 cells, portal annotations include majorclass/subclass/development_stage/donor_id); GSM-level 2...(197 chars)"
+    },
+    {
+     "path": "$.concept.kb3_anchor_verification.anchors[0].identity_note",
+     "kind": "id_text_diff",
+     "key": "identity_note",
+     "a": "\"候选条 desc='multiome ~22万核' 与 portal 面一致; KB3 发育条目实采 portal 转录组注释\"",
+     "b": "\"Candidate entry desc='multiome ~220k nuclei' matches the portal level; KB3 developmental entry actually adopts portal transcriptome annotations\""
+    },
+    {
+     "path": "$.concept.kb3_anchor_verification.anchors[1].evidence",
+     "kind": "id_text_diff",
+     "key": "evidence",
+     "a": "\"24×h5ad @ /mnt/D/OcularKB/data/backlog_h5ad/ (obs 列=空, 无标签) + RAW.tar @ data/GSE234963/; registry OA-D009: 'Human fetal retinal progenitor scRNA-seq', Fetal ~7...(231 chars)",
+     "b": "\"24×h5ad @ /mnt/D/OcularKB/data/backlog_h5ad/ (obs columns empty, no labels) + RAW.tar @ data/GSE234963/; registry OA-D009: 'Human fetal retinal progenitor scRN...(255 chars)"
+    },
+    {
+     "path": "$.concept.kb3_anchor_verification.anchors[1].identity_note",
+     "kind": "id_text_diff",
+     "key": "identity_note",
+     "a": "\"候选条 desc='类器官集' 系 KB2c 笔误 —— registry 权威行=胎 RPC (与任务书'人胎 RPC 24 样本'一致); 无公开标签 → 只立数据卡不实算\"",
+     "b": "\"Candidate entry desc='organoid set' is a KB2c typo — authoritative registry row = fetal RPC (consistent with task sheet 'human fetal RPC 24 samples'); no publi...(223 chars)"
+    },
+    {
+     "path": "$.concept.kb3_anchor_verification.anchors[2].evidence",
+     "kind": "id_text_diff",
+     "key": "evidence",
+     "a": "\"data/GSE138002/ 4×suppl (mtx/barcodes/genes); Final_barcodes.csv.gz 118,555 细胞含 umap2_CellType 标签; 样本面=Hgw9-27 胎网 + Hpnd8 新生 + Adult 对照 + 24-59_Day 类器官\"",
+     "b": "\"data/GSE138002/ 4×suppl (mtx/barcodes/genes); Final_barcodes.csv.gz 118,555 cells containing umap2_CellType labels; sample level = Hgw9-27 fetal retina + Hpnd8...(207 chars)"
+    },
+    {
+     "path": "$.concept.kb3_anchor_verification.anchors[2].identity_note",
+     "kind": "id_text_diff",
+     "key": "identity_note",
+     "a": "\"候选条 desc='视网膜类器官' 不完整 —— registry OA-D010 权威标题 'developing human retina AND retinal organoids'; 任务书 '(GW9-19)' 实测胎网面到 GW27; 混内容必须按样本级拆层, Adult/类器官段不进发育条目\"",
+     "b": "\"Candidate entry desc='retinal organoids' is incomplete — registry OA-D010 authoritative title 'developing human retina AND retinal organoids'; task sheet '(GW9...(315 chars)"
+    },
+    {
+     "path": "$.concept.kb3_anchor_verification.kb3_outcome",
+     "kind": "id_text_diff",
+     "key": "kb3_outcome",
+     "a": "\"retina__fetal_developing 独立条目已建 (GSE268630 + GSE138002 标签聚合); GSE234963 数据卡在条目内、组成待 fetal 管线回填。\"",
+     "b": "\"Independent entry retina__fetal_developing created (GSE268630 + GSE138002 label aggregation); GSE234963 data card is within the entry, composition pending back...(184 chars)"
+    },
+    {
+     "path": "$.concept.kb3_anchor_verification.method",
+     "kind": "id_text_diff",
+     "key": "method",
+     "a": "\"盘上 find + 文件内容实测 + registry (ocular_public_datasets_verified_v1.csv, ocularkb_ingest_registry_20260818.csv) 交叉核对\"",
+     "b": "\"Cross-check via on-disk find + file content measurement + registry (ocular_public_datasets_verified_v1.csv, ocularkb_ingest_registry_20260818.csv)\""
+    },
+    {
+     "path": "$.concept.kb3_first_entry_pointer.note",
+     "kind": "text_diff",
+     "key": "note",
+     "a": "\"概念条=候选总表/查询入口; 该文件=已发布标签分布参考条 (首个发育期实数据条目)。并存。\"",
+     "b": "\"Concept entry = candidate summary table/query entry point; this file = published label distribution reference entry (first real-data entry for developmental st...(175 chars)"
+    },
+    {
+     "path": "$.concept.nature",
+     "kind": "id_text_diff",
+     "key": "nature",
+     "a": "\"本条目=概念占位: 登记未来的 fetal/developing 基线候选与其前提, **不是组成基线** —— 胎儿的这些和成人的即使是一个组织也不对 (PI 红线), 禁止把本条目当任何组织的成人桶引用或反向借用。\"",
+     "b": "\"This entry = conceptual placeholder: registers future fetal/developing baseline candidates and their prerequisites, **not a composition baseline** — fetal and ...(303 chars)"
+    },
+    {
+     "path": "$.concept.out_of_scope",
+     "kind": "id_text_diff",
+     "key": "out_of_scope",
+     "a": "\"胎儿/发育期组成实算=另批任务 (裁定 Q5); >=60 老年分层=正交 aging 轴, 不在发育轴内。\"",
+     "b": "\"Fetal/developmental composition actual calculation = separate batch task (adjudication Q5); >=60 elderly stratification = orthogonal aging axis, not within the...(181 chars)"
+    },
+    {
+     "path": "$.concept.title",
+     "kind": "text_diff",
+     "key": "title",
+     "a": "\"胎儿/发育期 眼组织 转换态概念条目 (KB2c 裁定 Q5 — 非成人桶分身, 不实算组成)\"",
+     "b": "\"Fetal/developmental eye tissue transitional state conceptual entry (KB2c adjudication Q5 — not a clone of the adult bucket, no composition calculation)\""
+    },
+    {
+     "path": "$.concept.usage_redline",
+     "kind": "id_text_diff",
+     "key": "usage_redline",
+     "a": "\"本条目所有候选不得并入任何 adult 条; 引用本条目必须连带'需 fetal 参考管线, 现役引擎不适用'声明。\"",
+     "b": "\"All candidates in this entry must not be merged into any adult entry; citing this entry must include the statement 'requires fetal reference pipeline, current ...(185 chars)"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "function": "get_tissue_composition",
+   "kwargs": {
+    "species": "human",
+    "tissue": "RPE",
+    "disease": "",
+    "development_stage": "postnatal"
+   },
+   "has_additions": true,
+   "has_removals": false,
+   "has_text_diff": true,
+   "has_substantive_diff": true,
+   "text_only": false,
    "verdict": "substantive_diff",
    "n_diff_paths": 38,
    "diffs": [
@@ -1430,296 +1731,6 @@
      "key": "usage_redline",
      "a": "\"本条目所有候选不得并入任何 adult 条; 引用本条目必须连带'需 fetal 参考管线, 现役引擎不适用'声明。\"",
      "b": "\"All candidates in this entry must not be merged into any adult entry; citing this entry must include the statement 'requires fetal reference pipeline, current ...(185 chars)"
-    },
-    {
-     "path": "$.source_file",
-     "kind": "id_text_diff",
-     "key": "source_file",
-     "a": "\"/mnt/D/EyeKB/kb/baselines/fetal_development_transitions.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/baselines/fetal_development_transitions.json\""
-    }
-   ]
-  },
-  {
-   "i": 4,
-   "function": "get_tissue_composition",
-   "kwargs": {
-    "species": "human",
-    "tissue": "RPE",
-    "disease": "",
-    "development_stage": "postnatal"
-   },
-   "additive": true,
-   "text_only": true,
-   "substantive": true,
-   "verdict": "substantive_diff",
-   "n_diff_paths": 39,
-   "diffs": [
-    {
-     "path": "$.concept.candidates[0].desc",
-     "kind": "text_diff",
-     "key": "desc",
-     "a": "\"人胎视网膜 multiome ~22万核\"",
-     "b": "\"Human fetal retina multiome ~220k nuclei\""
-    },
-    {
-     "path": "$.concept.candidates[0].note",
-     "kind": "text_diff",
-     "key": "note",
-     "a": "\"指令条款4 首选候选; 入基线前需 fetal 参考管线任务\"",
-     "b": "\"Instruction clause 4 preferred candidate; requires fetal reference pipeline task before baseline inclusion\""
-    },
-    {
-     "path": "$.concept.candidates[1].desc",
-     "kind": "text_diff",
-     "key": "desc",
-     "a": "\"人胎视网膜 (fetal)\"",
-     "b": "\"Human fetal retina (fetal)\""
-    },
-    {
-     "path": "$.concept.candidates[1].local",
-     "kind": "id_text_diff",
-     "key": "local",
-     "a": "\"待核\"",
-     "b": "\"To be verified\""
-    },
-    {
-     "path": "$.concept.candidates[1].note",
-     "kind": "text_diff",
-     "key": "note",
-     "a": "\"指令条款4 列名\"",
-     "b": "\"Instruction clause 4 named column\""
-    },
-    {
-     "path": "$.concept.candidates[2].desc",
-     "kind": "text_diff",
-     "key": "desc",
-     "a": "\"人胎视网膜发育 (fetal)\"",
-     "b": "\"Human fetal retinal development (fetal)\""
-    },
-    {
-     "path": "$.concept.candidates[2].local",
-     "kind": "id_text_diff",
-     "key": "local",
-     "a": "\"待核\"",
-     "b": "\"To be verified\""
-    },
-    {
-     "path": "$.concept.candidates[2].note",
-     "kind": "text_diff",
-     "key": "note",
-     "a": "\"指令条款4 列名\"",
-     "b": "\"Instruction clause 4 named column\""
-    },
-    {
-     "path": "$.concept.candidates[3].desc",
-     "kind": "text_diff",
-     "key": "desc",
-     "a": "\"视网膜类器官\"",
-     "b": "\"Retinal organoids\""
-    },
-    {
-     "path": "$.concept.candidates[3].local",
-     "kind": "id_text_diff",
-     "key": "local",
-     "a": "\"待核\"",
-     "b": "\"To be verified\""
-    },
-    {
-     "path": "$.concept.candidates[3].note",
-     "kind": "text_diff",
-     "key": "note",
-     "a": "\"类器官≠胎儿组织, 也≠成人; 单列\"",
-     "b": "\"Organoids ≠ fetal tissue, also ≠ adult; listed separately\""
-    },
-    {
-     "path": "$.concept.candidates[3].tier",
-     "kind": "id_text_diff",
-     "key": "tier",
-     "a": "\"organoid→unknown+旗标 (裁定 Q1)\"",
-     "b": "\"organoid→unknown+flag (adjudication Q1)\""
-    },
-    {
-     "path": "$.concept.candidates[4].desc",
-     "kind": "text_diff",
-     "key": "desc",
-     "a": "\"类器官集\"",
-     "b": "\"Organoid set\""
-    },
-    {
-     "path": "$.concept.candidates[4].local",
-     "kind": "id_text_diff",
-     "key": "local",
-     "a": "\"待核\"",
-     "b": "\"To be verified\""
-    },
-    {
-     "path": "$.concept.candidates[4].note",
-     "kind": "text_diff",
-     "key": "note",
-     "a": "\"指令条款4 列名\"",
-     "b": "\"Instruction clause 4 named column\""
-    },
-    {
-     "path": "$.concept.candidates[4].tier",
-     "kind": "id_text_diff",
-     "key": "tier",
-     "a": "\"organoid→unknown+旗标\"",
-     "b": "\"organoid→unknown+flag\""
-    },
-    {
-     "path": "$.concept.candidates[5].desc",
-     "kind": "text_diff",
-     "key": "desc",
-     "a": "\"类器官/多组学\"",
-     "b": "\"Organoid/multi-omics\""
-    },
-    {
-     "path": "$.concept.candidates[5].local",
-     "kind": "id_text_diff",
-     "key": "local",
-     "a": "\"待核\"",
-     "b": "\"To be verified\""
-    },
-    {
-     "path": "$.concept.candidates[5].note",
-     "kind": "text_diff",
-     "key": "note",
-     "a": "\"08-28 盘点实为 snATAC/多组学 ATAC 组分 — 转换前须重核平台口径\"",
-     "b": "\"The 08-28 inventory was actually snATAC/multi-omics ATAC components — platform scope must be re-verified before conversion\""
-    },
-    {
-     "path": "$.concept.candidates[5].tier",
-     "kind": "id_text_diff",
-     "key": "tier",
-     "a": "\"organoid→unknown+旗标\"",
-     "b": "\"organoid→unknown+flag\""
-    },
-    {
-     "path": "$.concept.current_facts.engine_applicability",
-     "kind": "id_text_diff",
-     "key": "engine_applicability",
-     "a": "\"现役判读引擎 (OcularKB M3 等) 训练/适用域=成人组织 —— 现役引擎不适用 fetal/发育期样本, 对这类材料必须弃权 (评估层 E4=OOD_严格, 指令条款3); 需另建 fetal 参考管线后方可立组成条目\"",
-     "b": "\"Current reading engines (OcularKB M3, etc.) training/applicability domain = adult tissue — current engines are not applicable to fetal/developmental samples; a...(356 chars)"
-    },
-    {
-     "path": "$.concept.current_facts.nonadult_in_filled_sources",
-     "kind": "id_text_diff",
-     "key": "nonadult_in_filled_sources",
-     "a": "\"newborn/儿童/青少年供者 (逐行见 _STAGE_DISCLOSURE.md), 已从 adult 主档剔除; 未来 developing 基线的本地素材\"",
-     "b": "\"newborn/child/adolescent donors (see _STAGE_DISCLOSURE.md line-by-line), removed from the adult master file; local material for future developing baselines\""
-    },
-    {
-     "path": "$.concept.development_stage_prohibition",
-     "kind": "id_text_diff",
-     "key": "development_stage_prohibition",
-     "a": "\"KB3 禁令 (PI 红线 2026-09-23): 发育期数据不得进成人基线统计池, 反之亦然 —— 同一组织胎儿≠成人, adult/fetal 不互为参照。\"",
-     "b": "\"KB3 Prohibition (PI Red Line 2026-09-23): Developmental data must not enter adult baseline statistical pool, and vice versa — same tissue fetal ≠ adult, adult/...(201 chars)"
-    },
-    {
-     "path": "$.concept.generator",
-     "kind": "id_text_diff",
-     "key": "generator",
-     "a": "\"build_baselines.py (KB1v2 t_16c3e020; KB2c 发育轴单列 t_be336eee)\"",
-     "b": "\"build_baselines.py (KB1v2 t_16c3e020; KB2c developmental axis single column t_be336eee)\""
-    },
-    {
-     "path": "$.concept.kb3_anchor_verification.anchors[0].evidence",
-     "kind": "id_text_diff",
-     "key": "evidence",
-     "a": "\"/mnt/D/OcularKB/data/GSE268630/gse268630_cellxgene.h5ad (226,506 细胞, portal 注释含 majorclass/subclass/development_stage/donor_id); GSM 面 25 单样本矩阵在盘\"",
-     "b": "\"/mnt/D/OcularKB/data/GSE268630/gse268630_cellxgene.h5ad (226,506 cells, portal annotations include majorclass/subclass/development_stage/donor_id); GSM-level 2...(197 chars)"
-    },
-    {
-     "path": "$.concept.kb3_anchor_verification.anchors[0].identity_note",
-     "kind": "id_text_diff",
-     "key": "identity_note",
-     "a": "\"候选条 desc='multiome ~22万核' 与 portal 面一致; KB3 发育条目实采 portal 转录组注释\"",
-     "b": "\"Candidate entry desc='multiome ~220k nuclei' matches the portal level; KB3 developmental entry actually adopts portal transcriptome annotations\""
-    },
-    {
-     "path": "$.concept.kb3_anchor_verification.anchors[1].evidence",
-     "kind": "id_text_diff",
-     "key": "evidence",
-     "a": "\"24×h5ad @ /mnt/D/OcularKB/data/backlog_h5ad/ (obs 列=空, 无标签) + RAW.tar @ data/GSE234963/; registry OA-D009: 'Human fetal retinal progenitor scRNA-seq', Fetal ~7...(231 chars)",
-     "b": "\"24×h5ad @ /mnt/D/OcularKB/data/backlog_h5ad/ (obs columns empty, no labels) + RAW.tar @ data/GSE234963/; registry OA-D009: 'Human fetal retinal progenitor scRN...(255 chars)"
-    },
-    {
-     "path": "$.concept.kb3_anchor_verification.anchors[1].identity_note",
-     "kind": "id_text_diff",
-     "key": "identity_note",
-     "a": "\"候选条 desc='类器官集' 系 KB2c 笔误 —— registry 权威行=胎 RPC (与任务书'人胎 RPC 24 样本'一致); 无公开标签 → 只立数据卡不实算\"",
-     "b": "\"Candidate entry desc='organoid set' is a KB2c typo — authoritative registry row = fetal RPC (consistent with task sheet 'human fetal RPC 24 samples'); no publi...(223 chars)"
-    },
-    {
-     "path": "$.concept.kb3_anchor_verification.anchors[2].evidence",
-     "kind": "id_text_diff",
-     "key": "evidence",
-     "a": "\"data/GSE138002/ 4×suppl (mtx/barcodes/genes); Final_barcodes.csv.gz 118,555 细胞含 umap2_CellType 标签; 样本面=Hgw9-27 胎网 + Hpnd8 新生 + Adult 对照 + 24-59_Day 类器官\"",
-     "b": "\"data/GSE138002/ 4×suppl (mtx/barcodes/genes); Final_barcodes.csv.gz 118,555 cells containing umap2_CellType labels; sample level = Hgw9-27 fetal retina + Hpnd8...(207 chars)"
-    },
-    {
-     "path": "$.concept.kb3_anchor_verification.anchors[2].identity_note",
-     "kind": "id_text_diff",
-     "key": "identity_note",
-     "a": "\"候选条 desc='视网膜类器官' 不完整 —— registry OA-D010 权威标题 'developing human retina AND retinal organoids'; 任务书 '(GW9-19)' 实测胎网面到 GW27; 混内容必须按样本级拆层, Adult/类器官段不进发育条目\"",
-     "b": "\"Candidate entry desc='retinal organoids' is incomplete — registry OA-D010 authoritative title 'developing human retina AND retinal organoids'; task sheet '(GW9...(315 chars)"
-    },
-    {
-     "path": "$.concept.kb3_anchor_verification.kb3_outcome",
-     "kind": "id_text_diff",
-     "key": "kb3_outcome",
-     "a": "\"retina__fetal_developing 独立条目已建 (GSE268630 + GSE138002 标签聚合); GSE234963 数据卡在条目内、组成待 fetal 管线回填。\"",
-     "b": "\"Independent entry retina__fetal_developing created (GSE268630 + GSE138002 label aggregation); GSE234963 data card is within the entry, composition pending back...(184 chars)"
-    },
-    {
-     "path": "$.concept.kb3_anchor_verification.method",
-     "kind": "id_text_diff",
-     "key": "method",
-     "a": "\"盘上 find + 文件内容实测 + registry (ocular_public_datasets_verified_v1.csv, ocularkb_ingest_registry_20260818.csv) 交叉核对\"",
-     "b": "\"Cross-check via on-disk find + file content measurement + registry (ocular_public_datasets_verified_v1.csv, ocularkb_ingest_registry_20260818.csv)\""
-    },
-    {
-     "path": "$.concept.kb3_first_entry_pointer.note",
-     "kind": "text_diff",
-     "key": "note",
-     "a": "\"概念条=候选总表/查询入口; 该文件=已发布标签分布参考条 (首个发育期实数据条目)。并存。\"",
-     "b": "\"Concept entry = candidate summary table/query entry point; this file = published label distribution reference entry (first real-data entry for developmental st...(175 chars)"
-    },
-    {
-     "path": "$.concept.nature",
-     "kind": "id_text_diff",
-     "key": "nature",
-     "a": "\"本条目=概念占位: 登记未来的 fetal/developing 基线候选与其前提, **不是组成基线** —— 胎儿的这些和成人的即使是一个组织也不对 (PI 红线), 禁止把本条目当任何组织的成人桶引用或反向借用。\"",
-     "b": "\"This entry = conceptual placeholder: registers future fetal/developing baseline candidates and their prerequisites, **not a composition baseline** — fetal and ...(303 chars)"
-    },
-    {
-     "path": "$.concept.out_of_scope",
-     "kind": "id_text_diff",
-     "key": "out_of_scope",
-     "a": "\"胎儿/发育期组成实算=另批任务 (裁定 Q5); >=60 老年分层=正交 aging 轴, 不在发育轴内。\"",
-     "b": "\"Fetal/developmental composition actual calculation = separate batch task (adjudication Q5); >=60 elderly stratification = orthogonal aging axis, not within the...(181 chars)"
-    },
-    {
-     "path": "$.concept.title",
-     "kind": "text_diff",
-     "key": "title",
-     "a": "\"胎儿/发育期 眼组织 转换态概念条目 (KB2c 裁定 Q5 — 非成人桶分身, 不实算组成)\"",
-     "b": "\"Fetal/developmental eye tissue transitional state conceptual entry (KB2c adjudication Q5 — not a clone of the adult bucket, no composition calculation)\""
-    },
-    {
-     "path": "$.concept.usage_redline",
-     "kind": "id_text_diff",
-     "key": "usage_redline",
-     "a": "\"本条目所有候选不得并入任何 adult 条; 引用本条目必须连带'需 fetal 参考管线, 现役引擎不适用'声明。\"",
-     "b": "\"All candidates in this entry must not be merged into any adult entry; citing this entry must include the statement 'requires fetal reference pipeline, current ...(185 chars)"
-    },
-    {
-     "path": "$.source_file",
-     "kind": "id_text_diff",
-     "key": "source_file",
-     "a": "\"/mnt/D/EyeKB/kb/baselines/fetal_development_transitions.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/baselines/fetal_development_transitions.json\""
     },
     {
      "path": "$.stage_literal",
@@ -1737,11 +1748,13 @@
     "disease": "",
     "development_stage": "unknown"
    },
-   "additive": true,
-   "text_only": true,
-   "substantive": true,
+   "has_additions": true,
+   "has_removals": true,
+   "has_text_diff": true,
+   "has_substantive_diff": true,
+   "text_only": false,
    "verdict": "substantive_diff",
-   "n_diff_paths": 73,
+   "n_diff_paths": 78,
    "diffs": [
     {
      "path": "$.anchor.registry_row",
@@ -1891,10 +1904,17 @@
      "b": "\"GEO GSE158629 — Single-Cell RNA Sequencing Reveals the Heterogeneity of the Human RPE (abstract includes descriptions of rod/cone/TF+SPP1/stem cell candidate c...(169 chars)"
     },
     {
+     "path": "$.provenance.RPE_LOCAL.computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.provenance.RPE_LOCAL.label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -1905,10 +1925,17 @@
      "b": "\"Canonical RPE: RPE65/BEST1/TTR/SERPINF1 core\""
     },
     {
+     "path": "$.rows[0].sources_resolved[0].computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.rows[0].sources_resolved[0].label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -1926,10 +1953,17 @@
      "b": "\"Identity = marker-inferred (C), partially anchored by author's cluster descriptions (B)\""
     },
     {
+     "path": "$.rows[1].sources_resolved[0].computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.rows[1].sources_resolved[0].label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -1947,10 +1981,17 @@
      "b": "\"Identity = marker-inferred (C), partially anchored by author's cluster descriptions (B)\""
     },
     {
+     "path": "$.rows[2].sources_resolved[0].computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.rows[2].sources_resolved[0].label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -1968,10 +2009,17 @@
      "b": "\"Identity = marker-inferred (C), partially anchored by author's cluster descriptions (B)\""
     },
     {
+     "path": "$.rows[3].sources_resolved[0].computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.rows[3].sources_resolved[0].label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -1989,10 +2037,17 @@
      "b": "\"Identity = marker-inferred (C), partially anchored by author's cluster descriptions (B)\""
     },
     {
+     "path": "$.rows[4].sources_resolved[0].computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.rows[4].sources_resolved[0].label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -2001,13 +2056,6 @@
      "key": "label",
      "a": "\"GEO GSE158629 — Single-Cell RNA Sequencing Reveals the Heterogeneity of the Human RPE (摘要含 rod/cone/TF+SPP1/干细胞候选簇描述)\"",
      "b": "\"GEO GSE158629 — Single-Cell RNA Sequencing Reveals the Heterogeneity of the Human RPE (abstract includes descriptions of rod/cone/TF+SPP1/stem cell candidate c...(169 chars)"
-    },
-    {
-     "path": "$.source_file",
-     "kind": "id_text_diff",
-     "key": "source_file",
-     "a": "\"/mnt/D/EyeKB/kb/baselines/RPE.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/baselines/RPE.json\""
     },
     {
      "path": "$.stage_axis.adult_rule",
@@ -2123,31 +2171,6 @@
      "path": "$.t2_fields.disease_stage",
      "kind": "only_in_b",
      "b": "\"normal (healthy donors; no disease column in processed file metadata)\""
-    },
-    {
-     "path": "$.t2_fields.dissociation_method",
-     "kind": "only_in_b",
-     "b": "\"RPE isolation from fresh enucleated eyes (GEO Methods; processing files lack dissociation reagent columns, details not recorded)\""
-    },
-    {
-     "path": "$.t2_fields.donor_count",
-     "kind": "only_in_b",
-     "b": "\"4 (donor1=10x, donor2-4=ICELL8 —— platform fully bundled with donors, tech stratification=descriptive) —— KB2c: cells_meta lacks age column, this entry organis...(328 chars)"
-    },
-    {
-     "path": "$.t2_fields.enrichment_step",
-     "kind": "only_in_b",
-     "b": "\"Mechanical + enzymatic dissociation enrichment of RPE layer (tissue level); no fluorescence sorting records —— the dissociation protocol itself constitutes 'en...(170 chars)"
-    },
-    {
-     "path": "$.t2_fields.evidence_source",
-     "kind": "only_in_b",
-     "b": "\"Local empirical recalculation (A: proportions; RData→CSV export script export_rpe_meta.R) + GEO record author cluster descriptions (B: rod/cone/TF+SPP1/stem ce...(206 chars)"
-    },
-    {
-     "path": "$.t2_fields.sampling_material",
-     "kind": "only_in_b",
-     "b": "\"Human freshly isolated RPE monolayer cells (4 adult human donor eyes, stage=Fresh; GEO: 'RPE cells were isolated from four adult human donor eyes')\""
     }
    ]
   },
@@ -2160,11 +2183,13 @@
     "disease": "",
     "development_stage": "organoid"
    },
-   "additive": true,
-   "text_only": true,
-   "substantive": true,
+   "has_additions": true,
+   "has_removals": true,
+   "has_text_diff": true,
+   "has_substantive_diff": true,
+   "text_only": false,
    "verdict": "substantive_diff",
-   "n_diff_paths": 74,
+   "n_diff_paths": 79,
    "diffs": [
     {
      "path": "$.anchor.registry_row",
@@ -2314,10 +2339,17 @@
      "b": "\"GEO GSE158629 — Single-Cell RNA Sequencing Reveals the Heterogeneity of the Human RPE (abstract includes descriptions of rod/cone/TF+SPP1/stem cell candidate c...(169 chars)"
     },
     {
+     "path": "$.provenance.RPE_LOCAL.computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.provenance.RPE_LOCAL.label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -2328,10 +2360,17 @@
      "b": "\"Canonical RPE: RPE65/BEST1/TTR/SERPINF1 core\""
     },
     {
+     "path": "$.rows[0].sources_resolved[0].computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.rows[0].sources_resolved[0].label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -2349,10 +2388,17 @@
      "b": "\"Identity = marker-inferred (C), partially anchored by author's cluster descriptions (B)\""
     },
     {
+     "path": "$.rows[1].sources_resolved[0].computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.rows[1].sources_resolved[0].label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -2370,10 +2416,17 @@
      "b": "\"Identity = marker-inferred (C), partially anchored by author's cluster descriptions (B)\""
     },
     {
+     "path": "$.rows[2].sources_resolved[0].computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.rows[2].sources_resolved[0].label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -2391,10 +2444,17 @@
      "b": "\"Identity = marker-inferred (C), partially anchored by author's cluster descriptions (B)\""
     },
     {
+     "path": "$.rows[3].sources_resolved[0].computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.rows[3].sources_resolved[0].label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -2412,10 +2472,17 @@
      "b": "\"Identity = marker-inferred (C), partially anchored by author's cluster descriptions (B)\""
     },
     {
+     "path": "$.rows[4].sources_resolved[0].computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.rows[4].sources_resolved[0].label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -2424,13 +2491,6 @@
      "key": "label",
      "a": "\"GEO GSE158629 — Single-Cell RNA Sequencing Reveals the Heterogeneity of the Human RPE (摘要含 rod/cone/TF+SPP1/干细胞候选簇描述)\"",
      "b": "\"GEO GSE158629 — Single-Cell RNA Sequencing Reveals the Heterogeneity of the Human RPE (abstract includes descriptions of rod/cone/TF+SPP1/stem cell candidate c...(169 chars)"
-    },
-    {
-     "path": "$.source_file",
-     "kind": "id_text_diff",
-     "key": "source_file",
-     "a": "\"/mnt/D/EyeKB/kb/baselines/RPE.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/baselines/RPE.json\""
     },
     {
      "path": "$.stage_axis.adult_rule",
@@ -2546,31 +2606,6 @@
      "path": "$.t2_fields.counting_denominator",
      "kind": "only_in_b",
      "b": "\"10,917 cells (26 clusters across 4 donor objects, all annotated)\""
-    },
-    {
-     "path": "$.t2_fields.disease_stage",
-     "kind": "only_in_b",
-     "b": "\"normal (healthy donors; no disease column in processed file metadata)\""
-    },
-    {
-     "path": "$.t2_fields.dissociation_method",
-     "kind": "only_in_b",
-     "b": "\"RPE isolation from fresh enucleated eyes (GEO Methods; processing files lack dissociation reagent columns, details not recorded)\""
-    },
-    {
-     "path": "$.t2_fields.donor_count",
-     "kind": "only_in_b",
-     "b": "\"4 (donor1=10x, donor2-4=ICELL8 —— platform fully bundled with donors, tech stratification=descriptive) —— KB2c: cells_meta lacks age column, this entry organis...(328 chars)"
-    },
-    {
-     "path": "$.t2_fields.enrichment_step",
-     "kind": "only_in_b",
-     "b": "\"Mechanical + enzymatic dissociation enrichment of RPE layer (tissue level); no fluorescence sorting records —— the dissociation protocol itself constitutes 'en...(170 chars)"
-    },
-    {
-     "path": "$.t2_fields.evidence_source",
-     "kind": "only_in_b",
-     "b": "\"Local empirical recalculation (A: proportions; RData→CSV export script export_rpe_meta.R) + GEO record author cluster descriptions (B: rod/cone/TF+SPP1/stem ce...(206 chars)"
     }
    ]
   },
@@ -2583,11 +2618,13 @@
     "disease": "",
     "development_stage": "Organoid_Day30"
    },
-   "additive": true,
-   "text_only": true,
-   "substantive": true,
+   "has_additions": true,
+   "has_removals": true,
+   "has_text_diff": true,
+   "has_substantive_diff": true,
+   "text_only": false,
    "verdict": "substantive_diff",
-   "n_diff_paths": 74,
+   "n_diff_paths": 79,
    "diffs": [
     {
      "path": "$.anchor.registry_row",
@@ -2737,10 +2774,17 @@
      "b": "\"GEO GSE158629 — Single-Cell RNA Sequencing Reveals the Heterogeneity of the Human RPE (abstract includes descriptions of rod/cone/TF+SPP1/stem cell candidate c...(169 chars)"
     },
     {
+     "path": "$.provenance.RPE_LOCAL.computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.provenance.RPE_LOCAL.label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -2751,10 +2795,17 @@
      "b": "\"Canonical RPE: RPE65/BEST1/TTR/SERPINF1 core\""
     },
     {
+     "path": "$.rows[0].sources_resolved[0].computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.rows[0].sources_resolved[0].label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -2772,10 +2823,17 @@
      "b": "\"Identity = marker-inferred (C), partially anchored by author's cluster descriptions (B)\""
     },
     {
+     "path": "$.rows[1].sources_resolved[0].computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.rows[1].sources_resolved[0].label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -2793,10 +2851,17 @@
      "b": "\"Identity = marker-inferred (C), partially anchored by author's cluster descriptions (B)\""
     },
     {
+     "path": "$.rows[2].sources_resolved[0].computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.rows[2].sources_resolved[0].label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -2814,10 +2879,17 @@
      "b": "\"Identity = marker-inferred (C), partially anchored by author's cluster descriptions (B)\""
     },
     {
+     "path": "$.rows[3].sources_resolved[0].computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.rows[3].sources_resolved[0].label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -2835,10 +2907,17 @@
      "b": "\"Identity = marker-inferred (C), partially anchored by author's cluster descriptions (B)\""
     },
     {
+     "path": "$.rows[4].sources_resolved[0].computation",
+     "kind": "text_diff",
+     "key": "computation",
+     "a": "\"<EYEKB_ROOT>/scripts/baselines/build_baselines.py build_RPE()\"",
+     "b": "\"/mnt/D/EyeKB/scripts/baselines/build_baselines.py build_RPE()\""
+    },
+    {
      "path": "$.rows[4].sources_resolved[0].label",
      "kind": "text_diff",
      "key": "label",
-     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 /mnt/D/EyeKB/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
+     "a": "\"作者处理件 /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); 导出件 <EYEKB_ROOT>/scripts/baselines/data/rpe_GSE158629_cells_meta.csv ...(275 chars)",
      "b": "\"Author processed file /mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz (GSE158629); exported files /mnt/D/EyeKB/scripts/baselines/data/rp...(302 chars)"
     },
     {
@@ -2847,13 +2926,6 @@
      "key": "label",
      "a": "\"GEO GSE158629 — Single-Cell RNA Sequencing Reveals the Heterogeneity of the Human RPE (摘要含 rod/cone/TF+SPP1/干细胞候选簇描述)\"",
      "b": "\"GEO GSE158629 — Single-Cell RNA Sequencing Reveals the Heterogeneity of the Human RPE (abstract includes descriptions of rod/cone/TF+SPP1/stem cell candidate c...(169 chars)"
-    },
-    {
-     "path": "$.source_file",
-     "kind": "id_text_diff",
-     "key": "source_file",
-     "a": "\"/mnt/D/EyeKB/kb/baselines/RPE.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/baselines/RPE.json\""
     },
     {
      "path": "$.stage_axis.adult_rule",
@@ -2969,31 +3041,6 @@
      "path": "$.t2_fields.counting_denominator",
      "kind": "only_in_b",
      "b": "\"10,917 cells (26 clusters across 4 donor objects, all annotated)\""
-    },
-    {
-     "path": "$.t2_fields.disease_stage",
-     "kind": "only_in_b",
-     "b": "\"normal (healthy donors; no disease column in processed file metadata)\""
-    },
-    {
-     "path": "$.t2_fields.dissociation_method",
-     "kind": "only_in_b",
-     "b": "\"RPE isolation from fresh enucleated eyes (GEO Methods; processing files lack dissociation reagent columns, details not recorded)\""
-    },
-    {
-     "path": "$.t2_fields.donor_count",
-     "kind": "only_in_b",
-     "b": "\"4 (donor1=10x, donor2-4=ICELL8 —— platform fully bundled with donors, tech stratification=descriptive) —— KB2c: cells_meta lacks age column, this entry organis...(328 chars)"
-    },
-    {
-     "path": "$.t2_fields.enrichment_step",
-     "kind": "only_in_b",
-     "b": "\"Mechanical + enzymatic dissociation enrichment of RPE layer (tissue level); no fluorescence sorting records —— the dissociation protocol itself constitutes 'en...(170 chars)"
-    },
-    {
-     "path": "$.t2_fields.evidence_source",
-     "kind": "only_in_b",
-     "b": "\"Local empirical recalculation (A: proportions; RData→CSV export script export_rpe_meta.R) + GEO record author cluster descriptions (B: rod/cone/TF+SPP1/stem ce...(206 chars)"
     }
    ]
   },
@@ -3004,11 +3051,13 @@
     "scope": "index",
     "name": ""
    },
-   "additive": false,
+   "has_additions": false,
+   "has_removals": false,
+   "has_text_diff": false,
+   "has_substantive_diff": true,
    "text_only": false,
-   "substantive": true,
    "verdict": "substantive_diff",
-   "n_diff_paths": 2,
+   "n_diff_paths": 1,
    "diffs": [
     {
      "path": "$.content",
@@ -3016,13 +3065,6 @@
      "key": "content",
      "a": "\"# OcularKB 文献索引 (RAG 全库)\\n\\n> ⚠️ 2026-09-23 (KB1v2) 更新: 现役库已升级 **v2.0_2026-09 = 2,713 篇 / 174,616 chunks / 11 类眼组织多标签**\\n> (v1.0 684 + v1.1 500 的 1,189 篇口径已被取代...(137659 chars)",
      "b": "\"# OcularKB Literature Index (Full RAG Library)\\n\\n> ⚠️ 2026-10-25 (CORPUSONE t_44d29ac9) supersession banner: the v2.0 banner BELOW is a dated 2026-09-23 histo...(139885 chars)"
-    },
-    {
-     "path": "$.file",
-     "kind": "id_text_diff",
-     "key": "file",
-     "a": "\"/mnt/D/EyeKB/kb/vk_literature_index/INDEX.md\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/vk_literature_index/INDEX.md\""
     }
    ]
   },
@@ -3033,9 +3075,11 @@
     "scope": "scope",
     "name": ""
    },
-   "additive": true,
+   "has_additions": true,
+   "has_removals": true,
+   "has_text_diff": false,
+   "has_substantive_diff": true,
    "text_only": false,
-   "substantive": true,
    "verdict": "substantive_diff",
    "n_diff_paths": 51,
    "diffs": [
@@ -3404,9 +3448,11 @@
     "scope": "catalogue",
     "name": ""
    },
-   "additive": true,
+   "has_additions": true,
+   "has_removals": true,
+   "has_text_diff": false,
+   "has_substantive_diff": true,
    "text_only": false,
-   "substantive": true,
    "verdict": "substantive_diff",
    "n_diff_paths": 51,
    "diffs": [
@@ -3785,11 +3831,13 @@
     ],
     "library": "all"
    },
-   "additive": true,
+   "has_additions": true,
+   "has_removals": true,
+   "has_text_diff": false,
+   "has_substantive_diff": true,
    "text_only": false,
-   "substantive": true,
    "verdict": "substantive_diff",
-   "n_diff_paths": 23,
+   "n_diff_paths": 10,
    "diffs": [
     {
      "path": "$.antseg_guard.library",
@@ -3797,48 +3845,6 @@
      "key": "library",
      "a": "\"markers_v10_antseg_increment.json,markers_v16_choroid_increment.json\"",
      "b": "\"markers_v10_antseg_increment.json\""
-    },
-    {
-     "path": "$.celltype_ranking[0].library",
-     "kind": "id_text_diff",
-     "key": "library",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v4.1_clean.json\""
-    },
-    {
-     "path": "$.celltype_ranking[1].library",
-     "kind": "id_text_diff",
-     "key": "library",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v5_retina_interneuron.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v5_retina_interneuron.json\""
-    },
-    {
-     "path": "$.celltype_ranking[2].library",
-     "kind": "id_text_diff",
-     "key": "library",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v6_retina_repair.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v6_retina_repair.json\""
-    },
-    {
-     "path": "$.celltype_ranking[3].library",
-     "kind": "id_text_diff",
-     "key": "library",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_membrane_v1.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_membrane_v1.json\""
-    },
-    {
-     "path": "$.celltype_ranking[4].library",
-     "kind": "id_text_diff",
-     "key": "library",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_membrane_v1.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_membrane_v1.json\""
-    },
-    {
-     "path": "$.celltype_ranking[5].library",
-     "kind": "id_text_diff",
-     "key": "library",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_membrane_v1.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_membrane_v1.json\""
     },
     {
      "path": "$.gene_evidence_out_of_scope",
@@ -3879,55 +3885,6 @@
      "b": 8
     },
     {
-     "path": "$.provenance.files[0].path",
-     "kind": "id_text_diff",
-     "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v4.1_clean.json\""
-    },
-    {
-     "path": "$.provenance.files[1].path",
-     "kind": "id_text_diff",
-     "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_membrane_v1.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_membrane_v1.json\""
-    },
-    {
-     "path": "$.provenance.files[2].path",
-     "kind": "id_text_diff",
-     "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v5_retina_interneuron.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v5_retina_interneuron.json\""
-    },
-    {
-     "path": "$.provenance.files[3].path",
-     "kind": "id_text_diff",
-     "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v6_retina_repair.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v6_retina_repair.json\""
-    },
-    {
-     "path": "$.provenance.files[4].path",
-     "kind": "id_text_diff",
-     "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v6_face_increment.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v6_face_increment.json\""
-    },
-    {
-     "path": "$.provenance.files[5].path",
-     "kind": "id_text_diff",
-     "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_k9_ocs_increment.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_k9_ocs_increment.json\""
-    },
-    {
-     "path": "$.provenance.files[6].path",
-     "kind": "id_text_diff",
-     "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v10_antseg_increment.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v10_antseg_increment.json\""
-    },
-    {
      "path": "$.provenance.files[7].library",
      "kind": "id_text_diff",
      "key": "library",
@@ -3938,8 +3895,8 @@
      "path": "$.provenance.files[7].path",
      "kind": "id_text_diff",
      "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v12_optic_nerve_increment.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v13_onfibro_increment.json\""
+     "a": "\"<EYEKB_ROOT>/kb/markers/markers_v12_optic_nerve_increment.json\"",
+     "b": "\"<EYEKB_ROOT>/kb/markers/markers_v13_onfibro_increment.json\""
     },
     {
      "path": "$.provenance.files[7].version",
@@ -3966,11 +3923,13 @@
     ],
     "library": "all"
    },
-   "additive": true,
+   "has_additions": true,
+   "has_removals": true,
+   "has_text_diff": false,
+   "has_substantive_diff": true,
    "text_only": false,
-   "substantive": true,
    "verdict": "substantive_diff",
-   "n_diff_paths": 51,
+   "n_diff_paths": 44,
    "diffs": [
     {
      "path": "$.antseg_guard.library",
@@ -3996,8 +3955,8 @@
      "path": "$.celltype_ranking[0].library",
      "kind": "id_text_diff",
      "key": "library",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_k9_ocs_increment.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v4.1_clean.json\""
+     "a": "\"<EYEKB_ROOT>/kb/markers/markers_k9_ocs_increment.json\"",
+     "b": "\"<EYEKB_ROOT>/kb/markers/markers_v4.1_clean.json\""
     },
     {
      "path": "$.celltype_ranking[0].n_shared",
@@ -4051,8 +4010,8 @@
      "path": "$.celltype_ranking[1].library",
      "kind": "id_text_diff",
      "key": "library",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v5_retina_interneuron.json\""
+     "a": "\"<EYEKB_ROOT>/kb/markers/markers_v4.1_clean.json\"",
+     "b": "\"<EYEKB_ROOT>/kb/markers/markers_v5_retina_interneuron.json\""
     },
     {
      "path": "$.celltype_ranking[2].cell_type",
@@ -4065,8 +4024,8 @@
      "path": "$.celltype_ranking[2].library",
      "kind": "id_text_diff",
      "key": "library",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v5_retina_interneuron.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v4.1_clean.json\""
+     "a": "\"<EYEKB_ROOT>/kb/markers/markers_v5_retina_interneuron.json\"",
+     "b": "\"<EYEKB_ROOT>/kb/markers/markers_v4.1_clean.json\""
     },
     {
      "path": "$.celltype_ranking[2].n_shared",
@@ -4106,8 +4065,8 @@
      "path": "$.celltype_ranking[3].library",
      "kind": "id_text_diff",
      "key": "library",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v12_optic_nerve_increment.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v5_retina_interneuron.json\""
+     "a": "\"<EYEKB_ROOT>/kb/markers/markers_v12_optic_nerve_increment.json\"",
+     "b": "\"<EYEKB_ROOT>/kb/markers/markers_v5_retina_interneuron.json\""
     },
     {
      "path": "$.celltype_ranking[3].n_shared",
@@ -4147,8 +4106,8 @@
      "path": "$.celltype_ranking[4].library",
      "kind": "id_text_diff",
      "key": "library",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v6_retina_repair.json\""
+     "a": "\"<EYEKB_ROOT>/kb/markers/markers_v4.1_clean.json\"",
+     "b": "\"<EYEKB_ROOT>/kb/markers/markers_v6_retina_repair.json\""
     },
     {
      "path": "$.celltype_ranking[4].shared_genes[0]",
@@ -4168,8 +4127,8 @@
      "path": "$.celltype_ranking[5].library",
      "kind": "id_text_diff",
      "key": "library",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v5_retina_interneuron.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_k9_ocs_increment.json\""
+     "a": "\"<EYEKB_ROOT>/kb/markers/markers_v5_retina_interneuron.json\"",
+     "b": "\"<EYEKB_ROOT>/kb/markers/markers_k9_ocs_increment.json\""
     },
     {
      "path": "$.celltype_ranking[5].n_shared",
@@ -4252,55 +4211,6 @@
      "b": 8
     },
     {
-     "path": "$.provenance.files[0].path",
-     "kind": "id_text_diff",
-     "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v4.1_clean.json\""
-    },
-    {
-     "path": "$.provenance.files[1].path",
-     "kind": "id_text_diff",
-     "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_membrane_v1.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_membrane_v1.json\""
-    },
-    {
-     "path": "$.provenance.files[2].path",
-     "kind": "id_text_diff",
-     "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v5_retina_interneuron.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v5_retina_interneuron.json\""
-    },
-    {
-     "path": "$.provenance.files[3].path",
-     "kind": "id_text_diff",
-     "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v6_retina_repair.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v6_retina_repair.json\""
-    },
-    {
-     "path": "$.provenance.files[4].path",
-     "kind": "id_text_diff",
-     "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v6_face_increment.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v6_face_increment.json\""
-    },
-    {
-     "path": "$.provenance.files[5].path",
-     "kind": "id_text_diff",
-     "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_k9_ocs_increment.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_k9_ocs_increment.json\""
-    },
-    {
-     "path": "$.provenance.files[6].path",
-     "kind": "id_text_diff",
-     "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v10_antseg_increment.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v10_antseg_increment.json\""
-    },
-    {
      "path": "$.provenance.files[7].library",
      "kind": "id_text_diff",
      "key": "library",
@@ -4311,8 +4221,8 @@
      "path": "$.provenance.files[7].path",
      "kind": "id_text_diff",
      "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v12_optic_nerve_increment.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v13_onfibro_increment.json\""
+     "a": "\"<EYEKB_ROOT>/kb/markers/markers_v12_optic_nerve_increment.json\"",
+     "b": "\"<EYEKB_ROOT>/kb/markers/markers_v13_onfibro_increment.json\""
     },
     {
      "path": "$.provenance.files[7].version",
@@ -4339,38 +4249,19 @@
     ],
     "library": "all"
    },
-   "additive": true,
+   "has_additions": true,
+   "has_removals": true,
+   "has_text_diff": false,
+   "has_substantive_diff": true,
    "text_only": false,
-   "substantive": true,
    "verdict": "substantive_diff",
-   "n_diff_paths": 28,
+   "n_diff_paths": 18,
    "diffs": [
     {
      "path": "$.celltype_ranking[len]",
      "kind": "len_diff",
      "a": 7,
      "b": 6
-    },
-    {
-     "path": "$.celltype_ranking[0].library",
-     "kind": "id_text_diff",
-     "key": "library",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_membrane_v1.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_membrane_v1.json\""
-    },
-    {
-     "path": "$.celltype_ranking[1].library",
-     "kind": "id_text_diff",
-     "key": "library",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_membrane_v1.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_membrane_v1.json\""
-    },
-    {
-     "path": "$.celltype_ranking[2].library",
-     "kind": "id_text_diff",
-     "key": "library",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_membrane_v1.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_membrane_v1.json\""
     },
     {
      "path": "$.celltype_ranking[3].cell_type",
@@ -4383,8 +4274,8 @@
      "path": "$.celltype_ranking[3].library",
      "kind": "id_text_diff",
      "key": "library",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v12_optic_nerve_increment.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v4.1_clean.json\""
+     "a": "\"<EYEKB_ROOT>/kb/markers/markers_v12_optic_nerve_increment.json\"",
+     "b": "\"<EYEKB_ROOT>/kb/markers/markers_v4.1_clean.json\""
     },
     {
      "path": "$.celltype_ranking[3].n_shared",
@@ -4417,8 +4308,8 @@
      "path": "$.celltype_ranking[4].library",
      "kind": "id_text_diff",
      "key": "library",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v5_retina_interneuron.json\""
+     "a": "\"<EYEKB_ROOT>/kb/markers/markers_v4.1_clean.json\"",
+     "b": "\"<EYEKB_ROOT>/kb/markers/markers_v5_retina_interneuron.json\""
     },
     {
      "path": "$.celltype_ranking[5].cell_type",
@@ -4431,8 +4322,8 @@
      "path": "$.celltype_ranking[5].library",
      "kind": "id_text_diff",
      "key": "library",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v5_retina_interneuron.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v6_retina_repair.json\""
+     "a": "\"<EYEKB_ROOT>/kb/markers/markers_v5_retina_interneuron.json\"",
+     "b": "\"<EYEKB_ROOT>/kb/markers/markers_v6_retina_repair.json\""
     },
     {
      "path": "$.gene_evidence_out_of_scope",
@@ -4467,55 +4358,6 @@
      "b": 8
     },
     {
-     "path": "$.provenance.files[0].path",
-     "kind": "id_text_diff",
-     "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v4.1_clean.json\""
-    },
-    {
-     "path": "$.provenance.files[1].path",
-     "kind": "id_text_diff",
-     "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_membrane_v1.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_membrane_v1.json\""
-    },
-    {
-     "path": "$.provenance.files[2].path",
-     "kind": "id_text_diff",
-     "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v5_retina_interneuron.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v5_retina_interneuron.json\""
-    },
-    {
-     "path": "$.provenance.files[3].path",
-     "kind": "id_text_diff",
-     "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v6_retina_repair.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v6_retina_repair.json\""
-    },
-    {
-     "path": "$.provenance.files[4].path",
-     "kind": "id_text_diff",
-     "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v6_face_increment.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v6_face_increment.json\""
-    },
-    {
-     "path": "$.provenance.files[5].path",
-     "kind": "id_text_diff",
-     "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_k9_ocs_increment.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_k9_ocs_increment.json\""
-    },
-    {
-     "path": "$.provenance.files[6].path",
-     "kind": "id_text_diff",
-     "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v10_antseg_increment.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v10_antseg_increment.json\""
-    },
-    {
      "path": "$.provenance.files[7].library",
      "kind": "id_text_diff",
      "key": "library",
@@ -4526,8 +4368,8 @@
      "path": "$.provenance.files[7].path",
      "kind": "id_text_diff",
      "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v12_optic_nerve_increment.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v13_onfibro_increment.json\""
+     "a": "\"<EYEKB_ROOT>/kb/markers/markers_v12_optic_nerve_increment.json\"",
+     "b": "\"<EYEKB_ROOT>/kb/markers/markers_v13_onfibro_increment.json\""
     },
     {
      "path": "$.provenance.files[7].version",
@@ -4555,27 +4397,14 @@
     ],
     "library": "retina"
    },
-   "additive": false,
+   "has_additions": false,
+   "has_removals": false,
+   "has_text_diff": false,
+   "has_substantive_diff": false,
    "text_only": false,
-   "substantive": true,
-   "verdict": "substantive_diff",
-   "n_diff_paths": 2,
-   "diffs": [
-    {
-     "path": "$.celltype_ranking[0].library",
-     "kind": "id_text_diff",
-     "key": "library",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v4.1_clean.json\""
-    },
-    {
-     "path": "$.provenance.files[0].path",
-     "kind": "id_text_diff",
-     "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v4.1_clean.json\""
-    }
-   ]
+   "verdict": "identical",
+   "n_diff_paths": 0,
+   "diffs": []
   },
   {
    "i": 15,
@@ -4594,27 +4423,14 @@
     ],
     "library": "antseg_v10"
    },
-   "additive": false,
+   "has_additions": false,
+   "has_removals": false,
+   "has_text_diff": false,
+   "has_substantive_diff": false,
    "text_only": false,
-   "substantive": true,
-   "verdict": "substantive_diff",
-   "n_diff_paths": 2,
-   "diffs": [
-    {
-     "path": "$.celltype_ranking[0].library",
-     "kind": "id_text_diff",
-     "key": "library",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v10_antseg_increment.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v10_antseg_increment.json\""
-    },
-    {
-     "path": "$.provenance.files[0].path",
-     "kind": "id_text_diff",
-     "key": "path",
-     "a": "\"/mnt/D/EyeKB/kb/markers/markers_v10_antseg_increment.json\"",
-     "b": "\"/home/ubuntu/EYEKB_REPO/kb/markers/markers_v10_antseg_increment.json\""
-    }
-   ]
+   "verdict": "identical",
+   "n_diff_paths": 0,
+   "diffs": []
   },
   {
    "i": 16,
@@ -4624,9 +4440,11 @@
     "tissue": "retina",
     "top_k": 5
    },
-   "additive": true,
-   "text_only": true,
-   "substantive": true,
+   "has_additions": true,
+   "has_removals": false,
+   "has_text_diff": true,
+   "has_substantive_diff": true,
+   "text_only": false,
    "verdict": "substantive_diff",
    "n_diff_paths": 129,
    "diffs": [
@@ -4989,9 +4807,11 @@
     "tissue": "retina",
     "top_k": 5
    },
-   "additive": true,
+   "has_additions": true,
+   "has_removals": true,
+   "has_text_diff": false,
+   "has_substantive_diff": true,
    "text_only": false,
-   "substantive": true,
    "verdict": "substantive_diff",
    "n_diff_paths": 34,
    "diffs": [
@@ -5242,9 +5062,11 @@
     "tissue": "retina",
     "top_k": 5
    },
-   "additive": true,
-   "text_only": true,
-   "substantive": true,
+   "has_additions": true,
+   "has_removals": true,
+   "has_text_diff": true,
+   "has_substantive_diff": true,
+   "text_only": false,
    "verdict": "substantive_diff",
    "n_diff_paths": 71,
    "diffs": [
@@ -5635,9 +5457,11 @@
     "tissue": "retina",
     "top_k": 5
    },
-   "additive": true,
+   "has_additions": true,
+   "has_removals": true,
+   "has_text_diff": false,
+   "has_substantive_diff": true,
    "text_only": false,
-   "substantive": true,
    "verdict": "substantive_diff",
    "n_diff_paths": 6,
    "diffs": [
@@ -5683,9 +5507,11 @@
     "tissue": "retina",
     "top_k": 5
    },
-   "additive": true,
-   "text_only": true,
-   "substantive": true,
+   "has_additions": true,
+   "has_removals": true,
+   "has_text_diff": true,
+   "has_substantive_diff": true,
+   "text_only": false,
    "verdict": "substantive_diff",
    "n_diff_paths": 31,
    "diffs": [
@@ -5902,9 +5728,11 @@
     "cell_type": "RPE",
     "top_k": 3
    },
-   "additive": false,
+   "has_additions": false,
+   "has_removals": false,
+   "has_text_diff": false,
+   "has_substantive_diff": true,
    "text_only": false,
-   "substantive": true,
    "verdict": "substantive_diff",
    "n_diff_paths": 2,
    "diffs": [
@@ -5931,9 +5759,11 @@
     "cell_type": "Fibroblast",
     "top_k": 3
    },
-   "additive": false,
+   "has_additions": false,
+   "has_removals": false,
+   "has_text_diff": false,
+   "has_substantive_diff": true,
    "text_only": false,
-   "substantive": true,
    "verdict": "substantive_diff",
    "n_diff_paths": 1,
    "diffs": [
@@ -5950,9 +5780,11 @@
    "i": 23,
    "function": "list_kb_pages",
    "kwargs": {},
-   "additive": true,
+   "has_additions": true,
+   "has_removals": true,
+   "has_text_diff": false,
+   "has_substantive_diff": true,
    "text_only": false,
-   "substantive": true,
    "verdict": "substantive_diff",
    "n_diff_paths": 51,
    "diffs": [

@@ -132,28 +132,32 @@ def _short(v, cap=160):
 
 
 def classify(diffs):
-    """Independent flags, not a single rank. A single verdict hid additions behind text
-    differences in an earlier version of this file, so the flags are reported side by side:
-      additive     -> at least one key/entry exists on exactly one side
-      text_only    -> string-vs-string differences and nothing else
-      substantive  -> any difference that is not a pure addition and not string-vs-string
+    """Independent existence flags plus one derived verdict.
+
+    The flags describe what is present; none of them implies another. `text_only` is derived and
+    is true only when a text difference exists and nothing else does -- an earlier version used
+    text_only as a flag and produced calls with text_only and substantive both true, which is a
+    contradiction a reader cannot act on.
     """
     if not diffs:
-        return {"additive": False, "text_only": False, "substantive": False,
-                "verdict": "identical"}
+        return {"has_additions": False, "has_removals": False, "has_text_diff": False,
+                "has_substantive_diff": False, "text_only": False, "verdict": "identical"}
     kinds = {d["kind"] for d in diffs}
-    additive = bool(kinds & {"only_in_a", "only_in_b", "len_diff"})
-    text = "text_diff" in kinds
-    substantive = bool(kinds - {"only_in_a", "only_in_b", "text_diff", "len_diff"}) or "len_diff" in kinds
-    if substantive:
+    has_additions = "only_in_b" in kinds or "len_diff" in kinds
+    has_removals = "only_in_a" in kinds or "len_diff" in kinds
+    has_text = "text_diff" in kinds
+    has_sub = bool(kinds - {"only_in_a", "only_in_b", "text_diff", "len_diff"}) or "len_diff" in kinds
+    if has_sub:
         verdict = "substantive_diff"
-    elif additive:
+    elif has_additions or has_removals:
         verdict = "additive_only"
-    elif text:
+    elif has_text:
         verdict = "text_only"
     else:
         verdict = "other"
-    return {"additive": additive, "text_only": text, "substantive": substantive,
+    return {"has_additions": has_additions, "has_removals": has_removals,
+            "has_text_diff": has_text, "has_substantive_diff": has_sub,
+            "text_only": bool(has_text and not has_sub and not has_additions and not has_removals),
             "verdict": verdict}
 
 

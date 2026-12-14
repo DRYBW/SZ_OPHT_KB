@@ -363,3 +363,285 @@ creates its own and reuses `/mnt/D/EyeKB/{kb,clients}` read-only.
 `out/REFEREE_live_vs_repo.json` records the serving build's responses verbatim, which means it
 contains the serving build's Chinese strings. That is captured output, not prose in this
 repository; the report itself contains no Chinese.
+
+---
+
+# APPENDIX A — Errata and measurements added after the independent review
+
+The body above (§1–§7, sha256 `a0d6867da69f886dbed5e4f7425af7919f38476a8464d5ca0a5732be57d15cec`,
+20,488 bytes) is kept byte-for-byte as first written. This appendix supersedes it wherever the two
+disagree. Three claims made in the body were wrong, one was self-contradictory, and four were
+overstated; each is listed with the corrected statement. The appendix also records four
+measurements that did not exist when the body was written.
+
+## A.1 Claims in the body that are withdrawn
+
+| # | Body said | Corrected |
+|---|---|---|
+| A1 | "Twenty-four calls span all eight public functions." | The module has **seven** public functions on both sides: `search_literature`, `list_kb_pages`, `get_kb_page`, `query_marker`, `get_tissue_composition`, `get_disease_prior`, `explain_annotation`. The corpus executes **six** of them. `get_disease_prior` is not called at all. Entry-point coverage is **6/7 = 85.7%**, not 8/8. |
+| A2 | §5.1 item 5: "the repository build's public surface is a strict superset of the serving build's." | False, and §5.2 of the same document already contained the counter-example: the repository build raises `ValueError` for `library="optic_nerve_v12"` and `"choroid_v16"`, which the serving build accepts. The repository adds optional *parameters* to three entry points; neither build has been shown backward compatible across accepted argument **values**, **response schemas** or **observable behaviour**. |
+| A3 | §4.2: citation schema divergence listed as one of the five substantive differences; §5.1 item 2 "six of eight literals get the disclosure block"; §4 item 4: "for eight literals the two builds return the same rows, and the repository build adds the disclosure block in six of them." | The citation divergences (`i=16` `RPE`, `i=18` `Fibroblast`) are classified **additive_only**, not substantive. The five substantive calls are `i = 11, 12, 13, 19, 20`. The stage probe used **nine** literals, and **four** of them (`postnatal`, `organoid`, `organoid_Day30`, `retina?x`) produced a disclosure block; five did not. The corpus of 24 contains only three such calls. |
+| A4 | §4.4 and §4.5: "at rank 3" | The differing path is `$.celltype_ranking[3]`, the **fourth** element. No `rank` field exists in the response. Written as a position from here on, because Top-3 and Top-4 are different evaluation boundaries. |
+| A5 | §4.3: "the serving build still reports the mast cell as evidence for a **retinal** query." | The call has **no** `tissue` parameter (`{"genes": [...], "library": "all"}`). What is demonstrated is that on the default route with no tissue specified, the evidence layer relocates a library-scoped hit. Whether the serving build is correct for an **explicit** retinal request is untested. |
+| A6 | §4 closing lines: "Four of the five are the serving build carrying a wave the repository does not have, and one is the repository build carrying a capability the serving build does not have" and "None of the five is a case where one build is right about a value the other gets wrong." | Both withdrawn. The first mis-maps the calls: `i=20` is not a carried wave, it is a wrong label (see A.3). The second is false for the same reason — the serving build returns `goblet cell` for a query of `T cell`. |
+| A7 | §6 and §3, "byte-identical", "semantically identical modulo whitespace" | Responses are compared after sandbox-root path normalisation, leaf by leaf. Equal verdicts mean "no difference under the declared comparison after normalisation", not byte equality. `body_hash` is the AST hash of the function **body** (docstring statements included) and excludes signature, decorators and defaults — those are covered separately by `sig_hash`. It does not establish semantic equivalence, because an identical body can read a different module constant (`module_level_identical = False`). The name is therefore **`function_body_ast_hash`**. |
+| A8 | §3 "identity ratio 0.493" | 35/(35+11+13+12) = 35/71 = 0.493 — a ratio over the **union of function names**, not over same-named functions. Same-named: 35/46 = 0.761 AST-identical; 10/46 = 0.217 with differing code lines. None of the three may be read as behavioural similarity, reuse rate, merge effort or risk. |
+| A9 | §2: `search_literature` "the mechanism lives in the retrieval layer, and a core-level merge cannot deliver it or break it." | Only the first clause is supported: inside this function the diff is 6 docstring lines and 0 code lines. It does **not** follow that de-duplication is implemented, enabled, or unaffected by a core merge, nor that an integration test through a public entry point can never observe it. Two equal `search_literature` responses show those two responses compared equal. |
+
+## A.2 Claims that were overstated rather than wrong
+
+- §4 "each traced to a named code difference" → **consistent with**, not traced to. With data held
+  constant only one *file* varies, and that file contains several simultaneous changes; `i=12`
+  alone could be affected by the default library set, the re-ranking, the demotion, the evidence
+  scope and the guard. Single-factor attribution has not been done except for A.4 below.
+- §5.1 item 1 (incumbent defect) was presented as a defect fix that must be preserved. See A.4:
+  on the current route it is **not observable at all**. It remains a latent correctness item.
+- §5.2 ("evidence-scope alignment ... single scope decision shared by ranking guard and evidence
+  layer") was presented as full two-layer consistency on the serving side. See A.5: the two layers
+  share the *predicate* but not the *participation set*, and that difference is visible in a
+  response.
+- §5.1 item 2's forward reference ("obtain ... an executed call that passed an unrecognised
+  literal") was written as if it would convert the code observation into a measurement. `i=6` and
+  `i=7` already are such calls, and they do not, because the only baseline on disk has no adult
+  tier. Distinguishing "the router chose adult" from "the returned data came from adult" needs a
+  baseline where the two tiers differ observably, not another call of the same kind.
+
+## A.3 Verified root cause of the `T cell` divergence (new)
+
+The serving build answers a query for `T cell` with `goblet cell` and `mast cell`
+(`n_matches = 2`, `entry_id = antseg_v10::goblet cell`); the repository build answers `T`
+(`n_matches = 1`, `matched_by = "cell ontology label"`).
+
+Mechanism, verified rather than hypothesised. Both builds normalise a label with
+`re.sub(r"[^a-z0-9]", "", s.lower())`, so `T cell` → `tcell`. The serving build has no Cell
+Ontology lookup, so it falls through to its substring branch `want in _link_norm(label)`:
+
+```
+goblet cell  -> gobletcell   contains 'tcell'  -> True
+mast cell    -> mastcell     contains 'tcell'  -> True
+T cell       -> tcell        contains 'tcell'  -> True
+T lymphocyte -> tlymphocyte  contains 'tcell'  -> False
+```
+
+That reproduces exactly the two entries and the count the serving build returns. The repository
+build never reaches the substring branch for this query because `_cl_label_lookup()` resolves the
+CL label first. So this is a **wrong answer**, not a difference of style: a query for a T cell
+returns a goblet cell. It is the strongest single finding in Wave 0 and it was missing from the
+body.
+
+Consequence for the merge: the Cell Ontology resolution step is not a convenience feature. Without
+it, any query whose label is a suffix of other labels can return a wrong entry, and the failure is
+silent — `found: true` with a plausible-looking answer.
+
+## A.4 The incumbent-whitelist question, measured on the current object (new)
+
+The body quoted a 2026-10-28 narrative from a docstring: adding `lensiris_v11` raised the antseg
+admission bar from 2 to 3 shared genes. Two things needed settling, and both are now settled by
+measurement rather than by reading.
+
+**The arithmetic in the narrative is self-consistent.** The floor is not `max(n_shared)`; it is
+
+```
+floor = max(ANTSEG_MIN_SHARED, best_incumbent_n_shared + ANTSEG_MARGIN)
+        = max(2, best_incumbent_n_shared + 2)          # both constants are 2 on both builds
+```
+
+so `best_incumbent_n_shared` moving from 0 to 1 moves the floor from 2 to 3. A library whose best
+entry has one shared gene is enough. The objection that adding `n_shared = 1` entries cannot raise
+a maximum is right about a bare maximum and wrong about this formula.
+
+**The defect does not reproduce on the current route.** Three builds were compared with the data
+layer held constant (`incumbent_probe.py`, 64 calls = 8 gene panels × 8 tissue values):
+
+| comparison | differing admission floors |
+|---|---:|
+| serving build vs repository build | **12 / 64** |
+| serving build vs serving build with the repository's incumbent rule substituted (one line changed, `C`) | **0 / 64** |
+
+The middle row is the one that matters. When only the incumbent-set definition is swapped, the
+floor is identical on all 64 calls, including the 12 where the full builds differ. Those 12 are
+caused by the repository **not having** the `choroid_v16` and `optic_nerve_v12` libraries, so it has
+no candidates from them to reach the maximum — not by the different definition of an incumbent.
+
+The reason is structural and checkable: the defect needs a *staging* (registered default-OFF)
+library's entries in the candidate pool, and the serving route currently loads only shipped
+libraries (`antseg_v10`, `optic_nerve_v12`, `choroid_v16`). Under either definition, "everything
+not owned by the antseg increment" and "everything in the shipped whitelist" describe the same set.
+
+So: the repository's `_production_lib_basenames()` fix is real and worth keeping, but it is a
+**latent** correctness item on today's route, and the body's §5.1 item 1 must not be read as a live
+defect. It becomes live again the moment a default-OFF library is loaded alongside an active one —
+which is exactly what `_load_marker_dbs` would do if `onfibro_v13` were activated in a build that
+also has a staging increment on the same route.
+
+## A.5 Four library sets that are not equal, and one response that shows it (new)
+
+The body treated "the increment libraries" as one set. There are at least four, and on the serving
+build two of them differ:
+
+| set | members on the serving build | source |
+|---|---|---|
+| libraries the default `all` route loads | `antseg_v10`, `optic_nerve_v12`, `choroid_v16` (+ three base libraries) | `_load_marker_dbs` |
+| libraries the ranking guard polices | `markers_v10_antseg_increment.json`, `markers_v16_choroid_increment.json` | `SCOPED_INC_LIBS` |
+| libraries counted as incumbents | every loaded candidate not owned by a policed increment | `_antseg_guard_split` |
+| libraries the evidence layer polices | every loaded library that declares `scope_tissues` — includes `optic_nerve_v12` | `_scoped_inc_registry` |
+
+The serving build's own docstring states that the two layers "can never disagree about WHAT
+out-of-scope means — only about which libraries they police, which is each layer's own registration
+decision." The consequence is visible in one response. In call `i=13`
+(`CD68,C1QA,C1QB,MSR1,TMEM119,P2RY12,CD14,LYZ`, no tissue), the serving build returns
+
+- `celltype_ranking[3]` = `microglial cell` owned by `markers_v12_optic_nerve_increment.json`, and
+- `gene_evidence_out_of_scope["MSR1"]` = `microglial cell` owned by
+  `markers_v12_optic_nerve_increment.json`.
+
+The same candidate, from the same library, is simultaneously a ranking result and out-of-scope
+evidence. This is not a defect in either layer's predicate; it is the participation-set difference.
+It does mean the body's §5.2 claim that the serving build has aligned its two layers is wrong as
+stated, and it answers the question of whether the four sets may be treated as equal: they may not.
+
+## A.6 The comparison is now reproducible from a named object (new)
+
+The body's §4 staging pointed both sandboxes at `/mnt/D/EyeKB/{kb,clients}` by symlink. That fixes
+*which* data was read at the time but does not preserve it, so the experiment could not be
+re-established later.
+
+`stage_snapshot.py` now copies the data into an immutable, read-only snapshot with a per-file
+sha256 manifest and one tree hash. `build_sandbox.py` assembles a sandbox around a given core and
+points it at a snapshot instead of at the live tree.
+
+```
+snapshot     /tmp/w0_snap_20261215
+files        375
+bytes        68,930,517
+tree_sha256  42c00e0f513eb34b5aae98022e68c1fd3ba945a3f92b868aa960dcaafbbcf70f
+```
+
+Re-running the 24-call comparison against this snapshot reproduces the earlier result exactly:
+
+| run | identical | additive_only | substantive |
+|---|---:|---:|---:|
+| body's run (symlink to live tree) | 14 | 5 | 5 |
+| snapshot run (`out/REFEREE_code_only_snapshot.json`) | 14 | 5 | 5 |
+
+Per-call verdicts identical for all 24 calls (`by_function` dicts equal). The substantive calls are
+`i = 11, 12, 13, 19, 20` in both runs.
+
+## A.7 The classifier is now falsified independently of either build (new)
+
+The three self-tests in §6 mutate the core. They cannot show that the classifier *judges*
+correctly, only that a mutation propagates. `classifier_test.py` adds 14 hand-built response pairs
+whose verdict is known by construction and which never touch `eyekb_core.py`:
+
+| case | constructed change | expected | result |
+|---|---|---|---|
+| C01 | two deep nested responses identical | no difference | pass |
+| C02 | one optional field added on B | additive, direction B | pass |
+| C03 | one optional field removed from B | additive, direction A | pass |
+| C04 | required field removed from B | key reported missing | pass |
+| C05 | prose field reworded | text difference only | pass |
+| C05b | identity field differs under a non-prose key | substantive | pass |
+| C06 | score changes, order does not | substantive | pass |
+| C07 | same scores, order swapped | substantive | pass |
+| C08 | top candidate identity changes | substantive | pass |
+| C09 | addition + text + numeric at once | all three flags true | pass |
+| C10 | one side raises, other returns | execution-level difference | recorded, handled before classification |
+| C11 | `False` vs `0` | type difference | pass |
+| C12 | `True` vs `1` | type difference | pass |
+| C13 | list grows | length difference reported | pass |
+| C14 | A and B swapped | direction reverses | pass |
+
+14/14. One case failed on first run (C05) and the failure was real: the constructed "reworded note"
+pair had `note` present on only one side, so the classifier correctly called it an addition. The
+test case was wrong, not the classifier, and it is recorded here because a test suite that has never
+failed has not been shown to be able to fail.
+
+### Flag naming changed
+
+The classifier reported a single `text_only` flag, which produced calls where `text_only` and
+`substantive` were both true — a combination a reader cannot act on. It now reports independent
+existence flags `has_additions`, `has_removals`, `has_text_diff`, `has_substantive_diff`, and derives
+`text_only` only when nothing else is present. Outputs in `out/` were regenerated with the new
+names; the 14/5/5 result is unchanged.
+
+### The two fixed acceptance mutations are now fatal
+
+`selftest.py` previously recorded the antseg-floor mutation with a note saying that not catching it
+could be legitimate. For a pre-declared acceptance mutation that is wrong, and the note is removed.
+Both mutations now record their before/after values and any of the three checks failing makes the
+script exit non-zero:
+
+| check | mutation | caught in |
+|---|---|---|
+| T1 identity | none | 24/24 identical |
+| T2 | `cites[:int(top_k)]` → `cites[:int(top_k) + 1]` | `explain_annotation` only |
+| T3 | `ANTSEG_MIN_SHARED` 2 → 4 | `query_marker` only |
+
+One wording error is worth recording because it appeared in the submission that produced this
+review: the prose said the floor was *lowered* by 2 while the code raises it by 2. The code and §6
+agree with each other; the submission text was wrong.
+
+## A.8 Module-level differences, which the function inventory could not see (new)
+
+`module_diff.py` compares top-level bindings. 70 names in the union; 51 identical; 19 changed or
+one-sided.
+
+| only in the repository (12) | only in the serving build (6) |
+|---|---|
+| `ONFIBRO_DEFAULT_LIBS`, `SUBTYPE_DEFAULT_LIBS`, `CL56_DEFAULT_LIBS` | `OPTIC_V12_DEFAULT_LIBS`, `CHOROID_V16_DEFAULT_LIBS`, `CHOROID_LIB_BASENAME` |
+| `CL_ALIGNMENT`, `GENE_PAPER_INDEX`, `_cl_label_cache`, `_gene_index_cache` | `ORG_GENE_DEMOTE`, `SCOPED_INC_LIBS`, `_TISSUE_ALIAS` |
+| `STAGE_FOLD`, `STAGE_FOLD_RULE`, `STAGE_TIERS`, `STAGE_ACCEPTED_LITERALS`, `STAGE_UNRECOGNISED_RULE` | |
+
+And one changed value, the registry itself:
+
+```
+repository MARKER_LIBS (15): retina, membrane, retina_interneuron, retina_v6, face_v6, lacrimal_v6,
+                             k9_ocs, retina_v7, retina_dev, antseg_v10, lensiris_v11, holefill_v12,
+                             onfibro_v13, subtype_v14, cl56_v15
+serving    MARKER_LIBS (12): retina, membrane, retina_interneuron, retina_v6, face_v6, lacrimal_v6,
+                             k9_ocs, retina_v7, retina_dev, antseg_v10, optic_nerve_v12, choroid_v16
+```
+
+Only in the repository: `lensiris_v11`, `holefill_v12`, `onfibro_v13`, `subtype_v14`, `cl56_v15`.
+Only in the serving build: `optic_nerve_v12`, `choroid_v16`. This is the mechanism behind A.4's
+"the repository has no choroid candidates": the library is not merely unregistered, it is absent
+from the registry, so `_load_marker_dbs` raises for it.
+
+`MARKER_LIBS` is referenced by no public function directly (it is read inside `_load_marker_dbs`),
+which is why the function-level inventory showed nothing about it.
+
+## A.9 What the appendix changes about §7
+
+§7 item 2 ("the repository build is the superset on the public surface") is withdrawn per A2.
+§7 item 3 changes: one of the two "defect fixes only in the repository" is latent, not live (A4);
+the other (stage-literal disclosure) is smaller than stated (A3). §7 item 4 stands unchanged and is
+strengthened by A5: the guard needs one decision over four sets that are currently four different
+sets, and the merge must say which one wins.
+
+The status of the remaining work is unchanged. This appendix closes items 1–4 of the review's
+list (function inventory, classifier falsification, reproducible staging, module-level differences);
+it does not close coverage (§2 of the review), the score-layer behaviour (§1.4), or the
+reference-output provenance chain.
+
+## A.10 Files added in this appendix
+
+| file | role |
+|---|---|
+| `incumbent_probe.py` → `out/INCUMBENT_PROBE.json`, `out/INCUMBENT_A_vs_C.json` | single-factor measurement of the incumbent definition over 64 calls |
+| `classifier_test.py` → `out/CLASSIFIER_TEST.json` | 14 constructed pairs, no core involved |
+| `stage_snapshot.py`, `build_sandbox.py` | immutable snapshot + sandbox assembly |
+| `referee.py` → `out/REFEREE_code_only_snapshot.json` | the same 24 calls run against the snapshot |
+| `module_diff.py` → `out/MODULE_DIFF.json` | module-level bindings, whitelists and registry |
+
+Reproduce from the snapshot:
+
+```
+python3 stage_snapshot.py /mnt/D/EyeKB /tmp/snap --tag "<date>"
+python3 build_sandbox.py /mnt/D/EyeKB/mcp_server/eyekb_core.py /tmp/A /tmp/snap
+python3 build_sandbox.py mcp_server/eyekb_core.py /tmp/B /tmp/snap
+python3 referee.py /tmp/A/mcp_server/eyekb_core.py /tmp/B/mcp_server/eyekb_core.py \
+        out/REFEREE_code_only_snapshot.json
+python3 classifier_test.py
+python3 module_diff.py out/MODULE_DIFF.json
+python3 selftest.py
+```
