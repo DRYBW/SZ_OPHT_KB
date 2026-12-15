@@ -114,10 +114,24 @@ for code in ["F01", "F02", "F03", "F04", "F05", "F08", "F10", "F11", "F12"]:
 # B2 VALID_RUN requires an empty failure set — no single fact can yield it
 ck("B2 no registered fact yields VALID_RUN",
    all(D.decide([n])["verdict"] != "VALID_RUN" for n in D.FACTS))
-ck("B2b empty fact set with all required evidence verified -> VALID_RUN",
-   D.decide([])["verdict"] == "VALID_RUN", D._fmt(D.decide([])))
+ck("B2b empty fact set with all required evidence verified AND the gate invocation established -> VALID_RUN",
+   D.decide([], gate_invocation_established=True)["verdict"] == "VALID_RUN",
+   D._fmt(D.decide([], gate_invocation_established=True)))
 ck("B2c empty fact set WITHOUT all required evidence -> not VALID_RUN",
-   D.decide([], verified=("P1", "P2"))["verdict"] == "INVALID_RUN")
+   D.decide([], verified=("P1", "P2"), gate_invocation_established=True)["verdict"] == "INVALID_RUN")
+# T38-07 / C38-3: the gate invocation is a necessary lifecycle condition. Baseline complete, normal
+# exit, every applicable check done — and the gate was never called. This must not be VALID_RUN, and
+# the fact that says so is 33b naming GATE_INVOCATION, not a bare verdict and not 33a.
+_r = D.decide([], gate_invocation_established=False)
+ck("B2d baseline complete + normal exit + gate never called -> 33b naming GATE_INVOCATION, not VALID_RUN",
+   _r["verdict"] == "INVALID_RUN" and _r["failures"] == ["F11"]
+   and _r["primary_fact"] == "CHECK_NOT_COMPLETED" and _r["named_check"] == "GATE_INVOCATION",
+   D._fmt(_r))
+ck("B2e an UNDECLARED gate invocation is fail-closed: no VALID_RUN without a positive statement",
+   D.decide([])["verdict"] == "INVALID_RUN", D._fmt(D.decide([])))
+ck("B2f a refusal ground keeps its own code and is not turned into GATE_INVOCATION",
+   D.decide(["PREFLIGHT_CONTAMINATED"], gate_invocation_established=False)["failures"] == ["F05"],
+   D._fmt(D.decide(["PREFLIGHT_CONTAMINATED"], gate_invocation_established=False)))
 
 # B3 the total order is total over every code that can be primary, and consistent
 codes = {v[0] for v in D.FACTS.values()}
@@ -134,7 +148,7 @@ bad, n_ok = [], 0
 for k in range(len(rep) + 1):
     for combo in itertools.combinations(rep, k):
         try:
-            r = D.decide(list(combo))
+            r = D.decide(list(combo), gate_invocation_established=True)
         except D.IncoherentState:
             continue
         n_ok += 1
@@ -277,12 +291,12 @@ for ident, facts, fset, prim, preason in T36:
        r["failures"] == fset and r["primary"] == prim and r["primary_reason"] == preason,
        D._fmt(r))
 
-r = D.decide([])
+r = D.decide([], gate_invocation_established=True)
 ck("T36-14 an empty failure set with verified evidence is VALID_RUN with NO primary",
    r["verdict"] == "VALID_RUN" and r["primary"] is None and r["primary_reason"] is None,
    D._fmt(r))
 ck("T36-14b the same empty set without the required evidence is F11, not a bare verdict",
-   D.decide([], verified=())[ "failures"] == ["F11"])
+   D.decide([], verified=(), gate_invocation_established=True)["failures"] == ["F11"])
 
 # T36-07 / T36-08: refusing to launch must not add F08. This is the v3.6 defect, asserted as a
 # property: no refusal ground other than the environment precondition may reach F08.
@@ -390,11 +404,12 @@ ck("T37-05 A1 executes A0's path with identical bytes -> INVALID_RUN on F08, not
    r["verdict"] == "INVALID_RUN" and r["failures"] == ["F08"] and "F02" not in r["failures"],
    D._fmt(r))
 
-# T37-06: the process started, the baseline is due, and the gate was never called.
+# T38-06b, facts layer. The version WITHOUT an established termination — T38-06a — has an empty fact
+# set by construction (that is the whole finding), so it can only be asserted at the evidence layer.
 r = D.decide(["CHECK_NOT_COMPLETED", "ABNORMAL_TERMINATION_OBSERVED"])
-ck("T37-06 baseline due but absent after start -> F11 plus the abnormal termination's F10",
+ck("T38-06b (facts layer) 33b plus an abnormal termination -> {F10,F11}, primary F11",
    set(r["failures"]) == {"F10", "F11"} and r["primary"] == "F11", D._fmt(r))
-ck("T37-06b that state must not claim a scoring exception",
+ck("T38-06b (facts layer) that state must not claim a scoring exception",
    "SCORING_EXCEPTION" not in r["reasons"], r["reasons"])
 
 # T37-07: launch intent registered, child never created.
@@ -418,8 +433,169 @@ except D.IncoherentState:
 ck("T37-09 inside-S2 and outside-both-scopes for the same observation is refused, not answered",
    refused)
 
+# =============================================================================================
+# T38 (v3.9 / C38-1..C38-4). The reviewer required the two layers to be tested apart, so they are:
+#   layer A — evidence -> facts      (infer_facts; what proves the v3.7 gap is closed)
+#   layer B — facts -> failure set -> primary -> verdict
+# =============================================================================================
+print("=== T38 layer A: evidence -> facts ===")
+
+# T38-01 / C38-1: coherence is per observation. Two *different* modules may establish fact 11 and
+# fact 15 in one run, and that must be decided rather than refused.
+_ev = {
+    "obs": {"NONENTRY_OUTSIDE_BOTH_SCOPES_S3": "eyekb_states",
+            "INSIDE_S2_NO_FROZEN_IDENTITY": "other_protected_module"},
+    "launch": "confirmed", "exit_record": "present", "gate_invocation": "established",
+    "baseline": "present", "records": {"P1": "present", "P2": "present"},
+    "raw": "present", "checks": {"I4": "PASS"},
+}
+_f = D.infer_facts(_ev) | {"NONENTRY_OUTSIDE_BOTH_SCOPES_S3", "INSIDE_S2_NO_FROZEN_IDENTITY"}
+_r = D.decide(_f, obs=_ev["obs"], gate_invocation_established=True)
+ck("T38-01 two different modules establishing facts 11 and 15 -> {F04,F05} primary F04, DECIDED",
+   set(_r["failures"]) == {"F04", "F05"} and _r["primary"] == "F04"
+   and _r["primary_reason"] == "NAME_SHADOWING" and _r["verdict"] == "INVALID_RUN",
+   D._fmt(_r))
+
+# T38-01b: the same observation cannot be both inside an S2 scope and outside both scopes.
+for _label, _obs in (("with no observation identifiers", None),
+                     ("with an identical identifier", {"ENTRY_OUTSIDE_BOTH_SCOPES": "m",
+                                                       "INSIDE_S2_NO_FROZEN_IDENTITY": "m"})):
+    try:
+        D.decide(["ENTRY_OUTSIDE_BOTH_SCOPES", "INSIDE_S2_NO_FROZEN_IDENTITY"], obs=_obs)
+        _refused = False
+    except D.IncoherentState:
+        _refused = True
+    ck(f"T38-01b facts 8 and 15 on one observation are refused ({_label})", _refused)
+
+# T38-02: a freeze-stage sort-key collision stops the freeze. It creates no per-run fact at all —
+# in particular it is neither fact 12 (identity replaced) nor fact 13 (same-side set changed).
+ck("T38-02 a sort-key collision produces no per-run fact (facts 12/13 are unrelated findings)",
+   D.infer_facts({"sort_key_collision": True, "freeze_stopped": True}) == set()
+   and "SORT_KEY_COLLISION" not in D.FACTS,
+   sorted(D.infer_facts({"sort_key_collision": True, "freeze_stopped": True})))
+
+# T38-03: an illegal identity element is fact 26, and I4 is NOT_APPLICABLE — never 33b, even if the
+# record claims the check was not evaluated. This is §6.1.2 boundary 1 applied mechanically.
+_ev = {"raw": "present", "identity_elements": "illegal", "checks": {"I4": "NOT_EVALUATED"}}
+_f = D.infer_facts(_ev)
+_r = D.decide_from_evidence(_ev)
+ck("T38-03 illegal identity element -> fact 26 only, no 33b, {F10}",
+   _f == {"RAW_SCHEMA_OR_DOMAIN_REJECTED"} and _r["failures"] == ["F10"]
+   and _r["primary_reason"] == "CANONICALISATION_REJECTED", D._fmt(_r))
+
+# T38-04: every input hash present and equal, and the comparison itself never performed. The fields
+# being present is not evidence that the comparison ran.
+_ev = {"launch": "confirmed", "exit_record": "present", "gate_invocation": "established",
+       "baseline": "present", "records": {"P1": "present", "P2": "present"},
+       "raw": "present", "checks": {"I4": "PASS", "INPUT_INTEGRITY_COMPARISON": "NOT_EVALUATED"}}
+_f = D.infer_facts(_ev)
+_r = D.decide_from_evidence(_ev)
+ck("T38-04 all hashes present and equal but the comparison never ran -> 33b -> {F11}",
+   _f == {"CHECK_NOT_COMPLETED"} and _r["failures"] == ["F11"]
+   and _r["verdict"] == "INVALID_RUN", D._fmt(_r))
+
+# T38-04b: the check started and was interrupted — same completion state, no dedicated failure fact.
+ck("T38-04b a check started and interrupted with prerequisites complete -> 33b -> {F11}",
+   D.infer_facts({"checks": {"GATE_PATH_CONFORMANCE": "NOT_EVALUATED"}}) == {"CHECK_NOT_COMPLETED"})
+
+# T38-05 / T38-05b: a NON-identity field is illegal while identities are complete. I4 stays
+# applicable, so its completion state decides between {F10} and {F10,F11}.
+_ev5 = {"raw": "schema_rejected", "identity_elements": "complete", "checks": {"I4": "NOT_EVALUATED"}}
+_r5 = D.decide_from_evidence(_ev5)
+ck("T38-05 non-identity field illegal, identities complete, I4 not run -> {F10,F11} primary F11",
+   set(_r5["failures"]) == {"F10", "F11"} and _r5["primary"] == "F11", D._fmt(_r5))
+_ev5b = {"raw": "schema_rejected", "identity_elements": "complete", "checks": {"I4": "FAIL"}}
+_r5b = D.decide_from_evidence(_ev5b)
+ck("T38-05b same, and I4 ran and disagreed -> {F10} with ITEM_SET_MISMATCH retained, no 33b",
+   _r5b["failures"] == ["F10"] and "ITEM_SET_MISMATCH" in _r5b["reasons"]
+   and "CHECK_NOT_COMPLETED" not in _r5b["facts"], D._fmt(_r5b))
+
+# T38-06a / T38-06b: baseline due but absent. Absence alone is F11; F10 requires abnormal termination
+# to be established independently.
+_r6a = D.decide_from_evidence({"launch": "confirmed", "exit_record": "present",
+                               "termination": "normal", "baseline": "absent"})
+ck("T38-06a baseline due but absent with a normal exit -> {F11} only, no termination claim",
+   _r6a["failures"] == ["F11"] and "TERMINATION_ABNORMAL" not in _r6a["reasons"], D._fmt(_r6a))
+_r6b = D.decide_from_evidence({"launch": "confirmed", "exit_record": "present",
+                               "termination": "abnormal", "baseline": "absent"})
+ck("T38-06b the same plus an established abnormal termination -> {F10,F11} primary F11",
+   set(_r6b["failures"]) == {"F10", "F11"} and _r6b["primary"] == "F11", D._fmt(_r6b))
+
+# T38-07 / C38-3: baseline complete, normal exit, gate never called, no refusal ground. The failure
+# set used to be empty here and VALID_RUN was reachable for a run that never called the gate.
+_ev7 = {"launch": "confirmed", "exit_record": "present", "termination": "normal",
+        "baseline": "present", "records": {"P1": "present", "P2": "present"},
+        "raw": "present", "checks": {"I4": "PASS"}, "gate_invocation": "not_invoked"}
+_r7 = D.decide_from_evidence(_ev7)
+ck("T38-07 baseline complete + normal exit + gate never called -> 33b -> {F11}, never VALID_RUN",
+   _r7["verdict"] == "INVALID_RUN" and _r7["failures"] == ["F11"]
+   and "CHECK_NOT_COMPLETED" in _r7["facts"], D._fmt(_r7))
+
+# T38-08: the gate WAS called and the baseline record is missing. The pair must still be decidable —
+# every stage row now records availability rather than asserting presence.
+_r8 = D.decide_from_evidence({"launch": "confirmed", "exit_record": "present",
+                              "baseline": "absent", "gate_invocation": "established",
+                              "records": {"P1": "present", "P2": "present"},
+                              "raw": "present", "checks": {"I4": "PASS"}})
+ck("T38-08 gate invoked but baseline record absent -> F11, other valid evidence kept, no contamination claim",
+   _r8["failures"] == ["F11"] and "PREFLIGHT_CONTAMINATED" not in _r8["facts"], D._fmt(_r8))
+
+# T38-09: a frozen execution tool's verified identity differs from its §11 registration.
+_r9 = D.decide_from_evidence({"launch": "confirmed", "exit_record": "present",
+                              "gate_invocation": "established", "baseline": "present",
+                              "records": {"P1": "present", "P2": "present"},
+                              "raw": "present", "checks": {"I4": "PASS"},
+                              "tool_identity": "mismatch"})
+ck("T38-09 verified tool-identity mismatch -> F08 (not F11), even with identical canonical bytes",
+   _r9["failures"] == ["F08"] and _r9["primary"] == "F08", D._fmt(_r9))
+
+print("=== T38 layer B: facts -> verdict, and the VALID_RUN conjunction ===")
+
+# T38-10: only arm B is internally inconsistent. F06/F07 are batch conditions, never per-run facts,
+# so no per-run rule can be forced to fire for it.
+ck("T38-10 F06/F07 are not per-run facts, so a B-only inconsistency forces neither",
+   not ({"F06", "F07"} & {v[0] for v in D.FACTS.values()}))
+
+# The boxed property: VALID_RUN implies the launch was confirmed and the gate invocation established.
+# Exercised over every coherent subset of the representative fact set, at both gate states.
+_bad = []
+_rep2 = ["ENTRY_WRONG_SIDE", "P1_RECORD_MISSING", "OUTPUT_UNPARSEABLE", "EXIT_RECORD_MISSING",
+         "RAW_SCHEMA_OR_DOMAIN_REJECTED", "CHECK_NOT_COMPLETED", "PREFLIGHT_CONTAMINATED",
+         "TOOL_IDENTITY_MISMATCH"]
+for _k in range(len(_rep2) + 1):
+    for _combo in itertools.combinations(_rep2, _k):
+        for _gate in (True, False, None):
+            try:
+                _r = D.decide(list(_combo), gate_invocation_established=_gate)
+            except D.IncoherentState:
+                continue
+            if _r["verdict"] == "VALID_RUN" and _gate is not True:
+                _bad.append((_combo, _gate))
+ck("T38-VALID VALID_RUN => gate_invocation_established, over every coherent subset", not _bad,
+   _bad[:3])
+
+# And the same for the evidence layer: no evidence state yields VALID_RUN unless the gate ran.
+_bad = []
+for _gate in ("established", "not_invoked", None):
+    for _raw in ("present", "absent", "unparseable", "schema_rejected"):
+        _ev = {"launch": "confirmed", "exit_record": "present", "termination": "normal",
+               "baseline": "present", "records": {"P1": "present", "P2": "present"},
+               "raw": _raw, "checks": {"I4": "PASS"}, "gate_invocation": _gate}
+        try:
+            _r = D.decide_from_evidence(_ev)
+        except D.IncoherentState:
+            continue
+        if _r["verdict"] == "VALID_RUN" and _gate != "established":
+            _bad.append((_gate, _raw))
+ck("T38-VALIDb no evidence state reaches VALID_RUN without an established gate invocation",
+   not _bad, _bad)
+
+# A skipped check can never be 'proved' by handing the fact in: the fact must be *derived*.
+ck("T38-LAYER the evidence layer derives 33b from a NOT_EVALUATED check without being handed 33b",
+   "CHECK_NOT_COMPLETED" in D.infer_facts({"checks": {"I4": "NOT_EVALUATED"}}))
+
 print("---")
 if fails:
     print(f"{len(fails)} FAILED: {fails}")
     sys.exit(1)
-print("ALL DECISION-TABLE SYNTHETIC TESTS PASSED (v3.5, v3.6 and T36/T37 comparisons)")
+print("ALL DECISION-TABLE SYNTHETIC TESTS PASSED (v3.5, v3.6, T36/T37 and T38 comparisons)")

@@ -49,6 +49,17 @@ FACTS = {
         "the actual gate execution path does not resolve to the registered gate path for that arm. "
         "A verified mismatch is F08 even when the two files have identical bytes; missing or "
         "unverifiable execution-path evidence is F11 under fact 20 or 33, not this fact"),
+    # Fact 2a names the registered execution-tool identities explicitly (C38-2 / T38-09). A verified
+    # mismatch between a frozen execution tool (observer, canonicaliser, decision procedure) and its
+    # §11 registration is F08 for the same reason fact 2b is: the run executed an unregistered
+    # harness. An UNVERIFIABLE tool identity is 33a and an UNPERFORMED comparison is 33b; a changed
+    # freeze builder fires nothing, because it is not part of the registered execution-tool identity.
+    "TOOL_IDENTITY_MISMATCH": (
+        "F08", None, [],
+        "a registered execution tool (observer, canonicaliser, decision procedure) was verified to "
+        "differ from the identity registered for it in §11, so the run executed an unregistered "
+        "harness. This holds even when the changed tool happens to produce identical canonical "
+        "bytes"),
     "ENV_PRECONDITION_REFUSED": (
         "F08", None, [],
         "a registered environment or configuration precondition failed and the launch was refused; "
@@ -210,6 +221,10 @@ SUBSUMED_BY = {
 FACT_IDS = {
     "GOVERNING_DOC_CHANGED": 1,
     "FROZEN_INPUT_CHANGED": 2,
+    # Fact 2a also names the registered execution-tool identities (C38-2). Same fact number and same
+    # reason code as FROZEN_INPUT_CHANGED: the finding is identical — the run did not execute the
+    # registered configuration — and no dedicated reason code exists for either.
+    "TOOL_IDENTITY_MISMATCH": 2,
     # Fact 2b shares priority group 2: same finding (a configuration deviation), same reason code.
     "GATE_EXECUTION_PATH_MISMATCH": 2,
     "ENV_PRECONDITION_REFUSED": 3,
@@ -261,8 +276,10 @@ FACT_IDS = {
 # the integrity of the objects themselves precedes conclusions drawn from their identity.
 TOTAL_ORDER = ["F12", "F08", "F01", "F02", "F03", "F04", "F05", "F11", "F10"]
 
-# Combinations that cannot co-occur. A state claiming both is incoherent, and this module refuses
-# it rather than answering: an answer would be a fabricated observation.
+# Combinations that cannot co-occur at all. Each pair is about an object that exists exactly once
+# per run — one launch attempt, one raw output, one observation record — or one member of the pair
+# makes the other's evidence impossible to obtain. A state claiming both is incoherent, and this
+# module refuses it rather than answering: an answer would be a fabricated observation.
 INCOHERENT = [
     # A refused launch produces no run evidence; the evidence is not-applicable, not absent.
     ("ENV_PRECONDITION_REFUSED", "P1_RECORD_MISSING"),
@@ -277,18 +294,32 @@ INCOHERENT = [
     # No item set was obtained, so the item-set comparison cannot have been performed.
     ("OUTPUT_ABSENT", "ITEM_SET_MISMATCH_OBSERVED"),
     ("OUTPUT_UNPARSEABLE", "ITEM_SET_MISMATCH_OBSERVED"),
-    # An output cannot both not exist and exist-but-not-parse (facts 25 and 34).
+    # An output cannot both not exist and exist-but-not-parse (facts 25a and 25b).
     ("OUTPUT_ABSENT", "OUTPUT_UNPARSEABLE"),
-    # "Identity unobtainable" and "identity verified to be elsewhere" are different observations.
-    ("IDENTITY_UNVERIFIABLE", "ENTRY_WRONG_SIDE"),
-    ("IDENTITY_UNVERIFIABLE", "ENTRY_OUTSIDE_BOTH_SCOPES"),
-    ("IDENTITY_UNVERIFIABLE", "INSIDE_S2_NO_FROZEN_IDENTITY"),
     # A record cannot be both absent and present-but-unusable.
     ("P1_RECORD_MISSING", "RECORD_PRESENT_BUT_UNUSABLE"),
     # Fact 21a requires an established launch; 21b requires the child established not to exist.
     ("EXIT_RECORD_MISSING", "LAUNCH_FAILED_ESTABLISHED"),
-    # T37-09: fact 15 needs the location inside an S2 scope, fact 11 needs it outside both. For one
-    # and the same observation they cannot both hold, so the pair is refused rather than answered.
+]
+
+# Combinations that cannot co-occur **within one observation**. Coherence is a property of an
+# observation, not of the run's face-value fact set (C38-1): two different modules can establish
+# fact 11 and fact 15 in the same run without any contradiction, and refusing that pair outright
+# would reject a coherent state — astra's T38-01, which this list must not break.
+#
+# decide() therefore keys these pairs by the observation identifier supplied in `obs`. Two facts are
+# treated as belonging to the same observation only when both carry an explicit identifier and the
+# identifiers are equal; if either identifier is absent, "different observations" cannot be shown and
+# the pair is refused (fail-closed). A caller that supplies no `obs` at all therefore still gets the
+# strict behaviour, and passing `obs` is the only way to claim two facts came from two modules.
+INCOHERENT_PER_OBSERVATION = [
+    # An unverifiable location and a verified location are different observations of one module.
+    ("IDENTITY_UNVERIFIABLE", "ENTRY_WRONG_SIDE"),
+    ("IDENTITY_UNVERIFIABLE", "ENTRY_OUTSIDE_BOTH_SCOPES"),
+    ("IDENTITY_UNVERIFIABLE", "INSIDE_S2_NO_FROZEN_IDENTITY"),
+    # Fact 15 needs the location inside an S2 scope; facts 8 and 11 need it outside both. One
+    # observation cannot be both (T37-09, T38-01b).
+    ("ENTRY_OUTSIDE_BOTH_SCOPES", "INSIDE_S2_NO_FROZEN_IDENTITY"),
     ("INSIDE_S2_NO_FROZEN_IDENTITY", "NONENTRY_OUTSIDE_BOTH_SCOPES_S3"),
 ]
 
@@ -301,11 +332,125 @@ class IncoherentState(Exception):
     pass
 
 
-def decide(present, verified=REQUIRED_EVIDENCE):
+# ---------------------------------------------------------------------------------------------
+# Evidence -> facts. This layer exists because a test that starts from a fact set cannot show that
+# the fact-generation step is right: handing {CHECK_NOT_COMPLETED} to decide() and then asserting
+# `primary_fact == CHECK_NOT_COMPLETED` proves only that the composer selected what it was given
+# (C38-4). infer_facts() takes an *evidence state* and produces the facts it establishes, so a
+# skipped check can be shown to become fact 33b without 33b being handed in.
+#
+# The dict is deliberately plain and boring: it mirrors the fields §6.4.2 registers completion
+# evidence for. Only the states this document can decide are listed; anything absent is treated as
+# "not recorded", which never manufactures a failure.
+# ---------------------------------------------------------------------------------------------
+def infer_facts(ev):
+    """Derive the Stage I facts an evidence state establishes (§6.1.2 step 1)."""
+    f = set()
+    checks = dict(ev.get("checks") or {})
+    records = dict(ev.get("records") or {})
+
+    # -- launch and termination ---------------------------------------------------------------
+    launch = ev.get("launch")
+    if launch == "confirmed" and ev.get("exit_record") == "absent":
+        f.add("EXIT_RECORD_MISSING")                       # fact 21a
+    elif launch == "failed":
+        f.add("LAUNCH_FAILED_ESTABLISHED")                 # fact 21b
+    # `attempt_registered` with an unverifiable outcome establishes nothing by itself; it is caught
+    # by the launch-verification completion check below.
+
+    if ev.get("termination") == "abnormal":
+        f.add("ABNORMAL_TERMINATION_OBSERVED")             # fact 29
+    if ev.get("scoring_exception"):
+        f.add("SCORING_EXCEPTION_EVIDENCED")               # fact 28
+
+    # -- observation records ------------------------------------------------------------------
+    for point, absent_name in (("P1", "P1_RECORD_MISSING"), ("P2", "P2_RECORD_MISSING")):
+        state = records.get(point)
+        if state == "absent":
+            f.add(absent_name)                             # facts 18 / 19
+        elif state == "unusable":
+            f.add("RECORD_PRESENT_BUT_UNUSABLE")           # fact 23
+
+    # -- baseline -----------------------------------------------------------------------------
+    baseline = ev.get("baseline")
+    if baseline == "s3_found":
+        f.add("PREFLIGHT_CONTAMINATED")                    # fact 17
+
+    # -- raw output and identity admissibility ------------------------------------------------
+    raw = ev.get("raw")
+    if raw == "absent":
+        f.add("OUTPUT_ABSENT")                             # fact 25a
+    elif raw == "unparseable":
+        f.add("OUTPUT_UNPARSEABLE")                        # fact 25b
+    elif raw == "schema_rejected":
+        f.add("RAW_SCHEMA_OR_DOMAIN_REJECTED")             # fact 26
+
+    identity = ev.get("identity_elements")
+    if identity == "illegal":
+        f.add("RAW_SCHEMA_OR_DOMAIN_REJECTED")             # fact 26
+
+    # -- registered checks and their completion states (§6.4.2) -------------------------------
+    # §6.1.2 boundary 1 applied mechanically: a check whose prerequisite evidence is unusable has
+    # NOT_APPLICABLE, whatever the record claims, and must never become 33b. This is the exact
+    # state v3.7 could not express, so it is derived here rather than asserted downstream.
+    i4_recorded = checks.pop("I4", None)
+    if raw in ("absent", "unparseable") or identity == "illegal":
+        i4_effective = "NOT_APPLICABLE"
+    else:
+        i4_effective = i4_recorded
+    if i4_effective == "FAIL":
+        f.add("ITEM_SET_MISMATCH_OBSERVED")                # fact 27
+    elif i4_effective == "NOT_EVALUATED":
+        f.add("CHECK_NOT_COMPLETED")                       # fact 33b
+
+    # Every other registered check family that was due and did not complete is 33b as well,
+    # including evidence-acquisition and comparison checks whose inputs can all be present and
+    # equal while the comparison never ran (T38-04).
+    for _name, state in checks.items():
+        if state == "NOT_EVALUATED":
+            f.add("CHECK_NOT_COMPLETED")
+
+    if baseline in ("absent", "unverifiable"):
+        f.add("CHECK_NOT_COMPLETED")                       # 33b naming the baseline
+    if launch == "attempt_registered" and ev.get("launch_verifiable") is False:
+        f.add("CHECK_NOT_COMPLETED")                       # 33b naming launch verification
+
+    # -- gate invocation as a necessary lifecycle condition (C38-3) ---------------------------
+    # A gate that was due and never called is a harness-completion defect under 33b — unless some
+    # registered ground already explains why it was not called. A refusal is decided by its own
+    # fact (step 0), so adding 33b here would be the spurious F11 astra rejected.
+    gate = ev.get("gate_invocation")
+    refusal_explained = bool(ev.get("refusal_ground")) or "PREFLIGHT_CONTAMINATED" in f \
+        or "ENV_PRECONDITION_REFUSED" in f
+    if gate == "not_invoked" and launch == "confirmed" and not refusal_explained:
+        f.add("CHECK_NOT_COMPLETED")                       # 33b naming GATE_INVOCATION
+
+    # -- registered execution-tool identities (C38-2 / T38-09) --------------------------------
+    if ev.get("tool_identity") == "mismatch":
+        f.add("TOOL_IDENTITY_MISMATCH")                    # fact 2a -> F08
+    return f
+
+
+def decide_from_evidence(ev, verified=REQUIRED_EVIDENCE):
+    """Convenience: evidence -> facts -> verdict, the whole registered pipeline in one call."""
+    return decide(infer_facts(ev), verified=verified,
+                  obs=ev.get("obs"),
+                  gate_invocation_established=ev.get("gate_invocation") == "established")
+
+
+def decide(present, verified=REQUIRED_EVIDENCE, obs=None, gate_invocation_established=None):
     """Return the registered outcome for an evidence state.
 
     present  : iterable of atomic fact names established by the record
     verified : names of required evidence that were actually obtained and verified
+    obs      : optional mapping fact_name -> observation identifier. Only two facts that both carry
+               an explicit, equal identifier are treated as one observation; that is the only way
+               INCOHERENT_PER_OBSERVATION can be escaped, and it is how T38-01 is expressible.
+    gate_invocation_established :
+               True  -> the registered gate invocation was established
+               False -> the measured process started and the gate was never called
+               None  -> not declared; treated as not established (fail-closed), because an
+                        undeclared invocation cannot be shown to have happened (C38-3, T38-07)
     """
     present = list(present)
     unknown = [f for f in present if f not in FACTS]
@@ -318,6 +463,21 @@ def decide(present, verified=REQUIRED_EVIDENCE):
             raise IncoherentState(
                 f"{a} and {b} cannot both hold; refusing to invent a verdict for an "
                 f"incoherent evidence state")
+
+    # Same-observation pairs. A pair is rejected unless both facts name an observation and the two
+    # names differ. This is deliberately the strict direction: the default is refusal, and the
+    # escape requires positive evidence that the facts came from two different modules.
+    obs = obs or {}
+    for a, b in INCOHERENT_PER_OBSERVATION:
+        if a in pset and b in pset:
+            oa, ob = obs.get(a), obs.get(b)
+            same_observation = not (oa is not None and ob is not None and oa != ob)
+            if same_observation:
+                raise IncoherentState(
+                    f"{a} and {b} cannot both hold for the same observation"
+                    f"{'' if oa is None or ob is None else f' ({oa})'}; refusing to invent a "
+                    f"verdict. Facts from different observations do not conflict — supply the "
+                    f"observation identifiers to distinguish them")
 
     # 1. local attribution and de-duplication (entry precedence, same object only)
     counted, labels, not_counted = [], {}, []
@@ -348,8 +508,15 @@ def decide(present, verified=REQUIRED_EVIDENCE):
         primary_fact = min(contributing, key=lambda n: FACT_IDS[n])
         primary_reason = FACTS[primary_fact][1] or primary
 
-    # 4. VALID_RUN is the result of an empty failure set with all required evidence verified
+    # 4. VALID_RUN is the result of an empty failure set with all required evidence verified AND the
+    #    registered gate invocation established (C38-3). The invocation is a necessary lifecycle
+    #    condition, not a fifth stage: baseline complete + normal exit + gate never called used to
+    #    yield an empty failure set, and would then have been reported VALID_RUN for a run that never
+    #    ran the thing the qualification exists to measure (T38-07). An undeclared invocation is
+    #    treated as not established, so the default is fail-closed.
     missing_required = [e for e in REQUIRED_EVIDENCE if e not in set(verified)]
+    gate_established = gate_invocation_established is True
+    named_check = None
     if failures:
         verdict = "INVALID_RUN"
     elif missing_required:
@@ -360,6 +527,16 @@ def decide(present, verified=REQUIRED_EVIDENCE):
         primary = "F11"
         primary_fact = "REQUIRED_FIELD_MISSING_UNCOVERED"
         primary_reason = "F11"
+    elif not gate_established:
+        # Fact 33b naming GATE_INVOCATION. No failure set can exist here — the branch is reached only
+        # with an empty set — so the run is invalid purely because the gate was never called.
+        verdict = "INVALID_RUN"
+        failures = ["F11"]
+        primary = "F11"
+        primary_fact = "CHECK_NOT_COMPLETED"
+        primary_reason = "F11"
+        named_check = "GATE_INVOCATION"
+        reasons = sorted(set(reasons) | {"F11"})
     else:
         verdict = "VALID_RUN"
 
@@ -374,6 +551,8 @@ def decide(present, verified=REQUIRED_EVIDENCE):
         "primary_reason": primary_reason,
         "reasons": reasons,
         "verdict": verdict,
+        "gate_invocation_established": gate_established,
+        "named_check": named_check,
         "strongest_claims": claims,
     }
 
