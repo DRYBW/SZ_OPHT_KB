@@ -1,0 +1,54 @@
+{
+ "gate": "153",
+ "fields_compared": [
+  "study",
+  "ct",
+  "n",
+  "want",
+  "tissue"
+ ],
+ "fields_withheld": [
+  "pred",
+  "ok",
+  "top3",
+  "genes"
+ ],
+ "why_withheld": "these are produced by or after the single query_marker call; freezing or validating them here would be recovering from a scoring result",
+ "mismatch_means": "provenance or replication consistency UNRESOLVED. The historical artefact is not treated as the correct answer, and the extractor must not be tuned until it agrees. A mismatch suspends freezing pending investigation of at least: input version, gate version, artefact completeness, static reading of field semantics, and extractor implementation.",
+ "match_means": "consistency with the historical reference within the compared scope. It does not establish correctness.",
+ "n_frozen": 153,
+ "n_artefact": 153,
+ "n_identical": 153,
+ "only_in_frozen": [],
+ "only_in_artefact": [],
+ "match": true,
+ "provenance": {
+  "tag": "WAVE15A_EXTRACT_V1",
+  "argv": [
+   "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/tools/extract.py",
+   "compare",
+   "--gate",
+   "153",
+   "--frozen",
+   "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/frozen/frozen153.json",
+   "--artefact",
+   "/mnt/D/EyeKB/plans/panel_ops_20261203/REGRESSION_BASELINE_153.json",
+   "--out",
+   "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/frozen/compare153_against_REGRESSION_BASELINE_153.json"
+  ],
+  "python": "3.14.4",
+  "executable": "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+  "gate_source": null,
+  "gate_sha256": null,
+  "inputs": [
+   {
+    "path": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/frozen/frozen153.json",
+    "sha256": "d185635209b40311dd2294f1e6114f506b66c58aa77a2aa07e8b0b2f9d5920de"
+   },
+   {
+    "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/REGRESSION_BASELINE_153.json",
+    "sha256": "c0ac6a2b9d5bd9b6682b29a528c146c7b6d25980715a837f1d6eff2e9b494e73"
+   }
+  ]
+ }
+}

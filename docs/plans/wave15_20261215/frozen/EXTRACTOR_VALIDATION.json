@@ -1,0 +1,210 @@
+{
+ "record": "EXTRACTOR_VALIDATION",
+ "wave": "1.5-A",
+ "purpose": "Satisfy astra condition R12: independent derivation of the expected identity multiset, plus bounded cross-validation against existing historical artefacts.",
+ "date": "2026-12-15",
+ "what_this_is_not": [
+  "not a qualification run; it does not count toward the 16",
+  "not proof that the extractor's semantics are correct — only that generation is deterministic and that the result is consistent with an independent historical artefact on fields not produced by scoring",
+  "not evidence about any core version, serving or repository; it never imports one"
+ ],
+ "determinism": {
+  "153": {
+   "runs": [
+    "d185635209b40311dd2294f1e6114f506b66c58aa77a2aa07e8b0b2f9d5920de",
+    "d185635209b40311dd2294f1e6114f506b66c58aa77a2aa07e8b0b2f9d5920de"
+   ],
+   "deterministic": true,
+   "frozen_file": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/frozen/frozen153.json",
+   "frozen_sha256": "d185635209b40311dd2294f1e6114f506b66c58aa77a2aa07e8b0b2f9d5920de"
+  },
+  "82": {
+   "runs": [
+    "d1a7885c5fbb1a924bbaf59834cb68aa05c61d3940b111dfdee22a0f1430a49c",
+    "d1a7885c5fbb1a924bbaf59834cb68aa05c61d3940b111dfdee22a0f1430a49c"
+   ],
+   "deterministic": true,
+   "frozen_file": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/frozen/frozen82.json",
+   "frozen_sha256": "d1a7885c5fbb1a924bbaf59834cb68aa05c61d3940b111dfdee22a0f1430a49c"
+  }
+ },
+ "item_counts": {
+  "153": 153,
+  "82": 82
+ },
+ "cross_validation": {
+  "153": {
+   "artefact": {
+    "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/REGRESSION_BASELINE_153.json",
+    "sha256": "c0ac6a2b9d5bd9b6682b29a528c146c7b6d25980715a837f1d6eff2e9b494e73",
+    "bytes": 44165,
+    "mtime": "2026-12-03T10:16:38"
+   },
+   "comparability_basis": "Written the same minute as the gate it ran (both 2026-12-03 10:16) from inputs predating both (parts 2026-12-02 22:19-22:27).",
+   "fields_compared": [
+    "study",
+    "ct",
+    "n",
+    "want",
+    "tissue"
+   ],
+   "fields_withheld": [
+    "pred",
+    "ok",
+    "top3",
+    "genes"
+   ],
+   "why_withheld": "these are produced by or after the single query_marker call; freezing or validating them here would be recovering from a scoring result",
+   "n_frozen": 153,
+   "n_artefact": 153,
+   "n_identical": 153,
+   "discrepancies": {
+    "only_in_inventory": [],
+    "only_in_artefact": []
+   },
+   "outcome": "consistent",
+   "exit_code": 0,
+   "report_file": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/frozen/compare153_against_REGRESSION_BASELINE_153.json",
+   "report_sha256": "2bf9d3c5a94941c8ee89127c89ee38184075ca2328e6c119cc02ac51875d13e0"
+  },
+  "82": {
+   "artefact": {
+    "path": "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g82_BASE_ON_P.json",
+    "sha256": "231e6500a6bf6487f134650679f3618b2b57892637c149982a7dafffb2336cd9",
+    "bytes": 41954,
+    "mtime": "2026-12-14T22:05:51"
+   },
+   "comparability_basis": "Produced 2026-12-14 22:05 from the same probe_cache TSVs 2026-12-02 18:53 that the extractor reads.",
+   "fields_compared": [
+    "probe",
+    "cluster",
+    "n",
+    "purity",
+    "truth",
+    "tg",
+    "tissue"
+   ],
+   "fields_withheld": [
+    "pred",
+    "ok",
+    "top3",
+    "genes"
+   ],
+   "why_withheld": "these are produced by or after the single query_marker call; freezing or validating them here would be recovering from a scoring result",
+   "n_frozen": 82,
+   "n_artefact": 82,
+   "n_identical": 82,
+   "discrepancies": {
+    "only_in_inventory": [],
+    "only_in_artefact": []
+   },
+   "outcome": "consistent",
+   "exit_code": 0,
+   "report_file": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/frozen/compare82_against_g82_BASE_ON_P.json",
+   "report_sha256": "a9c9f13ba282cc1e7b941f8187794bda407afb0b3f8736df06d29b550e1de4c7"
+  }
+ },
+ "gate_version_pinning": {
+  "why": "The inclusion rules that define the inventory live in the gate source, so the gate that produced each historical artefact must be shown to be the same gate.",
+  "gate153": {
+   "panel_ops": {
+    "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py",
+    "sha256": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+    "bytes": 16206,
+    "mtime": "2026-12-03T10:16:32"
+   },
+   "frozen_archive": {
+    "path": "/mnt/D/EyeKB/plans/core_fork_inventory_20261214/FROZEN_ARCHIVE/evaluation_harness/GATE153.py",
+    "sha256": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+    "bytes": 16206,
+    "mtime": "2026-12-14T22:35:58"
+   },
+   "byte_identical": true
+  },
+  "gate82": {
+   "panel_ops": {
+    "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py",
+    "sha256": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+    "bytes": 6080,
+    "mtime": "2026-12-03T10:16:52"
+   },
+   "frozen_archive": {
+    "path": "/mnt/D/EyeKB/plans/core_fork_inventory_20261214/FROZEN_ARCHIVE/evaluation_harness/GATE82.py",
+    "sha256": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+    "bytes": 6080,
+    "mtime": "2026-12-14T22:35:58"
+   },
+   "inclusion_rule_text": {
+    "panel_ops": "purity >= 0.80 & tg != \"UNMAPPED\" (GATE82.py:96)",
+    "frozen_archive": "purity >= 0.80 & tg != \"UNMAPPED\" (GATE82.py:96)"
+   },
+   "byte_identical": true
+  }
+ },
+ "inputs": [
+  {
+   "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+   "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+   "bytes": 16291353,
+   "mtime": "2026-12-02T22:19:43"
+  },
+  {
+   "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+   "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+   "bytes": 5386843,
+   "mtime": "2026-12-02T22:21:54"
+  },
+  {
+   "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+   "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+   "bytes": 11958123,
+   "mtime": "2026-12-02T22:25:04"
+  },
+  {
+   "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+   "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+   "bytes": 14327490,
+   "mtime": "2026-12-02T22:27:10"
+  },
+  {
+   "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+   "sha256": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+   "bytes": 74765,
+   "mtime": "2026-12-02T18:53:07"
+  },
+  {
+   "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+   "sha256": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+   "bytes": 227903,
+   "mtime": "2026-12-02T18:53:03"
+  },
+  {
+   "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+   "sha256": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+   "bytes": 158606,
+   "mtime": "2026-12-02T18:53:10"
+  },
+  {
+   "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+   "sha256": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4",
+   "bytes": 65419,
+   "mtime": "2026-12-02T18:53:05"
+  }
+ ],
+ "extractor": {
+  "path": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/tools/extract.py",
+  "sha256": "7fc607f3b25186b07dcadd4dcbc229316ef17792055e3c9c9c5ec0e60efd7267",
+  "bytes": 16459,
+  "mtime": "2026-12-15T16:03:29"
+ },
+ "extractor_tests": {
+  "synthetic_suite": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/tools/test_extract_synthetic.py",
+  "sha256": "0ca230ac4637ac72cce7075c1dbe6a3247d33403697361dca5a8b12210609987",
+  "basis": "synthetic records only; astra authorised synthetic testing and did not authorise a real gate run to prove the tool works"
+ },
+ "scoring_boundary": {
+  "statement": "The extractor never imports eyekb_core and never calls query_marker. Its only knowledge-base-adjacent act is exec'ing GATE153.py lines 34-117, which are verified at run time to contain no query_marker, no _load_marker_dbs and no open().",
+  "guard": "It exits non-zero if eyekb_core, eyekb_states, eyekb_tree_matrix or tree_matrix_helper is already in sys.modules.",
+  "claim_retraction": "An earlier draft claimed every inclusion decision precedes the single query_marker call. That claim is retracted: GATE153's ct-in-T2G test is at :292-294, after query_marker at :283. Data independence holds (the test reads only ct and source literals, never the ranking), but source order does not establish it and the claim is withdrawn. One residual control dependency remains and is registered: if a query_marker call raises, that item never reaches the ct-in-T2G test and never appears in the gate's rows, so the emitted set could be smaller than the eligible set."
+ }
+}

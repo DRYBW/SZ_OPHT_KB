@@ -1,0 +1,54 @@
+{
+ "gate": "82",
+ "fields_compared": [
+  "probe",
+  "cluster",
+  "n",
+  "purity",
+  "truth",
+  "tg",
+  "tissue"
+ ],
+ "fields_withheld": [
+  "pred",
+  "ok",
+  "top3",
+  "genes"
+ ],
+ "why_withheld": "these are produced by or after the single query_marker call; freezing or validating them here would be recovering from a scoring result",
+ "n_frozen": 82,
+ "n_artefact": 82,
+ "n_identical": 82,
+ "only_in_frozen": [],
+ "only_in_artefact": [],
+ "match": true,
+ "provenance": {
+  "tag": "WAVE15A_EXTRACT_V1",
+  "argv": [
+   "extract.py",
+   "compare",
+   "--gate",
+   "82",
+   "--frozen",
+   "../frozen/frozen82.json",
+   "--artefact",
+   "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g82_BASE_ON_P.json",
+   "--out",
+   "../frozen/compare82_against_20261214.json"
+  ],
+  "python": "3.14.4",
+  "executable": "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+  "gate_source": null,
+  "gate_sha256": null,
+  "inputs": [
+   {
+    "path": "../frozen/frozen82.json",
+    "sha256": "a95566053aba60ce2d0fc9e00336ce6d2f529de4c2d662f1fe8afbbd6329223a"
+   },
+   {
+    "path": "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g82_BASE_ON_P.json",
+    "sha256": "231e6500a6bf6487f134650679f3618b2b57892637c149982a7dafffb2336cd9"
+   }
+  ]
+ }
+}

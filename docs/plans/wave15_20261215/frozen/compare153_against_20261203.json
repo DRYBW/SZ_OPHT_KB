@@ -1,0 +1,52 @@
+{
+ "gate": "153",
+ "fields_compared": [
+  "study",
+  "ct",
+  "n",
+  "want",
+  "tissue"
+ ],
+ "fields_withheld": [
+  "pred",
+  "ok",
+  "top3",
+  "genes"
+ ],
+ "why_withheld": "these are produced by or after the single query_marker call; freezing or validating them here would be recovering from a scoring result",
+ "n_frozen": 153,
+ "n_artefact": 153,
+ "n_identical": 153,
+ "only_in_frozen": [],
+ "only_in_artefact": [],
+ "match": true,
+ "provenance": {
+  "tag": "WAVE15A_EXTRACT_V1",
+  "argv": [
+   "extract.py",
+   "compare",
+   "--gate",
+   "153",
+   "--frozen",
+   "../frozen/frozen153.json",
+   "--artefact",
+   "/mnt/D/EyeKB/plans/panel_ops_20261203/REGRESSION_BASELINE_153.json",
+   "--out",
+   "../frozen/compare153_against_20261203.json"
+  ],
+  "python": "3.14.4",
+  "executable": "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+  "gate_source": null,
+  "gate_sha256": null,
+  "inputs": [
+   {
+    "path": "../frozen/frozen153.json",
+    "sha256": "b4fe56c260e6f99fb47ee9377fbc800ea33096e3cc2d5adee62ab1a1407be888"
+   },
+   {
+    "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/REGRESSION_BASELINE_153.json",
+    "sha256": "c0ac6a2b9d5bd9b6682b29a528c146c7b6d25980715a837f1d6eff2e9b494e73"
+   }
+  ]
+ }
+}
