@@ -25,6 +25,19 @@ Why certain choices are made (each one is a falsification condition R09b must su
   cannot disagree, because the input text fixes the type before canonicalisation begins.
   (v3.3 §5.4 carried a per-field exception claiming top3[1] is non-integer on both gates and
   must go through repr(float); the artefacts refute it -- top3[1] is int on both gates.)
+* Retained floating-point values are defined as the finite IEEE 754 binary64 value produced by
+  the registered decoder, and canonicalisation compares those representations WITHOUT tolerance.
+  Two distinct JSON numeric spellings that decode to the same binary64 value are therefore
+  equivalent: `0.5` and `0.50000000000000001` both decode to the same float and render "0.5",
+  while `0.5000000000000001` decodes to a different float and renders differently. Signed zero
+  is NOT collapsed: Python repr keeps `-0.0` and `0.0` as distinct renderings, and this is the
+  registered behaviour rather than an accident. Non-finite decoded values (including a literal
+  such as 1e400 that overflows to inf) are F10 and never enter the payload.
+* Raw JSON objects may not repeat a member name. `json`'s default decoder silently keeps the
+  last occurrence, which would let a value be overwritten BEFORE the whitelist check ever sees
+  it; a repeated member is therefore F10 at parse time.
+* The raw numeric literals `NaN`, `Infinity` and `-Infinity` are refused at parse time. They are
+  not JSON, and accepting them would create values no canonical form could represent.
 * `ok` is bool on GATE153 and int 0/1 on GATE82. Both are carried as-is. It is never compared
   across gates, so the type difference cannot produce a false equality.
 * `topn` / `twin` are excluded from the payload by name, and changing only them must leave the
@@ -78,6 +91,33 @@ SCHEMAS = {
 
 class CanonError(Exception):
     pass
+
+
+def _strict_object(pairs):
+    """Object hook that refuses a repeated member name (F10).
+
+    The default decoder keeps the last occurrence. That would let a value be replaced before the
+    whitelist ever examines it, so two raw files differing only in member order or repetition
+    could canonicalise identically while one of them contained a value the schema never saw.
+    """
+    seen = set()
+    for k, _ in pairs:
+        if k in seen:
+            raise CanonError(
+                f"duplicate object member {k!r} in raw JSON (F10 - last-wins decoding is refused)")
+        seen.add(k)
+    return dict(pairs)
+
+
+def _reject_constant(name):
+    """NaN/Infinity/-Infinity are not JSON; refusing them keeps every decoded value renderable."""
+    raise CanonError(f"non-finite numeric literal {name!r} in raw JSON (F10)")
+
+
+def load_raw(path):
+    """The registered raw decoder. Every path that reads a gate payload goes through this."""
+    with open(path) as fh:
+        return json.load(fh, object_pairs_hook=_strict_object, parse_constant=_reject_constant)
 
 
 def _selfcheck_schema():
@@ -295,8 +335,7 @@ def main(argv):
         print(f"unknown gate {gate!r}", file=sys.stderr)
         return 1
     try:
-        with open(raw_path) as fh:
-            raw = json.load(fh)
+        raw = load_raw(raw_path)
         payload = canonicalise(gate, raw)
         sha, blob = digest(payload)
     except CanonError as e:

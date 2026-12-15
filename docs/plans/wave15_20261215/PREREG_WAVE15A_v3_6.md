@@ -1,0 +1,1651 @@
+# Wave 1.5-A — Evaluation Harness Qualification: Preregistration v3.6
+
+Date: 2026-12-15
+Supersedes: `PREREG_WAVE15A_v3_5.md`
+Status: **DRAFT — awaiting review. Nothing executed, no gate copied, edited or run.**
+Governing rulings: `astra_step1conflict_review.md`, `astra_prereg_review.md`,
+`astra_prereg_v2_review.md`, `astra_prereg_v3_review.md`, `astra_prereg_v32_review.md`,
+`astra_prereg_v33_review.md`, `astra_prereg_v34_review.md`, `astra_prereg_v35_review.md`,
+`qwen38flash_prereg_v3_review.md`
+
+Change table: `CHANGES_v3_5_to_v3_6.md`.
+
+**Closes:** the seven remaining conditions of `astra_prereg_v35_review.md` (C35-1 … C35-7):
+the numeric equivalence domain, the F03/F04/F05 intersection, the decision table's totality,
+`VALID_RUN` as a result rather than a row, the applicability stage of evidence, the four direct
+textual conflicts, and the file identities of the frozen text.
+**Preserved without re-discussion:** the four arms, annex A, `ON_P`, P1/P2, the conservative result
+classes, 16 runs, and every decision astra already closed (R07a, R09a's original type collision,
+R10a, R10b's directory boundaries, R11a's nine-column structure and manifest lifecycle, R12, R13).
+
+**What v3.4 got wrong that this version fixes.**
+
+(a) **The type domain was open, and that refuted my own specification.** With floats carried as `repr`
+strings, the retained float `1.0` and the retained string `"1.0"` produced identical canonical bytes,
+so two admissible raw inputs had one canonical representation — astra's FC1, constructible without any
+hash collision. §9.1 now declares exactly one admissible JSON type per retained field, extends the
+declaration to nested aggregate leaves, and enforces it as F10 before canonicalisation.
+
+(b) **F10 was over-assigned to `ITEM_SET_MISMATCH`.** A payload with a correct identity multiset and
+one out-of-domain value would have been reported as an identity-set mismatch. Reason codes are now
+non-exclusive and `ITEM_SET_MISMATCH` requires the item-set comparison to have actually failed.
+
+(c) **`SIGKILL` was written as "P1/P2 both absent".** That discards a P1 record that may genuinely
+exist. Termination modes now state expected availability only, and no mode overrides evidence on disk.
+
+(d) **`gate_path_passed` was timed after the event it must precede**, and the `sys.path` requirement
+described an instant no observation point can reach. Both are narrowed to what is recorded.
+
+(e) **"Independent of gate source" was claimed while depending on the gate's mapping definitions.**
+Only execution-independence and scoring-independence are claimed; source-independence is not.
+
+---
+
+## 0. Freeze rule
+
+Approval records the SHA-256 of this document; it then becomes immutable. Any change to arms,
+frozen inputs, failure conditions, canonicalisation or acceptance rules is a new version.
+
+Ruling §5.5, verbatim:
+
+> A `NON_REPRODUCIBLE` result is final for the affected qualification batch and cannot be converted
+> into a passing result by additional retries. Diagnostic runs are permitted under separate run
+> identities and must not be selected or substituted into the original repetitions. Any change to
+> qualification conditions requires a new preregistration and an independent qualification batch
+> linked to the original failure. All prior runs, failures and evidence must remain available. A
+> later passing batch does not erase an earlier non-reproducibility observation.
+
+---
+
+## 1. Question, and what the evidence can support
+
+Can the 153/82 reference gates be made to score a **named** core, and does the instrument load only
+the named core and its siblings, with no evidence of mixed loading, wrong target or fallback **at
+the registered observation points P1 and P2**?
+
+**Stated limit.** A positive result supports only: *within the registered observation scope, no
+evidence of mixed loading, wrong target or fallback was found.* It does **not** support "no
+transient mixed loading existed at any instant", and it does **not** support "all implicit fallback
+is excluded".
+
+This qualifies the **instrument**, not an equivalence between the cores.
+
+---
+
+## 2. Authorisation boundary
+
+| action | status |
+|---|---|
+| read the gate originals, compute SHA-256, static diff | performed, permitted |
+| static read of output construction, path handling, available fields | performed, permitted (C07, C4) |
+| read the actual scoring input to verify identity keys and multiplicities | permitted (ruling §14.3) |
+| derive the expected identity multiset independently from those inputs (R12) | permitted — preparation only |
+| cross-validate that inventory against **approved fields** of an existing artefact (R12) | permitted, bounded (§5.3) |
+| test the preparation tools on synthetic records | permitted |
+| write this preregistration | permitted |
+| write identity-extraction, observation and comparison tools | permitted — preparation only |
+| build a rewritten executable copy of a gate | requires approval |
+| run a rewritten copy | requires approval |
+| modify a formal gate in place | not requested, not approved |
+| modify any core or scoring logic | not requested, not approved |
+| treat a qualification run as the formal repository baseline | forbidden (§12) |
+
+**Authority of the frozen inventory (R12).** The preregistered text:
+
+> The expected identity multiset must be derivable independently from the registered scoring inputs
+> and the preregistered identity definition, without executing either gate, invoking scoring, or
+> using prediction outcomes to determine membership.
+>
+> Existing historical artefacts may provide supplementary verification evidence for fields whose
+> independence from scoring has been established. Their provenance, hashes, applicable versions and
+> comparison scope must be recorded.
+>
+> Historical artefacts must not supply missing identities, resolve identity ambiguity, determine
+> inclusion, or override the independently derived inventory.
+>
+**"Without executing either gate" is a statement about execution, not about reading.** §5.6 takes its
+truth-mapping literals by exec'ing `GATE153.py:34-117`, which is gate-source-derived but is not gate
+execution and is not scoring. The fragment's hash, its line-by-line audit and its permitted construct
+types are registered there, and §5.7 states which independence is claimed and which is explicitly not
+claimed, so that "independent of execution" is never read as "independent of source".
+
+> An unexplained discrepancy suspends freezing pending investigation. Agreement establishes
+> consistency with the historical reference within the verified scope and does not independently
+> establish correctness.
+>
+> Extractor source identity, input identity, deterministic generation evidence and validation
+> results form part of the frozen evidence chain.
+
+Consequence, stated plainly because it is easy to violate in practice: **the artefact is never the
+answer key.** A discrepancy is filed as *provenance or replication consistency UNRESOLVED*, and
+freezing stops. The five candidate causes to investigate are, at minimum: input version, gate
+version, artefact completeness, my static reading of field semantics, and the extractor's
+implementation. The extractor is not to be edited until it agrees.
+
+---
+
+## 3. Objects under test
+
+| object | root | identity recorded as |
+|---|---|---|
+| serving core | `/mnt/D/EyeKB/mcp_server` | `__file__`, `__spec__.origin`, `realpath`, file SHA-256 |
+| repository core | `/home/ubuntu/EYEKB_REPO/mcp_server` | same |
+
+Both sides define `EYEKB_ROOT = Path(__file__).resolve().parents[1]` at `eyekb_core.py:20`, so
+pointing a gate at a root also selects that side's `kb/`.
+
+**Comments are not evidence.** Both copies carry `# /mnt/D/EyeKB` at `eyekb_core.py:20`; on the
+repository copy that comment is wrong. Verified by reading both files.
+
+**Configured data versus data actually read.** A resolved `EYEKB_ROOT` and a hash of the marker
+files it names establish what the run was *configured* to read. They do not prove those files were
+consumed by the scoring path. Both are recorded as *configuration-derived evidence*; no more is
+claimed.
+
+**What a `kb/` difference may be said to mean.** A B-versus-A2 difference may be reported as (i) an
+observed difference in object composition and (ii) an observed difference in the data the
+configuration names, with paths and hashes. It **may not** be attributed to the knowledge base as a
+cause: core source and data vary together and no arm separates them.
+
+### 3.1 Runtime mutation boundary (R13)
+
+A gate is not a passive reader of the core. `GATE82.py:90-91` rebinds a core-module attribute at
+import time:
+
+```python
+_orig = kb._load_marker_dbs
+kb._load_marker_dbs = lambda library="all": (PATCHED if (library or "all").lower() == "all" else _orig(library))
+```
+
+`GATE153.py:121` and `:170` do the same kind of thing through `load_dbs()` and a second rebinding.
+On disk nothing changes, so every file hash in §5.1 still matches — and that is exactly the reason
+the following boundary has to be written down rather than assumed:
+
+> **Runtime mutation boundary.** GATE82 contains a gate-defined runtime assignment to a core-module
+> attribute (`GATE82.py:90-91`). The registered file-integrity and module-identity checks do not
+> establish runtime immutability of module objects, attributes, callables or in-memory state.
+> Qualification findings apply to the gate as shipped, including its registered runtime behaviour.
+> No claim of unmodified runtime core behaviour is permitted.
+
+Boundary in two directions:
+
+- **File identity is preserved and is checked.** The 21 inventory files keep their paths and hashes;
+  F01 and F03 verify exactly that and nothing more.
+- **In-memory identity is neither checked nor claimed.** Python keeps module object identity
+  independent of file identity, and a rebound attribute leaves no disk trace. This preregistration
+  registers **no detector** for runtime attribute writes (R13: not required, and adding one would
+  open an unregistered qualification question about what writes are permitted, when, and to what).
+
+Forbidden sentences in the report, in any language:
+
+- `core was unmodified during execution`
+- `the original core behaviour was preserved`
+- `no runtime modification occurred`
+- `the gate exercised the unpatched core`
+
+Reversal condition: if a later question requires proving that a specific original function was the
+one called, or that an attribute was not replaced during the run, then P1/P2 plus file hashes are
+insufficient evidence and a new preregistration is required. The existing scope cannot be stretched
+to cover it.
+
+---
+
+## 4. Arms, annex A, and the copy-fidelity control
+
+Four arms, two gates, two repetitions each: **16 qualifying process runs**. Observer control runs
+are registered in advance and never counted among the 16.
+
+| arm | gate file executed | core root passed | state of the annex A line |
+|---|---|---|---|
+| A0 | original in place, `/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py`, `GATE82.py` | none | shipped form |
+| A1 | `dist/gates/<gate>.a1.py`, byte-identical copy | none | **shipped form** — no annex A |
+| A2 | `dist/gates/<gate>.a2.py` | serving, explicit | annex A applied |
+| B | same file as A2 | repository, explicit | annex A applied |
+
+### 4.1 Annex A — the change, in full
+
+```python
+- sys.path.insert(0, "/mnt/D/EyeKB/mcp_server")
++ sys.path.insert(0, os.environ.get("EYEKB_GATE_CORE_ROOT", "/mnt/D/EyeKB/mcp_server"))
+```
+
+At `GATE153.py:13` and `GATE82.py:20`, nothing else. `os` is already imported on both sides
+(`GATE153.py:12`, `GATE82.py:17`), verified by reading.
+
+**Annex A is unchanged from v3 and its semantics below are definitional, not a code change.**
+
+| `EYEKB_GATE_CORE_ROOT` | result |
+|---|---|
+| unset | falls back to the literal `/mnt/D/EyeKB/mcp_server` |
+| **empty string** | **forbidden — F08 before the run starts** |
+| a path | that path, inserted at `sys.path[0]` |
+
+The empty-string rule exists because `os.environ.get(k, d)` returns `""` for a variable set to
+empty, and `sys.path.insert(0, "")` puts the **current working directory** first in the search
+path — which would load modules out of cwd and produce exactly the mixed loading this
+qualification is meant to exclude. A0 and A1 do not read the variable at all; A2 and B set it to a
+non-empty absolute path.
+
+### 4.2 What A1 measures, and the static evidence that it can measure it (R01, C4)
+
+A1 executes the shipped line, which contains no `os.environ.get`. **Nothing in this
+preregistration measures annex A's fallback default**, and no backward-compatibility claim is made.
+A1 measures one thing:
+
+> Under the registered conditions, does an in-place original and a byte-identical copy of it,
+> placed in a different directory, both pointed at the serving target, produce the same registered
+> output?
+
+**A1's validity depends on the copies being path-insensitive, and that was checked statically.**
+`grep` over both gates for `__file__`, `os.path.dirname`, `abspath`, `chdir`, `os.getcwd`,
+`subprocess`, `multiprocessing` and `Path(` returns **zero hits in either file**. How each gate
+locates its data:
+
+| gate | input | output |
+|---|---|---|
+| GATE153 | `NPZ = ARGS[0]`, then `glob(os.path.join(NPZ, "part_*.npz"))` — command-line argument | `--json <path>` |
+| GATE82 | `CACHE = "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache"` (`GATE82.py:24`), then `os.path.join(CACHE, tag + ".tsv")` — absolute constant | `--json <path>` |
+
+Neither gate derives any path from its own location, and neither spawns a process. Relocating the
+file therefore cannot change what is read or written. **A0 versus A1 is a copy-fidelity test with
+no path confound**, and this static record is what makes it one.
+
+If a later reading of either gate contradicts this, F06's interpretation is void and the batch
+stops.
+
+### 4.3 Per-arm environment matrix (C5)
+
+Every row is recorded per run; a blank is a run defect.
+
+| item | A0 | A1 | A2 | B |
+|---|---|---|---|---|
+| `EYEKB_GATE_CORE_ROOT` | unset | unset | `/mnt/D/EyeKB/mcp_server` | `/home/ubuntu/EYEKB_REPO/mcp_server` |
+| `EYEKB_GATE_CORE_ROOT` empty | forbidden (F08) | forbidden | forbidden | forbidden |
+| every `EYEKB_*` functional switch | unset | unset | unset | unset |
+| other `EYEKB_*` in environ | cleared | cleared | cleared | cleared |
+| `PYTHONPATH` | cleared, and its prior value recorded | same | same | same |
+| `PYTHONHOME` | cleared, prior recorded | same | same | same |
+| `PYTHONHASHSEED` | set to `0`, recorded | same | same | same |
+| `PYTHONSTARTUP`, `PYTHONNOUSERSITE` | `PYTHONSTARTUP` cleared; `PYTHONNOUSERSITE=1` | same | same | same |
+| `sitecustomize` / `usercustomize` | recorded: `python -S` **not** used, so `site` is active; the resolved `sitecustomize`/`usercustomize` paths are recorded and must be outside both `mcp_server` directories | same | same | same |
+| `sys.path` | full list recorded at four moments only — controller pre-launch, observer immediately before `run_path`, P1, P2 (§6.4.1). **Not** a trajectory of the annex A insertion: that is not observable here, and A0/A1 do not apply annex A at all | same | same | same |
+| cwd | `docs/plans/wave15_20261215/`, identical for all arms, and verified to contain none of `eyekb_core.py`, `eyekb_states.py`, `eyekb_tree_matrix.py`, `tree_matrix_helper.py` | same | same | same |
+| interpreter, resolved exec path | recorded | recorded | recorded | recorded |
+
+**Input write protection.** Before and after every run, SHA-256 is taken of: every `part_*.npz`
+under the NPZ directory, every `probe_cache/*.tsv`, `markers_v4.1_clean.json`, the crosswalk file,
+and the literature-db pointer. Any change = F08. If any of these is a SQLite file, the presence and
+hash of its `-wal` and `-shm` sidecars are recorded too.
+
+**Applicable domain: `ON_P` only.** The archived generator defines four configurations
+(`build_migration_baseline.py:44-51`): `ON_P` (no switches), `ON_A` (`EYEKB_STATE_GUARD=0`),
+`OFF_P` (`EYEKB_ACT_OPTIC=0`), `OFF_A` (both). `P`/`A` is the state guard, `ON`/`OFF` the optic
+switch. The repository core does not implement `EYEKB_ACT_OPTIC`, so `OFF_P`/`OFF_A` are not
+representable on the B side — a domain boundary, not a failure. **Evidence here is void outside
+`ON_P`.**
+
+---
+
+## 5. Frozen inputs
+
+### 5.1 `FROZEN_INPUTS.json` — written and hashed before the first qualifying run
+
+| item | frozen as |
+|---|---|
+| gate originals (serving pair + archived generator pair) | full SHA-256 |
+| annex A text | the exact two lines |
+| expected copy identities | the SHA-256 each of `dist/gates/*.a1.py`, `*.a2.py` must have |
+| core sources | full SHA-256 of both `eyekb_core.py` |
+| scoring input | absolute path, SHA-256, item count per gate |
+| expected test-item identity **multiset** | full `(study, ct)` multiset for GATE153 and `(probe, cluster)` multiset for GATE82, with multiplicities, extracted at freeze time and hashed |
+| interpreter, dependency versions | `sys.version`, `sys.executable`, resolved path; `numpy`, `pandas`, `yaml` versions |
+| cwd, environment | the §4.3 matrix as executed |
+| randomness | static finding: `grep` finds `random` and `np.random` **zero times** in either gate. Registered strategy: no seed set, none needed; if non-reproducibility appears, F09 rules apply without reinterpretation |
+| canonicalisation | §9.1, including the schema strings `g153.v2` and `g82.v2` |
+| repetitions | 2 per arm, separate processes |
+| protection list | §6 |
+| shared dependency allowlist | stdlib, `numpy`, `pandas`, `yaml` |
+| output root | `docs/plans/wave15_20261215/out/<qualification_id>/` |
+| tool identities | SHA-256 of observer, extractor, canonicaliser sources |
+
+**Protected scope — three separate sets, defined separately (R10a).**
+
+The protected set is **not** "whatever a run happens to import"; that cannot be frozen in advance.
+But it is also **not one set**. v3.2 conflated three different things under one heading, and the
+conflation produced a failure mode that would have rejected every run before it started: the
+repository inventory contains `__init__.py` and `__main__.py`, so treating inventory basenames as
+globally forbidden module names would flag `sys.modules["__main__"]` — which every Python process
+has, and which `runpy.run_path(..., run_name="__main__")` then *replaces with the gate itself*.
+The pre-run baseline would refuse, and all 16 runs would be F05 for a reason having nothing to do
+with core loading. The three sets are therefore registered as three sets:
+
+| set | definition | used by |
+|---|---|---|
+| **S1 — on-disk protected inventory** | every Python source file present within the two registered `mcp_server` directory scopes at freeze time, with relative path, resolved path, SHA-256 and side | F01 (disk integrity) |
+| **S2 — runtime path protection scope** | a module whose resolved path lies under either `mcp_server` directory, whatever its name | source and identity observation (§6) |
+| **S3 — name-shadowing check set** | a short, explicitly enumerated list of names with target-import semantics, registered below | F04, pre-run baseline (§6.2) |
+
+S1 is the full 21 files:
+
+| side | files |
+|---|---|
+| serving (10) | `calllog`, `eyekb_core`, `eyekb_states`, `eyekb_tree_matrix`, `rewrite_cn`, `server`, `softflags`, `species_route`, `tree_matrix_helper`, `verify_db_path_guard` |
+| repository (11) | `__init__`, `__main__`, `calllog`, `corpus_stats`, `eyekb_core`, `eyekb_states`, `ontology_layer`, `rewrite_cn`, `server`, `softflags`, `species_route` |
+
+Seven names exist on both sides, three are serving-only, four repository-only. **Every file's
+SHA-256 is frozen.** Freeze does not need to know which of them will be imported:
+
+> It freezes every Python source file present within the registered directory scope at freeze time,
+> independently of whether that file will be imported.
+
+(That is the whole claim. It does **not** claim that all code Python could execute comes from these
+21 files — `.pyc` caches, site-packages, extension modules and anything outside the two directory
+scopes are outside its reach, and F01 says nothing about them.)
+
+S3 is registered by name, and it is deliberately short — four names, not 21 and not 11:
+
+```
+eyekb_core, eyekb_states, eyekb_tree_matrix, tree_matrix_helper
+```
+
+`__init__` and `__main__` are **excluded from S3 by construction**: they are file-organisation
+conventions, not globally unique import identities. They remain in S1 and are covered by disk
+integrity and by S2 path checks like any other file. `server`, `calllog`, `softflags`,
+`species_route`, `rewrite_cn` are also excluded from S3 — they are common enough to collide with
+unrelated dependencies, and no arm of this qualification depends on their import identity. This
+asymmetry is the point: S1 and S2 protect the files, S3 protects only the names whose import
+identity actually matters here.
+
+Runtime rules over S1/S2/S3:
+
+| case | handling |
+|---|---|
+| resolves to a frozen S1 file, hash matches, **and** lies on the arm's permitted side, **and** no other identity rule is violated | normal |
+| resolves to a frozen S1 file, hash differs | **F01** — modified on disk |
+| a file of the registered S1 type and directory depth is absent from the frozen member set, discovered by directory-member comparison (§5.5) | **F01** — un-frozen protected source appeared |
+| file identity cannot be obtained | **F05** |
+| resolves to the wrong side while both are frozen and both hashes match, **and the module is not that arm's entry module** | **F04** — `OTHER_SIDE_OBSERVED`. Matching a hash is not sufficient for `normal`; the side check is separate |
+| resolves to the wrong side, and the module **is** that arm's entry module | **F03** only — see the precedence rule below. `OTHER_SIDE_OBSERVED` is still recorded, as a fact, not as a second F code |
+| resolves outside both S2 scopes but the name is in S3, **and the module is not that arm's entry module** | **F04** — `NAME_SHADOWING` |
+| resolves outside both S2 scopes, the name is in S3, **and the module is that arm's entry module** | **F03** — entry precedence, §7. `NAME_SHADOWING` recorded as a label, `counted_as_f04 = false` |
+
+The first row is the one v3.2 got wrong: *resolves to a frozen file with a matching hash* is
+necessary but not sufficient. A B-arm run that loaded a legitimate serving-side file would have
+satisfied v3.2's wording while being exactly the mixed loading this qualification exists to detect.
+Conjunction of all four conditions is now required before `normal` may be written.
+
+Runtime-actual identity is stored separately and never merges back into the freeze.
+
+**Identity multiplicity.** Multisets, not sets: a set would let `(A,A,B)` and `(A,B,B)` compare
+equal.
+
+### 5.2 `MANIFEST_<arm>_<gate>_r<k>.json` — one per run, written when that run ends
+
+References `FROZEN_INPUTS.json` by SHA-256, then records `qualification_id`, `run_id`, arm, gate,
+repetition index, the §6 identity record, output hashes, the pre/post input hashes of §4.3, and the
+**per-run verdict** (§9.4). No manifest may be created covering all runs after the fact.
+
+**A dead process cannot be its own auditor (R11a).** v3.2 said the manifest is "written when that
+run ends" and separately registered `os._exit()`, crash and SIGKILL as termination modes. Those two
+statements are incompatible: in all three modes the measured process may never reach its own write.
+The writing responsibility therefore moves to the controller, which runs outside the measured
+process:
+
+| responsibility | holder |
+|---|---|
+| record that run *r* **started**, with its `run_id`, arm, gate, repetition and start time | controller, **before** launching the measured process |
+| write the measured process's exit status and termination mode | controller, **after** the process ends, in every termination mode including SIGKILL |
+| write the observation record, canonical payload and output hashes | the observer inside the run, when it can |
+| decide whether a missing observation record existed | controller, by comparing its own start/exit record against the artefacts present on disk |
+
+Rules that follow, and that bind the controller. The verdicts these rules produce are read off the
+single normative decision procedure in §6.1.2, which governs if this list and that section ever disagree:
+
+1. A run with a start record and no exit record is registered as `TERMINATION_UNKNOWN`, not as a
+   completed run. It is `INVALID_RUN` under §9.4 I2, and the batch is `INCOMPLETE`.
+2. A run with a start record and no observation record is registered as
+   `OBSERVATION_MISSING`, naming which registered point is missing (P1, P2 or both).
+3. **`OBSERVATION_MISSING` is F11** — it is a data-availability failure, not an inference about
+   core loading, and it must never be written as evidence of anything about which core was loaded.
+4. A missing observation record **may not be reconstructed**. Writing a manifest that asserts an
+   observation point was reached, when no artefact from that point exists, is fabrication. The
+   correct record is absence plus its cause, and **the cause may be `unknown`** (C35-5). A format
+   that requires a cause to be named would force the controller to invent one, which is the same
+   fabrication in a smaller field.
+5. **Sealing is a separate event from recording the exit (R11a, problem 4).** v3.3 wrote that the
+   controller "may not edit a manifest after its run's exit record is written", which fuses two
+   different moments and would forbid the controller from doing the check it exists to do. The
+   sequence is now fixed, in this order:
+
+   | step | owner | artefact |
+   |---|---|---|
+   | 1 | controller | start and exit events appended to an append-only JSONL, one line per event |
+   | 2 | controller | inspects which evidence for that run actually exists and is verifiable |
+   | 3 | controller | generates the final manifest **once** and seals it, recording the evidence found at step 2 |
+   | 4 | controller | after sealing, the manifest is immutable; any correction is a **new** record that references the sealed manifest's hash and states what it corrects |
+
+   The exit event is written at the process's end; the manifest is sealed after step 2. A manifest
+   sealed before the evidence check would have to be edited afterwards, and a manifest sealed after
+   the fact covering runs it did not observe is forbidden by the rule above.
+
+### 5.3 Per-item output is available; per-item score is not (C07 scope)
+
+| gate | payload fields | per-item fields in `rows` |
+|---|---|---|
+| `GATE153.py:339-349` | `total`, `correct`, `acc`, `topn`, `twin`, `by_src`, `by_study`, `rows` | `study`, `ct`, `want`, `n`, `pred`, `ok`, `tissue`, `top3` |
+| `GATE82.py:135-138` | `mode`, `collapse`, `sets`, `total`, `n`, `acc`, `rows` | `probe`, `cluster`, `n`, `purity`, `truth`, `tg`, `tissue`, `pred`, `ok`, `top3`, `genes` |
+
+Per-item *output* exists, so item-level comparison is implementable and a frozen multiset can serve
+as F10's completeness reference. Per-item *output* is **not** per-item *score*: the two gates'
+`top3` second elements are not the same kind of quantity. The comparison level is therefore named
+**per-item supporting evidence** (§9.3 level 4). No cross-gate normalisation is introduced.
+
+#### 5.4 Raw schema is closed at the raw level; canonical is a construction (R09a)
+
+v3.2 wrote "a key that appears in neither the schema nor the excluded list is F10" without saying
+*which* object's schema. Raw JSON and canonical payload are not the same schema — raw rows carry
+`study` and `ct`, canonical rows carry `identity`; raw top level carries `total`/`correct`/`acc`,
+canonical carries `agg`; and `schema` exists only in canonical, because the canonicaliser writes it.
+Checking raw against the canonical schema would flag legitimate fields; checking only after
+construction would miss raw fields the construction silently dropped.
+
+F10 is therefore defined on the **raw** object, against the closed raw whitelist below.
+
+**This subsection defines the raw whitelist and nothing else. The raw-to-canonical construction
+is defined in exactly one place, §9.1, and is not restated here.** A second hand-written table of
+the same construction is not a convenience: it is a second definition, and two definitions drift.
+R09b was opened because v3.3 §5.4 carried one, and it disagreed with §9.1 in four places that
+change the canonical bytes:
+
+| v3.3 §5.4 said | §9.1 and the artefacts say | effect if a run followed §5.4 |
+|---|---|---|
+| `agg` for 153 = `{total, correct, acc, topn, twin}` | `topn`/`twin` are excluded; `by_src`/`by_study` are inside `agg` | changing only `by_study` would not move the hash → **astra FC1 violated**; changing `topn` would move it → **FC2 violated** |
+| `agg` for 82 = `{mode, collapse, sets, total, n, acc}` with `mode`/`collapse` nowhere else | identical membership, but §9.1 v3.3 placed `mode`/`collapse` at the top level of the payload | two legal layouts for one input → **FC3 violated** |
+| per-row `identity` + `evidence` as **named** dicts | rows are **positional** arrays, identity first | same input, two byte sequences → **FC3 violated** |
+| `top3[1]` through `repr(float)` | `top3[1]` is **`int` on both gates** (measured: 396/396 and 242/242 occurrences) | int `10` would encode as `"10.0"` → **FC5 violated** |
+
+The table is withdrawn in full and is not replaced by a corrected copy. The raw whitelist is kept
+because it is genuinely raw-level information that §9.1 does not contain:
+
+| gate | level | raw whitelist (closed) |
+|---|---|---|
+| 153 | top | `total`, `correct`, `acc`, `topn`, `twin`, `by_src`, `by_study`, `rows` |
+| 153 | row | `study`, `ct`, `want`, `n`, `pred`, `ok`, `tissue`, `top3` |
+| 82 | top | `mode`, `collapse`, `sets`, `total`, `n`, `acc`, `rows` |
+| 82 | row | `probe`, `cluster`, `n`, `purity`, `truth`, `tg`, `tissue`, `pred`, `ok`, `top3`, `genes` |
+
+Rules, all checkable on the raw file before canonicalisation:
+
+1. A raw top-level or row-level key **not** in its whitelist is **F10**. This is a raw-level check
+   and does not consult the canonical schema.
+2. A whitelisted key that is **missing** from the raw object is **F10**.
+3. `schema` is never read from raw and never compared across gates.
+4. If the construction produces a canonical field that §9.1 does not list, that is a construction
+   defect and the run is **F11**, not F10. No canonical-level field is checked in this subsection.
+5. It must not be possible for an unregistered raw field to disappear through the excluded list.
+   This is not left to prose: the canonicaliser asserts at import time that
+   `aggregates ∪ {rows} ∪ excluded == whitelist`, with `excluded ⊆ whitelist` and
+   `aggregates ∩ excluded = ∅`. If those identities fail, the tool refuses to load rather than
+   run with a gap. A field outside the whitelist is therefore always F10 and can never be
+   silently dropped — astra FC4.
+
+#### 5.4.1 Identity multiplicity, sort-key uniqueness, element types, and run-time multiset (R09b)
+
+Four checks were previously written as three, and the first of them was wrongly described as
+"the multiset check of §5.1, restated at the item level". **That sentence is withdrawn. Multiset
+equality does not imply uniqueness of identity:**
+
+```text
+expected = {A: 2, B: 1}
+observed = {A: 2, B: 1}
+```
+
+The multisets are equal and no identity is unique. The four checks are registered separately, with
+the stage each one runs at:
+
+| # | check | stage | failure |
+|---|---|---|---|
+| I1 | every expected identity has multiplicity exactly 1 | freeze | stop the freeze (§14 item 3) |
+| I2 | derived sort key is unique across distinct identities | freeze | stop the freeze |
+| I3 | identity element types are in the registered set, with no coercion | freeze | stop the freeze |
+| I4 | the observed identity multiset equals the frozen expected multiset | per run | F10 |
+
+**I3 — the registered type rule, which v3.3 referred to but never gave.** An identity element must
+already be a JSON string in the raw object. `str()` is **not** applied to identity values. This is
+the rule that stops `None` from becoming the string `"None"` and passing as a plausible identity:
+`None`, numbers, booleans, lists and empty strings are each **F10**, not coerced. The measured raw
+data contains 153/153 and 82/82 string identity elements and no empty ones, so the rule is
+satisfied by construction on the current inputs and is a guard, not a repair.
+
+**I1 and I2 are different checks and the implementation keeps them different.** The sort key is
+`"|".join(identity)` and it is **derived, not stored**: the payload stores the identity as a list.
+Storing the joined string would make I1 and I2 the same set lookup, and it would also make a
+legitimate identity that contains `|` indistinguishable from a genuine duplicate:
+
+| identity | sort key |
+|---|---|
+| `("A|B", "C")` | `A\|B\|C` |
+| `("A", "B|C")` | `A\|B\|C` |
+
+Under the v3.3 code these two distinct rows were reported as `duplicate identity 'A|B|C'` — a
+wrong diagnosis, since the fix for a duplicate is to look for a repeated item, while the fix for a
+collision is to change the separator or the sort-key construction. The v3.4 implementation runs I1
+first and only then I2, so a collision is reported as a **sort-key collision** naming both
+identities, and a duplicate is reported as a **duplicate identity**. Reversing that order would
+relabel every genuine duplicate as a collision.
+
+The sort algorithm is not changed. Collision is a stop condition, not something to break by
+inventing an index — that is the `occurrence_index` error, and it is not being reintroduced in
+another form. The current raw data has no `|` inside any identity, so the collision path is latent
+on these inputs; it is tested on synthetic input because a latent path that is never exercised is
+not a control.
+
+---
+
+### 5.5 Directory-member comparison, and which file types it covers (R10b)
+
+F01 has two kinds of work and v3.2 registered only one of them. Re-hashing the 21 inventory files
+proves the state of those 21; it says nothing about a 22nd file that appeared after freeze.
+
+| mechanism | what it detects | covers |
+|---|---|---|
+| re-hash each S1 entry at P1 and P2 vs its frozen hash | in-place edit of a registered file, including a same-side sibling whose path and name are unchanged | 21 registered files |
+| compare the **directory member set** of each registered scope at P1 and P2 against the frozen member set | a file added after freeze, a registered file deleted, a file renamed | every file of the registered type in both scopes |
+| resolve each observed protected module and compare against S2/S1 | a module imported from an unexpected place | whatever actually gets imported |
+
+The member comparison is over **Python source files only**, matching S1's type scope: `*.py` directly
+inside each registered directory. The following are **not** F01, and must not be reported as
+inventory modification:
+
+- `__pycache__/` and `*.pyc` — normal interpreter output, and their appearance is expected
+- editor and OS artefacts: `*.swp`, `*~`, `.DS_Store`, lock files
+- files of other types: `*.json`, `*.md`, `*.txt`, `*.so`, data files
+
+**S2 is wider than S1, and v3.3 left the classification open (R10b, remaining problem 1).** S1 is
+21 registered `*.py` files directly inside two directories. S2 is *whatever actually gets imported
+from those directories*, which can be a subdirectory module, a `*.so`, or a file that is not in S1
+at all. v3.3 said both "the member comparison covers `*.py` directly inside each registered
+directory" and "F01 if it resolves inside a registered scope but is not in S1", and for a module
+observed inside a protected directory with no S1 source identity those two give different answers.
+The four cases are closed here, and this table is the only rule:
+
+| case | verdict |
+|---|---|
+| a `*.py` file of the registered type, at the registered directory level, that is **not** in S1 (added after freeze) | **F01** |
+| a registered S1 file **deleted**, **renamed**, or whose **hash changed** | **F01** |
+| a file of a **non-S1 type** (`.pyc`, `.so`, `.json`, …) merely present in a registered directory | **does not trigger F01** |
+| an actually observed module whose resolved location **cannot be verified at all** | **F05**, and **no statement about location is made** |
+| an actually observed module whose location **is verified to lie inside an S2 scope**, but for which no frozen source identity can be obtained | **F05**, recording the observed path |
+
+The fourth and fifth rows are separated deliberately (C35-2). `verify_location = false` and
+`verify_location = true, inside S2, identity unobtainable` are different observations: the first
+supports no location claim at all, the second supports "the file was here, but I could not tie it to
+a frozen identity". v3.5 collapsed both into "identity unavailable", which is what let the F05 row
+and the F03 row of §7 describe the same state.
+
+What the F05 rows are *not*: they are not a route to F01 for a `.so`. An unresolvable identity is
+F05 regardless of the path's location, because F01 is an inventory-integrity statement about the 21
+registered source files and their directory members, and a `.so` was never an inventory member.
+
+The two F05 rows are the conservative failures, and they are deliberately conservative: a run can be
+refused even though it would have scored normally. That is consistent with the rest of this design.
+Where a row above holds **and** another already-defined identity failure also holds, both are
+recorded — the table does not suppress a second failure. **This does not widen F01's file-type
+scope**: a non-S1 type never becomes F01 by appearing.
+
+**How a member-set difference must be reported.** This is the one failure whose cause is
+deliberately *not* narrowed by this design:
+
+> A protected source inventory integrity failure was observed.
+
+is permitted. This is not:
+
+> The changed file affected scoring.
+
+The second sentence needs causal evidence the design does not collect. A change to a file no run
+ever imported still invalidates the run, by explicit choice, and the report must say so rather than
+imply the change mattered.
+
+### 5.6 The extractor, and three claims withdrawn (R12)
+
+The expected identity multiset is produced by `tools/extract.py`, whose source SHA-256 is frozen in
+`FROZEN_INPUTS.json` and whose validation record is `frozen/EXTRACTOR_VALIDATION.json`, referenced
+by hash from `FROZEN_INPUTS.json`. It never imports a core and never calls `query_marker`; it exits
+non-zero if a protected module is already in `sys.modules`. Its truth-mapping literals are taken by
+`exec`-ing `GATE153.py:34-117` in a namespace with no `open`, after asserting that range contains no
+`query_marker`, no `_load_marker_dbs` and no `open(` — transcription drift is a real failure mode
+and a hash over the source is a better contract than retyping 80 lines.
+
+**The freeze-stage identity checks are in the tool, not only in this document (R09b).**
+`guard_identity_unique()` runs on the expected set immediately before the frozen file is written,
+and enforces I1 (multiplicity 1), I2 (sort-key uniqueness) and I3 (non-empty JSON string identity
+elements, no coercion). It exits non-zero and writes nothing on failure, so a defect cannot reach a
+frozen file and be discovered later. v3.3 registered these checks in prose while the extractor
+contained none of them: the current frozen files happen to be unique (153/153 and 82/82), which is
+the absence of the defect, not evidence of the check. It now holds by construction.
+
+**Historical provenance is asserted at the strength the evidence supports (R12).** I wrote in the
+v3.3 change table that because both gates are byte-identical between `panel_ops` and
+`FROZEN_ARCHIVE`, "the gate that produced each historical artefact is the gate in the archive". That
+does not follow, and the sentence is withdrawn. The registered statement replaces it verbatim:
+
+> The currently inspected gate files are byte-identical across the two locations. The historical
+> artefacts agree with the independently derived inventory within the registered comparison scope.
+> Historical execution-source identity has not been independently established.
+
+Three propositions are registered separately, because "reproducible" and "attributable" are not the
+same claim and merging them is how one silently becomes the other (R12):
+
+| proposition | required evidence | what it supports | status here |
+|---|---|---|---|
+| **independent extraction** — the expected inventory can be rebuilt without running a gate | registered inputs, extraction rules, extractor identity and validation record | the frozen expected set is reproducible from stated rules | **established** for the registered field scope (§5.6, `EXTRACTOR_VALIDATION.json`) |
+| **historical consistency** — the historical artefacts agree with that inventory | a bounded comparison over approved fields | agreement within the compared fields only | **established** in scope: 153/153, 82/82 |
+| **historical provenance** — the historical artefacts are attributable to the program and inputs that produced them | a verifiable link between historical input, generating program, version and artefact | the comparisons may be attributed to those conditions | **not established** — no historical execution record, no manifest from that run, no source hash recorded by the then-generator |
+
+Current file hashes, current inputs matching historical results, and the present ability to rebuild the
+same identity set are each insufficient for the third proposition. The first two holding while the
+third is unknown is the normal case, not a defect.
+
+Nothing is re-run to close this, and no historical comparison is discarded. The three-part split is
+recorded in `frozen/EXTRACTOR_VALIDATION.json` as a field stating the strength of the link between
+the historical artefacts and the current source, so that a later reader cannot upgrade consistency
+into provenance by quoting the file without reading it.
+
+**The `exec`'d fragment is registered by hash and by permitted construct (R12).** §2 authorises
+independent inventory extraction that does not execute the gate; §5.6 exec's a slice of
+`GATE153.py`. "It contains no `query_marker`, no `_load_marker_dbs` and no `open(`" is a negative
+test and does not by itself show the slice is only mapping construction, so the slice is now
+registered positively:
+
+| item | value |
+|---|---|
+| range | `GATE153.py:34-117`, 84 lines |
+| SHA-256 of the exec'd text | `9e361493e01290067aea6fd22f844cbc652c16047f120b5442004a0f09c21765` |
+| audit method | line-by-line inspection of all 84 lines, not keyword absence |
+| permitted constructs, exhaustively | dict / list / set / str literals; comments; two local `def`s (`t2g`, `k2g`) that only write into the dicts in the same namespace; `for` loops over literal sequences; dict item assignment; `dict.setdefault`; one conditional on `ARGS` selecting `T2G_M` over `T2G_O` |
+| explicit non-content | no `import`, no `open`, no attribute access reaching any module, no call to `query_marker` or `_load_marker_dbs`, no scoring, no knowledge-base access |
+| conclusion | the slice is a deterministic mapping construction, so exec'ing it is **preparation-stage execution of the registered mapping-construction fragment**, not gate execution |
+
+The hash is not a convenience: if the range drifts, the exec'd text's SHA-256 changes and the
+registered value no longer matches, so a drifted slice is detectable rather than silently different.
+The one conditional in the slice is not a loophole — `ARGS` is supplied as `[]` and the resulting
+`twin_applied = false` is recorded in every frozen file's `truth_block`, so which branch was taken is
+visible in the artefact.
+
+**Withdrawn 1 — "every inclusion decision precedes the single `query_marker` call".** It does not.
+GATE153 calls `query_marker` at `:283` and tests `ct in T2G` at `:292-294`, so the later test
+follows the call. My table of line numbers refuted my own sentence. What survives is narrower and
+has to be argued rather than asserted: the `T2G` test reads only `ct` (from the key) and `T2G`
+(source literals), never `rank` or `pred`, so it is **data-independent** of the score. Source order
+does not establish that, and the claim is withdrawn.
+
+**Withdrawn 2 — `src` as a row-level field of GATE153.** There is no `src` in the emitted rows.
+The gate's internal record carries `src` (`:296`); its `rows` construction (`:345-347`) does not.
+Cross-validation therefore compares `study, ct, n, want, tissue` for GATE153 — five fields, not six.
+I found this by reading the artefact's actual keys, which is the right way round: the artefact was
+authoritative about field presence and my prose was not.
+
+**Withdrawn 3 — "a mismatch means the extractor has a bug".** A mismatch means *provenance or
+replication consistency is unresolved*, and it suspends freezing. The artefact is not an answer key
+and the extractor is not tuned until it agrees. Candidate causes to investigate, at minimum: input
+version drift, gate version drift, artefact incompleteness, a wrong static reading of field
+semantics, and the extractor's own implementation. Agreement, conversely, is consistency within the
+compared scope and is not correctness — a stable repetition of the same error hashes identically.
+
+One control dependency survives all of this and is registered rather than papered over: **if a
+`query_marker` call raises, that item never reaches the `ct in T2G` test and never appears in the
+gate's rows.** The emitted set would then be smaller than the eligible set, and F10 would fire. That
+would be an infrastructure failure misread as an integrity violation. §9.4 therefore routes
+"F10 fires **and** the run's stderr shows an exception from the scoring call" to
+`INVALID_RUN` (I2) with reason `SCORING_EXCEPTION`, not to a completeness verdict.
+
+**Withdrawn 4 — "F10 firing without such an exception stands as a completeness failure" (C35-6).**
+That sentence was the v3.4 over-classification reintroduced in the same document that fixed it. F10
+covers at least five distinct facts — absent or unparseable output, a value outside its declared
+domain, a genuine item-set difference, a shortfall with no exception, and an abnormal termination
+after complete records — and only one of them is a completeness finding. F10 by itself therefore
+establishes **no** reason code and **no** claim about the item set; the reason codes are assigned by
+the fact table in §6.1.2, and `ITEM_SET_MISMATCH` requires that the multiset comparison was actually
+performed and failed.
+
+### 5.7 Cross-validation scope, registered per gate and per field (R12)
+
+The available fields of §5.3 are not the approved comparison fields. They are registered separately
+here, for both gates, because a single list for GATE153 leaves GATE82's scope implicit.
+
+**GATE153** — historical artefact `/mnt/D/EyeKB/plans/panel_ops_20261203/REGRESSION_BASELINE_153.json`,
+SHA-256 `c0ac6a2b9d5bd9b6682b29a528c146c7b6d25980715a837f1d6eff2e9b494e73`, 153 items.
+
+| field | role | basis for independence from the prediction outcome |
+|---|---|---|
+| `study` | identity element | provenance label carried from the NPZ input, not computed from a similarity |
+| `ct` | identity element | cell-type key of the input matrix |
+| `n` | compared | cell count of the group, from the input matrix |
+| `want` | compared | looked up in `T2G`, which is built from source literals keyed by `ct`; reads no `rank`/`pred` |
+| `tissue` | compared | carried from the input metadata |
+
+Withheld: `pred`, `ok`, `top3` — not established to be independent of the prediction outcome.
+(`genes` is not withheld here because GATE153 does not emit that field at all; §5.3 registers its
+row fields and `genes` is not among them. C35-6, R12 text sync.)
+
+**GATE82** — historical artefact `/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g82_BASE_ON_P.json`,
+SHA-256 `231e6500a6bf6487f134650679f3618b2b57892637c149982a7dafffb2336cd9`, 82 items.
+
+| field | role | basis for independence from the prediction outcome |
+|---|---|---|
+| `probe` | identity element | set/tag name of the probe table |
+| `cluster` | identity element | cluster id within the probe |
+| `n` | compared | cell count of the cluster |
+| `purity` | compared | computed from the probe table's own columns before any mapping is scored |
+| `truth` | compared | the probe table's curated label column |
+| `tg` | compared | target group, mapped from `truth` by source literals |
+| `tissue` | compared | carried from the probe table |
+
+Withheld: `pred`, `ok`, `top3`, `genes` — same reason.
+
+For both gates: a mismatch **suspends the freeze** and leaves the status unresolved; the historical
+artefact is never an answer key and the extractor is never tuned until it agrees. Provenance status for
+both artefacts is **not established** (§5.6, third proposition) and is recorded in
+`frozen/EXTRACTOR_VALIDATION.json`, not inferred from the agreement.
+
+**What "independent" means here, stated once (R12).** The extractor is independent of **gate
+execution** — it never runs a gate, never imports a core, never calls `query_marker`. It is
+independent of **the scoring result** — no field it emits is derived from `rank` or `pred`. It is
+**not** independent of the gate source: its truth-mapping literals are taken from `GATE153.py:34-117`
+at the frozen hash above. Claiming all three would be incoherent, since the last one is what supplies
+`want` and `tg`. The three propositions of §5.6 are therefore kept apart: extraction is independent of
+execution and of scoring, and historical provenance is separately unestablished.
+
+---
+
+## 6. Observation points, limits and controls (C3)
+
+### 6.1 Points, and why two
+
+Both gates execute their scoring at module top level: importing the file **is** the scoring. A
+"after import, before scoring" instant does not exist.
+
+| id | event | relative to scoring |
+|---|---|---|
+| P1 | `runpy.run_path(<gate>)` returns to the observer | after |
+| P2 | observer's `atexit` handler | after gate cleanup |
+
+**P1 sees the modules that are in `sys.modules` at the moment P1 runs, and nothing more.** A module
+imported earlier and then removed or replaced before P1 is **not** distinguishable by identity at
+P1. This is the stated limit of the two-point design; it is not softened elsewhere in this document.
+
+**atexit ordering is defined.** The observer registers its P2 handler **before** calling
+`runpy.run_path`. `atexit` runs handlers in reverse registration order, so the gate's own handlers
+run first and the observer's P2 runs after gate cleanup — P2 observes the state after the gate's
+later-registered `atexit` handlers have run, when those handlers run normally. The reverse-order rule
+is sound; what it cannot establish is that *all* forms of cleanup have completed, so P2 is not
+described as observing a "cleaned-up" process.
+
+**The termination table states expected availability, not verdicts (R11a, problem 1).** v3.3 fused the
+two, so the same missing observation could be routed to different F codes depending on which
+termination mode an implementer believed it had inferred. Separation is now explicit: this table says
+what is *expected* to exist; §6.1.1 says what each kind of missing evidence *is*.
+
+| termination | P1 expected | P2 expected | exit record expected |
+|---|---|---|---|
+| normal exit | present | present | present |
+| `SystemExit(0)` raised by the gate | **absent** (`run_path` does not return) | present | present |
+| `SystemExit(non-zero)` | absent | present | present |
+| uncaught exception | absent | present | present |
+| `os._exit()` | **may be present or absent, depending on when termination occurred relative to the verified P1 write** — `atexit` is skipped, so P2 is lost, but nothing about `os._exit()` itself removes a P1 record that was already durably written | absent (atexit skipped) | present |
+| crash / SIGKILL | **may be present or absent** — the signal can arrive after P1 has landed | absent | present if the controller observed the child's exit |
+
+v3.3 wrote SIGKILL as "P1/P2 both absent". That was wrong and it was the kind of wrong that changes a
+verdict: a SIGKILL arriving after P1 was durably written leaves a valid P1 record, and a rule that
+assumed it away would discard real evidence. **No termination mode overrides evidence that actually
+exists.** The final verdict is computed from the records found on disk and verified, not from the
+termination mode; the table is used only to say whether an absence is *surprising*.
+
+#### 6.1.1 Missing and unusable evidence — one table, multiple facts may hold (R11a, problem 1)
+
+The decision procedure in §6.1.2 is normative. This subsection states the distinctions that a single "absent"
+column would erase (C35-5). There are three of them, and only the first two are failures:
+
+| distinction | meaning | handling |
+|---|---|---|
+| **required but absent** | the evidence was due to be produced and no record exists | the fact is registered, and the F code follows the fact |
+| **present but unusable** | a record exists but is truncated, corrupt or cannot be verified | registered as its own fact, F11; it is **not** treated as absent, because "it was written and cannot be read" and "it was never written" are different findings |
+| **not applicable because launch was refused** | a pre-launch check failed, so the measured process never started and this evidence had no opportunity to exist | **not** registered as a failure. The evidence is marked `not applicable` in the "necessary evidence" column. The pre-launch failure is recorded and is the whole finding |
+
+The third row is the one that has to be explicit. An empty `EYEKB_GATE_CORE_ROOT` is already F08
+before launch; P1, P2, the scoring output and the exit record therefore cannot exist. A design that
+treated their absence as evidence would add F10 and F11 to every refused launch, and could describe
+a run that never started as one that terminated abnormally — inventing the most alarming finding in
+the vocabulary out of the most mundane refusal.
+
+Two further rules, both needed because a record can be missing for reasons other than "the point was
+not reached":
+
+- **An absence does not become an inference.** The strongest claim a missing P1 record supports is
+  "no verifiable P1 observation record was available". It does **not** support "P1 was not
+  reached": the point may have been reached and the write interrupted or corrupted. A stronger
+  statement requires independent evidence that execution did not arrive there, and that evidence is
+  recorded as its own fact.
+- **Multiple independent facts stack.** Each is recorded; none suppresses another. What is
+  deterministic is the *reported primary*, which §6.1.2 selects by a fixed total order — the order
+  changes reporting, never the facts, the failure set or the verdict.
+
+A clean `SystemExit(0)` that wrote no scoring output is **F10 and F11** — exit status 0 is not
+evidence that output exists. An uncaught exception that leaves P1 absent is F10 and F11 for the
+same reason: the process failed, and a registered observation point produced nothing.
+
+### 6.1.2 The single normative decision procedure (R11a, C35-3, C35-4, C35-5)
+
+Every earlier subsection that described evidence and every subsection that assigned an F code is
+**derived from this section**. §5.2, §6.1, §6.1.1, §6.3, §6.4, §7 and §9.4 define fields, sources,
+moments and comparison relations; they do not decide verdicts independently. Where one of them
+appears to disagree with this section, this section governs and that passage is a defect.
+
+**Why this is no longer a table of combinations.** v3.5 presented combinations as rows, and that
+form has two defects the reviewer demonstrated rather than argued:
+
+1. A positive `VALID_RUN` row and an independent failure row could both match one evidence state —
+   complete legal output *and* an entry module on the wrong side satisfied both, so the same state
+   received two different verdicts.
+2. A row set written against observed combinations cannot be shown to cover the ones not thought of,
+   and in fact **no v3.5 row could produce F02**, although §7 registers F02 as a Stage I hard failure.
+
+A table of *facts* plus a *composition rule* fixes both, because coverage stops being a question of
+which combinations were imagined: the fact list is the list of Stage I predicates, and the
+composition rule is defined for any subset of it.
+
+**Step 0 — applicability.** Evidence that had no opportunity to exist is `not applicable`, not
+absent (§6.1.1). This is decided before any fact is registered: if a pre-launch check refused the
+launch, the run's verdict comes from that refusal alone.
+
+**Step 1 — atomic facts.** A fact is registered only if the observation record establishes it. The
+following table is exhaustive for Stage I; it is the nine-column structure astra accepted, applied to
+facts instead of combinations.
+
+| evidence state (atomic fact) | source | moment | necessary evidence | primary F | co-existing F | reason code | per-run verdict | strongest claim allowed |
+|---|---|---|---|---|---|---|---|---|
+| 1. this document's SHA-256 differs from its frozen value | controller | pre-launch | present | **F12** | — | `F12` | `INVALID_RUN` | the conditions themselves changed; no scoring claim is admissible |
+| 2. a frozen input, config or environment value differs from the arm's registration, or a pre/post input hash differs | §4.3 checks | pre/post | present | **F08** | — | `F08` | `INVALID_RUN` | the run did not execute the registered configuration |
+| 3. a pre-launch check refused the launch (e.g. `EYEKB_GATE_CORE_ROOT` empty, cwd shadowing an S3 name) | §4.3, §6.2 | before launch | downstream evidence `not applicable` | **F08** | — | `F08` | `INVALID_RUN` | the measured process was never started; no run evidence exists and none is claimed |
+| 4. a `*.py` of the registered type and depth appeared inside a registered scope after freeze | disk + observer | P1/P2 | present | **F01** | — | `F01` | `INVALID_RUN` | a protected source inventory integrity failure was observed |
+| 5. a registered S1 file was deleted, renamed, or its SHA-256 differs from the frozen value | disk + observer | P1/P2 | present | **F01** | **F03** if the changed file is that arm's entry — a different fact about the same object | `F01` | `INVALID_RUN` | as row 4; causality for scoring is **not** claimed |
+| 6. a copy differs from the registered annex A change beyond the one registered line | byte diff vs §5.1 expected copy identity | pre-launch | present | **F02** | — | `F02` | `INVALID_RUN` | the copy differs from the registered change |
+| 7. that arm's entry module resolves to the other protected side, both sides frozen and both hashes matching | observer | P1/P2 | present | **F03** | — | `F03` | `INVALID_RUN` | the entry was not the intended object. Label `OTHER_SIDE_OBSERVED` recorded, `counted_as_f04 = false` |
+| 8. that arm's entry module resolves to a **verified** location outside both protected scopes, and its name is in S3 | observer | P1/P2 | present | **F03** | — | `F03` | `INVALID_RUN` | the entry resolved to a verified location outside both protected scopes. Label `NAME_SHADOWING` recorded, `counted_as_f04 = false` |
+| 9. that arm's entry module is not the intended object for any other reason (wrong hash, wrong file in the same directory) | observer | P1/P2 | present | **F03** | — | `F03` | `INVALID_RUN` | the entry was not the intended object |
+| 10. another protected module resolves to the other side | observer | P1/P2 | present | **F04** | — | `OTHER_SIDE_OBSERVED` | `INVALID_RUN` | that module came from the other side. Label `OTHER_SIDE_OBSERVED` |
+| 11. a **non-entry** module whose name is in S3 resolves to a verified location outside both scopes | observer | P1/P2 | present | **F04** | — | `NAME_SHADOWING` | `INVALID_RUN` | a name in S3 resolved outside both protected scopes. Label `NAME_SHADOWING` |
+| 12. a protected module's identity differs between P1 and P2 | observer | P1↔P2 | present | **F04** | — | `IDENTITY_REPLACED` | `INVALID_RUN` | identity was replaced between the two points. Label `IDENTITY_REPLACED` |
+| 13. a same-side protected module appeared or disappeared between P1 and P2 | observer | P1↔P2 | present | **F04** | — | `SAME_SIDE_SET_CHANGED` | `INVALID_RUN` | the same-side set changed between the two points; **not** written as mixed loading. Label `SAME_SIDE_SET_CHANGED` |
+| 14. an observed module's resolved location **cannot be verified at all** | observer | P1/P2 | present, unavailable | **F05** | — | `F05` | `INVALID_RUN` | identity could not be determined; **no statement about location is made** |
+| 15. an observed module's location **is verified inside an S2 scope**, but no frozen source identity corresponds to it | observer | P1/P2 | present | **F05** | — | `F05` | `INVALID_RUN` | the observed path is recorded; it could not be tied to a frozen identity |
+| 16. the expected entry module does not appear in a **complete** observation record | observer | P1/P2 | present | **F05** | — | `F05` | `INVALID_RUN` | the expected module was absent from a complete record |
+| 17. the pre-run baseline contained a module whose name is in S3 | observer | before `run_path` | present | **F05** | — | `F05` | `INVALID_RUN` | the process was already contaminated before the gate ran |
+| 18. no verifiable P1 observation record exists | controller | P1 | **absent** | **F11** | — | `OBSERVATION_MISSING` | `INVALID_RUN` | no verifiable P1 record was available; **not** "P1 was not reached" |
+| 19. no verifiable P2 observation record exists | controller | P2 | **absent** | **F11** | — | `OBSERVATION_MISSING` | `INVALID_RUN` | no verifiable P2 record was available; **not** "P2 was not reached" |
+| 20. `gate_path_passed` was not recorded before the call | observer | before call | **absent** | **F11** | — | `OBSERVATION_MISSING` | `INVALID_RUN` | the executed-file argument was not recorded |
+| 21. a run has a start record and no exit record | controller | run end | **absent** | **F11** | — | `TERMINATION_UNKNOWN` | `INVALID_RUN` | termination unknown; the run is not treated as complete |
+| 22. the manifest is missing or cannot be verified | controller | run end | **absent** | **F11** | — | `F11` | `INVALID_RUN` | no verifiable manifest exists for this run; the batch cannot be classified |
+| 23. a record exists but is truncated, corrupt, or cannot be verified | controller | P1/P2 | present, unusable | **F11** | — | `F11` | `INVALID_RUN` | a record exists and is not usable as evidence; **not** the same finding as absence |
+| 24. output was overwritten, `run_id` collided, or the evidence chain is broken | controller | any | present | **F11** | — | `F11` | `INVALID_RUN` | the evidence chain for this run is broken |
+| 25. required output does not exist or does not parse | raw | — | present, unusable | **F10** | — | `CANONICALISATION_REJECTED` | `INVALID_RUN` | no canonical payload exists, so there is **no** completeness claim either way |
+| 26. raw schema or declared type-domain check failed (extra or missing field, non-finite number, repeated member, value outside its declared domain) | raw | — | present, unusable | **F10** | — | `CANONICALISATION_REJECTED` | `INVALID_RUN` | the value is not admissible; **not** an item-set finding |
+| 27. the identity multiset comparison **was performed and failed** | raw vs frozen | — | present | **F10** | — | `ITEM_SET_MISMATCH` | `INVALID_RUN` | items were missing or extra relative to the frozen set |
+| 28. the run's stderr shows an exception raised from the scoring call | stderr + raw | — | present | **F10** | — | `SCORING_EXCEPTION` | `INVALID_RUN` | infrastructure failure in the scoring call; **not** tampering |
+| 29. the process terminated abnormally after the recorded evidence | controller | run end | present | **F10** | — | `TERMINATION_ABNORMAL` | `INVALID_RUN` | the process terminated abnormally; the records already written are still used |
+| 30. canonical construction produced a field that §9.1 does not register (§5.4 rule 4) | construction | — | present | **F11** | — | `F11` | `INVALID_RUN` | the construction produced an unregistered field; a **tool** defect, not a payload finding |
+| 31. a field passed the raw checks, but no rendering rule exists for it (§9.1) | construction | — | present | **F11** | — | `F11` | `INVALID_RUN` | the harness could not render a field; a **tool** defect, not a payload finding |
+
+The nine columns are the ones astra accepted, applied to facts rather than combinations; no column was
+added. Two of them now carry different content, and the difference is the whole point: **`co-existing
+F`** is no longer "the other codes this row might mean" but the registered co-firing for that single
+fact (only row 5 has one, and only when the changed file is the entry), and **`per-run verdict`** is
+`INVALID_RUN` on every fact, because a fired fact can never produce a valid run — `VALID_RUN` is step 4's
+result, not a row.
+
+Rows 30 and 31 keep the distinction the reviewer required: **a raw rejection is F10, a
+tool-construction defect is F11, and the two are never merged.** An inadmissible payload and a harness
+that cannot render an admissible payload are different findings, and merging them would report a fault
+in our own code as a fault in the run.
+
+**Step 2 — local attribution, then union.** Two rules, in this order:
+
+1. **Specificity within the same object.** The entry module is a special case of both the wrong-side
+   and the shadowing observations, so rows 7–9 take F03 and rows 10–11 are **not counted** when the
+   same object is the entry module. The general fact is not deleted: its evidence label is recorded
+   with `counted_as_f04 = false`, so no satisfied predicate disappears from the record and no
+   recorded label can be read as a counted failure. This is the only subsumption in the table, and
+   it applies only to the same object.
+2. **Union across independent facts.** Everything not subsumed is counted, and nothing is
+   suppressed. A disk hash difference and an identity observation are different facts about
+   different objects and both stand; so do a missing record and a payload defect.
+
+**Step 3 — reported primary, by a fixed total order.** The failure set and the verdict are already
+determined. A single *reported* primary is then chosen from the failure set by this order:
+
+```text
+F12  >  F08  >  F01  >  F02  >  F03  >  F04  >  F05  >  F11  >  F10
+```
+
+(earlier in the list = reported as primary). The order is registered, not derived per case, and its
+rationale is stated so that it can be disputed rather than merely obeyed: the conditions of the
+experiment come before its execution, the integrity of the objects comes before conclusions drawn
+from their identity, and evidence availability comes before content judgement — you cannot rule on a
+payload you did not obtain.
+
+The order can be checked against the two examples this document already committed to: a run missing
+both observation points with no output reports **F11** as primary (F11 precedes F10), and a run whose
+entry file changed on disk reports **F01** (F01 precedes F03). Both hold.
+
+**Primary reason code.** When the primary fact has a dedicated reason code, that code is the primary
+reason. When it does not, **the failure number itself is the primary reason** (`F01`, `F02`, `F03`,
+`F05`, `F11`, `F12`). This is a registered fallback, not an omission: a form that left the field
+empty would let two reports of the same state differ.
+
+**Step 4 — verdict.** There is no positive `VALID_RUN` rule and no `VALID_RUN` row.
+
+> `VALID_RUN` is issued only when every applicable Stage I predicate has been evaluated, all required
+> evidence has been obtained and verified, and the resulting failure set is empty. Otherwise the run
+> is `INVALID_RUN`.
+
+**Incoherent states are refused, not answered.** Some fact combinations cannot both hold: a refused
+launch with a missing P1 record, or unparseable output with an item-set mismatch. For these the
+procedure raises and the run is recorded as an evidence-collection defect to be investigated. It does
+**not** produce a verdict, because any verdict would be a fabricated observation. The registered
+incoherent pairs are enumerated in the executable form (below), not left to prose.
+
+**The eight synthetic states astra asked to be checked.** These are preparation-stage checks: they
+read no gate, call no scoring, and execute nothing from the knowledge base.
+
+| # | synthetic evidence | failure set | reported primary | verdict |
+|---|---|---|---|---|
+| 1 | output entirely legal, entry module on the wrong side | {F03} | F03 | `INVALID_RUN` |
+| 2 | P2 record missing **and** a retained raw value outside its declared domain | {F10, F11} | F11 | `INVALID_RUN` |
+| 3 | both observation records missing, but a legal output exists | {F11} | F11 | `INVALID_RUN` |
+| 4 | both records and output complete, abnormal termination established | {F10} | F10 | `INVALID_RUN` |
+| 5 | launch refused by an empty environment variable | {F08} | F08 | `INVALID_RUN` |
+| 6 | scoring exception with unparseable output | {F10} | F10 | `INVALID_RUN`, reasons `SCORING_EXCEPTION` + `CANONICALISATION_REJECTED`, **no** `ITEM_SET_MISMATCH` |
+| 7 | entry path verified outside both scopes, no S1 counterpart | {F03} | F03 | `INVALID_RUN`, label `NAME_SHADOWING` |
+| 8 | copy violates the registered diff, everything else normal | {F02} | F02 | `INVALID_RUN` |
+
+**The section has an executable form.** `dist/observer/decide.py` implements rows 1–31, the
+subsumption rule, the total order, the reason fallback, the `VALID_RUN` result and the incoherence
+refusal. `dist/observer/test_decide_synthetic.py` asserts the eight states above plus the properties
+a row table could not have: every Stage I code reachable (F02 included), no single fact yielding
+`VALID_RUN`, an empty failure set yielding `VALID_RUN` only when the required evidence was verified,
+and — over all 1024 coherent subsets of a ten-fact representative set — exactly one primary, always
+the minimum of the failure set under the registered order. The same script transcribes v3.5's row
+logic and asserts that it produces two verdicts for state 1 and no F02, so the defect being fixed is
+demonstrated rather than described.
+
+The prose and the implementation are separate artefacts that must agree; where they disagree, this
+section governs and the implementation is the defect. Neither is permitted to introduce an F code or
+a fact that is not in the §7 list.
+
+### 6.2 Pre-run baseline, and what it protects against
+
+Before `runpy.run_path`, the observer records and **verifies**:
+
+1. the full `sys.modules` key list — and **required: it contains no module whose name is in S3**
+   (§5.1). If the observer itself or the environment has preloaded one, that is F05, because the
+   run's identity record would no longer be attributable.
+2. the full `sys.path`, `os.environ`, `PYTHONPATH`, `PYTHONHOME`, `PYTHONHASHSEED`, cwd.
+3. the researcher's own observation tooling **does not import any module in S3**; this is checked by
+   the same assertion as (1).
+
+**What the baseline must not check (R10a).** It must not compare against S1's file inventory or
+against the 21 inventory basenames. `sys.modules["__main__"]` exists in every Python process, and
+`runpy.run_path(..., run_name="__main__")` replaces it with the gate under test. A baseline keyed on
+inventory names would refuse every run for a reason unrelated to core loading — and after
+`run_path`, it would be flagging the gate itself. The baseline uses S3 and only S3. Modules whose
+resolved path lies under either `mcp_server` directory are handled by S2 at P1/P2 (§6.3), not by the
+pre-run baseline.
+
+### 6.3 What the record supports
+
+Adopted from the ruling's R02-B, with P1/P2 substituted:
+
+> The registered observation points establish the observed protected-module identities at those
+> points. They do not establish continuous absence of transient mixed loading between them. The
+> A0/A1 comparison tests copy fidelity under the registered observation conditions and does not
+> independently identify observer effects.
+
+**A0→A1 cannot bound observer influence.** A shared observer effect appears in both arms and cancels
+in the comparison. Observer effect is recorded as **unquantified**. Report classes, never merged:
+
+| class | meaning |
+|---|---|
+| `OTHER_SIDE_OBSERVED` | a protected module resolving under the other side's directory |
+| `NAME_SHADOWING` | a module whose name is in S3 resolving outside both protected scopes |
+| `IDENTITY_REPLACED` | a protected module's identity differing between P1 and P2 |
+| `SAME_SIDE_SET_CHANGED` | a same-side protected module appearing or disappearing between P1 and P2 — fails under the conservative rule, never written as mixed loading |
+| `EVIDENCE_MISSING` | a registered point produced no record |
+
+`NAME_SHADOWING` is listed here and in §7 F04 because §5.1 assigns name shadowing to F04 while
+v3.2's F04 enumerated only the other three classes. That gap is now closed in both places.
+
+Every class in this table is a statement about **module identity at P1/P2**. None of them is a
+statement about module contents, attributes or in-memory state — see the runtime mutation boundary,
+§3.1.
+
+### 6.4 Recorded per run — evidence source and verification method
+
+| recorded | source | verification |
+|---|---|---|
+| gate file executed | captured **before** `run_path` (§6.4.1) | vs §5.1 expected copy identity |
+| target entry module | `kb.__file__`, `kb.__spec__.origin`, `realpath`, SHA-256 | equals the frozen absolute path and SHA-256 of that side's `eyekb_core.py` (§7 F03) — **not** a directory-prefix test |
+| protected modules in `sys.modules` | scan at P1 and P2 | vs S2/S1 and vs each other; `normal` requires the full conjunction of §5.1 |
+| configured knowledge base | resolved `EYEKB_ROOT` + SHA-256 of named dbs | configuration-derived evidence only (§3) |
+| environment | pre-run baseline (§6.2) | vs §4.3 |
+| input integrity | pre/post SHA-256 (§4.3) | equality required |
+| output | `raw_output_sha256`, `canonical_payload_sha256` | recorded |
+
+#### 6.4.1 When the executed-file identity is taken, and why it cannot be taken later (R11a)
+
+v3.2 wrote "observer reads `sys.argv[0]`, hashes it". `runpy.run_path` restores `sys.argv[0]` when
+it returns, so an observer reading it at P1 could hash **its own** path and record the observer as
+the gate. The identity is therefore captured at four ordered steps, as three separate evidence
+fields — no additional observation point is introduced:
+
+| step | who | evidence | what it can support |
+|---|---|---|---|
+| 1 | controller | `gate_path_declared` — from the arm's registered configuration, before launch | what the run was *told* to execute |
+| 2 | observer | `gate_path_passed` — the exact argument, before the call | what was actually passed to `runpy` |
+| 3 | observer | `gate_sha256` — computed from `gate_path_passed`, before the call | the file's content at launch time |
+| 4 | — | `runpy.run_path(gate_path_passed)` is invoked | — |
+
+**`gate_path_passed` must be taken immediately before invoking `runpy.run_path`, inside the wrapper,
+using the exact argument that will be passed to the call.** v3.3 said "immediately before `run_path`
+returns control", which is a different event. It cannot serve as a pre-launch rule, and it cannot be
+obtained at all when `run_path` never returns — which is precisely the case this evidence exists for.
+That wording is withdrawn. The three fields are written separately; none is inferred from another.
+
+P1 and P2 may not be used as sources for `gate_path_*`. A run whose `gate_path_passed` is absent is
+`OBSERVATION_MISSING` and F11 — it is not reconstructed from `argv[0]` at P1.
+
+**The `sys.path` claim is narrowed to what the records support (R11a, problem 3).** §4.3 previously
+required the path "before the annex A line and again after the insert". No observation point in this
+design can establish the state at those two adjacent instants inside the gate, and A0/A1 do not apply
+annex A at all, so that requirement described evidence the design does not collect. §4.3 is amended
+to match the four moments actually recorded:
+
+| evidence | moment | supports |
+|---|---|---|
+| `sys.path` | controller, pre-launch | the controller's own path state — **not** the measured interpreter's |
+| `sys.path` | observer, immediately before `run_path` | the measured interpreter's path at launch |
+| `sys.path` | P1 | the measured interpreter's path state **when `runpy.run_path` has returned to the observer** |
+| `sys.path` | P2 | the path state after gate cleanup handlers have run |
+
+The controller's own `sys.path` does **not** represent the measured interpreter's `sys.path`; they are
+different processes. A claim of the form "`sys.path` contained X during scoring", or "the annex A
+insertion was observed as it happened", is not supported by any of these records and must not be made.
+No gate-internal instrumentation is added to close the gap: that would be a new perturbation, and the
+required action was to narrow the sentence, not to widen the instrument.
+
+---
+
+## 7. Hard failures
+
+This section defines what each F number **means**. It does not decide verdicts: which codes fire for a
+given evidence state, and which one is primary, is read off the single normative decision procedure in §6.1.2.
+
+| # | condition | detector | stage |
+|---|---|---|---|
+| F01 | unauthorised **on-disk** modification of a gate, a core, or **any file in S1**, or an un-frozen protected source file inside a registered scope | pre/post SHA-256 of the four gate originals and both cores; **plus every S1 file re-hashed at P1 and P2 against its frozen hash** (catches a same-side sibling edited in place, which a directory-prefix rule cannot); **plus a directory-member comparison of `*.py` only** against the frozen member set (§5.5) — re-hashing 21 files cannot detect a 22nd | I |
+| F02 | a copy differs from annex A beyond the one line | byte diff vs §5.1 expected copy identity | I |
+| F03 | loaded target entry is not the intended object | `realpath(kb.__file__)` **equals the frozen absolute path of that side's `eyekb_core.py`**, and its SHA-256 equals the frozen hash — not "resolves under the right directory", which would admit any other file in the same directory | I |
+| F04 | `OTHER_SIDE_OBSERVED`, **`NAME_SHADOWING`**, `IDENTITY_REPLACED`, or `SAME_SIDE_SET_CHANGED` under the conservative rule | §6.3 classes | I |
+| F05 | identity record unobtainable — a registered point produced no record for a module that was needed, or the pre-run baseline contained a module whose name is in S3 | §6.1 termination table; §6.2 assertion 1 | I |
+| F06 | A0 vs A1 differ | §9.3 | **II** |
+| F07 | A1 vs A2 differ, or A0 vs A2 differ | §9.3 | **II** |
+| F08 | frozen input, config or environment changed without approval — including `EYEKB_GATE_CORE_ROOT` set to empty, cwd shadowing a module name in S3, or any pre/post input hash mismatch | §4.3 checks | I |
+| F09 | one arm's two repetitions differ on the canonical payload | §9.2 | **II** |
+| F10 | gate aborts, item missing or extra, unexpected payload field, non-finite or non-convertible number, output incomplete, parse failure | §5.4 raw whitelist; §9.1 rules; §6.1 table | I |
+| F11 | output overwritten, run record or observation record missing (`OBSERVATION_MISSING`), evidence chain broken, manifest missing | controller start/exit records (§5.2), `run_id` uniqueness | I |
+| F12 | scoring rule, tolerance, canonicalisation altered to explain a result | this document's SHA-256 before every run | I |
+
+**Which failures stop execution, and which wait for the batch (R07a).** The stage column is not
+decoration. v3.2 registered F09 as a hard failure and separately wrote "a stop halts the affected
+qualification", and together those two sentences destroyed the classification they were meant to
+protect: the first discrepancy between two repetitions would halt the batch after two runs, so I1
+(§9.4) would never be satisfiable and the batch could only be `INCOMPLETE` — `NON_REPRODUCIBLE`
+would be unreachable by construction. The rule is therefore:
+
+- **Stage I failures (F01–F05, F08, F10–F12)** are per-run integrity failures. They invalidate *that
+  run*. The affected comparison may not proceed, and a run that failed Stage I is `INVALID_RUN`.
+- **Stage II conditions (F06, F07, F09)** are batch-comparison outcomes. They are evaluated **only
+  after all eight runs of a batch have been registered**. Discovering a comparison difference early
+  does **not** change the registered eight-run plan, does not reduce the run count, and does not
+  authorise skipping the remaining runs.
+- "Stopping at the first match" in Stage II governs only which **final class** is issued under the
+  §9.4 priority order. It never suppresses the recording of other conditions that were actually met:
+  if a batch satisfies F09 *and* F07, both are recorded and the priority order picks the issued
+  class.
+- A batch that later becomes `INCOMPLETE` for an unrelated reason **keeps** the observed repetition
+  discrepancy in its record. Evidence already observed does not disappear because the batch failed
+  for another reason.
+
+A Stage I stop halts the affected run and its comparison. Logs are kept, the cause may be
+investigated without changing conditions, and a stopped run may not be deleted or retried
+selectively. A Stage II finding halts nothing until the batch is complete.
+
+**Entry-module precedence, split by what was actually established (R10b, C35-2).** v3.3 said in §5.1
+that a wrong-side module is F04, and in this section that a wrong-side *entry* module is F03. Both
+descriptions of the same event cannot stand, because two observer implementations could then emit
+different F-code sets for identical evidence, which is astra's second falsification condition for
+R10b.
+
+v3.5 closed that by precedence but left a second intersection open, and astra's counterexample is
+exact: a module named `eyekb_core` that **is** that arm's entry, has a name in S3, resolves to a
+**verified** path outside both protected scopes, and has **no frozen S1 counterpart**. Two
+sentences applied to it — "entry module resolving outside both scopes → F03" and "no frozen S1
+counterpart → F05, it does not become F03". The defect was in the vocabulary, not the priority: 
+"no handle on the location" and "here is the location, and it is not a frozen object" were both
+being called *identity unavailable*.
+
+The decision is now two independent questions, and this table is the only rule:
+
+| location established? | relation to the frozen scopes | module role | primary F | evidence labels | strongest claim |
+|---|---|---|---|---|---|
+| **no** — cannot be verified at all | unknown | any | **F05** | — | identity could not be determined; **no location statement** |
+| yes | outside **both** protected scopes | **that arm's entry**, name in S3 | **F03** | `NAME_SHADOWING`, `counted_as_f04 = false` | the entry resolved to a verified location outside both scopes |
+| yes | outside **both** protected scopes | non-entry, name in S3 | **F04** | `NAME_SHADOWING` | a name in S3 resolved outside both scopes |
+| yes | inside an **S2** scope, but no frozen source identity corresponds to it | any | **F05** | — | the observed path is recorded; it could not be tied to a frozen identity |
+| yes | on the **frozen wrong side**, both hashes matching | **that arm's entry** | **F03** | `OTHER_SIDE_OBSERVED`, `counted_as_f04 = false` | the entry was not the intended object |
+| yes | on the **frozen wrong side**, both hashes matching | non-entry | **F04** | `OTHER_SIDE_OBSERVED` | that module came from the other side |
+
+Three consequences are registered explicitly, because each was reachable under v3.5:
+
+1. **A verified location is never F05.** F05 covers the case where identity could not be obtained at
+   all, or where it was obtained and there is no frozen object to match. Once a location is verified
+   and named, F05 no longer applies and the table's other rows decide.
+2. **`OTHER_SIDE_OBSERVED` requires the other protected directory.** A module resolving *outside*
+   both scopes satisfies `NAME_SHADOWING` only; it may not be given `OTHER_SIDE_OBSERVED` on the
+   strength of being outside. v3.5's §6.3 definition already said so, and the label is now tied to it.
+3. **The general codes are not stacked on the entry.** A single observation may satisfy several
+   predicates — astra's case satisfies three — and all satisfied predicates are **recorded**, but
+   the entry takes F03 and the general facts are marked `counted_as_f04 = false`. A recorded label
+   is never dropped, and never read as a counted failure.
+
+Independent facts about **different objects** still stack, because they are different findings: a
+protected source file differing from its frozen hash is F01 and coexists with an F03 about the entry.
+A `.so` or subdirectory module observed inside a protected directory with no S1 identity is F05 and
+never becomes F01, because F01 is a statement about the 21 registered source files and their
+directory members.
+
+---
+
+## 8. Comparison pairs and failure classification
+
+| observation | pair | classification |
+|---|---|---|
+| repetition mismatch within an arm | A0r1/A0r2, A1, A2, Br1/Br2 | F09 |
+| copying effect | A0 vs A1 | F06 |
+| parameterisation semantics | A1 vs A2 **and** A0 vs A2 | F07 |
+| target switch | qualified A2 vs qualified B | §9.4 B3/B4 |
+
+Not failures by themselves: repository artefact hash equal to serving; different; repository score
+lower; higher; identical; a single-item difference; the two `eyekb_core.py` files differing.
+**A missing B-side item is a completeness problem (F10).** `partial` (total equal, per-item verdicts
+divergent) is a descriptive label only — never a class, and it cannot let an A-arm pass.
+
+---
+
+## 9. Canonical payload, repetition, comparison, classification
+
+### 9.1 The canonical payload, closed (C2 / R09b)
+
+**This is the only normative definition of the construction.** §5.4 defines the raw whitelist and
+explicitly does not restate this. The implementation is `dist/observer/canonicalise.py`, whose
+source SHA-256 is frozen in `FROZEN_INPUTS.json`; where this section and the implementation differ,
+that is a defect in one of them and neither is quietly preferred — it stops the freeze.
+
+**Envelope. Exactly three top-level keys, both gates. No gate-specific top level.**
+
+```text
+{
+  "schema": "<gate>.v2",
+  "rows":   [ [identity, <evidence in the declared order>], ... ],
+  "agg":    { <every whitelisted non-row, non-excluded field> }
+}
+```
+
+`agg` is the reduced top level, not a curated list of "aggregates". For GATE153 it holds
+`total, correct, acc, by_src, by_study`; for GATE82 it holds `mode, collapse, total, n, acc, sets`.
+This is a deliberate change from v3.3, which placed `mode` and `collapse` at the payload's top level
+for GATE82 only. One envelope and one structural rule cannot drift the way two can; `mode` and
+`collapse` affect the score and must be inside the hashed bytes either way. Recorded as a change,
+not as a silent fix.
+
+**Sorted-key enumeration, so neither gate's row layout is implied:**
+
+| gate | `schema` | identity (position 0) | evidence, in order |
+|---|---|---|---|
+| 153 | `g153.v2` | `[study, ct]` | `want, n, pred, ok, top3, tissue` |
+| 82 | `g82.v2` | `[probe, cluster]` | `truth, tg, n, purity, pred, ok, top3, genes, tissue` |
+
+**Identity.** A **list** of exactly the declared keys, in the declared order, each element a JSON
+string. The sort key `"|".join(identity)` is **derived and not stored**. Multiplicity (I1), sort-key
+uniqueness (I2), element types (I3) and the per-run multiset check (I4) are the four separate checks
+of §5.4.1. No `str()` coercion is applied to identity values; `None`, numbers, booleans, lists and
+empty strings are F10.
+
+**Excluded by name, both gates:** `topn`, `twin` (GATE153 only, the only gate that has them). They
+are dropped from the payload, and **changing only them must leave `canonical_payload_sha256`
+unchanged** — astra FC2. No other field is excludable. Combined with §5.4 rule 5, an unregistered
+field can never take this route out.
+
+**The raw type domain of every retained field is closed and normative (R09a, Option A).** Rendering
+"type-directed from the lexical form" was not enough on its own, and v3.4 was refuted by a concrete
+counterexample: with floats carried as `repr` strings, a retained field holding the float `1.0` and
+the same field holding the **string** `"1.0"` both rendered `"1.0"`, so two admissible raw inputs
+produced identical canonical bytes. No hash collision is needed — the payloads were already equal
+before hashing. That is FC1 failing, and it is a specification hole: the v3.4 text never said which
+JSON types are admissible at a retained position.
+
+The closing condition, registered verbatim:
+
+> For any two admissible raw inputs that differ in a retained value or its registered JSON type, the
+> canonical payloads shall differ, except where an equivalence is explicitly preregistered. A type
+> mismatch outside the admissible domain shall be rejected as F10 before canonicalisation.
+
+The admissible domain is declared per field, extends to nested aggregate leaves, and is enforced
+before any rendering. **A field admits exactly one JSON type**, so a float and a string that print
+the same can never meet in the payload:
+
+| gate | field | admissible raw type | canonical rendering |
+|---|---|---|---|
+| 153 | `want`, `pred`, `tissue` | string | as-is |
+| 153 | `n` | integer | integer |
+| 153 | `ok` | **boolean** | `true` / `false` |
+| 153 | `top3` | list of `[string, integer]` | order kept |
+| 153 | `total`, `correct` | integer | integer |
+| 153 | `acc` | float | `repr` as a JSON string |
+| 153 | `by_src[*]` | exactly `{groups, ok, cells}`, each integer | as-is |
+| 153 | `by_study[*]` | exactly `{groups, ok}`, each integer | as-is |
+| 82 | `truth`, `tg`, `pred`, `tissue` | string | as-is |
+| 82 | `n` | integer | integer |
+| 82 | `purity` | float | `repr` as a JSON string |
+| 82 | `ok` | **integer 0/1** | integer |
+| 82 | `top3` | list of `[string, integer]` | order kept |
+| 82 | `genes` | list of string | order kept |
+| 82 | `mode` | string | as-is |
+| 82 | `collapse` | boolean | `true` / `false` |
+| 82 | `total`, `n` | integer | integer |
+| 82 | `acc` | float | `repr` as a JSON string |
+| 82 | `sets[*]` | exactly `{clusters, ok}`, each integer | as-is |
+
+Consequences that follow from the table and are not separate rules: `1.0` is **F10** where an integer
+is declared; `1` is **F10** where a float is declared; `"1.0"` is **F10** at every numeric position;
+`true` is **F10** where `ok` is declared integer (GATE82) and `1` is **F10** where `ok` is declared
+boolean (GATE153); a nested object whose leaf set differs from the declared one is **F10** in both
+directions. The declaration is the rule — the fact that the present artefacts happen to contain
+exactly these types is corroboration, not the source of the rule.
+
+**Numbers are rendered type-directed from the JSON lexical form.****Measured on the artefacts, as corroboration of the declaration above.** 153 rows: `study`/`ct`/
+`want`/`pred`/`tissue` string, `n` int, `ok` **bool**, `top3` list of `[string, int]`. 82 rows:
+`probe`/`cluster`/`truth`/`tg`/`pred`/`tissue` string, `n` int, `purity` float, `ok` **int 0/1**,
+`top3` list of `[string, int]`, `genes` list of string. The measurement is not the authority; it is
+what tells us the declaration is the right one for these gates rather than an invented one.
+
+Two consequences are registered rather than smoothed over:
+
+1. **`ok` differs in type between gates** — `bool` on 153, `int` on 82. Both are carried as-is. `ok`
+   is never compared across gates (§9.3 level 3 compares within a gate), so the difference cannot
+   manufacture a false equality.
+2. **v3.3's per-field exception for `top3[1]` is withdrawn.** It claimed the value is non-integer on
+   both gates and must pass through `repr(float)`. It is `int` on both gates — 396/396 occurrences
+   on 153, 242/242 on 82. Under the old rule the integer `10` would have been encoded `"10.0"` while
+   §9.1's "int as-is" produced `10`: two compliant readings of one input, which is exactly FC5.
+   There is now no per-field numeric exception at all; the type-directed rule covers every field.
+
+**Shape is validated, not coerced.** `top3` must be a list of 2-element lists `[string, integer]`,
+carried in **emitted order and never re-sorted**; `genes` must be a list of strings, order kept.
+(The type table above said `[string, integer]` and this paragraph previously said `[string, number]`;
+the two are now one statement, C35-1.)
+`mode` must be a string and `collapse` must be a boolean — v3.3's `str(v)` / `bool(v)` coercion is
+withdrawn, because `bool(1)` would have accepted an int where the gate emits a JSON boolean and
+hidden a drift. A rendering rule that does not exist for a field is F11 (construction defect), not
+a guess.
+
+**The numeric equivalence domain, registered (C35-1).** v3.5 registered that each retained position
+admits exactly one JSON type, and that closed the `1.0` vs `"1.0"` collision. It did not say what a
+*retained floating-point value is*, and astra constructed the gap exactly: `0.5` and
+`0.50000000000000001` are both legal JSON floats of the declared type, and under a "values compare
+exactly" rule an implementer could legitimately read either "the decimal numbers differ, so F10" or
+"the decoded values are equal, so the payloads are equal". A specification that admits either reading
+has not decided the case. It is now decided, in the direction closest to the implementation and
+without introducing `Decimal`:
+
+> Integer and floating-point token classes are distinguished before rendering. A retained
+> floating-point value is defined as the finite IEEE 754 binary64 value produced by the registered
+> JSON decoder. Distinct JSON numeric spellings that decode to the same binary64 value are explicitly
+> equivalent. Canonicalisation compares the resulting floating-point representations **without
+> tolerance**. Non-finite decoded values are rejected as F10.
+
+Signed zero is **not** collapsed: Python `repr` keeps `-0.0` and `0.0` as distinct renderings, and
+that is registered as the behaviour rather than left to be discovered. This introduces no statistical
+tolerance — floating-point representation equivalence and scoring comparison tolerance are separate
+things, and the second remains absent.
+
+**A repeated object member is F10 at parse time (C35-1).** The default `json` decoder keeps the last
+occurrence of a repeated key, silently. Before the whitelist ever sees the object, a value could
+therefore be overwritten — and two raw files differing only in member repetition would canonicalise
+identically, one of them carrying a value the schema never examined. The registered decoder refuses a
+repeated member, and refuses the non-JSON literals `NaN`, `Infinity` and `-Infinity`, because no
+canonical form could represent them. Both are F10.
+
+The four required semantics were run against the implementation:
+
+| input | required | result |
+|---|---|---|
+| `0.5` vs `0.50000000000000001` | equal under the registered binary64 rule | **same canonical bytes** |
+| `0.5` vs `0.5000000000000001` | different bytes | **different canonical bytes** |
+| `-0.0` vs `0.0` | per the registered signed-zero rule | **different** (`"-0.0"` vs `"0.0"`), registered as such |
+| `1e400` | F10, never enters the payload | **F10** (`non-finite`) |
+| repeated member name | F10 at parse | **F10** |
+| `NaN` literal | F10 at parse | **F10** |
+
+None of these changed the bytes of a legal input: all three registered real artefacts still canonicalise
+to `f75d1851…` (GATE153, `optic_v12`), `7f573b2b…` (GATE153, `panel_ops` baseline) and `36981c26…`
+(GATE82), which is why `.v2` stands.
+
+**Ordering.** `rows` sorted ascending by the derived sort key, compared by Unicode code point (not
+locale). All object keys emitted sorted via `json.dumps(sort_keys=True)`. No tie-break exists: a
+duplicate stops the freeze (I1) and a collision stops the freeze (I2).
+
+**Serialisation.** UTF-8,
+`json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(',',':'), allow_nan=False)`.
+
+**Tolerance.** None. Values compare exactly on this representation.
+
+**Version and the v1 supersession.** The payload schema string moved `g153.v1`/`g82.v1` →
+`g153.v2`/`g82.v2` because the identity representation changed and therefore the bytes changed; a
+schema version that does not move when the bytes move is worthless. No qualification run has ever
+been executed, so no baseline, manifest or artefact references a `.v1` hash.
+
+**A canonical hash without its raw input is not attributable (C35-7, and a defect found while fixing
+it).** v3.5's table listed a `.v1` and a `.v2` hash per gate without naming the raw file, and the
+prose beside it quoted `correct=139, total=153`. While checking that number against §5.7 the two did
+not match, because §5.7 registers a **different** GATE153 artefact — `REGRESSION_BASELINE_153.json`,
+which reports 143/153. Both artefacts are legitimate; the table simply did not say which one each
+hash belonged to, and a reader could not have told. Every row below therefore carries its raw input
+and that input's SHA-256, and every value is reproducible from the current tree (the `.v1` column from
+`fc27eef:dist/observer/canonicalise.py`, the `.v2` column from the current file):
+
+| gate | raw input | raw SHA-256 | `.v1` (superseded, do not use) | `.v2` (current) | rows | aggregate |
+|---|---|---|---|---|---|---|
+| 153 | `/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g153_BASE_ON_P.json` | `4013bff0b980d213406d4b3619acea4cb9f4dbd596bcdd0e9f6128ddcbf1d5ef` | `dd5f26db03351d05828526daf824f21ba2cc4f0079e634dbcd0eb35285933e51` | `f75d18512854f900d6323bcde5463e1580ab6f490f438905c5afb4a10ec7aa64` | 153 | `correct=139`, `acc=0.908497` |
+| 153 | `/mnt/D/EyeKB/plans/panel_ops_20261203/REGRESSION_BASELINE_153.json` — the §5.7 cross-validation artefact | `c0ac6a2b9d5bd9b6682b29a528c146c7b6d25980715a837f1d6eff2e9b494e73` | `144ffa4be4d5ae4960f237e4a1437fad2df2c6c21307d0c153f61e23cd992afb` | `7f573b2bc0ba4313d7fa8e6b50128e43926e7397ea4a73942bee327b0db705da` | 153 | `correct=143`, `acc=0.934641` |
+| 82 | `/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g82_BASE_ON_P.json` — the §5.7 cross-validation artefact | `231e6500a6bf6487f134650679f3618b2b57892637c149982a7dafffb2336cd9` | `9bc8990a137055f84edd75be5be3699ffbfef9516e28097d7211e7dbe31458fd` | `36981c26ce9950d5ff46c55b574189969bfa0a2ef591e306a16898fd38b124cb` | 82 | `correct=59`, `acc=0.719512` |
+
+The two GATE153 rows are **two different historical artefacts of the same gate**, not two
+measurements of one file: the `optic_v12` daily artefacts report 139/153, the `panel_ops`
+`REGRESSION_BASELINE_153` reports 143/153, and 143/153 with `acc=0.934641` is the figure that matches
+the Wave 1 `GATES_FINAL.json`. Neither is a correction of the other, and the qualification does not
+depend on which of them is "the" GATE153 score — §5.7's comparison is field-level, not score-level.
+Quoting a single canonical hash as "the GATE153 result" is what produced the mismatch; that phrasing
+is withdrawn.
+
+**The v1→v2 change is confined to what it claims.** Diffing the two payloads on the same raw input:
+for all 153 and all 82 rows the evidence bytes (`row[1:]`) are identical, `agg` is identical, and
+the old `row[0]` equals `"|".join(new_row[0])`. Only the identity representation and the `schema`
+string changed. `agg` still reports `correct=139, total=153, acc=0.908497` for the `optic_v12`
+artefact and `total=59, n=82, acc=0.719512` for the GATE82 artefact — the same values v3.5 recorded
+for those two inputs, which is what "a representation fix, not a data change" means here. This is
+**not** the Wave 1 figure: Wave 1 reported 143/153, `acc=0.934641`, and that belongs to the
+`panel_ops` `REGRESSION_BASELINE_153.json` artefact (the `7f573b2b…` row above). The two are different
+historical artefacts of the same gate; neither is a correction of the other.
+
+**The six closing tests astra required for R09a, as run:**
+
+| test | required | result |
+|---|---|---|
+| retained field `1.0` vs `"1.0"` | one side F10, or different bytes | **F10** on the string (`acc: declared float`) |
+| nested aggregate leaf `1.0` vs `"1.0"` | same | **F10** both ways (`by_study[*].ok: declared int`; leaf-set check) |
+| retained field `true` vs `1` | same | **F10** both ways (`ok` is `int` on 82, `bool` on 153) |
+| retained field `1` vs `1.0` | same | **F10** on the float where int is declared |
+| only an excluded field (`topn`, `twin`) changes | identical bytes | **identical** |
+| same real artefact before/after the tightening | report byte difference and schema handling | **no byte change** on any of the three registered inputs: 153 `f75d1851…`, 153 (`panel_ops`) `7f573b2b…`, 82 `36981c26…`; `.v2` stands, no further version bump |
+
+The suite is 33/33 on the current code and 11 of those cases fail on the v3.3 code. The last row is
+the one worth keeping: closing the type domain did **not** move the bytes for legal input, because
+the real artefacts already carry the declared types. A tightening that had changed the hash of a
+legal input would have been a second definition smuggled in as a fix.
+
+**Determinism is not correctness.** Two runs over the same raw file give the same hash (§9.2); that
+establishes a pure function, not a correct one. Correctness of the construction rests on the
+declared rules above being the ones a reader would implement, which is what the synthetic suite
+tests, and on the reviewer accepting that reading.
+
+### 9.2 Repetition
+
+Two runs per arm, **two separate processes**. Pass criterion: equality of
+`canonical_payload_sha256` within an arm. Raw output stored regardless; a differing
+`raw_output_sha256` with an equal canonical payload is recorded as informative, never as the fail
+criterion.
+
+### 9.3 Comparison order
+
+**Same object → hashes may be required to match. Different object → hashes may never be required
+to differ.**
+
+1. item identity multiset equality
+2. item count
+3. per-item verdicts (`ok`, `want`/`tg`, `pred`)
+4. **per-item supporting evidence** (`top3`, `genes`, `purity`, `n`)
+5. aggregate fields (including `by_src`, `by_study`, `sets`)
+6. missing and anomalous items
+
+Agreement is claimed only at the granularity actually compared.
+
+### 9.4 Per-run verdict and per-batch classification (C1 — rewritten, one priority order)
+
+Per-run verdicts and reason codes are those of the single normative decision procedure in §6.1.2. This subsection
+adds only the batch-level rules, which the table does not cover.
+
+**Per run** (`MANIFEST_<arm>_<gate>_r<k>.json`, written at run end):
+
+| verdict | condition |
+|---|---|
+| `INVALID_RUN` | any of F01–F05, F08, F10, F11, F12 fired |
+| `VALID_RUN` | **the failure set is empty and all required evidence was obtained and verified** — a result, not a match (§6.1.2 step 4) |
+
+`INVALID_RUN` is recorded with reason codes. They are **not mutually exclusive** — v3.4 made them
+exclusive and thereby mislabelled most F10 failures, which is astra's R11a conflict 2: F10 covers gate
+abort, missing or extra items, unexpected or missing fields, non-finite numbers, parse failure and
+incomplete output, yet every F10 without a scoring exception was recorded as `ITEM_SET_MISMATCH`. A
+payload with a perfectly correct identity multiset and one illegal numeric value would have been
+reported as an identity-set mismatch — a false accusation about the one thing that was right.
+
+| reason | meaning | can co-occur with |
+|---|---|---|
+| `SCORING_EXCEPTION` | F10 fired **and** the run's stderr shows an exception raised from the scoring call. The eligible set is by construction larger than the emitted set (§5.6), so a shortfall here is an infrastructure failure, not an integrity finding. It invalidates the run; it may not be reported as a missing or extra item **unless an actual comparison confirmed one** | see the four-row table below; `ITEM_SET_MISMATCH` is not automatic |
+| `ITEM_SET_MISMATCH` | the identity multiset comparison actually failed: items missing, items extra, or an identity present in one run's payload and not the frozen expected set. **This code requires that comparison to have been performed and to have failed** | see the four-row table below; never with an unparseable output |
+| `CANONICALISATION_REJECTED` | F10 fired because a value was unusable, independently of the item set: type outside the declared domain (§9.1), non-finite number, repeated member name, unexpected or missing field, or output that does not parse. **This code does not assert anything about the item set** | any |
+
+**The reason-code rules, as a table (C35-6, R11a conflict 3).** v3.5 left two statements in conflict:
+the decision table wrote `SCORING_EXCEPTION` as co-occurring with `ITEM_SET_MISMATCH` while this
+subsection wrote that it "may not be reported as a missing or extra item". Both cannot hold. The
+resolved rule is the reviewer's, and it is registered verbatim:
+
+| evidence obtained | reason codes | not permitted |
+|---|---|---|
+| scoring exception, output does not parse | `SCORING_EXCEPTION` + `CANONICALISATION_REJECTED` | `ITEM_SET_MISMATCH` |
+| scoring exception, output parses, an actual comparison confirmed a shortfall | `SCORING_EXCEPTION` + `ITEM_SET_MISMATCH` | attributing the difference to tampering, a silent exclusion, or any other unproven cause |
+| scoring exception, no identity comparison was performed | `SCORING_EXCEPTION` only | `ITEM_SET_MISMATCH` |
+| no scoring exception, an actual comparison failed | `ITEM_SET_MISMATCH` | inferring an infrastructure cause |
+
+Two rules follow, and they are the point of the change:
+
+1. `CANONICALISATION_REJECTED` is recorded whenever the payload could not be constructed, **whether
+   or not** the item set also matched. It never implies a completeness finding.
+2. `ITEM_SET_MISMATCH` is recorded **only** when the item-set comparison ran and disagreed. An
+   unparseable output cannot be an item-set mismatch, because no item set was obtained to compare.
+
+The reason codes are **not mutually exclusive** and no causal order between them may be inferred: a
+run may carry several, and the record states each fact it actually has.
+
+The distinction between `SCORING_EXCEPTION` and `ITEM_SET_MISMATCH` still exists for its original
+reason: a single raised `query_marker` call would otherwise turn an infrastructure failure into an
+accusation of tampering, in the one place where this design cannot prove independence from source
+order. Nothing here weakens F10 — a shortfall with no exception is still a hard failure, and an
+unusable value is still a hard failure; only the *label* is now allowed to say which.
+
+**Per gate, after that gate's 8 runs — integrity gate first, then classification.** The two stages
+are strictly ordered and never overlap.
+
+**Stage I — integrity.** A batch may be classified only if **all** of:
+
+- I1. all 8 required runs exist, each with a manifest, a complete §6 identity record and a verdict;
+- I2. no run is `INVALID_RUN`.
+
+If I1 or I2 fails, the batch state is **`INCOMPLETE`**. **No class from Stage II is issued**,
+because a batch missing or invalidating a required run cannot support a reproducibility or
+equivalence finding.
+
+`INCOMPLETE` is a **state, not a class**. Its handling:
+
+- it is recorded permanently for that `qualification_id` and is never converted into a class;
+- the cause is registered (`missing` / `invalid`, with the F number);
+- a replacement batch under the same preregistration may be started **only if** the cause is
+  identified and involves no change of qualification conditions; otherwise §10 (new preregistration)
+  applies;
+- the failed batch's runs remain available and are never reused as repetitions in the replacement.
+
+**Stage II — classification**, reached only when I1 and I2 both hold, evaluated in this order and
+stopping at the first match:
+
+| order | condition | batch class |
+|---|---|---|
+| B1 | within any arm, the two repetitions' canonical payloads differ (F09) | `NON_REPRODUCIBLE` |
+| B2 | A0 vs A1 differ (F06), or A1 vs A2 differ, or A0 vs A2 differ (F07) | `HARNESS_QUALIFICATION_FAILED` |
+| B3 | all qualification conditions hold and A2 vs B agree at the recorded granularity | `VALID_MATCH_OBSERVED` |
+| B4 | all qualification conditions hold and a valid difference is observed | `VALID_DIFFERENCE_OBSERVED` |
+
+`NON_REPRODUCIBLE` therefore means exactly one thing — *every required run was valid, and one arm's
+two repetitions disagree*. It can never be produced by a missing or invalid run; that is
+`INCOMPLETE`. Every triggered F number is stored alongside the class; the class may not hide a
+second failure.
+
+**GATE153 and GATE82 qualify separately.** One passing does not carry the other.
+
+---
+
+## 10. `NON_REPRODUCIBLE` handling
+
+Per §0 (ruling §5.5). No third run to pick a pair; no majority vote; no best-of; no post-hoc
+tolerance; no overwriting with a later run. Diagnostic runs need separate ids, `DIAGNOSTIC_ONLY`,
+citation of the original batch and F09, and a purpose and stopping rule registered before they run.
+Changed conditions need a new preregistration and a linked batch with `qualification_id`,
+`parent_qualification_id`, `parent_result`, `trigger`, `diagnosis`, `changed_conditions`,
+`preregistration_sha256`, `evidence_location`. Unchanged conditions may re-apply for a new batch
+but are not automatically granted one.
+
+---
+
+## 11. Artefacts
+
+```text
+docs/plans/wave15_20261215/
+  PREREG_WAVE15A_v3_6.md                       this document; its SHA-256 is the frozen version
+  CHANGES_v3_5_to_v3_6.md                      the change table for this version
+  FROZEN_INPUTS.json                           references EXTRACTOR_VALIDATION.json by SHA-256
+  frozen/EXTRACTOR_VALIDATION.json             extractor source, inputs, determinism, cross-check
+  frozen/frozen153.json  frozen/frozen82.json  the expected identity multisets
+  tools/extract.py  tools/build_frozen_inputs.py   (hashed in FROZEN_INPUTS)
+  dist/observer/observer.py                       (hashed in FROZEN_INPUTS)
+  dist/observer/canonicalise.py                   (hashed in FROZEN_INPUTS)
+  dist/observer/decide.py                         (hashed in FROZEN_INPUTS)
+  qualifications/<qualification_id>/
+    MANIFEST_<arm>_<gate>_r<k>.json
+    CONTROLLER_<qualification_id>.jsonl        start/exit record per run (§5.2)
+    batch_<gate>_CLASSIFICATION.json          or batch_<gate>_INCOMPLETE.json
+  dist/gates/*.a1.py  *.a2.py                  copies + diff vs originals
+  out/<qualification_id>/<arm>_<gate>_r<k>/    raw output, canonical payload, identity, stderr
+  REPORT_WAVE15A.md
+```
+
+**Tool identity — one file, one path (C35-7).** v3.5 registered the canonicaliser in §9.1 as
+`dist/observer/canonicalise.py` and in this section as `tools/canonicalise.py`. Only the first exists.
+The registered identity is:
+
+| tool | the file that is executed | hashed in `FROZEN_INPUTS.json` |
+|---|---|---|
+| observer | `dist/observer/observer.py` | yes, under `tools.observer` |
+| canonicaliser | `dist/observer/canonicalise.py` | yes, under `tools.canonicaliser` |
+| decision procedure | `dist/observer/decide.py` | yes, under `tools.decide` |
+| extractor | `tools/extract.py` | yes, as the top-level `extractor` entry with its validation record |
+
+There is no `tools/canonicalise.py` and no distribution copy of it: the file under `dist/observer/` is
+both the source and the executed artefact, so no source-versus-distribution identity question arises
+for it. `tools/` holds the extractor and the freeze builder; `dist/observer/` holds the three
+observation-side tools. A path named in the text that does not exist is a defect in the text, and this
+table is the list to check against.
+
+**Frozen inputs are never overwritten (R11a).** A later `qualification_id` that needs new frozen
+inputs writes `FROZEN_INPUTS_<qualification_id>.json` alongside, never over the existing file, and
+each manifest references the hash of the file its own batch used. The frozen inputs of a completed
+batch stay readable forever, because a manifest whose reference cannot be resolved is a broken
+evidence chain (§7 F11) and an unreviewable audit trail.
+
+**Version references resolve to real files.** v3.2's §11 still listed `PREREG_WAVE15A_v3_1.md` and
+`CHANGES_v3_to_v3_1.md` while §0 required the hash of "this document", so an auditor following the
+tree would land on the wrong governing text. Both references are corrected above, and the header's
+governing-rulings list now names every ruling this version implements.
+
+**Report permissions.** Internal qualification evidence and audit reports **may** contain scores,
+per-item verdicts and differences — without them F06/F07 cannot be reviewed. They may not become a
+formal baseline, a business conclusion, an external paper result or a public chart.
+
+**Report prohibitions carried in from §3.1.** No report of this qualification may state or imply
+that the core was unmodified during execution, that original core behaviour was preserved, that no
+runtime modification occurred, or that the gate exercised an unpatched core. The registered
+evidence covers on-disk file identity only.
+
+---
+
+## 12. Reuse rule
+
+Qualification output is **not** promoted to the formal repository-side baseline. A separate baseline
+run under the approved instrument is required.
+
+---
+
+## 13. Out of scope
+
+No change to any core, scoring logic or gate in place. No Wave 2. No claim that the repository
+matches or does not match serving behaviour. No score outside the internal record of §11.
+
+---
+
+## 14. Open items
+
+1. **`kb/` difference** — reported as observation, causality refused (§3).
+2. **`ON_P` only** — approved; §4.3 voids evidence outside it.
+3. **Non-unique identity key** — freeze stops, returns to review, new version. No index is invented.
+   This now covers three **freeze-stage** checks, not one: I1 identity multiplicity, I2 derived
+   sort-key uniqueness, and I3 identity element types (§5.4.1). The fourth check, I4, is the
+   per-run identity-multiset comparison and is not a freeze condition. A joined-key collision
+   stops the freeze exactly like a repeated identity does, and it is reported as a collision
+   rather than as a duplicate, because a non-injective sort key would otherwise let the gate's
+   emission order back into the canonical payload.
+4. **`top3`** — carried as emitted, one level named supporting evidence.
+5. **Observation mechanism** — P1/P2 as specified. A `sys.meta_path` import recorder was proposed in
+   v3 and **not adopted**; under ruling C3 it may only run as a separately-identified diagnostic and
+   may not change the 16 qualifying runs' classification.
+6. **annex A fallback default is untested** — no arm exercises it; no backward-compatibility claim.
+7. **Runtime attribute mutation is outside the evidence scope (R13)** — GATE82 rebinds
+   `kb._load_marker_dbs` at import time. File hashes cannot see it, no detector is registered, and no
+   claim of runtime immutability is made (§3.1). If a later question needs proof that a specific
+   original function was called, this scope cannot supply it and a new preregistration is required.
+8. **The expected identity inventory is independently derived, and historical artefacts are
+   corroboration only (R12)** — authority sits with `tools/extract.py` over the registered inputs;
+   historical artefacts may cross-check the fields whose independence from scoring has been
+   established, may never add, remove, disambiguate or override a member, and an unexplained
+   discrepancy suspends the freeze rather than being diagnosed as a tool bug (§5.6).
+9. **One control dependency is registered and not removed** — if a `query_marker` call raises, that
+   item never reaches the `ct in T2G` test and never reaches the gate's rows, so the emitted set can
+   be smaller than the eligible set. §9.4 separates `SCORING_EXCEPTION` from `ITEM_SET_MISMATCH` for
+   exactly this case. It is disclosed rather than designed away, because designing it away would
+   require instrumenting the scoring path, which is not authorised.

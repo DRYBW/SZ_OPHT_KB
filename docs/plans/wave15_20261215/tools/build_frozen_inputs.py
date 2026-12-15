@@ -99,6 +99,7 @@ def main():
     f82 = os.path.join(ROOT, "frozen", "frozen82.json")
     observer = os.path.join(ROOT, "dist", "observer", "observer.py")
     canon = os.path.join(ROOT, "dist", "observer", "canonicalise.py")
+    decide = os.path.join(ROOT, "dist", "observer", "decide.py")
 
     def need(p):
         if not os.path.exists(p):
@@ -110,8 +111,8 @@ def main():
         "qualification_id": args.qualification_id,
         "date": "2026-12-15",
         "preregistration": {
-            "path": "PREREG_WAVE15A_v3_3.md",
-            "sha256": sha(os.path.join(ROOT, "PREREG_WAVE15A_v3_3.md")),
+            "path": "PREREG_WAVE15A_v3_6.md",
+            "sha256": sha(os.path.join(ROOT, "PREREG_WAVE15A_v3_6.md")),
             "note": "SHA-256 frozen at approval; any change to arms, frozen inputs, failure "
                     "conditions, canonicalisation or acceptance rules is a new version (§0)",
         },
@@ -129,7 +130,8 @@ def main():
         "extractor": need(extractor),
         "extractor_validation": need(validation),
         "expected_identity_multisets": {"g153": need(f153), "g82": need(f82)},
-        "tools": {"observer": need(observer), "canonicaliser": need(canon)},
+        "tools": {"observer": need(observer), "canonicaliser": need(canon),
+                  "decide": need(decide)},
         "not_covered": "Python bytecode caches, site-packages, extension modules, and any code "
                        "outside the two registered directory scopes. This inventory freezes every "
                        "Python source file present in scope at freeze time; it does not claim that "
