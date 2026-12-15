@@ -1,0 +1,287 @@
+{
+ "record": "FREEZE_RECONCILIATION",
+ "wave": "1.5-A",
+ "date": "2026-12-15",
+ "manifest": "FROZEN_INPUTS.json",
+ "manifest_sha256": "c1ff942f01d25efef535c7c3c7ffcbca734b544db44319c49c50e5dfab0b897b",
+ "candidate_text": "PREREG_WAVE15A_v3_13.md",
+ "candidate_text_sha256": "4549467242e17d205c4f91e62e51d6b1acf40ef10444dee3b84ad47e50cebc9d",
+ "counts": {
+  "objects": 30,
+  "compared": 29,
+  "not_compared": 0,
+  "mismatch": 1
+ },
+ "verdict": "IDENTITIES_CONSISTENT_EXCEPT_DECLARED",
+ "declared_mismatches": [
+  "tools.decide"
+ ],
+ "rows": [
+  {
+   "object": "preregistration",
+   "path": "PREREG_WAVE15A_v3_8.md",
+   "registered": "a0778dc31ac8c625cd9e4be294ebdffd7e4c95529ceb6a8cd2eee6e5c57a5837",
+   "measured": "a0778dc31ac8c625cd9e4be294ebdffd7e4c95529ceb6a8cd2eee6e5c57a5837",
+   "verdict": "match",
+   "bytes": 150688
+  },
+  {
+   "object": "preregistration_candidate",
+   "path": "PREREG_WAVE15A_v3_13.md",
+   "registered": null,
+   "measured": "4549467242e17d205c4f91e62e51d6b1acf40ef10444dee3b84ad47e50cebc9d",
+   "verdict": "not_registered",
+   "note": "the freeze candidate; registering its SHA-256 is the freeze act"
+  },
+  {
+   "object": "tools.observer",
+   "path": "dist/observer/observer.py",
+   "registered": "abe1e4d96165e574c14ec403547e82c377c643c7cf5789f122da873dcc76cbe0",
+   "measured": "abe1e4d96165e574c14ec403547e82c377c643c7cf5789f122da873dcc76cbe0",
+   "verdict": "match",
+   "bytes": 20200
+  },
+  {
+   "object": "tools.canonicaliser",
+   "path": "dist/observer/canonicalise.py",
+   "registered": "55e08bfc2a2c73f38bbae35dd80fad140e8d888096e6681d258be62523afeb3e",
+   "measured": "55e08bfc2a2c73f38bbae35dd80fad140e8d888096e6681d258be62523afeb3e",
+   "verdict": "match",
+   "bytes": 16911
+  },
+  {
+   "object": "tools.decide",
+   "path": "dist/observer/decide.py",
+   "registered": "e0285eb04d5b50ca0bf6fd0e4a9182ff5ad46a787fdf594c19ba7e22fa4ba062",
+   "measured": "991e1b9a4a700a3ca8e613ff60036c903759cd83d2b6414fdf14ce5aaf91c307",
+   "verdict": "mismatch",
+   "bytes": 41430
+  },
+  {
+   "object": "extractor",
+   "path": "tools/extract.py",
+   "registered": "41035227f08579c9b6a3bcaadacf6d406bc729d8a77f43f63d8b688467a29f6d",
+   "measured": "41035227f08579c9b6a3bcaadacf6d406bc729d8a77f43f63d8b688467a29f6d",
+   "verdict": "match",
+   "bytes": 19070
+  },
+  {
+   "object": "extractor_validation",
+   "path": "frozen/EXTRACTOR_VALIDATION.json",
+   "registered": "7414817e6ab6be391666978bea4a69de771ba695a74b4da61519f34ab50869e4",
+   "measured": "7414817e6ab6be391666978bea4a69de771ba695a74b4da61519f34ab50869e4",
+   "verdict": "match",
+   "bytes": 9753
+  },
+  {
+   "object": "expected_identity.g153",
+   "path": "frozen/frozen153.json",
+   "registered": "d185635209b40311dd2294f1e6114f506b66c58aa77a2aa07e8b0b2f9d5920de",
+   "measured": "d185635209b40311dd2294f1e6114f506b66c58aa77a2aa07e8b0b2f9d5920de",
+   "verdict": "match",
+   "bytes": 237741
+  },
+  {
+   "object": "expected_identity.g82",
+   "path": "frozen/frozen82.json",
+   "registered": "d1a7885c5fbb1a924bbaf59834cb68aa05c61d3940b111dfdee22a0f1430a49c",
+   "measured": "d1a7885c5fbb1a924bbaf59834cb68aa05c61d3940b111dfdee22a0f1430a49c",
+   "verdict": "match",
+   "bytes": 29790
+  },
+  {
+   "object": "s1.serving/calllog.py",
+   "path": "/mnt/D/EyeKB/mcp_server/calllog.py",
+   "registered": "182de99d626af0867eb5cf9ae5aa9503d5d0472b2637cdee7d19ab6f8796a25d",
+   "measured": "182de99d626af0867eb5cf9ae5aa9503d5d0472b2637cdee7d19ab6f8796a25d",
+   "verdict": "match",
+   "bytes_registered": 9163,
+   "bytes_measured": 9163
+  },
+  {
+   "object": "s1.serving/eyekb_core.py",
+   "path": "/mnt/D/EyeKB/mcp_server/eyekb_core.py",
+   "registered": "1ac69fdbfff16af53f713425c8190b7f92d9f5033a3c2128f3f3e448815fb1e9",
+   "measured": "1ac69fdbfff16af53f713425c8190b7f92d9f5033a3c2128f3f3e448815fb1e9",
+   "verdict": "match",
+   "bytes_registered": 111037,
+   "bytes_measured": 111037
+  },
+  {
+   "object": "s1.serving/eyekb_states.py",
+   "path": "/mnt/D/EyeKB/mcp_server/eyekb_states.py",
+   "registered": "431074a4dcbcfef8be3b27a0037fe664f170bd01d67eb6e25c43f46a972b9128",
+   "measured": "431074a4dcbcfef8be3b27a0037fe664f170bd01d67eb6e25c43f46a972b9128",
+   "verdict": "match",
+   "bytes_registered": 76200,
+   "bytes_measured": 76200
+  },
+  {
+   "object": "s1.serving/eyekb_tree_matrix.py",
+   "path": "/mnt/D/EyeKB/mcp_server/eyekb_tree_matrix.py",
+   "registered": "e03b51fae52002ca49770a0714d94d2347d6c4cbdf49ddaac1d84ab635344eb9",
+   "measured": "e03b51fae52002ca49770a0714d94d2347d6c4cbdf49ddaac1d84ab635344eb9",
+   "verdict": "match",
+   "bytes_registered": 17315,
+   "bytes_measured": 17315
+  },
+  {
+   "object": "s1.serving/rewrite_cn.py",
+   "path": "/mnt/D/EyeKB/mcp_server/rewrite_cn.py",
+   "registered": "a582e705edab87f0cd8d6b22506d7bdcd1883744a033dc4372647ce56fae1711",
+   "measured": "a582e705edab87f0cd8d6b22506d7bdcd1883744a033dc4372647ce56fae1711",
+   "verdict": "match",
+   "bytes_registered": 19808,
+   "bytes_measured": 19808
+  },
+  {
+   "object": "s1.serving/server.py",
+   "path": "/mnt/D/EyeKB/mcp_server/server.py",
+   "registered": "6a12f7aceb95b5bdffab4bb4288c5fe003e05d0930c2b2865202038fb5dba36a",
+   "measured": "6a12f7aceb95b5bdffab4bb4288c5fe003e05d0930c2b2865202038fb5dba36a",
+   "verdict": "match",
+   "bytes_registered": 39457,
+   "bytes_measured": 39457
+  },
+  {
+   "object": "s1.serving/softflags.py",
+   "path": "/mnt/D/EyeKB/mcp_server/softflags.py",
+   "registered": "a2c6aebdfa454c1d226f53cad9f6e766cbb113b7173f600efb575e38a57e5a75",
+   "measured": "a2c6aebdfa454c1d226f53cad9f6e766cbb113b7173f600efb575e38a57e5a75",
+   "verdict": "match",
+   "bytes_registered": 20129,
+   "bytes_measured": 20129
+  },
+  {
+   "object": "s1.serving/species_route.py",
+   "path": "/mnt/D/EyeKB/mcp_server/species_route.py",
+   "registered": "c3610c19701430cc56c69e914ba875638ce8d5d794a6258a4cdef3a5e364134b",
+   "measured": "c3610c19701430cc56c69e914ba875638ce8d5d794a6258a4cdef3a5e364134b",
+   "verdict": "match",
+   "bytes_registered": 14744,
+   "bytes_measured": 14744
+  },
+  {
+   "object": "s1.serving/tree_matrix_helper.py",
+   "path": "/mnt/D/EyeKB/mcp_server/tree_matrix_helper.py",
+   "registered": "bc761d3ba6d7393327632779bb0c94dec8f978571f2a4aebb85632623bee9c9b",
+   "measured": "bc761d3ba6d7393327632779bb0c94dec8f978571f2a4aebb85632623bee9c9b",
+   "verdict": "match",
+   "bytes_registered": 9472,
+   "bytes_measured": 9472
+  },
+  {
+   "object": "s1.serving/verify_db_path_guard.py",
+   "path": "/mnt/D/EyeKB/mcp_server/verify_db_path_guard.py",
+   "registered": "751b4badd5977729d873e5a51ede6e7ccdc5f845323d68040c8e6481ce30d3bd",
+   "measured": "751b4badd5977729d873e5a51ede6e7ccdc5f845323d68040c8e6481ce30d3bd",
+   "verdict": "match",
+   "bytes_registered": 8641,
+   "bytes_measured": 8641
+  },
+  {
+   "object": "s1.repository/__init__.py",
+   "path": "/home/ubuntu/EYEKB_REPO/mcp_server/__init__.py",
+   "registered": "26bcce0f2b2da8eaf2adc1db6710cf66ef958f32e8ab4e6f7d02c387f2cfb6ec",
+   "measured": "26bcce0f2b2da8eaf2adc1db6710cf66ef958f32e8ab4e6f7d02c387f2cfb6ec",
+   "verdict": "match",
+   "bytes_registered": 296,
+   "bytes_measured": 296
+  },
+  {
+   "object": "s1.repository/__main__.py",
+   "path": "/home/ubuntu/EYEKB_REPO/mcp_server/__main__.py",
+   "registered": "33b86d851ad85ba2d9eb1164363e4a6aa1c011e91caf61118e3f3ea3ac5de952",
+   "measured": "33b86d851ad85ba2d9eb1164363e4a6aa1c011e91caf61118e3f3ea3ac5de952",
+   "verdict": "match",
+   "bytes_registered": 785,
+   "bytes_measured": 785
+  },
+  {
+   "object": "s1.repository/calllog.py",
+   "path": "/home/ubuntu/EYEKB_REPO/mcp_server/calllog.py",
+   "registered": "182de99d626af0867eb5cf9ae5aa9503d5d0472b2637cdee7d19ab6f8796a25d",
+   "measured": "182de99d626af0867eb5cf9ae5aa9503d5d0472b2637cdee7d19ab6f8796a25d",
+   "verdict": "match",
+   "bytes_registered": 9163,
+   "bytes_measured": 9163
+  },
+  {
+   "object": "s1.repository/corpus_stats.py",
+   "path": "/home/ubuntu/EYEKB_REPO/mcp_server/corpus_stats.py",
+   "registered": "5de5e966d9ac0a8f177801f2d3cc4c90e2431397fed1022701339704ec5e408c",
+   "measured": "5de5e966d9ac0a8f177801f2d3cc4c90e2431397fed1022701339704ec5e408c",
+   "verdict": "match",
+   "bytes_registered": 4855,
+   "bytes_measured": 4855
+  },
+  {
+   "object": "s1.repository/eyekb_core.py",
+   "path": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py",
+   "registered": "f6e199257e068be5c3c65ad1ed959cf6592196aee6e8c754fb8c2d8ece48f3ce",
+   "measured": "f6e199257e068be5c3c65ad1ed959cf6592196aee6e8c754fb8c2d8ece48f3ce",
+   "verdict": "match",
+   "bytes_registered": 125570,
+   "bytes_measured": 125570
+  },
+  {
+   "object": "s1.repository/eyekb_states.py",
+   "path": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_states.py",
+   "registered": "b4c35eaa3518ca5d7678149d568ce7d02bc2bc16e1d5f03232095bef8b5c6851",
+   "measured": "b4c35eaa3518ca5d7678149d568ce7d02bc2bc16e1d5f03232095bef8b5c6851",
+   "verdict": "match",
+   "bytes_registered": 77403,
+   "bytes_measured": 77403
+  },
+  {
+   "object": "s1.repository/ontology_layer.py",
+   "path": "/home/ubuntu/EYEKB_REPO/mcp_server/ontology_layer.py",
+   "registered": "bc9dc1460120bd04d022240558fc24f8b600c498bd3dcc5f3f3b076e25db5efa",
+   "measured": "bc9dc1460120bd04d022240558fc24f8b600c498bd3dcc5f3f3b076e25db5efa",
+   "verdict": "match",
+   "bytes_registered": 44068,
+   "bytes_measured": 44068
+  },
+  {
+   "object": "s1.repository/rewrite_cn.py",
+   "path": "/home/ubuntu/EYEKB_REPO/mcp_server/rewrite_cn.py",
+   "registered": "a582e705edab87f0cd8d6b22506d7bdcd1883744a033dc4372647ce56fae1711",
+   "measured": "a582e705edab87f0cd8d6b22506d7bdcd1883744a033dc4372647ce56fae1711",
+   "verdict": "match",
+   "bytes_registered": 19808,
+   "bytes_measured": 19808
+  },
+  {
+   "object": "s1.repository/server.py",
+   "path": "/home/ubuntu/EYEKB_REPO/mcp_server/server.py",
+   "registered": "d6fe0edd778c9e206ed0869cc0ba1b18291c75318ade9ef0b8c37f080a3f1e28",
+   "measured": "d6fe0edd778c9e206ed0869cc0ba1b18291c75318ade9ef0b8c37f080a3f1e28",
+   "verdict": "match",
+   "bytes_registered": 52244,
+   "bytes_measured": 52244
+  },
+  {
+   "object": "s1.repository/softflags.py",
+   "path": "/home/ubuntu/EYEKB_REPO/mcp_server/softflags.py",
+   "registered": "a2c6aebdfa454c1d226f53cad9f6e766cbb113b7173f600efb575e38a57e5a75",
+   "measured": "a2c6aebdfa454c1d226f53cad9f6e766cbb113b7173f600efb575e38a57e5a75",
+   "verdict": "match",
+   "bytes_registered": 20129,
+   "bytes_measured": 20129
+  },
+  {
+   "object": "s1.repository/species_route.py",
+   "path": "/home/ubuntu/EYEKB_REPO/mcp_server/species_route.py",
+   "registered": "c3610c19701430cc56c69e914ba875638ce8d5d794a6258a4cdef3a5e364134b",
+   "measured": "c3610c19701430cc56c69e914ba875638ce8d5d794a6258a4cdef3a5e364134b",
+   "verdict": "match",
+   "bytes_registered": 14744,
+   "bytes_measured": 14744
+  }
+ ],
+ "scope_notes": [
+  "The four gate originals and both protected cores are not registered in this manifest; their identities are registered by \u00a75.1 and are checked by facts 6 / 32 at run time, not here.",
+  "A matching SHA-256 establishes that the two byte strings are currently identical. It does not establish that the historical artefacts were produced by this program (the extractor record's `historical_provenance` bound).",
+  "`not_compared` objects were not read; no verdict is inferred for them."
+ ]
+}

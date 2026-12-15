@@ -1,0 +1,162 @@
+{
+ "record": "EXTRACTOR_CHAIN_RECHECK",
+ "wave": "1.5-A",
+ "date": "2026-12-15",
+ "validation_record": "frozen/EXTRACTOR_VALIDATION.json",
+ "validation_record_sha256": "7414817e6ab6be391666978bea4a69de771ba695a74b4da61519f34ab50869e4",
+ "file_checks": [
+  {
+   "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/REGRESSION_BASELINE_153.json",
+   "registered": "c0ac6a2b9d5bd9b6682b29a528c146c7b6d25980715a837f1d6eff2e9b494e73",
+   "measured": "c0ac6a2b9d5bd9b6682b29a528c146c7b6d25980715a837f1d6eff2e9b494e73",
+   "bytes": 44165,
+   "verdict": "match"
+  },
+  {
+   "path": "/mnt/D/EyeKB/plans/optic_v12_ab_20261214/out/g82_BASE_ON_P.json",
+   "registered": "231e6500a6bf6487f134650679f3618b2b57892637c149982a7dafffb2336cd9",
+   "measured": "231e6500a6bf6487f134650679f3618b2b57892637c149982a7dafffb2336cd9",
+   "bytes": 41954,
+   "verdict": "match"
+  },
+  {
+   "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py",
+   "registered": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+   "measured": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+   "bytes": 16206,
+   "verdict": "match"
+  },
+  {
+   "path": "/mnt/D/EyeKB/plans/core_fork_inventory_20261214/FROZEN_ARCHIVE/evaluation_harness/GATE153.py",
+   "registered": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+   "measured": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+   "bytes": 16206,
+   "verdict": "match"
+  },
+  {
+   "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py",
+   "registered": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+   "measured": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+   "bytes": 6080,
+   "verdict": "match"
+  },
+  {
+   "path": "/mnt/D/EyeKB/plans/core_fork_inventory_20261214/FROZEN_ARCHIVE/evaluation_harness/GATE82.py",
+   "registered": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+   "measured": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+   "bytes": 6080,
+   "verdict": "match"
+  },
+  {
+   "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+   "registered": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+   "measured": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+   "bytes": 16291353,
+   "verdict": "match"
+  },
+  {
+   "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+   "registered": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+   "measured": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+   "bytes": 5386843,
+   "verdict": "match"
+  },
+  {
+   "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+   "registered": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+   "measured": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+   "bytes": 11958123,
+   "verdict": "match"
+  },
+  {
+   "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+   "registered": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+   "measured": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+   "bytes": 14327490,
+   "verdict": "match"
+  },
+  {
+   "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+   "registered": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+   "measured": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+   "bytes": 74765,
+   "verdict": "match"
+  },
+  {
+   "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+   "registered": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+   "measured": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+   "bytes": 227903,
+   "verdict": "match"
+  },
+  {
+   "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+   "registered": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+   "measured": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+   "bytes": 158606,
+   "verdict": "match"
+  },
+  {
+   "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+   "registered": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4",
+   "measured": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4",
+   "bytes": 65419,
+   "verdict": "match"
+  },
+  {
+   "path": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/tools/extract.py",
+   "registered": "41035227f08579c9b6a3bcaadacf6d406bc729d8a77f43f63d8b688467a29f6d",
+   "measured": "41035227f08579c9b6a3bcaadacf6d406bc729d8a77f43f63d8b688467a29f6d",
+   "bytes": 19070,
+   "verdict": "match"
+  }
+ ],
+ "file_counts": {
+  "objects": 15,
+  "compared": 15,
+  "not_compared": 0,
+  "mismatch": 0
+ },
+ "determinism": {
+  "153": {
+   "python": "/home/ubuntu/\u684c\u9762/Hermes\u79bb\u7ebf\u5b89\u88c5\u5305/venv/bin/python3",
+   "runs": [
+    {
+     "attempt": 1,
+     "rc": 0,
+     "stderr": "",
+     "content_digest": "b9a1751377de7e7943068a45fe81e55f0c5ddb7775f8ba2ab17a586ff79be46c"
+    },
+    {
+     "attempt": 2,
+     "rc": 0,
+     "stderr": "",
+     "content_digest": "b9a1751377de7e7943068a45fe81e55f0c5ddb7775f8ba2ab17a586ff79be46c"
+    }
+   ],
+   "frozen_content_digest": "b9a1751377de7e7943068a45fe81e55f0c5ddb7775f8ba2ab17a586ff79be46c",
+   "matches_frozen": true,
+   "comparison": "derived content with the self-referential `provenance` block removed; the frozen file records its own argv/--out, so byte identity is impossible by construction"
+  },
+  "82": {
+   "python": "/home/ubuntu/\u684c\u9762/Hermes\u79bb\u7ebf\u5b89\u88c5\u5305/venv/bin/python3",
+   "runs": [
+    {
+     "attempt": 1,
+     "rc": 0,
+     "stderr": "",
+     "content_digest": "0a5c05ee0b1c5f317a8b1e842b7b78f8c1b65b365270a88bf5905f2a508d18a0"
+    },
+    {
+     "attempt": 2,
+     "rc": 0,
+     "stderr": "",
+     "content_digest": "0a5c05ee0b1c5f317a8b1e842b7b78f8c1b65b365270a88bf5905f2a508d18a0"
+    }
+   ],
+   "frozen_content_digest": "0a5c05ee0b1c5f317a8b1e842b7b78f8c1b65b365270a88bf5905f2a508d18a0",
+   "matches_frozen": true,
+   "comparison": "derived content with the self-referential `provenance` block removed; the frozen file records its own argv/--out, so byte identity is impossible by construction"
+  }
+ }
+}
