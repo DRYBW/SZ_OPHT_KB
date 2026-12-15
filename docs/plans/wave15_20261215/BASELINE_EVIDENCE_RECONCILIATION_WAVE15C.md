@@ -10,8 +10,14 @@ already sealed.
 | object | identity |
 |---|---|
 | `out/WAVE15C/BASELINE_ACCEPTANCE.json` | `9199fd0d9d21…` |
-| `out/WAVE15C/WAVE15C_{B,A2}_{g153,g82}_r1/raw.json` | `7b808a4d9118…`, `4fd7ee392aa1…`, `177982afc731…`, `42eae6e2de12…` |
-| `out/WAVE15C/WAVE15C_{B,A2}_{g153,g82}_r1/canonical.json` | `d7a129c6473e…`, `06eec2484d08…`, `55c6e0b4da3f…`, `348aac30cbdf…` |
+| `out/WAVE15C/WAVE15C_B_g153_r1/raw.json` | `7b808a4d9118…` |
+| `out/WAVE15C/WAVE15C_A2_g153_r1/raw.json` | `4fd7ee392aa1…` |
+| `out/WAVE15C/WAVE15C_B_g82_r1/raw.json` | `177982afc731…` |
+| `out/WAVE15C/WAVE15C_A2_g82_r1/raw.json` | `42eae6e2de12…` |
+| `out/WAVE15C/WAVE15C_B_g153_r1/canonical.json` | `d7a129c6473e…` |
+| `out/WAVE15C/WAVE15C_A2_g153_r1/canonical.json` | `06eec2484d08…` |
+| `out/WAVE15C/WAVE15C_B_g82_r1/canonical.json` | `55c6e0b4da3f…` |
+| `out/WAVE15C/WAVE15C_A2_g82_r1/canonical.json` | `348aac30cbdf…` |
 
 ---
 
@@ -33,7 +39,7 @@ affect any score. All three findings are recorded; the baseline record is retain
 Each gate cell was read three ways: from the canonical payload (the authority under the registered
 comparison rules), from `raw.json`'s own aggregate, and from the acceptance file.
 
-| cell | canonical `ok` count | `raw.correct` / `raw.total` | `acceptance.agg` | agree |
+| cell | canonical `ok` count | `raw` aggregate, interpreted as correct / scored | `acceptance.agg` | agree |
 |---|---|---|---|---|
 | repository / GATE153 | 130 / 153 | 130 / 153 | `correct`=130, `total`=153 | yes |
 | serving / GATE153 | 142 / 153 | 142 / 153 | `correct`=142, `total`=153 | yes |
@@ -57,8 +63,15 @@ Group-level decomposition of the two GATE153 cells:
 | `D002_ocularsurface` | 49 | 47 |
 | Σ | 153 | **142** |
 
-`grep -oE '\b(143|148|129|140)\b'` over `BASELINE_ACCEPTANCE.json` returns **zero matches**. The four
-numbers named in the adjudication do not occur anywhere in the file, in any field.
+`grep -oE '\b(143|148|129|140)\b'` over `BASELINE_ACCEPTANCE.json` returns **zero matches** — see below for the
+weight this carries. The four numbers named in the adjudication do not occur anywhere in the file, in any
+field.
+
+**Evidence status of the `grep`.** *Supplementary only.* A number's absence as a literal does not prove
+that no grouping of stored fields can produce it; an aggregate is computed by the reader. The decisive
+evidence in this section is the field-level details and their re-addition, the canonical row counts, and the
+cross-check between `raw` and `acceptance` aggregates. The `grep` line is retained because it is cheap, not
+because it carries the argument.
 
 **Reconstruction of the 143.** `48 + 18 + 30 + 47 = 143`. Those are the serving-side `ok` values except
 that `HRA000728_tm_cb.ok` is read as `18` — which is its `groups` value, not its `ok` value. Substituting
