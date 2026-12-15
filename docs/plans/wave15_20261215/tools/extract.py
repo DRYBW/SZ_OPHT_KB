@@ -75,6 +75,56 @@ def guard_no_core() -> None:
         )
 
 
+def guard_identity_unique(items: list, id_keys: tuple, gate_label: str) -> None:
+    """Freeze-stage identity checks I1, I2 and I3 of §5.4.1, on the EXPECTED set.
+
+    I1  every expected identity occurs exactly once (multiplicity == 1)
+    I2  the derived sort key is unique across distinct identities
+    I3  every identity element is a non-empty string, with no coercion
+
+    These are freeze conditions: failure stops the freeze (§14 item 3). None of the three is a
+    tie-break, and none of them repairs the input. I1 runs before I2 on purpose — two identical
+    identities also share a sort key, so running I2 first would relabel every genuine duplicate
+    as a separator collision.
+    """
+    idents, keys = [], []
+    for n, it in enumerate(items):
+        tup = []
+        for k in id_keys:
+            v = it.get(k)
+            if not isinstance(v, str):
+                raise SystemExit(
+                    f"[{TAG}] I3 FAIL: {gate_label} item[{n}].{k} must be a JSON string, got "
+                    f"{type(v).__name__} {v!r}. str() coercion is refused."
+                )
+            if v == "":
+                raise SystemExit(f"[{TAG}] I3 FAIL: {gate_label} item[{n}].{k} is empty")
+            tup.append(v)
+        tup = tuple(tup)
+        idents.append(tup)
+        keys.append("|".join(tup))
+
+    seen: dict = {}
+    for n, t in enumerate(idents):
+        if t in seen:
+            raise SystemExit(
+                f"[{TAG}] I1 FAIL: duplicate identity {t!r} at items {seen[t]} and {n} "
+                f"({gate_label}). Multiplicity must be 1; no index is invented."
+            )
+        seen[t] = n
+
+    kseen: dict = {}
+    for n, k in enumerate(keys):
+        if k in kseen:
+            raise SystemExit(
+                f"[{TAG}] I2 FAIL: sort-key collision in {gate_label}: distinct identities "
+                f"{idents[kseen[k]]!r} and {idents[n]!r} both render as {k!r}"
+            )
+        kseen[k] = n
+
+    print(f"[{TAG}] identity checks I1/I2/I3 passed on {gate_label}: n={len(idents)} unique")
+
+
 def provenance(gate_path: str | None, inputs: list[str], argv: list[str]) -> dict:
     return {
         "tag": TAG,
@@ -244,6 +294,7 @@ def cmd_id153(args) -> None:
         "skipped": skipped,
         "provenance": provenance(gate, parts, sys.argv),
     }
+    guard_identity_unique(items, ("study", "ct"), "GATE153")
     write_json(args.out, payload)
     print(
         f"[{TAG}] GATE153 items={len(items)} keys={len(keys)} skipped={len(skipped)} "
@@ -307,6 +358,7 @@ def cmd_id82(args) -> None:
         "skipped": skipped,
         "provenance": provenance(None, inputs, sys.argv),
     }
+    guard_identity_unique(items, ("probe", "cluster"), "GATE82")
     write_json(args.out, payload)
     print(f"[{TAG}] GATE82 items={len(items)} skipped={len(skipped)}")
 
