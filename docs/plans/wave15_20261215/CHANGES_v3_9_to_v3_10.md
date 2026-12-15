@@ -1,8 +1,7 @@
 # Change table — v3.9 → v3.10
 
 Organised by the six closing conditions of `astra_prereg_v39_review.md` §10 (C39-1 … C39-6).
-Nothing was executed: no gate copied, edited or run, no `query_marker` call, no scoring, no
-qualification run. No formal artefact was modified. `FROZEN_INPUTS.json` was **not** rewritten.
+No gate was copied, modified or executed. No `query_marker` call, scoring operation or qualification run was performed. Preparation-stage synthetic tests and the registered historical artefact checks were performed. No formal artefact was modified. `FROZEN_INPUTS.json` was **not** rewritten.
 
 Verification state at the time of writing:
 
@@ -48,7 +47,8 @@ no usable object exists, so no identity set is formed and I4 has no opportunity 
 * for a repeated **identity** member, specifically **no** fact 27 — there was nothing to compare.
 
 T39-02 and T39-02b assert the non-identity and identity variants. The five-state applicability table
-in §5.4 is registered with these boundaries.
+is in **§6.1.2 Step 1, boundary 3** — this sentence named §5.4 when v3.10 was submitted; the table was
+always in boundary 3 and the reference is corrected here (review §10, item 1).
 
 ## C39-3 — the evidence standard for "the call was established"
 
@@ -133,4 +133,4 @@ safe: supplying names changes neither the failure set, nor the verdict, nor the 
 
 No arm, run, observation point, column, detector or scoring rule was added or altered. The registered
 design (four arms, annex A, `ON_P`, 16 runs) is untouched. `FROZEN_INPUTS.json`, the gate originals and
-both cores are byte-identical to v3.9. Nothing was executed at any point in this version.
+both cores are byte-identical to v3.9. No gate was copied, modified or executed at any point in this version; the only things run were preparation-stage synthetic tests and the registered historical artefact re-computations reported above.

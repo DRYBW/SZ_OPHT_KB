@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DOC = ROOT / "PREREG_WAVE15A_v3_10.md"
+DOC = ROOT / "PREREG_WAVE15A_v3_11.md"
 text = DOC.read_text()
 lines = text.splitlines()
 problems = []
@@ -66,10 +66,10 @@ for ln in lines:
     cells = [c.strip() for c in ln.split("|")]
     if len(cells) < 3:
         continue
-    for m in re.findall(r"(T3[6-9]-\d+[a-z]?)", " ".join(cells[1:2])):
+    for m in re.findall(r"(T3(?:[6-9]|10)-\d+[a-z]?)", " ".join(cells[1:2])):
         table.add(m)
 suite = (ROOT / "dist" / "observer" / "test_decide_synthetic.py").read_text()
-in_suite = set(re.findall(r'"(T3[6-9]-\d+[a-z]?)', suite))
+in_suite = set(re.findall(r'"(T3(?:[6-9]|10)-\d+[a-z]?)', suite))
 
 # Documented exceptions, each with the place in the text that says so.
 NOT_PER_RUN = {"T36-15", "T36-16", "T36-17", "T37-10", "T37-11"}   # §9.3 "deliberately not per-run"

@@ -270,6 +270,31 @@ FACT_IDS = {
     "OUTPUT_UNPARSEABLE": 25,
 }
 
+# Finer order for facts that share a number. §6.1.2 registers the sub-order 2a<2b, 21a<21b,
+# 25a<25b<26 and 33a<33b, and without it the primary-fact tie-break below would fall back on the
+# order the caller happened to supply facts in — which is exactly the kind of dependence the fixed
+# total order exists to remove. Two facts sharing a number share a reason code in some cases and not
+# in others, so the reason reported for a tie would have been arbitrary (C310-2 / T310-02 needs 33a
+# to win over 33b deterministically).
+SUB_ORDER = {
+    "FROZEN_INPUT_CHANGED": "2a",
+    "TOOL_IDENTITY_MISMATCH": "2a",
+    "GATE_EXECUTION_PATH_MISMATCH": "2b",
+    "ENV_PRECONDITION_REFUSED": "3",
+    "EXIT_RECORD_MISSING": "21a",
+    "LAUNCH_FAILED_ESTABLISHED": "21b",
+    "OUTPUT_ABSENT": "25a",
+    "OUTPUT_UNPARSEABLE": "25b",
+    "RAW_SCHEMA_OR_DOMAIN_REJECTED": "26",
+    "REQUIRED_FIELD_MISSING_UNCOVERED": "33a",
+    "CHECK_NOT_COMPLETED": "33b",
+}
+
+
+def _fact_key(name):
+    """Registered tie-break: fact number first, then the registered sub-order letter."""
+    return (FACT_IDS[name], SUB_ORDER.get(name, ""))
+
 # Fixed total order used ONLY to choose which failure is reported as primary. It changes reporting
 # order, not the facts, not the failure set and not the verdict. Registered rationale: evidence
 # availability precedes content judgement (you cannot rule on a payload you did not obtain), and
@@ -344,11 +369,22 @@ class Facts(set):
     def __init__(self, *a):
         super().__init__(*a)
         self.incomplete = []
+        self.uncovered = {}
 
     def skip(self, name):
         self.add("CHECK_NOT_COMPLETED")
         if name not in self.incomplete:
             self.incomplete.append(name)
+        return self
+
+    def uncovered_field(self, name, state):
+        """Fact 33a's counterpart to skip(): which required field is defective, and in what way.
+
+        Two evidence qualities share fact 33a — the field was required and absent, or required and
+        unverifiable — so the quality is kept in the report value rather than being flattened away
+        (C310-2). Like skip(), this never adds a fact of its own."""
+        self.add("REQUIRED_FIELD_MISSING_UNCOVERED")
+        self.uncovered[name] = state
         return self
 
 
@@ -384,6 +420,7 @@ def infer_facts(ev):
     checks = dict(ev.get("checks") or {})
     records = dict(ev.get("records") or {})
     handlers = dict(ev.get("handlers") or {})
+    gate_state = _gate_state(ev.get("gate_invocation"))
 
     # -- launch and termination ---------------------------------------------------------------
     launch = ev.get("launch")
@@ -400,18 +437,38 @@ def infer_facts(ev):
         f.add("SCORING_EXCEPTION_EVIDENCED")               # fact 28
 
     # -- observation records ------------------------------------------------------------------
-    # C39-4: applicability is a property of (stage, handler registration), not of the file system.
-    # A point whose handler had not been registered yet never existed for that phase, so an absent
-    # record is NOT_APPLICABLE and must not fire fact 18/19. This is recorded as `handlers`, never
-    # inferred from the absence of the record itself.
+    # C39-4 / C310-2: applicability is a property of (stage, handler registration), not of the file
+    # system and not of the prescribed order. It is consulted only to interpret an ABSENT record, and
+    # it has four recorded states rather than two:
+    #   registered      -> the point existed, so the absent record is a real defect (facts 18/19)
+    #   not_registered  -> the point never existed, NOT_APPLICABLE, no fact
+    #   unverifiable    -> the registration evidence is itself defective: fact 33a, and NOT 18/19
+    #   absent / not recorded at all -> same as unverifiable. Silence is not read as `registered`:
+    #                     that inference is what C310-2 forbids, and fail-closed is the safe direction.
     for point, absent_name in (("P1", "P1_RECORD_MISSING"), ("P2", "P2_RECORD_MISSING")):
-        if handlers.get(point) == "not_registered":
-            continue
         state = records.get(point)
-        if state == "absent":
+        if state != "absent":
+            # Applicability is only ever consulted to decide what an ABSENT record means. A record
+            # that is present (or present and unusable) shows the point existed, so the registration
+            # question does not arise and is deliberately not consulted.
+            if state == "unusable":
+                f.add("RECORD_PRESENT_BUT_UNUSABLE")       # fact 23
+            continue
+        # C310-1: while the invocation state is unverifiable, the applicability of a pre-call or
+        # post-call requirement is itself not established, so P1 absence cannot fire fact 18 on its
+        # own. P2 keeps its own registered prerequisites (§6.4.2), which is why only P1 is named.
+        if point == "P1" and gate_state == "unverifiable" and launch == "confirmed":
+            continue
+        reg = handlers.get(point, "absent")
+        if reg == "registered":
             f.add(absent_name)                             # facts 18 / 19
-        elif state == "unusable":
-            f.add("RECORD_PRESENT_BUT_UNUSABLE")           # fact 23
+        elif reg == "not_registered":
+            continue                                       # the point never existed: NOT_APPLICABLE
+        else:
+            # C310-2: registration required but the registration evidence is absent or unverifiable.
+            # Fact 33a names the defective field, and fact 18/19 does NOT fire: an absent record may
+            # not be used to infer either registration or non-registration.
+            f.uncovered_field(f"{point}_HANDLER_REGISTRATION", reg)
 
     # -- baseline -----------------------------------------------------------------------------
     baseline = ev.get("baseline")
@@ -421,7 +478,12 @@ def infer_facts(ev):
     # -- raw output and identity admissibility ------------------------------------------------
     raw = ev.get("raw")
     if raw == "absent":
-        f.add("OUTPUT_ABSENT")                             # fact 25a
+        # C310-1: as with P1, the raw-output requirement's applicability is not established while
+        # the invocation state is unverifiable — a run whose call cannot be shown either way cannot
+        # be said to have been required to produce scoring output. The 33b already names the
+        # invocation, so nothing is lost by declining to add 25a here.
+        if not (gate_state == "unverifiable" and launch == "confirmed"):
+            f.add("OUTPUT_ABSENT")                         # fact 25a
     elif raw == "unparseable":
         f.add("OUTPUT_UNPARSEABLE")                        # fact 25b
     elif raw == "schema_rejected":
@@ -506,11 +568,12 @@ def decide_from_evidence(ev, verified=REQUIRED_EVIDENCE):
     return decide(f, verified=verified,
                   obs=ev.get("obs"),
                   incomplete=f.incomplete,
+                  uncovered=f.uncovered,
                   gate_invocation_established=ev.get("gate_invocation"))
 
 
 def decide(present, verified=REQUIRED_EVIDENCE, obs=None, gate_invocation_established=None,
-           incomplete=None):
+           incomplete=None, uncovered=None):
     """Return the registered outcome for an evidence state.
 
     present  : iterable of atomic fact names established by the record
@@ -577,7 +640,7 @@ def decide(present, verified=REQUIRED_EVIDENCE, obs=None, gate_invocation_establ
     primary_fact = None
     if primary:
         contributing = [n for n in counted if FACTS[n][0] == primary]
-        primary_fact = min(contributing, key=lambda n: FACT_IDS[n])
+        primary_fact = min(contributing, key=_fact_key)
         primary_reason = FACTS[primary_fact][1] or primary
 
     # 4. VALID_RUN is the result of an empty failure set with all required evidence verified AND the
@@ -640,6 +703,7 @@ def decide(present, verified=REQUIRED_EVIDENCE, obs=None, gate_invocation_establ
         "gate_invocation_established": gate_established,
         "named_check": named_check,
         "incomplete_checks": incomplete_names,
+        "uncovered_fields": {k: uncovered[k] for k in sorted(uncovered or {})},
         "strongest_claims": claims,
     }
 

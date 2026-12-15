@@ -673,6 +673,7 @@ ck("T39-03c it is NOT reported as a non-invocation",
 # the run must be judged on its own P1/raw/termination facts and must not be filed as an unexplained
 # non-invocation.
 _r = D.decide_from_evidence(_ev(termination="abnormal", records={"P1": "absent", "P2": "present"},
+                                handlers={"P1": "registered", "P2": "registered"},
                                 raw="absent", checks={}))
 ck("T39-03b in-call exception + P1 absent -> {F10,F11}, primary F11",
    sorted(_r["failures"]) == ["F10", "F11"] and _r["primary"] == "F11", D._fmt(_r))
@@ -725,8 +726,86 @@ _r = D.decide_from_evidence(_ev(tool_identity="mismatch"))
 ck("T39-05 a verified tool-identity mismatch is F08 under fact 2a",
    _r["failures"] == ["F08"] and _r["primary"] == "F08", D._fmt(_r))
 
+print("=== T310: the two C310 applicability conditions ===")
+
+# T310-01 (C310-1): the run reached the observer, every pre-call field and the path conformance are
+# verified, the process exited 0 — and the record cannot establish whether the call happened. Step 0
+# had no row for this, so an implementation could file it as a pre-gate phase and thereby assert, as
+# an internal fact, that the call did not occur.
+_r = D.decide_from_evidence(_ev(gate_path_passed="present", path_conformance="pass",
+                                gate_invocation="unverifiable",
+                                records={"P1": "absent", "P2": "present"},
+                                handlers={"P1": "registered", "P2": "registered"},
+                                raw="absent"))
+ck("T310-01 unverifiable invocation + P1/raw absent -> facts {33b} only",
+   _r["facts"] == ["CHECK_NOT_COMPLETED"], _r["facts"])
+ck("T310-01 the finding names the invocation verification, not a non-invocation",
+   _r["named_check"] == "GATE_INVOCATION_VERIFICATION"
+   and "GATE_INVOCATION" not in _r["incomplete_checks"], _r["incomplete_checks"])
+ck("T310-01 P1 absence and raw absence do NOT independently establish facts 18 or 25a",
+   "P1_RECORD_MISSING" not in _r["facts"] and "OUTPUT_ABSENT" not in _r["facts"], _r["facts"])
+ck("T310-01 {F11}, primary F11, INVALID_RUN",
+   _r["failures"] == ["F11"] and _r["primary"] == "F11"
+   and _r["primary_reason"] == "F11" and _r["verdict"] == "INVALID_RUN", D._fmt(_r))
+
+# T310-01b (C310-1): same state, and P2 — whose applicability rests on its own registered
+# prerequisite — was registered and its record absent. That independent finding must survive.
+_r = D.decide_from_evidence(_ev(gate_path_passed="present", path_conformance="pass",
+                                gate_invocation="unverifiable",
+                                records={"P1": "absent", "P2": "absent"},
+                                handlers={"P1": "registered", "P2": "registered"},
+                                raw="absent"))
+ck("T310-01b an independently established P2 requirement is not cancelled",
+   _r["facts"] == ["CHECK_NOT_COMPLETED", "P2_RECORD_MISSING"], _r["facts"])
+ck("T310-01b primary fact is 19, reason OBSERVATION_MISSING",
+   _r["primary_fact"] == "P2_RECORD_MISSING"
+   and _r["primary_reason"] == "OBSERVATION_MISSING", _r["primary_fact"])
+ck("T310-01b the invocation verification is still named as the skipped check",
+   _r["incomplete_checks"] == ["GATE_INVOCATION_VERIFICATION"], _r["incomplete_checks"])
+
+# T310-02 (C310-2): the call is established not to have happened, but the P2 handler-registration
+# evidence is present and unverifiable. Neither registration nor non-registration may be inferred.
+_r = D.decide_from_evidence(_ev(gate_invocation="not_invoked", path_conformance="pass",
+                                records={"P1": "present", "P2": "absent"},
+                                handlers={"P1": "registered", "P2": "unverifiable"}))
+ck("T310-02 unverifiable P2 registration -> facts {33a, 33b}",
+   _r["facts"] == ["CHECK_NOT_COMPLETED", "REQUIRED_FIELD_MISSING_UNCOVERED"], _r["facts"])
+ck("T310-02 P2 absence does NOT establish fact 19",
+   "P2_RECORD_MISSING" not in _r["facts"], _r["facts"])
+ck("T310-02 primary fact is 33a, and the defective field is named with its quality",
+   _r["primary_fact"] == "REQUIRED_FIELD_MISSING_UNCOVERED"
+   and _r["uncovered_fields"] == {"P2_HANDLER_REGISTRATION": "unverifiable"},
+   (_r["primary_fact"], _r["uncovered_fields"]))
+ck("T310-02 {F11}, INVALID_RUN",
+   _r["failures"] == ["F11"] and _r["verdict"] == "INVALID_RUN", D._fmt(_r))
+
+# T310-02b (C310-2): the registration evidence is required but absent. Same facts; the two evidence
+# qualities stay distinct in the report.
+_r = D.decide_from_evidence(_ev(gate_invocation="not_invoked", path_conformance="pass",
+                                records={"P1": "present", "P2": "absent"},
+                                handlers={"P1": "registered", "P2": "absent"}))
+ck("T310-02b absent registration evidence -> facts {33a, 33b}",
+   _r["facts"] == ["CHECK_NOT_COMPLETED", "REQUIRED_FIELD_MISSING_UNCOVERED"], _r["facts"])
+ck("T310-02b the report keeps the two evidence qualities apart",
+   _r["uncovered_fields"] == {"P2_HANDLER_REGISTRATION": "absent"}, _r["uncovered_fields"])
+ck("T310-02b not-recorded-at-all behaves like absent, not like registered",
+   D.decide_from_evidence(_ev(gate_invocation="not_invoked", path_conformance="pass",
+                              records={"P1": "present", "P2": "absent"},
+                              handlers={"P1": "registered"}))["uncovered_fields"]
+   == {"P2_HANDLER_REGISTRATION": "absent"}, "silence was read as registered")
+
+# The registered sub-order has to be what decides the 33a/33b tie, not the order facts arrive in.
+_bad = []
+for _order in (["CHECK_NOT_COMPLETED", "REQUIRED_FIELD_MISSING_UNCOVERED"],
+               ["REQUIRED_FIELD_MISSING_UNCOVERED", "CHECK_NOT_COMPLETED"]):
+    _r = D.decide(_order, gate_invocation_established=False)
+    if _r["primary_fact"] != "REQUIRED_FIELD_MISSING_UNCOVERED":
+        _bad.append((_order, _r["primary_fact"]))
+ck("T310-SUBORDER the 33a/33b tie is decided by the registered sub-order, not by input order",
+   not _bad, _bad)
+
 print("---")
 if fails:
     print(f"{len(fails)} FAILED: {fails}")
     sys.exit(1)
-print("ALL DECISION-TABLE SYNTHETIC TESTS PASSED (v3.5, v3.6, T36/T37 and T38 comparisons)")
+print("ALL DECISION-TABLE SYNTHETIC TESTS PASSED (v3.5-v3.11: T36/T37, T38, T39 and T310 comparisons)")
