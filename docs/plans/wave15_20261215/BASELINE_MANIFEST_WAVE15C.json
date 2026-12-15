@@ -1,0 +1,118 @@
+{
+ "record": "BASELINE_MANIFEST_WAVE15C",
+ "qualification_id": "WAVE15C",
+ "purpose": "formal repository-side reference baseline (BASELINE_DELTA_v1_1.md §2); §12 separate run",
+ "adjudication": {
+  "file": "astra_baseline_v1_review.md",
+  "sha256": "3c468c771007d5a45f2a81400543c98484d4012a5b1ab3f85cbc1785273ef881"
+ },
+ "delta": {
+  "file": "BASELINE_DELTA_v1_1.md",
+  "sha256": "792e950729ef3f04675388dacea9a9c36256302d9bbab557dc80c61e749bd686"
+ },
+ "governing_document": {
+  "path": "PREREG_WAVE15A_v3_13.md",
+  "sha256": "4549467242e17d205c4f91e62e51d6b1acf40ef10444dee3b84ad47e50cebc9d",
+  "note": "SHA-256 frozen at approval; any change to arms, frozen inputs, failure conditions, canonicalisation or acceptance rules is a new version (§0)"
+ },
+ "frozen_inputs": {
+  "file": "FROZEN_INPUTS.json",
+  "sha256": "cb5e180b18b0f55c70d6fa7b3e019d4003596f35085660da0eb51bce38d8d94d"
+ },
+ "tools": {
+  "observer": "86e59796d1ce304bd559d20dff37f24fae7af18b49a8c382dc0a956c12bdac2c",
+  "canonicaliser": "55e08bfc2a2c73f38bbae35dd80fad140e8d888096e6681d258be62523afeb3e",
+  "decide": "991e1b9a4a700a3ca8e613ff60036c903759cd83d2b6414fdf14ce5aaf91c307"
+ },
+ "controller": {
+  "file": "tools/controller.py",
+  "sha256": "0cb9a349c38ec6c87b65bf528ddadb893f25476ba9567b1feae6800888d637ac",
+  "mode": "--baseline / --accept-baseline"
+ },
+ "matrix": [
+  {
+   "side": "repository",
+   "arm": "B",
+   "gate": "g153",
+   "repetition": 1,
+   "core_root": "/home/ubuntu/EYEKB_REPO/mcp_server"
+  },
+  {
+   "side": "repository",
+   "arm": "B",
+   "gate": "g153",
+   "repetition": 2,
+   "core_root": "/home/ubuntu/EYEKB_REPO/mcp_server"
+  },
+  {
+   "side": "repository",
+   "arm": "B",
+   "gate": "g82",
+   "repetition": 1,
+   "core_root": "/home/ubuntu/EYEKB_REPO/mcp_server"
+  },
+  {
+   "side": "repository",
+   "arm": "B",
+   "gate": "g82",
+   "repetition": 2,
+   "core_root": "/home/ubuntu/EYEKB_REPO/mcp_server"
+  },
+  {
+   "side": "serving",
+   "arm": "A2",
+   "gate": "g153",
+   "repetition": 1,
+   "core_root": "/mnt/D/EyeKB/mcp_server"
+  },
+  {
+   "side": "serving",
+   "arm": "A2",
+   "gate": "g153",
+   "repetition": 2,
+   "core_root": "/mnt/D/EyeKB/mcp_server"
+  },
+  {
+   "side": "serving",
+   "arm": "A2",
+   "gate": "g82",
+   "repetition": 1,
+   "core_root": "/mnt/D/EyeKB/mcp_server"
+  },
+  {
+   "side": "serving",
+   "arm": "A2",
+   "gate": "g82",
+   "repetition": 2,
+   "core_root": "/mnt/D/EyeKB/mcp_server"
+  }
+ ],
+ "invocation": {
+  "mode": "ON_P",
+  "gate153_twin": "omitted",
+  "effective_twin_branch": false,
+  "gate153_argv": [
+   "<parts>",
+   "--json",
+   "<out>"
+  ],
+  "gate82_argv": [
+   "--json",
+   "<out>"
+  ],
+  "observer_core_root": "passed as an option before '--'",
+  "gate_env": "EYEKB_GATE_CORE_ROOT=<side root>"
+ },
+ "acceptance": {
+  "rule": "BASELINE_DELTA_v1_1.md §6",
+  "stage_ii_class_issued": false,
+  "note": "a two-side matrix produces no A0/A1 runs; §9.4 Stage I cannot be satisfied here and is not reported as satisfied"
+ },
+ "non_reuse": [
+  "WAVE15A",
+  "WAVE15A_R2",
+  "WAVE15A_R3"
+ ],
+ "created_at": 1797339611.1028628,
+ "baseline_runs_executed_at_freeze": 0
+}

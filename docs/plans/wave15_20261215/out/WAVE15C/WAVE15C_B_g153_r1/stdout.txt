@@ -1,0 +1,66 @@
+groups=153  correct=130  acc=0.8497   (TOPN=100, ORIG t2g, twin=False)
+
+src                            groups    ok     acc      cells
+HRCA                               52    48  0.9231    3176481
+HRA000728_tm_cb                    18    15  0.8333    1102250
+HRA006282_optic_nerve              34    26  0.7647     950299
+D002_ocularsurface                 49    41  0.8367     576625
+
+study                              groups    ok     acc
+chen_pub_GSE153515                      2     1  0.5000
+dickman_GSE186433                       3     2  0.6667
+shi_GSE157474                           7     5  0.7143
+chen_sclera                             8     6  0.7500
+Chen                                   17    13  0.7647
+Sanes                                  17    13  0.7647
+sanes_GSE199013                         9     7  0.7778
+chakravarti_GSE218123                   5     4  0.8000
+chen_limbus                             8     7  0.8750
+Chen_a                                  9     8  0.8889
+Chen_b_GSE226108                        9     8  0.8889
+Chen_c_GSE247157                        9     8  0.8889
+chen_tm_cb                              9     8  0.8889
+Chen_ancestry                          10     9  0.9000
+Chen_rgc                                6     6  1.0000
+Shekhar_GSE237204                       9     9  1.0000
+chen_cornea                             7     7  1.0000
+lako_adult_GSE155683                    6     6  1.0000
+li_GSE147979                            3     3  1.0000
+studies=19
+
+group                        g  ok      cells  common-wrong
+Microglia                    6   0      52664  APC_MHCII_high
+Mural_cell                   2   0      17241  SMC
+Oligodendrocyte              2   0     278040  HC
+Oligodendrocyte_precursor_   2   0      18932  BC
+Corneal Endothelium          1   0        417  corneal endothelial cell
+Schwann Cells                5   2       5928  BC
+Fibroblast                   4   2     327052  trabecular meshwork cell
+Schwann Cell                 2   1      91086  BC
+Epithelium                   9   6     250323  Granulocyte
+Pericytes                    5   4      37402  SMC
+AC                           8   8     582580  
+Astrocyte                    7   7     287752  
+BC                           8   8     724426  
+Cone                         8   8     131387  
+HC                           7   7      85194  
+MG                           8   8     237703  
+RGC                          8   8     403133  
+RPE                          4   4       9071  
+Rod                          8   8    1126711  
+CB_NPCE                      2   2     160396  
+CB_PCE                       2   2     257204  
+Ciliary_Muscle               2   2     224754  
+Endothelium                  7   7      58571  
+Immune Cell                  2   2      58606  
+Melanocyte                   4   4      78107  
+Pericyte                     2   2       6585  
+Endothelial_cell             2   2      34934  
+Macrophage                   2   2       9801  
+Fibroblasts                  7   7     230064  
+Immune Cells                 7   7       9879  
+Melanocytes                  8   8       7131  
+Smooth Muscle Cells          2   2       2581  
+
+json -> /home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15C/WAVE15C_B_g153_r1/raw.json
+{"run_id": "WAVE15C_B_g153_r1", "verdict": "VALID_RUN", "exit_state": "returned", "classes": [], "reason_code": null, "failures": []}

@@ -1,0 +1,336 @@
+{
+ "state": "VALID_BATCH",
+ "baseline_published": true,
+ "cells": {
+  "repository/g153": {
+   "canonical_r1": "d7a129c6473e8413d5df9509a0b49f134245a0049e7cc88f60b58f597f8538fd",
+   "canonical_r2": "d7a129c6473e8413d5df9509a0b49f134245a0049e7cc88f60b58f597f8538fd",
+   "repetitions_identical": true,
+   "agg": {
+    "acc": "0.849673",
+    "by_src": {
+     "D002_ocularsurface": {
+      "cells": 576625,
+      "groups": 49,
+      "ok": 41
+     },
+     "HRA000728_tm_cb": {
+      "cells": 1102250,
+      "groups": 18,
+      "ok": 15
+     },
+     "HRA006282_optic_nerve": {
+      "cells": 950299,
+      "groups": 34,
+      "ok": 26
+     },
+     "HRCA": {
+      "cells": 3176481,
+      "groups": 52,
+      "ok": 48
+     }
+    },
+    "by_study": {
+     "Chen": {
+      "groups": 17,
+      "ok": 13
+     },
+     "Chen_a": {
+      "groups": 9,
+      "ok": 8
+     },
+     "Chen_ancestry": {
+      "groups": 10,
+      "ok": 9
+     },
+     "Chen_b_GSE226108": {
+      "groups": 9,
+      "ok": 8
+     },
+     "Chen_c_GSE247157": {
+      "groups": 9,
+      "ok": 8
+     },
+     "Chen_rgc": {
+      "groups": 6,
+      "ok": 6
+     },
+     "Sanes": {
+      "groups": 17,
+      "ok": 13
+     },
+     "Shekhar_GSE237204": {
+      "groups": 9,
+      "ok": 9
+     },
+     "chakravarti_GSE218123": {
+      "groups": 5,
+      "ok": 4
+     },
+     "chen_cornea": {
+      "groups": 7,
+      "ok": 7
+     },
+     "chen_limbus": {
+      "groups": 8,
+      "ok": 7
+     },
+     "chen_pub_GSE153515": {
+      "groups": 2,
+      "ok": 1
+     },
+     "chen_sclera": {
+      "groups": 8,
+      "ok": 6
+     },
+     "chen_tm_cb": {
+      "groups": 9,
+      "ok": 8
+     },
+     "dickman_GSE186433": {
+      "groups": 3,
+      "ok": 2
+     },
+     "lako_adult_GSE155683": {
+      "groups": 6,
+      "ok": 6
+     },
+     "li_GSE147979": {
+      "groups": 3,
+      "ok": 3
+     },
+     "sanes_GSE199013": {
+      "groups": 9,
+      "ok": 7
+     },
+     "shi_GSE157474": {
+      "groups": 7,
+      "ok": 5
+     }
+    },
+    "correct": 130,
+    "total": 153
+   },
+   "window": [
+    1797339614.23752,
+    1797339620.899198
+   ],
+   "interpreter": "/usr/bin/python3.14",
+   "gate_file": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a2.py",
+   "gate_sha256": "3916d8ba9427183dadd8e35765d83627a7ea2b9a17426cc082d2184bdab83c19",
+   "core_root": "/home/ubuntu/EYEKB_REPO/mcp_server",
+   "invocation": [
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts",
+    "--json",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15C/WAVE15C_B_g153_r1/raw.json"
+   ]
+  },
+  "repository/g82": {
+   "canonical_r1": "55c6e0b4da3f57afeffcacb9bc0ff70203450ae05b68d203c61c5a7c3349022f",
+   "canonical_r2": "55c6e0b4da3f57afeffcacb9bc0ff70203450ae05b68d203c61c5a7c3349022f",
+   "repetitions_identical": true,
+   "agg": {
+    "acc": "0.573171",
+    "collapse": false,
+    "mode": "B0",
+    "n": 82,
+    "sets": {
+     "as": {
+      "clusters": 18,
+      "ok": 8
+     },
+     "cn": {
+      "clusters": 23,
+      "ok": 13
+     },
+     "ret": {
+      "clusters": 24,
+      "ok": 19
+     },
+     "tm": {
+      "clusters": 17,
+      "ok": 7
+     }
+    },
+    "total": 47
+   },
+   "window": [
+    1797339621.0355048,
+    1797339625.8516674
+   ],
+   "interpreter": "/usr/bin/python3.14",
+   "gate_file": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a2.py",
+   "gate_sha256": "8d103ce3aece5305cec6908866ebdf2848c4be8cb9158d41e257b5601891cbd1",
+   "core_root": "/home/ubuntu/EYEKB_REPO/mcp_server",
+   "invocation": [
+    "--json",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15C/WAVE15C_B_g82_r1/raw.json"
+   ]
+  },
+  "serving/g153": {
+   "canonical_r1": "06eec2484d08fecbb1f4758a7f2a683811d1f3566b02ccc7b34a410e3574e388",
+   "canonical_r2": "06eec2484d08fecbb1f4758a7f2a683811d1f3566b02ccc7b34a410e3574e388",
+   "repetitions_identical": true,
+   "agg": {
+    "acc": "0.928105",
+    "by_src": {
+     "D002_ocularsurface": {
+      "cells": 576625,
+      "groups": 49,
+      "ok": 47
+     },
+     "HRA000728_tm_cb": {
+      "cells": 1102250,
+      "groups": 18,
+      "ok": 17
+     },
+     "HRA006282_optic_nerve": {
+      "cells": 950299,
+      "groups": 34,
+      "ok": 30
+     },
+     "HRCA": {
+      "cells": 3176481,
+      "groups": 52,
+      "ok": 48
+     }
+    },
+    "by_study": {
+     "Chen": {
+      "groups": 17,
+      "ok": 15
+     },
+     "Chen_a": {
+      "groups": 9,
+      "ok": 8
+     },
+     "Chen_ancestry": {
+      "groups": 10,
+      "ok": 9
+     },
+     "Chen_b_GSE226108": {
+      "groups": 9,
+      "ok": 8
+     },
+     "Chen_c_GSE247157": {
+      "groups": 9,
+      "ok": 8
+     },
+     "Chen_rgc": {
+      "groups": 6,
+      "ok": 6
+     },
+     "Sanes": {
+      "groups": 17,
+      "ok": 15
+     },
+     "Shekhar_GSE237204": {
+      "groups": 9,
+      "ok": 9
+     },
+     "chakravarti_GSE218123": {
+      "groups": 5,
+      "ok": 5
+     },
+     "chen_cornea": {
+      "groups": 7,
+      "ok": 7
+     },
+     "chen_limbus": {
+      "groups": 8,
+      "ok": 8
+     },
+     "chen_pub_GSE153515": {
+      "groups": 2,
+      "ok": 2
+     },
+     "chen_sclera": {
+      "groups": 8,
+      "ok": 7
+     },
+     "chen_tm_cb": {
+      "groups": 9,
+      "ok": 9
+     },
+     "dickman_GSE186433": {
+      "groups": 3,
+      "ok": 2
+     },
+     "lako_adult_GSE155683": {
+      "groups": 6,
+      "ok": 6
+     },
+     "li_GSE147979": {
+      "groups": 3,
+      "ok": 3
+     },
+     "sanes_GSE199013": {
+      "groups": 9,
+      "ok": 8
+     },
+     "shi_GSE157474": {
+      "groups": 7,
+      "ok": 7
+     }
+    },
+    "correct": 142,
+    "total": 153
+   },
+   "window": [
+    1797339625.9938908,
+    1797339632.6946266
+   ],
+   "interpreter": "/usr/bin/python3.14",
+   "gate_file": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a2.py",
+   "gate_sha256": "3916d8ba9427183dadd8e35765d83627a7ea2b9a17426cc082d2184bdab83c19",
+   "core_root": "/mnt/D/EyeKB/mcp_server",
+   "invocation": [
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts",
+    "--json",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15C/WAVE15C_A2_g153_r1/raw.json"
+   ]
+  },
+  "serving/g82": {
+   "canonical_r1": "348aac30cbdf2473d97def1ca025a6785eee27e8459d910ad35787c06437b85d",
+   "canonical_r2": "348aac30cbdf2473d97def1ca025a6785eee27e8459d910ad35787c06437b85d",
+   "repetitions_identical": true,
+   "agg": {
+    "acc": "0.719512",
+    "collapse": false,
+    "mode": "B0",
+    "n": 82,
+    "sets": {
+     "as": {
+      "clusters": 18,
+      "ok": 10
+     },
+     "cn": {
+      "clusters": 23,
+      "ok": 20
+     },
+     "ret": {
+      "clusters": 24,
+      "ok": 19
+     },
+     "tm": {
+      "clusters": 17,
+      "ok": 10
+     }
+    },
+    "total": 59
+   },
+   "window": [
+    1797339632.837813,
+    1797339637.8165035
+   ],
+   "interpreter": "/usr/bin/python3.14",
+   "gate_file": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a2.py",
+   "gate_sha256": "8d103ce3aece5305cec6908866ebdf2848c4be8cb9158d41e257b5601891cbd1",
+   "core_root": "/mnt/D/EyeKB/mcp_server",
+   "invocation": [
+    "--json",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15C/WAVE15C_A2_g82_r1/raw.json"
+   ]
+  }
+ }
+}

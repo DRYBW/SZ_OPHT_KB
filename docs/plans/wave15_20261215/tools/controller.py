@@ -464,11 +464,14 @@ def execute(arm, gate, rep, frozen, dry_run=False):
         result = {"verdict": "INCOHERENT", "error": str(exc), "facts": sorted(facts)}
 
     manifest_path_used = manifest_path(arm, gate, rep)
+    delta = os.path.join(PLAN, "BASELINE_DELTA_v1_1.md")
     manifest = {
         "record": f"MANIFEST_{QUAL}_{arm}_{gate}_r{rep}",
         "qualification_id": QUAL, "run_id": rid, "arm": arm, "gate": gate,
         "repetition": rep,
         "frozen_inputs": {"path": FROZEN, "sha256": frozen.manifest_sha},
+        "baseline_delta": ({"path": delta, "sha256": sha(delta)} if os.path.exists(delta)
+                           and QUAL.startswith("WAVE15C") else None),
         "preregistration": frozen.m["preregistration"],
         "plan": plan_rec,
         "started_at": t0, "ended_at": t1, "wall_seconds": round(t1 - t0, 2),
@@ -781,6 +784,61 @@ def classify(gate):
             "payload_sha256": {f"{a}_r{r}": v for (a, r), v in payload.items()}}
 
 
+SIDES = {"repository": "B", "serving": "A2"}   # §2 of BASELINE_DELTA_v1_1: one arm per target side
+
+
+def accept_baseline():
+    """Wave 1.5-C §6, and ONLY §6: presence, run-level validity, per-cell repeatability.
+
+    No §9.4 class is issued. A two-side matrix produces no A0/A1 runs, so the four-arm Stage I condition
+    cannot be satisfied here and must never be reported as satisfied.
+    """
+    cells = {}
+    for side, arm in SIDES.items():
+        for gate in ("g153", "g82"):
+            for rep in (1, 2):
+                p = manifest_path(arm, gate, rep)
+                cells.setdefault((side, gate), []).append(
+                    {"repetition": rep, "arm": arm, "path": p,
+                     "manifest": jload(p) if os.path.exists(p) else None})
+
+    missing, invalid = [], []
+    for (side, gate), reps in cells.items():
+        for c in reps:
+            m = c["manifest"]
+            if m is None:
+                missing.append(f"{side}/{gate}/r{c['repetition']}")
+            elif m["verdict"]["verdict"] != "VALID_RUN":
+                invalid.append({"run": m["run_id"], "verdict": m["verdict"]["verdict"],
+                                "primary": m["verdict"].get("primary")})
+    if missing or invalid:
+        return {"state": "INCOMPLETE", "missing": missing, "invalid": invalid,
+                "baseline_published": False,
+                "note": "no formal baseline is published from this batch (§6)"}
+
+    out = {"state": "VALID_BATCH", "baseline_published": True, "cells": {}}
+    for (side, gate), reps in sorted(cells.items()):
+        m1, m2 = reps[0]["manifest"], reps[1]["manifest"]
+        c1, c2 = m1["canonical"]["sha256"], m2["canonical"]["sha256"]
+        same = c1 == c2
+        out["cells"][f"{side}/{gate}"] = {
+            "canonical_r1": c1, "canonical_r2": c2, "repetitions_identical": same,
+            "agg": m1["canonical"].get("schema") and jload(m1["canonical"]["path"])["agg"],
+            "window": [m1["started_at"], max(m2["ended_at"], m1["ended_at"])],
+            "interpreter": m1["plan"]["env"]["interpreter_resolved"],
+            "gate_file": m1["plan"]["gate_file"], "gate_sha256": m1["plan"]["gate_sha256"],
+            "core_root": m1["plan"]["core_root"],
+            "invocation": m1["plan"]["argv"][m1["plan"]["argv"].index("--") + 1:],
+        }
+        if not same:
+            out["state"] = "NON_REPRODUCIBLE"
+            out["baseline_published"] = False
+            out.setdefault("non_reproducible_cells", []).append(f"{side}/{gate}")
+    if not out["baseline_published"]:
+        out["note"] = ("no formal baseline number is published (§6); §10 of v3.13 applies as applicable")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--all", action="store_true")
@@ -789,6 +847,10 @@ def main():
     ap.add_argument("--gate", choices=["g153", "g82"])
     ap.add_argument("-r", "--rep", type=int, choices=[1, 2])
     ap.add_argument("--classify", choices=["g153", "g82"])
+    ap.add_argument("--baseline", action="store_true",
+                    help="run the 8 registered Wave 1.5-C baseline processes (delta v1.1 §2)")
+    ap.add_argument("--accept-baseline", action="store_true",
+                    help="apply only Wave 1.5-C §6 to the baseline manifests; issues no §9.4 class")
     args = ap.parse_args()
 
     os.makedirs(OUTROOT, exist_ok=True)
@@ -796,6 +858,31 @@ def main():
         open(EVENTS, "w").close()
     if not os.path.exists(SEALS):
         open(SEALS, "w").close()
+
+    if args.baseline or args.accept_baseline:
+        if not QUAL.startswith("WAVE15C"):
+            raise SystemExit(f"baseline mode requires WAVE15A_BATCH=WAVE15C…, got {QUAL!r}")
+    if args.accept_baseline:
+        res = accept_baseline()
+        jdump(os.path.join(OUTROOT, "BASELINE_ACCEPTANCE.json"), res)
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+        return 0 if res["baseline_published"] else 3
+    if args.baseline:
+        frozen = Frozen().verify()
+        print(json.dumps({"frozen": frozen.summary()}, ensure_ascii=False))
+        if frozen.blocking:
+            print("BLOCKED: " + ", ".join(frozen.blocking), file=sys.stderr)
+            return 3
+        for side in ("repository", "serving"):
+            for gate in ("g153", "g82"):
+                for rep in (1, 2):
+                    r = execute(SIDES[side], gate, rep, frozen)
+                    print(f"{r['run_id']} ({side}): {r['verdict']['verdict']} "
+                          f"set={r['verdict'].get('failures')}")
+        res = accept_baseline()
+        jdump(os.path.join(OUTROOT, "BASELINE_ACCEPTANCE.json"), res)
+        print(json.dumps({k: res[k] for k in ("state", "baseline_published")}, ensure_ascii=False))
+        return 0 if res["baseline_published"] else 3
 
     if args.classify:
         print(json.dumps(classify(args.classify), ensure_ascii=False, indent=1))
