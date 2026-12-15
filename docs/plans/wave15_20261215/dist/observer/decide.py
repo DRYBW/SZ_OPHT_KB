@@ -37,9 +37,11 @@ FACTS = {
     "FROZEN_INPUT_CHANGED": (
         "F08", None, [],
         "the run did not execute the registered configuration"),
-    "LAUNCH_REFUSED_PREFLIGHT": (
+    "ENV_PRECONDITION_REFUSED": (
         "F08", None, [],
-        "the measured process was never started; downstream evidence is not applicable"),
+        "a registered environment or configuration precondition failed and the launch was refused; "
+        "the measured process was never started, so downstream evidence is not applicable. A refusal "
+        "caused by F12 or F02 does not fire this fact (step 0)"),
 
     # -- F01 / F02: disk objects ---------------------------------------------------------
     "S1_MEMBER_ADDED": (
@@ -48,9 +50,15 @@ FACTS = {
     "S1_MEMBER_DELETED_RENAMED_OR_CHANGED": (
         "F01", None, [],
         "a protected source inventory integrity failure was observed"),
-    "COPY_DIFF_ANNEX_A": (
+    "GATE_ORIGINAL_OR_CORE_CHANGED": (
+        "F01", None, [],
+        "a registered gate original or protected core changed on disk; gate originals are not S1 "
+        "members, so this is the fact that makes the registered F01 trigger reachable"),
+    "COPY_DIFFERS_FROM_ARM_IDENTITY": (
         "F02", None, [],
-        "the copy differs from the registered annex A change"),
+        "the copy differs from the copy identity registered for that arm: A1 requires byte identity "
+        "with the original, A2 and B require exactly the registered annex A transformation. A1 that "
+        "applies the annex A line fails, and so does A2 that omits it"),
 
     # -- F03: the entry module (specificity winner over F04 for the same object) ---------
     "ENTRY_WRONG_SIDE": (
@@ -124,11 +132,23 @@ FACTS = {
         "F11", "F11", [],
         "a field passed the raw checks but no registered rendering rule exists for it; a tool "
         "defect, not a payload finding"),
+    # Fact 33: the registered fallback that keeps INVALID_RUN => F(E) != empty. Its domain is
+    # bounded on purpose: a field marked not applicable never enters it, and any field covered by a
+    # more specific fact is reported under that fact instead.
+    "REQUIRED_FIELD_MISSING_UNCOVERED": (
+        "F11", None, [],
+        "an applicable evidence field required by the preregistration is absent or unverifiable and "
+        "no more specific fact covers it; the field is identified explicitly in the record"),
 
     # -- F10: payload and scoring -------------------------------------------------------
-    "OUTPUT_ABSENT_OR_UNPARSEABLE": (
+    "OUTPUT_ABSENT": (
         "F10", "CANONICALISATION_REJECTED", [],
-        "no canonical payload could be constructed, so no completeness claim either way"),
+        "no output was produced, so no canonical payload exists and no completeness claim is made "
+        "either way"),
+    "OUTPUT_UNPARSEABLE": (
+        "F10", "CANONICALISATION_REJECTED", [],
+        "an output was produced and does not parse; no item set was obtained, so no item-set claim "
+        "is available"),
     "RAW_SCHEMA_OR_DOMAIN_REJECTED": (
         "F10", "CANONICALISATION_REJECTED", [],
         "the value is not admissible; this is not an item-set finding"),
@@ -152,6 +172,51 @@ SUBSUMED_BY = {
     "IDENTITY_UNVERIFIABLE": ("ENTRY_WRONG_SIDE", "ENTRY_OUTSIDE_BOTH_SCOPES"),
 }
 
+# Registered fact number for each fact name (§6.1.2 step 1). Used for exactly one purpose: when
+# several established facts carry the SAME primary F number, the primary REASON is taken from the
+# lowest-numbered of them (C36-3). The order is registered here rather than derived per case, so it
+# cannot drift with the order an implementation happens to visit facts in.
+FACT_IDS = {
+    "GOVERNING_DOC_CHANGED": 1,
+    "FROZEN_INPUT_CHANGED": 2,
+    "ENV_PRECONDITION_REFUSED": 3,
+    "S1_MEMBER_ADDED": 4,
+    "S1_MEMBER_DELETED_RENAMED_OR_CHANGED": 5,
+    "COPY_DIFFERS_FROM_ARM_IDENTITY": 6,
+    "ENTRY_WRONG_SIDE": 7,
+    "ENTRY_OUTSIDE_BOTH_SCOPES": 8,
+    "ENTRY_MISMATCH_OTHER": 9,
+    "NONENTRY_WRONG_SIDE": 10,
+    "NONENTRY_OUTSIDE_BOTH_SCOPES_S3": 11,
+    "IDENTITY_REPLACED": 12,
+    "SAME_SIDE_SET_CHANGED": 13,
+    "IDENTITY_UNVERIFIABLE": 14,
+    "INSIDE_S2_NO_FROZEN_IDENTITY": 15,
+    "EXPECTED_MODULE_ABSENT_FROM_COMPLETE_RECORD": 16,
+    "PREFLIGHT_CONTAMINATED": 17,
+    "P1_RECORD_MISSING": 18,
+    "P2_RECORD_MISSING": 19,
+    "GATE_PATH_PASSED_MISSING": 20,
+    "EXIT_RECORD_MISSING": 21,
+    "MANIFEST_MISSING_OR_UNVERIFIABLE": 22,
+    "RECORD_PRESENT_BUT_UNUSABLE": 23,
+    "OUTPUT_OVERWRITTEN_OR_CHAIN_BROKEN": 24,
+    "OUTPUT_ABSENT": 25,
+    "RAW_SCHEMA_OR_DOMAIN_REJECTED": 26,
+    "ITEM_SET_MISMATCH_OBSERVED": 27,
+    "SCORING_EXCEPTION_EVIDENCED": 28,
+    "ABNORMAL_TERMINATION_OBSERVED": 29,
+    "UNREGISTERED_FIELD_FROM_CONSTRUCTION": 30,
+    "NO_RENDERING_RULE": 31,
+    "GATE_ORIGINAL_OR_CORE_CHANGED": 32,
+    "REQUIRED_FIELD_MISSING_UNCOVERED": 33,
+    # Fact 25b: the same registered fact number as OUTPUT_ABSENT, because the two evidence states
+    # share one reason code and one claim. The tie is immaterial by construction — both resolve to
+    # CANONICALISATION_REJECTED — and stating it this way keeps the reason order from depending on
+    # which of the two output states a run happened to produce.
+    "OUTPUT_UNPARSEABLE": 25,
+}
+
 # Fixed total order used ONLY to choose which failure is reported as primary. It changes reporting
 # order, not the facts, not the failure set and not the verdict. Registered rationale: evidence
 # availability precedes content judgement (you cannot rule on a payload you did not obtain), and
@@ -162,16 +227,20 @@ TOTAL_ORDER = ["F12", "F08", "F01", "F02", "F03", "F04", "F05", "F11", "F10"]
 # it rather than answering: an answer would be a fabricated observation.
 INCOHERENT = [
     # A refused launch produces no run evidence; the evidence is not-applicable, not absent.
-    ("LAUNCH_REFUSED_PREFLIGHT", "P1_RECORD_MISSING"),
-    ("LAUNCH_REFUSED_PREFLIGHT", "P2_RECORD_MISSING"),
-    ("LAUNCH_REFUSED_PREFLIGHT", "EXIT_RECORD_MISSING"),
-    ("LAUNCH_REFUSED_PREFLIGHT", "OUTPUT_ABSENT_OR_UNPARSEABLE"),
-    ("LAUNCH_REFUSED_PREFLIGHT", "RAW_SCHEMA_OR_DOMAIN_REJECTED"),
-    ("LAUNCH_REFUSED_PREFLIGHT", "ITEM_SET_MISMATCH_OBSERVED"),
-    ("LAUNCH_REFUSED_PREFLIGHT", "SCORING_EXCEPTION_EVIDENCED"),
-    ("LAUNCH_REFUSED_PREFLIGHT", "ABNORMAL_TERMINATION_OBSERVED"),
+    ("ENV_PRECONDITION_REFUSED", "P1_RECORD_MISSING"),
+    ("ENV_PRECONDITION_REFUSED", "P2_RECORD_MISSING"),
+    ("ENV_PRECONDITION_REFUSED", "EXIT_RECORD_MISSING"),
+    ("ENV_PRECONDITION_REFUSED", "OUTPUT_ABSENT"),
+    ("ENV_PRECONDITION_REFUSED", "OUTPUT_UNPARSEABLE"),
+    ("ENV_PRECONDITION_REFUSED", "RAW_SCHEMA_OR_DOMAIN_REJECTED"),
+    ("ENV_PRECONDITION_REFUSED", "ITEM_SET_MISMATCH_OBSERVED"),
+    ("ENV_PRECONDITION_REFUSED", "SCORING_EXCEPTION_EVIDENCED"),
+    ("ENV_PRECONDITION_REFUSED", "ABNORMAL_TERMINATION_OBSERVED"),
     # No item set was obtained, so the item-set comparison cannot have been performed.
-    ("OUTPUT_ABSENT_OR_UNPARSEABLE", "ITEM_SET_MISMATCH_OBSERVED"),
+    ("OUTPUT_ABSENT", "ITEM_SET_MISMATCH_OBSERVED"),
+    ("OUTPUT_UNPARSEABLE", "ITEM_SET_MISMATCH_OBSERVED"),
+    # An output cannot both not exist and exist-but-not-parse (facts 25 and 34).
+    ("OUTPUT_ABSENT", "OUTPUT_UNPARSEABLE"),
     # "Identity unobtainable" and "identity verified to be elsewhere" are different observations.
     ("IDENTITY_UNVERIFIABLE", "ENTRY_WRONG_SIDE"),
     ("IDENTITY_UNVERIFIABLE", "ENTRY_OUTSIDE_BOTH_SCOPES"),
@@ -225,23 +294,29 @@ def decide(present, verified=REQUIRED_EVIDENCE):
     failures = sorted({FACTS[n][0] for n in counted}, key=TOTAL_ORDER.index)
     reasons = sorted({FACTS[n][1] for n in counted if FACTS[n][1]})
 
-    # 3. fixed total order picks the reported primary; the F number itself is the primary reason
-    #    when the fact has no dedicated reason code (registered fallback, not an omission)
+    # 3. fixed total order picks the reported primary F; within that F number a second registered
+    #    order (lowest fact ID) picks the reported reason. Neither order can change the failure
+    #    set, the verdict, or which reasons are recorded.
     primary = failures[0] if failures else None
     primary_reason = None
+    primary_fact = None
     if primary:
-        pr = [FACTS[n][1] for n in counted if FACTS[n][0] == primary and FACTS[n][1]]
-        primary_reason = pr[0] if pr else primary
+        contributing = [n for n in counted if FACTS[n][0] == primary]
+        primary_fact = min(contributing, key=lambda n: FACT_IDS[n])
+        primary_reason = FACTS[primary_fact][1] or primary
 
     # 4. VALID_RUN is the result of an empty failure set with all required evidence verified
     missing_required = [e for e in REQUIRED_EVIDENCE if e not in set(verified)]
     if failures:
         verdict = "INVALID_RUN"
     elif missing_required:
-        verdict = "INVALID_RUN"   # cannot be VALID without the required evidence records
+        # Fact 33: incomplete applicable evidence is F11, not a bare verdict. Without this the
+        # implication INVALID_RUN => F(E) != empty would fail, and there would be no primary at all.
+        verdict = "INVALID_RUN"
         failures = ["F11"]
         primary = "F11"
-        primary_reason = "OBSERVATION_MISSING"
+        primary_fact = "REQUIRED_FIELD_MISSING_UNCOVERED"
+        primary_reason = "F11"
     else:
         verdict = "VALID_RUN"
 
@@ -252,6 +327,7 @@ def decide(present, verified=REQUIRED_EVIDENCE):
         "labels": {k: v for k, v in sorted(labels.items())},
         "failures": failures,
         "primary": primary,
+        "primary_fact": primary_fact,
         "primary_reason": primary_reason,
         "reasons": reasons,
         "verdict": verdict,

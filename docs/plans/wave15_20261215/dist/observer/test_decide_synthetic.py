@@ -59,26 +59,26 @@ ck("S4 complete records + proven abnormal termination -> F10",
 ck("S4 does not add F11 when every required record was verified", "F11" not in r["failures"], D._fmt(r))
 
 # 5. launch refused on an empty environment variable -> F08, downstream not applicable
-r = D.decide(["LAUNCH_REFUSED_PREFLIGHT"])
+r = D.decide(["ENV_PRECONDITION_REFUSED"])
 ck("S5 refused launch -> F08 only, INVALID_RUN",
    r["failures"] == ["F08"] and r["verdict"] == "INVALID_RUN", D._fmt(r))
 ck("S5 does not manufacture F10/F11 for evidence that had no production opportunity",
    set(r["failures"]) == {"F08"}, D._fmt(r))
 try:
-    D.decide(["LAUNCH_REFUSED_PREFLIGHT", "P1_RECORD_MISSING"])
+    D.decide(["ENV_PRECONDITION_REFUSED", "P1_RECORD_MISSING"])
     ok, msg = False, "no refusal"
 except D.IncoherentState as e:
     ok, msg = "cannot both hold" in str(e), str(e)
 ck("S5b refused launch + missing P1 is INCOHERENT, not a verdict", ok, msg)
 
 # 6. scoring exception, output unparseable -> SCORING_EXCEPTION + CANONICALISATION_REJECTED
-r = D.decide(["SCORING_EXCEPTION_EVIDENCED", "OUTPUT_ABSENT_OR_UNPARSEABLE"])
+r = D.decide(["SCORING_EXCEPTION_EVIDENCED", "OUTPUT_UNPARSEABLE"])
 ck("S6 both reason codes recorded", r["reasons"] == ["CANONICALISATION_REJECTED", "SCORING_EXCEPTION"],
    D._fmt(r))
 ck("S6 ITEM_SET_MISMATCH is absent (no item set was compared)",
    "ITEM_SET_MISMATCH" not in r["reasons"], D._fmt(r))
 try:
-    D.decide(["SCORING_EXCEPTION_EVIDENCED", "OUTPUT_ABSENT_OR_UNPARSEABLE",
+    D.decide(["SCORING_EXCEPTION_EVIDENCED", "OUTPUT_UNPARSEABLE",
               "ITEM_SET_MISMATCH_OBSERVED"])
     ok, msg = False, "no refusal"
 except D.IncoherentState as e:
@@ -95,7 +95,7 @@ ck("S7 is not reported as F05: a verified location is not an unobtainable identi
    "F05" not in r["failures"], D._fmt(r))
 
 # 8. copy violates the registered diff, other evidence normal -> F02, INVALID_RUN
-r = D.decide(["COPY_DIFF_ANNEX_A"])
+r = D.decide(["COPY_DIFFERS_FROM_ARM_IDENTITY"])
 ck("S8 copy violates annex A -> F02 INVALID_RUN",
    r["failures"] == ["F02"] and r["verdict"] == "INVALID_RUN", D._fmt(r))
 
@@ -128,8 +128,8 @@ ck("B3b no duplicate in the total order", len(D.TOTAL_ORDER) == len(set(D.TOTAL_
 # B4 exhaustive over a representative 10-fact power set: exactly one primary every time,
 #    and the primary is the minimum of the failure set under the registered order.
 rep = ["ENTRY_WRONG_SIDE", "NONENTRY_WRONG_SIDE", "P1_RECORD_MISSING", "P2_RECORD_MISSING",
-       "OUTPUT_ABSENT_OR_UNPARSEABLE", "RAW_SCHEMA_OR_DOMAIN_REJECTED", "S1_MEMBER_ADDED",
-       "COPY_DIFF_ANNEX_A", "EXIT_RECORD_MISSING", "SCORING_EXCEPTION_EVIDENCED"]
+       "OUTPUT_UNPARSEABLE", "RAW_SCHEMA_OR_DOMAIN_REJECTED", "S1_MEMBER_ADDED",
+       "COPY_DIFFERS_FROM_ARM_IDENTITY", "EXIT_RECORD_MISSING", "SCORING_EXCEPTION_EVIDENCED"]
 bad, n_ok = [], 0
 for k in range(len(rep) + 1):
     for combo in itertools.combinations(rep, k):
@@ -152,7 +152,7 @@ ck(f"B4 all {n_ok} coherent subsets of a 10-fact set give exactly one, order-con
    not bad, bad[:3])
 
 # B5 the two examples the document already committed to keep their primary
-r = D.decide(["P1_RECORD_MISSING", "P2_RECORD_MISSING", "OUTPUT_ABSENT_OR_UNPARSEABLE"])
+r = D.decide(["P1_RECORD_MISSING", "P2_RECORD_MISSING", "OUTPUT_UNPARSEABLE"])
 ck("B5 missing both points + no output keeps F11 as primary", r["primary"] == "F11", D._fmt(r))
 r = D.decide(["S1_MEMBER_DELETED_RENAMED_OR_CHANGED", "ENTRY_MISMATCH_OTHER"])
 ck("B5b entry hash change keeps F01 as primary", r["primary"] == "F01", D._fmt(r))
@@ -240,7 +240,7 @@ ck("C2 the new procedure gives exactly one for the same state",
 
 v35_codes = {"—", "F11", "F10", "F04", "F03", "F05", "F01", "F08", "F12"}
 ck("C3 v3.5's table cannot produce F02, a registered Stage I hard failure", "F02" not in v35_codes)
-ck("C4 the new procedure produces F02", D.decide(["COPY_DIFF_ANNEX_A"])["failures"] == ["F02"])
+ck("C4 the new procedure produces F02", D.decide(["COPY_DIFFERS_FROM_ARM_IDENTITY"])["failures"] == ["F02"])
 
 # C5: v3.5 had no registered rule for independent coexistence, so a second primary had to be
 # invented by whoever read it; the new procedure does not need one.
@@ -251,8 +251,112 @@ ck("C5b the new procedure answers that state with one primary and both failures"
    set(D.decide(["P2_RECORD_MISSING", "RAW_SCHEMA_OR_DOMAIN_REJECTED"])["failures"]) == {"F10", "F11"},
    D._fmt(D.decide(["P2_RECORD_MISSING", "RAW_SCHEMA_OR_DOMAIN_REJECTED"])))
 
+print("=== E. the reviewer's T36 states (v3.6 review §11.1) ===")
+# Every state below is pure evidence: no gate, no scoring, no knowledge base.
+T36 = [
+    ("T36-01", ["ENTRY_WRONG_SIDE"], ["F03"], "F03", "F03"),
+    ("T36-02", ["NONENTRY_WRONG_SIDE", "INSIDE_S2_NO_FROZEN_IDENTITY"], ["F04", "F05"], "F04",
+     "OTHER_SIDE_OBSERVED"),
+    ("T36-03", ["GATE_ORIGINAL_OR_CORE_CHANGED"], ["F01"], "F01", "F01"),
+    ("T36-04", ["COPY_DIFFERS_FROM_ARM_IDENTITY"], ["F02"], "F02", "F02"),
+    ("T36-05", ["COPY_DIFFERS_FROM_ARM_IDENTITY"], ["F02"], "F02", "F02"),
+    ("T36-06", ["REQUIRED_FIELD_MISSING_UNCOVERED"], ["F11"], "F11", "F11"),
+    ("T36-07", ["GOVERNING_DOC_CHANGED"], ["F12"], "F12", "F12"),
+    ("T36-08", ["COPY_DIFFERS_FROM_ARM_IDENTITY"], ["F02"], "F02", "F02"),
+    ("T36-09", ["PREFLIGHT_CONTAMINATED"], ["F05"], "F05", "F05"),
+    ("T36-10", ["SCORING_EXCEPTION_EVIDENCED", "OUTPUT_UNPARSEABLE"], ["F10"], "F10",
+     "CANONICALISATION_REJECTED"),
+    ("T36-11", ["P1_RECORD_MISSING", "EXIT_RECORD_MISSING"], ["F11"], "F11", "OBSERVATION_MISSING"),
+    ("T36-12", ["NONENTRY_WRONG_SIDE", "NONENTRY_OUTSIDE_BOTH_SCOPES_S3"], ["F04"], "F04",
+     "OTHER_SIDE_OBSERVED"),
+    ("T36-13", ["NO_RENDERING_RULE"], ["F11"], "F11", "F11"),
+]
+for ident, facts, fset, prim, preason in T36:
+    r = D.decide(facts)
+    ck(f"{ident} failure set is {fset}, primary {prim}, reason {preason}",
+       r["failures"] == fset and r["primary"] == prim and r["primary_reason"] == preason,
+       D._fmt(r))
+
+r = D.decide([])
+ck("T36-14 an empty failure set with verified evidence is VALID_RUN with NO primary",
+   r["verdict"] == "VALID_RUN" and r["primary"] is None and r["primary_reason"] is None,
+   D._fmt(r))
+ck("T36-14b the same empty set without the required evidence is F11, not a bare verdict",
+   D.decide([], verified=())[ "failures"] == ["F11"])
+
+# T36-07 / T36-08: refusing to launch must not add F08. This is the v3.6 defect, asserted as a
+# property: no refusal ground other than the environment precondition may reach F08.
+ck("T36-07b an F12 refusal does not add F08",
+   "F08" not in D.decide(["GOVERNING_DOC_CHANGED"])["failures"])
+ck("T36-08b an F02 refusal does not add F08",
+   "F08" not in D.decide(["COPY_DIFFERS_FROM_ARM_IDENTITY"])["failures"])
+ck("T36-09b an observer-baseline refusal is F05, not F08",
+   D.decide(["PREFLIGHT_CONTAMINATED"])["failures"] == ["F05"])
+
+# T36-16 / T36-17 are Stage II comparisons: they are decided by §9.3, not by this module, so what
+# is asserted here is the class boundary they feed. Their payload equality rule is tested with the
+# canonicaliser/canonical identity, not with the failure table.
+print("=== F. properties the reviewer required of the report, not just of the set ===")
+# F1: exactly one primary reason, over all 1023 non-empty coherent subsets of a representative set.
+rep = ["P1_RECORD_MISSING", "EXIT_RECORD_MISSING", "OUTPUT_UNPARSEABLE",
+       "SCORING_EXCEPTION_EVIDENCED", "RAW_SCHEMA_OR_DOMAIN_REJECTED", "ENTRY_WRONG_SIDE",
+       "NONENTRY_WRONG_SIDE", "REQUIRED_FIELD_MISSING_UNCOVERED", "NO_RENDERING_RULE",
+       "GATE_ORIGINAL_OR_CORE_CHANGED"]
+bad_single, bad_reason, n_nonempty = [], [], 0
+for mask in range(1, 1 << len(rep)):
+    sel = [rep[i] for i in range(len(rep)) if mask >> i & 1]
+    try:
+        r = D.decide(sel)
+    except D.IncoherentState:
+        continue
+    n_nonempty += 1
+    if r["primary"] is None or len({r["primary_reason"]}) != 1:
+        bad_single.append((sel, r["primary"], r["primary_reason"]))
+    contributing = [n for n in r["facts"] if D.FACTS[n][0] == r["primary"]]
+    want = D.FACTS[min(contributing, key=lambda n: D.FACT_IDS[n])][1] or r["primary"]
+    if r["primary_reason"] != want:
+        bad_reason.append((sel, r["primary_reason"], want))
+ck(f"F1 over all {n_nonempty} non-empty coherent subsets each has exactly one primary and one reason",
+   not bad_single, bad_single[:3])
+ck("F1b that reason is always the one from the lowest-numbered contributing fact",
+   not bad_reason, bad_reason[:3])
+
+# F2: input order must not move anything the report says.
+import itertools
+bad_perm = []
+for sel in (["P1_RECORD_MISSING", "EXIT_RECORD_MISSING"],
+            ["SCORING_EXCEPTION_EVIDENCED", "OUTPUT_UNPARSEABLE"],
+            ["NONENTRY_WRONG_SIDE", "NONENTRY_OUTSIDE_BOTH_SCOPES_S3"],
+            ["P1_RECORD_MISSING", "REQUIRED_FIELD_MISSING_UNCOVERED"]):
+    base = D.decide(sel)
+    for perm in itertools.permutations(sel):
+        r = D.decide(list(perm))
+        if (r["failures"], r["primary"], r["primary_reason"], r["reasons"], r["verdict"]) != \
+           (base["failures"], base["primary"], base["primary_reason"], base["reasons"],
+                base["verdict"]):
+            bad_perm.append((sel, perm))
+ck("F2 failure set, primary, primary reason, all reasons and verdict are order-invariant",
+   not bad_perm, bad_perm[:3])
+
+# F3: the same-F reason ambiguity that v3.6 left open is now a failing assertion.
+def v36_primary_reason(facts):
+    """v3.6: 'when the primary fact has a dedicated reason code, that code is the primary reason'.
+    With several such facts any of them is admissible, so the state has more than one legal answer."""
+    r = D.decide(facts)
+    return [D.FACTS[n][1] for n in r["facts"]
+            if D.FACTS[n][0] == r["primary"] and D.FACTS[n][1]]
+
+amb = v36_primary_reason(["SCORING_EXCEPTION_EVIDENCED", "OUTPUT_UNPARSEABLE"])
+ck("F3 v3.6's rule admitted two primary reasons for one state (the reviewer's counterexample)",
+   len(amb) > 1, amb)
+ck("F3b v3.7 returns exactly one, and keeps the other in all_reasons",
+   len({D.decide(['SCORING_EXCEPTION_EVIDENCED', 'OUTPUT_UNPARSEABLE'])['primary_reason']}) == 1
+   and "SCORING_EXCEPTION" in D.decide(
+       ["SCORING_EXCEPTION_EVIDENCED", "OUTPUT_UNPARSEABLE"])["reasons"],
+   D.decide(["SCORING_EXCEPTION_EVIDENCED", "OUTPUT_UNPARSEABLE"]))
+
 print("---")
 if fails:
     print(f"{len(fails)} FAILED: {fails}")
     sys.exit(1)
-print("ALL DECISION-TABLE SYNTHETIC TESTS PASSED (including the v3.5 comparison)")
+print("ALL DECISION-TABLE SYNTHETIC TESTS PASSED (including the v3.5 and v3.6 comparisons)")
