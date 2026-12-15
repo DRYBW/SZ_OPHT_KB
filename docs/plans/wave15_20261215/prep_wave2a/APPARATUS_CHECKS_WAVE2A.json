@@ -1,0 +1,232 @@
+{
+  "C1_C2_per_arm_launch": {
+    "R0": {
+      "arm_recorded": "R0",
+      "classes": [],
+      "failures": [],
+      "identity": {
+        "arm": "R0",
+        "core_root_passed": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/prep_wave2a/R0/mcp_server",
+        "exit_state": "returned",
+        "failures": [],
+        "gate": "g153",
+        "gate_argv": [
+          "--probe"
+        ],
+        "gate_path_declared": "/tmp/wave2a_apparatus_eyirs3hc/STUBGATE.py",
+        "gate_path_passed": "/tmp/wave2a_apparatus_eyirs3hc/STUBGATE.py",
+        "gate_sha256": "6b98ddb460320e89d9ccbbab939323b8441c8fc7f95564467fe06a3088d059d0",
+        "inputs_after": {},
+        "inputs_after_p1": {},
+        "inputs_before": {},
+        "inputs_changed": [],
+        "inventory_source": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS_WAVE2A_R0.json",
+        "n_inventory": 21,
+        "observation_classes": [],
+        "pending_reason": "P2 is taken by the atexit handler and has not run yet",
+        "phase": "FINAL",
+        "qualification_id": "WAVE2A_LAUNCHTEST",
+        "run_id": "LAUNCHTEST_R0",
+        "s1_integrity": {
+          "changed_or_missing": [],
+          "members_added": {
+            "repository": [],
+            "serving": []
+          },
+          "members_missing": {
+            "repository": [],
+            "serving": []
+          }
+        },
+        "s3_names": [
+          "eyekb_core",
+          "eyekb_states",
+          "eyekb_tree_matrix",
+          "tree_matrix_helper"
+        ],
+        "target_side": "repository",
+        "verdict": "VALID_RUN"
+      },
+      "out_dir": "/tmp/wave2a_apparatus_eyirs3hc/out_perarm_R0",
+      "rc": 0,
+      "run_id": "LAUNCHTEST_R0",
+      "stderr": "",
+      "stdout": "STUB_GATE start cwd=/tmp/wave2a_apparatus_eyirs3hc/cwd_perarm_R0\n{\"stub_gate\": true, \"core_file\": \"/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/prep_wave2a/R0/mcp_server/eyekb_core.py\", \"has_alias\": false}\nSTUB_GATE end\n{\"run_id\": \"LAUNCHTEST_R0\", \"verdict\": \"VALID_RUN\", \"exit_state\": \"returned\", \"classes\": [], \"reason_code\": null, \"failures\": []}\n",
+      "tag": "perarm_R0",
+      "target_side": "repository",
+      "verdict": "VALID_RUN"
+    },
+    "R1": {
+      "arm_recorded": "R1",
+      "classes": [],
+      "failures": [],
+      "identity": {
+        "arm": "R1",
+        "core_root_passed": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/prep_wave2a/R1/mcp_server",
+        "exit_state": "returned",
+        "failures": [],
+        "gate": "g153",
+        "gate_argv": [
+          "--probe"
+        ],
+        "gate_path_declared": "/tmp/wave2a_apparatus_eyirs3hc/STUBGATE.py",
+        "gate_path_passed": "/tmp/wave2a_apparatus_eyirs3hc/STUBGATE.py",
+        "gate_sha256": "6b98ddb460320e89d9ccbbab939323b8441c8fc7f95564467fe06a3088d059d0",
+        "inputs_after": {},
+        "inputs_after_p1": {},
+        "inputs_before": {},
+        "inputs_changed": [],
+        "inventory_source": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS_WAVE2A_R1.json",
+        "n_inventory": 21,
+        "observation_classes": [],
+        "pending_reason": "P2 is taken by the atexit handler and has not run yet",
+        "phase": "FINAL",
+        "qualification_id": "WAVE2A_LAUNCHTEST",
+        "run_id": "LAUNCHTEST_R1",
+        "s1_integrity": {
+          "changed_or_missing": [],
+          "members_added": {
+            "repository": [],
+            "serving": []
+          },
+          "members_missing": {
+            "repository": [],
+            "serving": []
+          }
+        },
+        "s3_names": [
+          "eyekb_core",
+          "eyekb_states",
+          "eyekb_tree_matrix",
+          "tree_matrix_helper"
+        ],
+        "target_side": "repository",
+        "verdict": "VALID_RUN"
+      },
+      "out_dir": "/tmp/wave2a_apparatus_eyirs3hc/out_perarm_R1",
+      "rc": 0,
+      "run_id": "LAUNCHTEST_R1",
+      "stderr": "",
+      "stdout": "STUB_GATE start cwd=/tmp/wave2a_apparatus_eyirs3hc/cwd_perarm_R1\n{\"stub_gate\": true, \"core_file\": \"/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/prep_wave2a/R1/mcp_server/eyekb_core.py\", \"has_alias\": true}\nSTUB_GATE end\n{\"run_id\": \"LAUNCHTEST_R1\", \"verdict\": \"VALID_RUN\", \"exit_state\": \"returned\", \"classes\": [], \"reason_code\": null, \"failures\": []}\n",
+      "tag": "perarm_R1",
+      "target_side": "repository",
+      "verdict": "VALID_RUN"
+    }
+  },
+  "C1_arm_names_accepted": {
+    "arm_recorded_R0": "R0",
+    "arm_recorded_R1": "R1",
+    "classes_R0": [],
+    "classes_R1": [],
+    "conclusion": "PASS — the observer takes the arm as a free string and records it verbatim; no arm-name validation exists to fail",
+    "verdict_R0": "VALID_RUN",
+    "verdict_R1": "VALID_RUN"
+  },
+  "C2_copied_core_under_per_arm_manifest": {
+    "conclusion": "PASS — a copied core is accepted when the copy is itself a registered scope; target_side reads 'repository' and no NAME_SHADOWING arises",
+    "name_shadowing_R0": false,
+    "name_shadowing_R1": false,
+    "target_side_R0": "repository",
+    "target_side_R1": "repository"
+  },
+  "C2_negative_control_parent_manifest": {
+    "classes": [
+      "NAME_SHADOWING"
+    ],
+    "failures": [
+      "F04 NAME_SHADOWING"
+    ],
+    "note": "this is the failure the per-arm manifest exists to avoid: with the parent manifest the arm's tree is outside both registered scopes",
+    "target_side": "other",
+    "verdict": "INVALID_RUN"
+  },
+  "C3_fact_wiring": {
+    "F01_gate_original_trigger_reachable": false,
+    "F02_reachable_from_launch_path": false,
+    "answer_to_C3": "F02 does not fire when the two arms differ in core bytes, because nothing in the launch path emits it; its subject is the gate copy (annex A), never the core. Core differences are governed by S1 (F01 family) and by target_side (F04 family).",
+    "control_fact_fires": true,
+    "note": "the control proves the probe is not vacuous: a wrong registered hash does produce a blocking fact when the fact is wired. The two gates-registered facts are not wired in this controller version, so a wrong gate copy and a wrong gate original are recorded as mismatched rows only.",
+    "probes": [
+      {
+        "blocking_facts": [],
+        "label": "gate_copy_hash_wrong",
+        "mismatched_objects": [
+          "copy:GATE153:a1"
+        ]
+      },
+      {
+        "blocking_facts": [],
+        "label": "gate_original_hash_wrong",
+        "mismatched_objects": [
+          "gate_original:serving:GATE153"
+        ]
+      },
+      {
+        "blocking_facts": [
+          "GOVERNING_DOC_CHANGED"
+        ],
+        "label": "prereg_hash_wrong_control",
+        "mismatched_objects": [
+          "preregistration"
+        ]
+      }
+    ]
+  },
+  "C4_controller_accepts_arm_R0": {
+    "accepted": false,
+    "rc": 2,
+    "stderr_tail": [
+      "controller.py: error: argument --arm: invalid choice: 'R0' (choose from A0, A1, A2, B)"
+    ]
+  },
+  "C4_section_9_4_classifier": {
+    "R0_R1_in_ARMS": [
+      false,
+      false
+    ],
+    "class_issued": null,
+    "conclusion": "no §9.4 class can be issued for a two-arm matrix: the classifier needs A0/A1/A2/B and returns INCOMPLETE otherwise",
+    "controller_ARMS": [
+      "A0",
+      "A1",
+      "A2",
+      "B"
+    ],
+    "returned": {
+      "gate": "g153",
+      "stage1": {
+        "invalid": [],
+        "missing": [
+          "A0_r1",
+          "A0_r2",
+          "A1_r1",
+          "A1_r2",
+          "A2_r1",
+          "A2_r2",
+          "B_r1",
+          "B_r2"
+        ]
+      },
+      "state": "INCOMPLETE"
+    }
+  },
+  "C5_seals": {
+    "reachable_for_R0_R1": false,
+    "reason": "sealing happens inside the controller's per-run path, which cannot be reached for these arms (C4: ARMS has no R0/R1; C2: the controller reads the single parent manifest from a fixed path). Registered as OPEN, not simulated.",
+    "seal_path_in_controller": "out/<QUAL>/SEALS.jsonl, appended only when a manifest is sealed"
+  },
+  "formal_chains_after": {
+    "EVENTS.jsonl": "fd21d25ab52a5748f6ccd534bc29409af1743ee574721fab12c3b267b9c74826",
+    "SEALS.jsonl": "c2699e7925b7fb294407047a7b6f3d474aafa06f1cee12f90d37756ed3a3eecb"
+  },
+  "formal_chains_before": {
+    "EVENTS.jsonl": "fd21d25ab52a5748f6ccd534bc29409af1743ee574721fab12c3b267b9c74826",
+    "SEALS.jsonl": "c2699e7925b7fb294407047a7b6f3d474aafa06f1cee12f90d37756ed3a3eecb"
+  },
+  "formal_chains_untouched": true,
+  "generated_by": "tools/apparatus_checks_wave2a.py",
+  "non_scoring": true,
+  "score_values_produced": 0,
+  "scoring_runs_launched": 0,
+  "scratch_dir": "/tmp/wave2a_apparatus_eyirs3hc"
+}

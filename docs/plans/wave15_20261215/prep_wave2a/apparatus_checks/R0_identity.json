@@ -1,0 +1,43 @@
+{
+ "qualification_id": "WAVE2A_LAUNCHTEST",
+ "run_id": "LAUNCHTEST_R0",
+ "arm": "R0",
+ "gate": "g153",
+ "gate_path_declared": "/tmp/wave2a_apparatus_eyirs3hc/STUBGATE.py",
+ "gate_path_passed": "/tmp/wave2a_apparatus_eyirs3hc/STUBGATE.py",
+ "gate_sha256": "6b98ddb460320e89d9ccbbab939323b8441c8fc7f95564467fe06a3088d059d0",
+ "core_root_passed": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/prep_wave2a/R0/mcp_server",
+ "target_side": "repository",
+ "inventory_source": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS_WAVE2A_R0.json",
+ "n_inventory": 21,
+ "s3_names": [
+  "eyekb_core",
+  "eyekb_states",
+  "eyekb_tree_matrix",
+  "tree_matrix_helper"
+ ],
+ "gate_argv": [
+  "--probe"
+ ],
+ "inputs_before": {},
+ "exit_state": "returned",
+ "inputs_after_p1": {},
+ "phase": "FINAL",
+ "verdict": "VALID_RUN",
+ "pending_reason": "P2 is taken by the atexit handler and has not run yet",
+ "inputs_after": {},
+ "inputs_changed": [],
+ "s1_integrity": {
+  "changed_or_missing": [],
+  "members_added": {
+   "serving": [],
+   "repository": []
+  },
+  "members_missing": {
+   "serving": [],
+   "repository": []
+  }
+ },
+ "observation_classes": [],
+ "failures": []
+}

@@ -1,0 +1,37 @@
+{
+ "generated_by": "tools/build_wave2a_manifests.py",
+ "parent_manifest_sha256": "cb5e180b18b0f55c70d6fa7b3e019d4003596f35085660da0eb51bce38d8d94d",
+ "parent_edited": false,
+ "preregistration_sha256": "a7d0e85ff3aa085e1acc75ca4d05e42434b60fa39307967ff6d63a0a9b08357f",
+ "manifests": {
+  "R0": {
+   "path": "FROZEN_INPUTS_WAVE2A_R0.json",
+   "sha256": "69886fdd0494359134947fe1db5676ef7b5bbb83302540d92d0c270a151328d4",
+   "repository_scope": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/prep_wave2a/R0/mcp_server",
+   "n_s1": 21,
+   "core_sha256": "f6e199257e068be5c3c65ad1ed959cf6592196aee6e8c754fb8c2d8ece48f3ce"
+  },
+  "R1": {
+   "path": "FROZEN_INPUTS_WAVE2A_R1.json",
+   "sha256": "e3ce054dde598c23152521dc1dea2e878d3bf8bceee7838459ea8d921588f85a",
+   "repository_scope": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/prep_wave2a/R1/mcp_server",
+   "n_s1": 21,
+   "core_sha256": "41f404da03ff23ee7493e9fdf0abaac8c00cfb45f126a56c3b2764e60cf93223"
+  }
+ },
+ "R0_vs_R1_top_level_differences": [
+  "qualification_id",
+  "record",
+  "s1_inventory",
+  "scopes",
+  "wave2a"
+ ],
+ "differing_core_sha256": {
+  "R0": "f6e199257e068be5c3c65ad1ed959cf6592196aee6e8c754fb8c2d8ece48f3ce",
+  "R1": "41f404da03ff23ee7493e9fdf0abaac8c00cfb45f126a56c3b2764e60cf93223"
+ },
+ "differing_crosswalk_sha256": {
+  "R0": "8e0702c9888b53ed442a67948ce145a0c5b0fd27144c6af5ced18f447db0e6d2",
+  "R1": "d0f2aef58ccea001275b8a2ecd1219acc86ccb47ad0c0ed72606599b6f5831eb"
+ }
+}

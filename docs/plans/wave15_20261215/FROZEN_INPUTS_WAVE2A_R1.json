@@ -1,0 +1,356 @@
+{
+ "record": "FROZEN_INPUTS_WAVE2A_R1",
+ "qualification_id": "WAVE2A_R1",
+ "date": "2026-12-15",
+ "preregistration": {
+  "path": "PREREG_WAVE2A_ALIAS_v3.md",
+  "sha256": "a7d0e85ff3aa085e1acc75ca4d05e42434b60fa39307967ff6d63a0a9b08357f",
+  "note": "SHA-256 frozen at approval; any change to arms, frozen inputs, failure conditions, canonicalisation or acceptance rules is a new version (§0)"
+ },
+ "scopes": {
+  "serving": "/mnt/D/EyeKB/mcp_server",
+  "repository": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/prep_wave2a/R1/mcp_server"
+ },
+ "s3_names": [
+  "eyekb_core",
+  "eyekb_states",
+  "eyekb_tree_matrix",
+  "tree_matrix_helper"
+ ],
+ "s3_rationale": "four names with target-import semantics. __init__ and __main__ are excluded by construction: they are file-organisation conventions, and a name-keyed pre-run baseline would match the interpreter's own __main__ and refuse every run (R10a). They remain in S1 and are covered by disk integrity and by S2 path checks.",
+ "s1_inventory": [
+  {
+   "side": "serving",
+   "relpath": "calllog.py",
+   "abspath": "/mnt/D/EyeKB/mcp_server/calllog.py",
+   "sha256": "182de99d626af0867eb5cf9ae5aa9503d5d0472b2637cdee7d19ab6f8796a25d",
+   "bytes": 9163
+  },
+  {
+   "side": "serving",
+   "relpath": "eyekb_core.py",
+   "abspath": "/mnt/D/EyeKB/mcp_server/eyekb_core.py",
+   "sha256": "1ac69fdbfff16af53f713425c8190b7f92d9f5033a3c2128f3f3e448815fb1e9",
+   "bytes": 111037
+  },
+  {
+   "side": "serving",
+   "relpath": "eyekb_states.py",
+   "abspath": "/mnt/D/EyeKB/mcp_server/eyekb_states.py",
+   "sha256": "431074a4dcbcfef8be3b27a0037fe664f170bd01d67eb6e25c43f46a972b9128",
+   "bytes": 76200
+  },
+  {
+   "side": "serving",
+   "relpath": "eyekb_tree_matrix.py",
+   "abspath": "/mnt/D/EyeKB/mcp_server/eyekb_tree_matrix.py",
+   "sha256": "e03b51fae52002ca49770a0714d94d2347d6c4cbdf49ddaac1d84ab635344eb9",
+   "bytes": 17315
+  },
+  {
+   "side": "serving",
+   "relpath": "rewrite_cn.py",
+   "abspath": "/mnt/D/EyeKB/mcp_server/rewrite_cn.py",
+   "sha256": "a582e705edab87f0cd8d6b22506d7bdcd1883744a033dc4372647ce56fae1711",
+   "bytes": 19808
+  },
+  {
+   "side": "serving",
+   "relpath": "server.py",
+   "abspath": "/mnt/D/EyeKB/mcp_server/server.py",
+   "sha256": "6a12f7aceb95b5bdffab4bb4288c5fe003e05d0930c2b2865202038fb5dba36a",
+   "bytes": 39457
+  },
+  {
+   "side": "serving",
+   "relpath": "softflags.py",
+   "abspath": "/mnt/D/EyeKB/mcp_server/softflags.py",
+   "sha256": "a2c6aebdfa454c1d226f53cad9f6e766cbb113b7173f600efb575e38a57e5a75",
+   "bytes": 20129
+  },
+  {
+   "side": "serving",
+   "relpath": "species_route.py",
+   "abspath": "/mnt/D/EyeKB/mcp_server/species_route.py",
+   "sha256": "c3610c19701430cc56c69e914ba875638ce8d5d794a6258a4cdef3a5e364134b",
+   "bytes": 14744
+  },
+  {
+   "side": "serving",
+   "relpath": "tree_matrix_helper.py",
+   "abspath": "/mnt/D/EyeKB/mcp_server/tree_matrix_helper.py",
+   "sha256": "bc761d3ba6d7393327632779bb0c94dec8f978571f2a4aebb85632623bee9c9b",
+   "bytes": 9472
+  },
+  {
+   "side": "serving",
+   "relpath": "verify_db_path_guard.py",
+   "abspath": "/mnt/D/EyeKB/mcp_server/verify_db_path_guard.py",
+   "sha256": "751b4badd5977729d873e5a51ede6e7ccdc5f845323d68040c8e6481ce30d3bd",
+   "bytes": 8641
+  },
+  {
+   "side": "repository",
+   "relpath": "__init__.py",
+   "abspath": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/prep_wave2a/R1/mcp_server/__init__.py",
+   "sha256": "26bcce0f2b2da8eaf2adc1db6710cf66ef958f32e8ab4e6f7d02c387f2cfb6ec",
+   "bytes": 296
+  },
+  {
+   "side": "repository",
+   "relpath": "__main__.py",
+   "abspath": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/prep_wave2a/R1/mcp_server/__main__.py",
+   "sha256": "33b86d851ad85ba2d9eb1164363e4a6aa1c011e91caf61118e3f3ea3ac5de952",
+   "bytes": 785
+  },
+  {
+   "side": "repository",
+   "relpath": "calllog.py",
+   "abspath": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/prep_wave2a/R1/mcp_server/calllog.py",
+   "sha256": "182de99d626af0867eb5cf9ae5aa9503d5d0472b2637cdee7d19ab6f8796a25d",
+   "bytes": 9163
+  },
+  {
+   "side": "repository",
+   "relpath": "corpus_stats.py",
+   "abspath": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/prep_wave2a/R1/mcp_server/corpus_stats.py",
+   "sha256": "5de5e966d9ac0a8f177801f2d3cc4c90e2431397fed1022701339704ec5e408c",
+   "bytes": 4855
+  },
+  {
+   "side": "repository",
+   "relpath": "eyekb_core.py",
+   "abspath": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/prep_wave2a/R1/mcp_server/eyekb_core.py",
+   "sha256": "41f404da03ff23ee7493e9fdf0abaac8c00cfb45f126a56c3b2764e60cf93223",
+   "bytes": 126284
+  },
+  {
+   "side": "repository",
+   "relpath": "eyekb_states.py",
+   "abspath": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/prep_wave2a/R1/mcp_server/eyekb_states.py",
+   "sha256": "b4c35eaa3518ca5d7678149d568ce7d02bc2bc16e1d5f03232095bef8b5c6851",
+   "bytes": 77403
+  },
+  {
+   "side": "repository",
+   "relpath": "ontology_layer.py",
+   "abspath": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/prep_wave2a/R1/mcp_server/ontology_layer.py",
+   "sha256": "bc9dc1460120bd04d022240558fc24f8b600c498bd3dcc5f3f3b076e25db5efa",
+   "bytes": 44068
+  },
+  {
+   "side": "repository",
+   "relpath": "rewrite_cn.py",
+   "abspath": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/prep_wave2a/R1/mcp_server/rewrite_cn.py",
+   "sha256": "a582e705edab87f0cd8d6b22506d7bdcd1883744a033dc4372647ce56fae1711",
+   "bytes": 19808
+  },
+  {
+   "side": "repository",
+   "relpath": "server.py",
+   "abspath": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/prep_wave2a/R1/mcp_server/server.py",
+   "sha256": "d6fe0edd778c9e206ed0869cc0ba1b18291c75318ade9ef0b8c37f080a3f1e28",
+   "bytes": 52244
+  },
+  {
+   "side": "repository",
+   "relpath": "softflags.py",
+   "abspath": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/prep_wave2a/R1/mcp_server/softflags.py",
+   "sha256": "a2c6aebdfa454c1d226f53cad9f6e766cbb113b7173f600efb575e38a57e5a75",
+   "bytes": 20129
+  },
+  {
+   "side": "repository",
+   "relpath": "species_route.py",
+   "abspath": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/prep_wave2a/R1/mcp_server/species_route.py",
+   "sha256": "c3610c19701430cc56c69e914ba875638ce8d5d794a6258a4cdef3a5e364134b",
+   "bytes": 14744
+  }
+ ],
+ "s1_counts": {
+  "serving": 10,
+  "repository": 11
+ },
+ "s1_total": 21,
+ "name_overlap": {
+  "shared": [
+   "calllog.py",
+   "eyekb_core.py",
+   "eyekb_states.py",
+   "rewrite_cn.py",
+   "server.py",
+   "softflags.py",
+   "species_route.py"
+  ],
+  "serving_only": [
+   "eyekb_tree_matrix.py",
+   "tree_matrix_helper.py",
+   "verify_db_path_guard.py"
+  ],
+  "repository_only": [
+   "__init__.py",
+   "__main__.py",
+   "corpus_stats.py",
+   "ontology_layer.py"
+  ]
+ },
+ "extractor": {
+  "path": "tools/extract.py",
+  "sha256": "41035227f08579c9b6a3bcaadacf6d406bc729d8a77f43f63d8b688467a29f6d"
+ },
+ "extractor_validation": {
+  "path": "frozen/EXTRACTOR_VALIDATION.json",
+  "sha256": "7414817e6ab6be391666978bea4a69de771ba695a74b4da61519f34ab50869e4"
+ },
+ "expected_identity_multisets": {
+  "g153": {
+   "path": "frozen/frozen153.json",
+   "sha256": "d185635209b40311dd2294f1e6114f506b66c58aa77a2aa07e8b0b2f9d5920de"
+  },
+  "g82": {
+   "path": "frozen/frozen82.json",
+   "sha256": "d1a7885c5fbb1a924bbaf59834cb68aa05c61d3940b111dfdee22a0f1430a49c"
+  }
+ },
+ "tools": {
+  "observer": {
+   "path": "dist/observer/observer.py",
+   "sha256": "86e59796d1ce304bd559d20dff37f24fae7af18b49a8c382dc0a956c12bdac2c"
+  },
+  "canonicaliser": {
+   "path": "dist/observer/canonicalise.py",
+   "sha256": "55e08bfc2a2c73f38bbae35dd80fad140e8d888096e6681d258be62523afeb3e"
+  },
+  "decide": {
+   "path": "dist/observer/decide.py",
+   "sha256": "991e1b9a4a700a3ca8e613ff60036c903759cd83d2b6414fdf14ce5aaf91c307"
+  }
+ },
+ "not_covered": "Python bytecode caches, site-packages, extension modules, and any code outside the two registered directory scopes. This inventory freezes every Python source file present in scope at freeze time; it does not claim that all executable code comes from these files.",
+ "gate_originals": {
+  "serving": {
+   "GATE153": {
+    "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py",
+    "sha256": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+    "bytes": 16206
+   },
+   "GATE82": {
+    "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py",
+    "sha256": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+    "bytes": 6080
+   }
+  },
+  "archived_generator": {
+   "GATE153": {
+    "path": "/mnt/D/EyeKB/plans/core_fork_inventory_20261214/FROZEN_ARCHIVE/evaluation_harness/GATE153.py",
+    "sha256": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+    "bytes": 16206
+   },
+   "GATE82": {
+    "path": "/mnt/D/EyeKB/plans/core_fork_inventory_20261214/FROZEN_ARCHIVE/evaluation_harness/GATE82.py",
+    "sha256": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+    "bytes": 6080
+   }
+  }
+ },
+ "annex_a": {
+  "GATE153": {
+   "line": 13,
+   "old": "sys.path.insert(0, \"/mnt/D/EyeKB/mcp_server\")",
+   "new": "sys.path.insert(0, os.environ.get(\"EYEKB_GATE_CORE_ROOT\", \"/mnt/D/EyeKB/mcp_server\"))"
+  },
+  "GATE82": {
+   "line": 20,
+   "old": "sys.path.insert(0, \"/mnt/D/EyeKB/mcp_server\")",
+   "new": "sys.path.insert(0, os.environ.get(\"EYEKB_GATE_CORE_ROOT\", \"/mnt/D/EyeKB/mcp_server\"))"
+  }
+ },
+ "expected_copy_identities": {
+  "GATE153": {
+   "a1": {
+    "path": "dist/gates/GATE153.a1.py",
+    "sha256": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6"
+   },
+   "a2": {
+    "path": "dist/gates/GATE153.a2.py",
+    "sha256": "3916d8ba9427183dadd8e35765d83627a7ea2b9a17426cc082d2184bdab83c19"
+   }
+  },
+  "GATE82": {
+   "a1": {
+    "path": "dist/gates/GATE82.a1.py",
+    "sha256": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca"
+   },
+   "a2": {
+    "path": "dist/gates/GATE82.a2.py",
+    "sha256": "8d103ce3aece5305cec6908866ebdf2848c4be8cb9158d41e257b5601891cbd1"
+   }
+  }
+ },
+ "batch_controller": {
+  "path": "tools/controller.py",
+  "sha256": "1ea62a1658ee4f385e3b233693eb19963e611d6ddb91957fee4e3f5275d152fc",
+  "note": "recorded, not adjudicated: §5.2 gives the controller the launch/exit/manifest duties and §11's registered execution-tool set is unchanged. This key was added before the first qualifying run because the controller did not exist at freeze time; a mismatch is a bookkeeping finding about the record, not an F08 fact about a run."
+ },
+ "revisions": [
+  {
+   "revision": "R-2026-12-15-1",
+   "object": "tools.observer",
+   "old": "abe1e4d96165e574c14ec403547e82c377c643c7cf5789f122da873dcc76cbe0",
+   "new": "86e59796d1ce304bd559d20dff37f24fae7af18b49a8c382dc0a956c12bdac2c",
+   "reason": "conformance to registered fact 13: classify() compared PRE->P1/P2 instead of P1<->P2",
+   "detail": "docs/plans/wave15_20261215/CHANGES_v3_13_fact13.md"
+  },
+  {
+   "revision": "R-2026-12-15-1",
+   "object": "batch_controller",
+   "old": null,
+   "new": "76b560bcf9fc4936ed34e8e38c3762d60bc50f38a489206057326668faf8e9f1",
+   "reason": "add the process §5.2 assigns the launch/exit/manifest duties to",
+   "detail": "same"
+  },
+  {
+   "revision": "R-2026-12-15-2",
+   "object": "batch_controller",
+   "old": "76b560bcf9fc4936ed34e8e38c3762d60bc50f38a489206057326668faf8e9f1",
+   "new": "1ea62a1658ee4f385e3b233693eb19963e611d6ddb91957fee4e3f5275d152fc",
+   "reason": "core root was placed after the '--' separator, so the observer never parsed it; A2/B were refused by the observer's own pre-run check",
+   "detail": "docs/plans/wave15_20261215/CHANGES_v3_13_fact13.md"
+  }
+ ],
+ "inheritance": {
+  "parent_manifest": "FROZEN_INPUTS.json",
+  "parent_sha256": "cb5e180b18b0f55c70d6fa7b3e019d4003596f35085660da0eb51bce38d8d94d",
+  "parent_edited": false,
+  "statement": "This manifest is the frozen Wave 1.5-A manifest with four substitutions: record/qualification_id, preregistration, scopes.repository, and the repository rows of s1_inventory (plus the counts and name-overlap derived from them). Every other block — gate originals, annex A, expected copy identities, expected identity multisets, tool identities, s3_names, not_covered — is copied unchanged from the parent. The parent is not edited to make this batch pass, so the parent's sha is still the one recorded in FROZEN_INPUTS.json itself.",
+  "substitutions": [
+   "record",
+   "qualification_id",
+   "preregistration",
+   "scopes.repository",
+   "s1_inventory.repository_rows",
+   "s1_counts",
+   "s1_total",
+   "name_overlap"
+  ],
+  "repository_role_meaning": "for this batch the `repository` scope role denotes the arm's own assembled target tree, not the production repository; the production repository is still registered as an S1 member of the Wave 1.5-A manifest and is untouched",
+  "production_repository_used_as_run_target": false
+ },
+ "wave2a": {
+  "arm": "R1",
+  "target_tree": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/prep_wave2a/R1",
+  "target_digest": "195c95a3c5ab8f935a570cd418d670b0e25a018765b30fafec1c1b1c36af70fb",
+  "core_sha256": "41f404da03ff23ee7493e9fdf0abaac8c00cfb45f126a56c3b2764e60cf93223",
+  "crosswalk_sha256": "d0f2aef58ccea001275b8a2ecd1219acc86ccb47ad0c0ed72606599b6f5831eb",
+  "source_snapshot_digest": "d8a2f22dd63ab851a8609373982c8744129ec3a4a5572ddb95624655ef6c0194",
+  "patches": {
+   "0001-tissue-alias-code.patch": "97816d304cf0701af485571c2ada6c90301b31eff65c82a20644019d8b9b9cc3",
+   "0002-crosswalk-provenance-aliases.patch": "b30f6aab296ad8a7d3f039821a3edd8894be21ff6b4f5d2cef29933a0970b79c"
+  },
+  "intervention_components": [
+   "alias code",
+   "alias-key data",
+   "corneal_endothelium content"
+  ]
+ }
+}
