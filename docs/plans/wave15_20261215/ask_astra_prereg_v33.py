@@ -65,7 +65,13 @@ R13：不新增检测器，按你的原话把边界写进 §3.1，四条禁句�
 
 ## 工具状态
 
-`extract.py` 写完，25 条合成断言全过（合成数据测试你已批）。测试抓出两个真 bug：compare 里对元组 `sum()` 报错；以及一条测试期望本身写错，反而确认了 gate 的 key 布局是 `p{pi}|{study}|{ct}`，`src` 是分片前缀而不是 legend code。
+`extract.py` 写完，26 条合成断言全过（合成数据测试你已批）。测试抓出两个真 bug：compare 里对元组 `sum()` 报错；以及一条测试期望本身写错，反而确认了 gate 的 key 布局是 `p<part>|<study>|<ct>`，`src` 是分片前缀而不是 legend code。
+
+`observer.py` 已按 v3.3 的三集合改成从 `--frozen` 读全部范围，不再硬编码；32 条合成断言全过。**测试抓出我自己三个 bug，其中一个正是 R10a 的同族错误**：我把 P2 的 atexit 处理器注册挪到了 `run_path` 之后，而 atexit 后进先出，那样 observer 会在 gate 清理**之前**拍快照然后管它叫 P2——§6.1 要求的顺序被我自己搞反了。另两个：空模块表被判 `EVIDENCE_MISSING`（"没观察到受保护模块"和"没有观察记录"是两件事）；判定在 P2 之前算所以 P2 永远缺失（改成在 P2 处理器里定稿，进程早死则如实停在 `PENDING_P2`）。
+
+R10a 那条测试我做成双向的：先证明真 S3 下基线通过，再把 `__main__` 塞进 S3 要求它必须报警——否则恒过的测试什么也证明不了。
+
+`FROZEN_INPUTS.json` 已按真实范围生成：21 文件，serving 10 / repository 11，共有名 7、单侧 3+4，与 §5.1 正文对得上。任一文件不可读即冻结失败（`stat` 成功不等于散列成功）。
 
 交叉验证（只比评分调用之前就落盘的字段）：
 
@@ -116,7 +122,10 @@ def main():
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "astra_prereg_v33_review.md")
     prereg = open(os.path.join(HERE, "PREREG_WAVE15A_v3_3.md")).read()
     changes = open(os.path.join(HERE, "CHANGES_v3_2_to_v3_3.md")).read()
-    prompt = PROMPT.format(prereg=prereg, changes=changes)
+    # No str.format here: the body contains literal braces (gate key layouts, JSON) and
+    # .format() would read them as fields -- this is what killed six identical attempts
+    # with KeyError: 'pi' before anything was sent.
+    prompt = (PROMPT.replace("{changes}", changes).replace("{prereg}", prereg))
     key = load_key()
     body = json.dumps({"model": MODEL, "messages": [{"role": "user", "content": prompt}],
                        "temperature": 0.2}).encode()
