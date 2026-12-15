@@ -22,9 +22,9 @@ Verification state at the time of writing:
 **Deleted.** §7 consequence 1: "A verified location is never F05." It denied §7's own fourth row.
 
 **Replaced.** Within an S2 scope, a verified location whose required frozen source identity cannot be
-established **is** F05 and the observed path is retained; a location outside both scopes triggers F05
-only if no S1 counterpart exists, which is F03/F04 instead; an entirely unverifiable location is F05
-with no location claim.
+established **is** F05 and the observed path is retained; an entirely unverifiable location is F05 with
+no location claim; and a location outside both protected scopes is **not** F05 at all — it is F03 or F04,
+whether or not an S1 counterpart exists.
 
 **Narrowed.** §5.5's "An unresolvable identity is F05 regardless of the path's location" now applies
 only inside the two domains its own table registers. Without that restriction an outside-both-scopes

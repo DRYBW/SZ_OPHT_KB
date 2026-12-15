@@ -355,8 +355,71 @@ ck("F3b v3.7 returns exactly one, and keeps the other in all_reasons",
        ["SCORING_EXCEPTION_EVIDENCED", "OUTPUT_UNPARSEABLE"])["reasons"],
    D.decide(["SCORING_EXCEPTION_EVIDENCED", "OUTPUT_UNPARSEABLE"]))
 
+print("=== G. the reviewer's T37 states (v3.7 review §9.1) ===")
+# T37-01 / T37-02: an independently established F05 must survive an F03 on the same object.
+r = D.decide(["ENTRY_WRONG_SIDE", "INSIDE_S2_NO_FROZEN_IDENTITY"])
+ck("T37-01 entry on the wrong side, verified, no frozen identity -> {F03,F05}, primary F03",
+   r["failures"] == ["F03", "F05"] and r["primary"] == "F03", D._fmt(r))
+r = D.decide(["ENTRY_MISMATCH_OTHER", "INSIDE_S2_NO_FROZEN_IDENTITY"])
+ck("T37-02 entry proven to be the wrong file inside its own S2, no frozen identity -> "
+   "{F03,F05}, primary F03",
+   r["failures"] == ["F03", "F05"] and r["primary"] == "F03", D._fmt(r))
+
+# T37-03 / T37-03b: the freeze blocker. All fields present, a required check never ran.
+r = D.decide(["CHECK_NOT_COMPLETED"])
+ck("T37-03 a required evaluable check never ran -> {F11}, and it is named",
+   r["failures"] == ["F11"] and r["primary"] == "F11"
+   and r["primary_fact"] == "CHECK_NOT_COMPLETED", D._fmt(r))
+r = D.decide(["OUTPUT_UNPARSEABLE"])
+ck("T37-03b an unparseable raw makes I4 unevaluable -> {F10} only, no extra F11",
+   r["failures"] == ["F10"] and "F11" not in r["failures"], D._fmt(r))
+ck("T37-03c a state with every field present but a skipped check cannot be VALID_RUN",
+   D.decide(["CHECK_NOT_COMPLETED"])["verdict"] == "INVALID_RUN")
+
+# T37-04 / T37-04b: a gate original is not a generic "frozen input".
+r = D.decide(["GATE_ORIGINAL_OR_CORE_CHANGED"])
+ck("T37-04 a gate original changing alone -> {F01} with no blanket F08",
+   r["failures"] == ["F01"] and "F08" not in r["failures"], D._fmt(r))
+r = D.decide(["GATE_ORIGINAL_OR_CORE_CHANGED", "FROZEN_INPUT_CHANGED"])
+ck("T37-04b gate original changed AND an independent config mismatch -> {F01,F08}, primary F08",
+   set(r["failures"]) == {"F01", "F08"} and r["primary"] == "F08", D._fmt(r))
+
+# T37-05: bytes correct, path wrong.
+r = D.decide(["GATE_EXECUTION_PATH_MISMATCH"])
+ck("T37-05 A1 executes A0's path with identical bytes -> INVALID_RUN on F08, not F02",
+   r["verdict"] == "INVALID_RUN" and r["failures"] == ["F08"] and "F02" not in r["failures"],
+   D._fmt(r))
+
+# T37-06: the process started, the baseline is due, and the gate was never called.
+r = D.decide(["CHECK_NOT_COMPLETED", "ABNORMAL_TERMINATION_OBSERVED"])
+ck("T37-06 baseline due but absent after start -> F11 plus the abnormal termination's F10",
+   set(r["failures"]) == {"F10", "F11"} and r["primary"] == "F11", D._fmt(r))
+ck("T37-06b that state must not claim a scoring exception",
+   "SCORING_EXCEPTION" not in r["reasons"], r["reasons"])
+
+# T37-07: launch intent registered, child never created.
+r = D.decide(["LAUNCH_FAILED_ESTABLISHED"])
+ck("T37-07 a confirmed launch failure is F11 and makes no TERMINATION_UNKNOWN claim",
+   r["failures"] == ["F11"] and "TERMINATION_UNKNOWN" not in r["reasons"], D._fmt(r))
+ck("T37-07b an established launch with no exit record still is TERMINATION_UNKNOWN",
+   "TERMINATION_UNKNOWN" in D.decide(["EXIT_RECORD_MISSING"])["reasons"])
+
+# T37-08: F12 plus a real, independent F08 — and the primary this document had misreported.
+r = D.decide(["GOVERNING_DOC_CHANGED", "FROZEN_INPUT_CHANGED"])
+ck("T37-08 {F12,F08} reports primary F12 (F12 precedes F08 in the registered order)",
+   set(r["failures"]) == {"F12", "F08"} and r["primary"] == "F12", D._fmt(r))
+
+# T37-09: facts 15 and 11 describe contradictory locations for one observation.
+try:
+    D.decide(["INSIDE_S2_NO_FROZEN_IDENTITY", "NONENTRY_OUTSIDE_BOTH_SCOPES_S3"])
+    refused = False
+except D.IncoherentState:
+    refused = True
+ck("T37-09 inside-S2 and outside-both-scopes for the same observation is refused, not answered",
+   refused)
+
 print("---")
 if fails:
     print(f"{len(fails)} FAILED: {fails}")
     sys.exit(1)
-print("ALL DECISION-TABLE SYNTHETIC TESTS PASSED (including the v3.5 and v3.6 comparisons)")
+print("ALL DECISION-TABLE SYNTHETIC TESTS PASSED (v3.5, v3.6 and T36/T37 comparisons)")

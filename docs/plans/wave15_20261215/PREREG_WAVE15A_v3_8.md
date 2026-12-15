@@ -1,28 +1,73 @@
-# Wave 1.5-A — Evaluation Harness Qualification: Preregistration v3.7
+# Wave 1.5-A — Evaluation Harness Qualification: Preregistration v3.8
 
 Date: 2026-12-15
-Supersedes: `PREREG_WAVE15A_v3_6.md`
+Supersedes: `PREREG_WAVE15A_v3_7.md`
 Status: **DRAFT — awaiting review. Nothing executed, no gate copied, edited or run.**
 Governing rulings: `astra_step1conflict_review.md`, `astra_prereg_review.md`,
 `astra_prereg_v2_review.md`, `astra_prereg_v3_review.md`, `astra_prereg_v32_review.md`,
 `astra_prereg_v33_review.md`, `astra_prereg_v34_review.md`, `astra_prereg_v35_review.md`,
-`astra_prereg_v36_review.md`, `qwen38flash_prereg_v3_review.md`
+`astra_prereg_v36_review.md`, `astra_prereg_v37_review.md`, `qwen38flash_prereg_v3_review.md`
 
-Change table: `CHANGES_v3_6_to_v3_7.md`.
+Change table: `CHANGES_v3_7_to_v3_8.md`.
 
-**Closes:** the seven conditions of `astra_prereg_v36_review.md` (C36-1 … C36-7): the F05 / verified
-location contradiction, Stage I fact coverage (gate originals, per-arm copy identity, uncovered missing
-evidence), the primary-reason tie-break inside one F number, the separation of launch status from
-refusal ground and the four evidence-application stages, the independent-trigger-and-union reason rule,
-the frozen-tool hash correspondence with a real nested diff, and the dominance of the complete canonical
-payload over Stage II comparison together with cross-arm pairing under F09.
+**Closes:** the four conditions of `astra_prereg_v37_review.md` (C37-1 … C37-4): the identity
+intersections and chapter synchronisation (wrong-side, same-side wrong entry, the impossible fact 11/15
+intersection), the check-execution state and frozen-object attribution (fact 33 extended to unevaluated
+checks, fact 2's scope narrowed, gate execution-path conformance), the launch lifecycle (the state
+between "process started" and "baseline written", and launch intent versus confirmed launch), and the
+textual synchronisation with the pure-synthesis regressions T37-01 … T37-11.
+**Also incorporates:** the four v3.6 conditions this review kept closed (C36-3, C36-5, C36-6, C36-7)
+and the three it closed only after v3.7's corrections (C36-1, C36-2, C36-4).
 **Preserved without re-discussion:** the four arms, annex A, `ON_P`, P1/P2, the conservative result
 classes, 16 runs, the atomic-fact-plus-composition structure, the F-number total order, the binary64
 equivalence domain, `.v2` canonical schema, raw-F10 / tool-construction-F11 separation, and every
 decision astra already closed (R07a, R09a, R10a, R10b, R11a's nine-column structure and manifest
 lifecycle, R12, R13, C35-1).
 
-**What v3.6 got wrong that this version fixes.**
+**What v3.7 got wrong that this version fixes.**
+
+(i) **§5.1 still carried the two conditions C36-1 was supposed to remove.** It required "both hashes
+matching" for a wrong-side observation and wrote "F03 only" for a wrong-side entry, while fact 7 already
+allowed F05 to coexist. Both are withdrawn; a verified wrong-side location establishes
+`OTHER_SIDE_OBSERVED` on its own, and entry precedence resolves F03-versus-F04 only.
+
+(j) **Fact 15's co-firing named an impossible intersection.** It said fact 15 co-fires with fact 10 or 11
+for the same observation, but fact 15 requires the location inside an S2 scope and fact 11 requires it
+outside both. It now names facts 7 and 10, and the 11/15 pair is registered as incoherent.
+
+(k) **§7's six-row table said "primary F".** A table of contributions cannot name the primary, and that
+column is how an entry verified as the wrong file inside its own S2 came to be reported as F05 alone
+while §6.1.2 said `{F03, F05}`. The column is now "failure contributed" and the primary is §6.1.2's.
+
+(l) **The single most important escape: every field present, a required check never run.** §5.4.1
+registers I4, fact 27 only fires when the comparison *was performed and failed*, and `VALID_RUN` requires
+every applicable predicate to have been evaluated — so a harness defect that skipped I4 left an empty
+failure set and could produce `VALID_RUN`. Fact 33 is extended by **33b**, and every check now carries a
+recorded completion state (`PASS` / `FAIL` / `NOT_APPLICABLE` / `NOT_EVALUATED`), with the boundary that
+a check whose prerequisite evidence is missing is covered by that evidence's own fact, not by 33b.
+
+(m) **Fact 2's "frozen input" was wider than F08's meaning.** A gate original is stored in
+`FROZEN_INPUTS.json`, so changing one satisfied both fact 2 (F08) and fact 32 (F01) and reported
+`{F08, F01}`, contradicting the registered `{F01}`. Fact 2 is narrowed to §4.3's scoring inputs,
+execution configuration and environment, and says explicitly that storage in `FROZEN_INPUTS.json` does
+not by itself make an object an F08 object.
+
+(n) **A1 could execute A0's file and pass.** Bytes identical is the *expected* state for A0/A1, so byte
+comparison cannot detect a wrong execution path. Fact 2b registers gate execution-path conformance as
+F08, independent of byte identity.
+
+(o) **`OBSERVER_PRE_GATE` required a baseline that may never have been written.** Defined as "process
+started, gate not yet invoked", with the baseline required only once its collection stage is reached, and
+an explicit table for baseline-present-found-S3 (F05) versus baseline-due-but-absent (F11).
+
+(p) **Launch intent was treated as launch.** §5.2 writes the start event before launching, so fact 21
+called a failed `fork` "termination unknown". Facts 21a/21b now separate an established launch from an
+established launch failure, and the latter makes no termination claim.
+
+(q) **The `{F12, F08}` primary was misreported as F08** in the v3.7 change table and in my covering note.
+Under the registered order it is **F12**. Corrected here and in the change table.
+
+**Earlier versions, still true of this one.**
 
 (a) **F05 was defined by two sentences that denied each other.** §7 registered "verified inside an S2
 scope, no frozen source identity → F05" and then wrote "a verified location is never F05". The excluded
@@ -387,10 +432,16 @@ Runtime rules over S1/S2/S3:
 | resolves to a frozen S1 file, hash differs | **F01** — modified on disk |
 | a file of the registered S1 type and directory depth is absent from the frozen member set, discovered by directory-member comparison (§5.5) | **F01** — un-frozen protected source appeared |
 | file identity cannot be obtained | **F05** |
-| resolves to the wrong side while both are frozen and both hashes match, **and the module is not that arm's entry module** | **F04** — `OTHER_SIDE_OBSERVED`. Matching a hash is not sufficient for `normal`; the side check is separate |
-| resolves to the wrong side, and the module **is** that arm's entry module | **F03** only — see the precedence rule below. `OTHER_SIDE_OBSERVED` is still recorded, as a fact, not as a second F code |
+| resolves to the wrong side, **and the module is not that arm's entry module** | **F04** — `OTHER_SIDE_OBSERVED`. Hash availability is **not** a precondition: a verified wrong-side location establishes `OTHER_SIDE_OBSERVED` on its own. Any independently established F05 remains counted |
+| resolves to the wrong side, and the module **is** that arm's entry module | **F03** — `OTHER_SIDE_OBSERVED` is still recorded, as a label with `counted_as_f04 = false`, not as a second F code. **Any independently established F05 remains counted**: entry precedence resolves F03-versus-F04 over the same object and nothing else |
 | resolves outside both S2 scopes but the name is in S3, **and the module is not that arm's entry module** | **F04** — `NAME_SHADOWING` |
 | resolves outside both S2 scopes, the name is in S3, **and the module is that arm's entry module** | **F03** — entry precedence, §7. `NAME_SHADOWING` recorded as a label, `counted_as_f04 = false` |
+
+Rows two and three are the wrong-side entries and they must be read together with §6.1.2 facts 7, 9,
+10 and 15: for **one and the same observation**, a verified wrong-side location and a verified
+inside-S2 location with no frozen source identity can both hold, and then the failure set is
+`{F03, F05}` for an entry module and `{F04, F05}` for a non-entry module. v3.7 required "both hashes
+matching" here and wrote "F03 only"; both contradicted fact 7 and both are withdrawn.
 
 The first row is the one v3.2 got wrong: *resolves to a frozen file with a matching hash* is
 necessary but not sufficient. A B-arm run that loaded a legitimate serving-side file would have
@@ -721,7 +772,10 @@ compared scope and is not correctness — a stable repetition of the same error 
 
 One control dependency survives all of this and is registered rather than papered over: **if a
 `query_marker` call raises, that item never reaches the `ct in T2G` test and never appears in the
-gate's rows.** The emitted set would then be smaller than the eligible set, and F10 would fire. That
+gate's rows.** A scoring exception can prevent subsequent eligibility evaluation or output production. The
+exception establishes fact 28 and contributes `SCORING_EXCEPTION`; a difference between the observed
+and frozen identity multisets is reported only when the registered comparison was performed and
+established it. Other independently established failures and reasons remain recorded. That
 would be an infrastructure failure misread as an integrity violation. §9.4 therefore routes
 "F10 fires **and** the run's stderr shows an exception from the scoring call" to
 `INVALID_RUN` (I2) with reason `SCORING_EXCEPTION`, not to a completeness verdict.
@@ -885,9 +939,12 @@ composition rule is defined for any subset of it.
 refused is an **independent input**, not a fact that carries its own failure code. A refusal is a
 lifecycle state; it says nothing by itself about *why*. v3.6 registered "a pre-launch check refused the
 launch" as a fact yielding F08, which silently added F08 to every refusal — so a preregistration-hash
-change that stopped the launch produced `{F12, F08}` and reported F08 as primary, and a copy-identity
-refusal produced `{F02, F08}` and reported F08 as primary, contradicting the state that document itself
-registered as `{F02}` with primary F02.
+change that stopped the launch produced `{F12, F08}`, and a copy-identity refusal produced `{F02, F08}`,
+contradicting the states that document itself registered as `{F12}` and `{F02}`. The added F08 is the
+defect whatever primary it yields: under the registered order `{F12, F08}` reports **F12**, while
+`{F02, F08}` reports F08 — which is exactly how a copy-identity refusal came to be reported under the
+wrong code. The v3.7 review noted that my change table had repeated F08 as the primary of `{F12,F08}`;
+that was wrong, and F12 is correct.
 
 The rule is therefore:
 
@@ -907,27 +964,57 @@ conditions**: no new observation point, and no new run, is introduced by them.
 
 | stage | measured process | controller launch evidence | observer baseline | `run_path` | P1 | scoring output | process exit record | refusal ground |
 |---|---|---|---|---|---|---|---|---|
-| `CONTROLLER_PRELAUNCH` | never started | refusal recorded | **not applicable** | never called | not applicable | not applicable | not applicable | decided by the specific check |
-| `OBSERVER_PRE_GATE` | **started** | started record | **present** | never called | not applicable | not applicable | **required** | F05 |
+| `CONTROLLER_PRELAUNCH` | never started | refusal recorded | **not applicable** | never called | not applicable | not applicable | not applicable | decided by the specific check (step 0) |
+| `OBSERVER_PRE_GATE` | **started** | started record | **required once its collection stage has been reached** — record its actual availability and verification state | never called | not applicable | not applicable | **required** | F05 when the baseline exists and found an S3 name; F11 under fact 33b when it was due and is absent or unverifiable |
 | `GATE_INVOCATION` | started | started record | present | called | applicable | applicable | required | — |
 | `POST_GATE` | started | started record | present | returned or raised | applicable | applicable | required | — |
 
-The `OBSERVER_PRE_GATE` row is the one v3.6 could not express: the pre-run baseline of §6.2 is executed
-**by the observer**, so when it finds an S3 module the measured process has already started. §6.1.1's
-third cell required "the measured process never started", which does not cover this state — its
-evidence would have been discarded as inapplicable when it is in fact applicable, and its
-measured-process exit record is genuinely required. Whether P2 applies is decided by the observer's
-registration order — specifically whether the P2 handler had already been registered when the baseline
-refused — and any record already produced is retained.
+`OBSERVER_PRE_GATE` is defined as **"the measured process has started and gate invocation has not yet
+occurred"**, not as "the baseline exists". v3.7 wrote the baseline as `present`, which left a real state
+unexpressible: the observer starts the measured process, then fails before writing a baseline. Nothing
+in the four rows covered it, so the document could not say whether the missing baseline was F11 or not
+applicable, whether P1 or raw output should be demanded, or whether F05 could be inferred.
+
+| what the evidence establishes | outcome |
+|---|---|
+| the baseline exists, is complete, and did find an S3 name | **fact 17 → F05** |
+| the baseline was due (its collection stage was reached) and is absent or unverifiable | **fact 33b → F11**, naming `baseline` |
+| the process also terminated abnormally, per fact 29 | F10 is added independently; primary stays F11 |
+| no scoring call occurred | **no** `SCORING_EXCEPTION` is created, because there is no scoring-call evidence |
+
+**Launch intent is not launch.** §5.2 writes the controller's start event *before* launching the
+measured process, so that record establishes that an attempt was registered — not that a child existed.
+Three states are therefore distinguished, and facts 21a / 21b carry them:
+
+| state | record | consequence |
+|---|---|---|
+| launch attempt registered | start event present | nothing by itself |
+| child launch confirmed | start event + confirmation the child was created | exit record required; its absence is fact 21a (`TERMINATION_UNKNOWN`) |
+| launch failure established | start event + evidence no child was created | **fact 21b (F11)**; **no** termination-unknown claim about a process that never existed |
+
+A state where even the success of the launch cannot be established supports only "the launch state could
+not be verified", which is fact 33b; it is not evidence of a termination outcome. This also gives
+step 0's "refusal with no established ground" an actual decision path instead of an investigation note
+alone: an evidenced refusal is decided by its ground, and an unverifiable launch basis is an
+evidence-collection defect under 33b.
+
+This row is the one v3.6 could not express at all: the pre-run baseline of §6.2 is executed **by the
+observer**, so when it finds an S3 module the measured process has already started, and §6.1.1's third
+cell ("the measured process never started") does not cover it — its evidence would have been discarded
+as inapplicable when it is in fact applicable. Whether P2 applies is decided by the observer's
+registration order, specifically whether the P2 handler had already been registered when the baseline
+refused; any record already produced is retained.
 
 **Step 1 — atomic facts.** A fact is registered only if the observation record establishes it. The
-following table is exhaustive for Stage I; it is the nine-column structure astra accepted, applied to
-facts instead of combinations.
+following table is the registered Stage I fact list; it is the nine-column structure astra accepted,
+applied to facts instead of combinations. Its coverage claim is the bounded one stated below the table,
+not an assertion that no state can escape it.
 
 | evidence state (atomic fact) | source | moment | necessary evidence | primary F | co-existing F | reason code | per-run verdict | strongest claim allowed |
 |---|---|---|---|---|---|---|---|---|
 | 1. this document's SHA-256 differs from its frozen value | controller | pre-launch | present | **F12** | — | `F12` | `INVALID_RUN` | the conditions themselves changed; no scoring claim is admissible |
-| 2. a frozen input, config or environment value differs from the arm's registration, or a pre/post input hash differs | §4.3 checks | pre/post | present | **F08** | — | `F08` | `INVALID_RUN` | the run did not execute the registered configuration |
+| 2a. a **registered scoring input, execution configuration or environment condition within the scope of §4.3** differs from its registered value, or an applicable pre/post input-integrity comparison fails | §4.3 checks | pre/post | present | **F08** | — | `F08` | `INVALID_RUN` | the run did not execute the registered configuration. **An object is not independently classified under F08 merely because its identity is stored in `FROZEN_INPUTS.json`** — gate originals and copies keep their dedicated predicates (facts 6, 2b, 32) |
+| 2b. the **actual gate execution path** does not resolve to the gate path registered for that arm, **even when the two files are byte-identical** | §4.3, §6.4.1 `gate_path_declared` vs `gate_path_passed` | pre-launch | present | **F08** | — | `F08` | `INVALID_RUN` | the arm did not execute its registered gate. Missing or unverifiable execution-path evidence is F11 under facts 20 / 33b, not this fact. Without it, an A1 run that executed A0's file with identical bytes would be indistinguishable from a correct A1 run |
 | 3. a registered **environment or configuration precondition** failed and the controller refused the launch (e.g. `EYEKB_GATE_CORE_ROOT` empty, cwd shadowing an S3 name) | §4.3, §6.2 | `CONTROLLER_PRELAUNCH` | downstream evidence `not applicable` | **F08** | — | `F08` | `INVALID_RUN` | the measured process was never started; no run evidence exists and none is claimed. **A refusal caused by F12 or F02 does not fire this fact** (step 0) |
 | 4. a `*.py` of the registered type and depth appeared inside a registered scope after freeze | disk + observer | P1/P2 | present | **F01** | — | `F01` | `INVALID_RUN` | a protected source inventory integrity failure was observed |
 | 5. a registered S1 file was deleted, renamed, or its SHA-256 differs from the frozen value | disk + observer | P1/P2 | present | **F01** | **F03** if the changed file is that arm's entry — a different fact about the same object | `F01` | `INVALID_RUN` | as row 4; causality for scoring is **not** claimed |
@@ -940,13 +1027,14 @@ facts instead of combinations.
 | 12. a protected module's identity differs between P1 and P2 | observer | P1↔P2 | present | **F04** | — | `IDENTITY_REPLACED` | `INVALID_RUN` | identity was replaced between the two points. Label `IDENTITY_REPLACED` |
 | 13. a same-side protected module appeared or disappeared between P1 and P2 | observer | P1↔P2 | present | **F04** | — | `SAME_SIDE_SET_CHANGED` | `INVALID_RUN` | the same-side set changed between the two points; **not** written as mixed loading. Label `SAME_SIDE_SET_CHANGED` |
 | 14. an observed module's resolved location **cannot be verified at all** | observer | P1/P2 | present, unavailable | **F05** | — | `F05` | `INVALID_RUN` | identity could not be determined; **no statement about location is made** |
-| 15. an observed module's location **is verified inside an S2 scope — same side or other side —** but no frozen source identity corresponds to it | observer | P1/P2 | present | **F05** | none by itself; it **co-fires** with F04 when fact 10 or 11 also holds for the same observation | `F05` | `INVALID_RUN` | the observed path is recorded; it could not be tied to a frozen identity |
+| 15. an observed module's location **is verified inside an S2 scope — same side or other side —** but no frozen source identity corresponds to it | observer | P1/P2 | present | **F05** | for the **same** observation it coexists with **fact 7** (entry) or **fact 10** (non-entry), never with fact 11 — fact 15 needs the location inside an S2 scope and fact 11 needs it outside both. Facts established by **other** observations stay counted | `F05` | `INVALID_RUN` | the observed path is recorded; it could not be tied to a frozen identity |
 | 16. the expected entry module does not appear in a **complete** observation record | observer | P1/P2 | present | **F05** | — | `F05` | `INVALID_RUN` | the expected module was absent from a complete record |
 | 17. the pre-run baseline contained a module whose name is in S3 | observer | before `run_path` | present | **F05** | — | `F05` | `INVALID_RUN` | the process was already contaminated before the gate ran |
 | 18. the P1 observation record is **absent** — no record exists at all | controller | P1 | **absent** | **F11** | — | `OBSERVATION_MISSING` | `INVALID_RUN` | no verifiable P1 record was available; **not** "P1 was not reached". A record that exists but cannot be read is fact 23, not this fact |
 | 19. the P2 observation record is **absent** — no record exists at all | controller | P2 | **absent** | **F11** | — | `OBSERVATION_MISSING` | `INVALID_RUN` | no verifiable P2 record was available; **not** "P2 was not reached". A record that exists but cannot be read is fact 23, not this fact |
 | 20. `gate_path_passed` was not recorded before the call | observer | before call | **absent** | **F11** | — | `OBSERVATION_MISSING` | `INVALID_RUN` | the executed-file argument was not recorded |
-| 21. a run has a start record and no exit record | controller | run end | **absent** | **F11** | — | `TERMINATION_UNKNOWN` | `INVALID_RUN` | termination unknown; the run is not treated as complete |
+| 21a. a measured-process **launch was established** and no required process-exit record is available | controller | run end | **absent** | **F11** | — | `TERMINATION_UNKNOWN` | `INVALID_RUN` | termination unknown; the run is not treated as complete |
+| 21b. a **launch attempt was registered and the child process was established not to have been created** | controller | pre-launch | present | **F11** | — | `F11` | `INVALID_RUN` | the launch record or execution infrastructure is the defect. **No termination-unknown claim is made**, because there is independent evidence that no child existed |
 | 22. the manifest is missing or cannot be verified | controller | run end | **absent** | **F11** | — | `F11` | `INVALID_RUN` | no verifiable manifest exists for this run; the batch cannot be classified |
 | 23. a **P1 or P2** record exists but is truncated, corrupt, or cannot be verified | controller | P1/P2 | **present, unusable** | **F11** | — | `F11` | `INVALID_RUN` | a record exists and is not usable as evidence; **not** the same finding as absence (facts 18–19), and not the same permitted sentence |
 | 24. output was overwritten, `run_id` collided, or the evidence chain is broken | controller | any | present | **F11** | — | `F11` | `INVALID_RUN` | the evidence chain for this run is broken |
@@ -958,12 +1046,15 @@ facts instead of combinations.
 | 30. canonical construction produced a field that §9.1 does not register (§5.4 rule 4) | construction | — | present | **F11** | — | `F11` | `INVALID_RUN` | the construction produced an unregistered field; a **tool** defect, not a payload finding |
 | 31. a field passed the raw checks, but no rendering rule exists for it (§9.1) | construction | — | present | **F11** | — | `F11` | `INVALID_RUN` | the harness could not render a field; a **tool** defect, not a payload finding |
 | 32. a **registered gate original** or a protected core differs from the hash frozen for it (pre-run and post-run) | pre/post SHA-256 of the four gate originals and both cores | `CONTROLLER_PRELAUNCH` and `POST_GATE` | present | **F01** | — | `F01` | `INVALID_RUN` | a protected executable object changed on disk. **Gate originals are not S1 members**, so facts 4–5 cannot express this; fact 32 is what makes §7's registered F01 trigger reachable |
-| 33. **an applicable evidence field required by this document is absent or unverifiable**, and no more specific fact covers it | §6.4 field inventory | any | **absent or unusable** | **F11** | — | `F11` | `INVALID_RUN` | the named field is missing or unverifiable; the field is identified explicitly in the record. Domains: a field marked `not applicable` never enters this fact, and a field covered by facts 18–25 is reported under that fact instead |
+| 33a. an applicable **evidence field** required by this document is absent or unverifiable, and no more specific fact covers it | §6.4 field inventory | any | **absent or unusable** | **F11** | — | `F11` | `INVALID_RUN` | the named field is missing or unverifiable; the field is identified explicitly. A field marked `not applicable` never enters this fact, and a field covered by facts 18–25 is reported under that fact instead |
+| 33b. a **required and evaluable Stage I check was not completed**, or its completion cannot be verified, and no more specific fact accounts for that defect | §5.4.1 check list, §6.4.2 completion records | any | **absent or unusable** | **F11** | — | `F11` | `INVALID_RUN` | the named check was not evaluated. This is the state that blocked v3.7: every raw field present, I4 never executed, failure set empty, and `VALID_RUN` otherwise reachable. **Bounded the same way as 33a** — a check that could not run because its prerequisite evidence is missing is covered by that evidence's own fact (an unparseable raw is fact 25b and does **not** additionally fire this fact) |
 
 The nine columns are the ones astra accepted, applied to facts rather than combinations; no column was
 added. Two of them now carry different content, and the difference is the whole point: **`co-existing
 F`** is no longer "the other codes this row might mean" but the registered co-firing for that single
-fact (only row 5 has one, and only when the changed file is the entry), and **`per-run verdict`** is
+fact — fact 5 when the changed file is that arm's entry, fact 7 when an entry is verified on the wrong
+side with no frozen identity, and fact 15 when an S2 location has no frozen identity and fact 7 or 10
+also holds, and **`per-run verdict`** is
 `INVALID_RUN` on every fact, because a fired fact can never produce a valid run — `VALID_RUN` is step 4's
 result, not a row.
 
@@ -975,8 +1066,8 @@ in our own code as a fault in the run.
 **Coverage of the fact list, stated as the claim it actually is.** v3.6 called the table exhaustive
 while three registered §7 triggers had no fact: gate-original integrity (now fact 32), per-arm copy
 identity for the A1-applies and A2-omits directions (fact 6, restated), and required evidence that is
-absent without a more specific predicate (fact 33). Fact 34 separates an unparseable output from an
-absent one. The claim this version makes is the one the reviewer said was missing: **every failure
+absent without a more specific predicate (fact 33). Fact 25b separates an unparseable output from an
+absent one (25a). The claim this version makes is the one the reviewer said was missing: **every failure
 condition §7 registers has at least one fact that can fire it**, and **`INVALID_RUN` implies a non-empty
 failure set**:
 
@@ -985,8 +1076,29 @@ INVALID_RUN  ⇒  F(E) ≠ ∅
 ```
 
 The single exception is a state registered as incoherent, which is refused rather than decided (below).
-A missing field with no more specific predicate lands on fact 33, so the implication holds by
-construction and does not depend on every field having its own combination row.
+A missing field with no more specific predicate lands on fact 33a, and a required check that was never
+evaluated lands on fact 33b, so the implication holds by construction and does not depend on every
+field or every check having its own combination row.
+
+**Check-completion states (C37-2).** Fields alone are not enough: a run can present every raw field and
+still never have compared the observed identity multiset against the frozen one. Every check §5.4.1
+registers therefore carries a completion state, recorded per run:
+
+| check state | meaning | effect on the decision |
+|---|---|---|
+| `PASS` | executed and the registered condition holds | contributes no fact |
+| `FAIL` | executed and determined a specific failure | contributes the fact §5.4.1 registers for that failure (I1 → fact 33b only if unreported otherwise; I2 → fact 12/13; I3 → fact 27) |
+| `NOT_APPLICABLE` | by stage or by prerequisite evidence, the check has no opportunity to run | contributes no fact, and never enters fact 33b |
+| `NOT_EVALUATED` | it should and could have run, but it did not, or its completion cannot be verified | **fact 33b (F11)**, naming the check |
+
+Two boundaries are registered because they are what make fact 33b safe rather than a blanket F11:
+
+1. **Prerequisite absent → the prerequisite's own fact, not 33b.** If the raw output is absent or
+   unparseable, I4 cannot be evaluated; that is fact 25a/25b (F10), and fact 33b is **not** added. A
+   check cannot be reported as skipped when there was nothing to run it on.
+2. **Everything available and the check skipped → 33b.** Raw legal, observed identity obtainable, frozen
+   inventory available, and I4 nevertheless not performed: this is F11, and without 33b the failure set
+   would be empty and `VALID_RUN` reachable.
 
 **Step 2 — local attribution, then union.** Two rules, in this order:
 
@@ -1030,7 +1142,7 @@ The rule is therefore a second order, registered in advance:
 > Among all established facts contributing the reported primary F number, the primary reason is taken
 > from the fact with the **lowest registered fact ID**. If that fact has a dedicated reason code, that
 > code is the primary reason; if it does not, the failure number itself is the primary reason (`F01`,
-> `F02`, `F03`, `F05`, `F11`, `F12`). **All other established reasons and facts remain recorded.**
+> `F02`, `F03`, `F05`, `F08`, `F11`, `F12`). **All other established reasons and facts remain recorded.**
 
 Consequences, all registered rather than derived per case:
 
@@ -1090,11 +1202,21 @@ review. `T36-14` is the case that shows why the quantifier matters: the empty fa
 | T36-12 | two F04-dedicated reasons hold at once | {F04} | F04 | `OTHER_SIDE_OBSERVED` | `INVALID_RUN`, `NAME_SHADOWING` retained |
 | T36-13 | raw admissible, rendering rule missing | {F11} | F11 | `F11` | `INVALID_RUN`, **no** raw-rejection reason |
 | T36-14 | no failure, all required evidence verified | ∅ | **none** | **none** | `VALID_RUN` |
+| T37-01 | entry on the wrong side, verified, no frozen identity | {F03, F05} | F03 | `F03` | `INVALID_RUN` |
+| T37-02 | entry proven to be the wrong file inside its own S2, no frozen identity | {F03, F05} | F03 | `F03` | `INVALID_RUN` |
+| T37-03 | raw and frozen inventory all present, I4 required but never executed | {F11} | F11 | `F11` | `INVALID_RUN`, check `I4` named |
+| T37-03b | raw unparseable, so I4 cannot be evaluated, everything else complete | {F10} | F10 | `CANONICALISATION_REJECTED` | `INVALID_RUN`, **no** additional F11 |
+| T37-04 | a gate original changed on its own | {F01} | F01 | `F01` | `INVALID_RUN`, **no** blanket F08 |
+| T37-04b | gate original changed **and** an independent configuration mismatch | {F01, F08} | F08 | `F08` | `INVALID_RUN` |
+| T37-05 | A1 executed A0's path, byte hashes identical | {F08} | F08 | `F08` | `INVALID_RUN`, **not** F02 |
+| T37-06 | process started, baseline due but absent, gate never invoked | {F10, F11} | F11 | `F11` | `INVALID_RUN`, **no** `SCORING_EXCEPTION` |
+| T37-07 | launch intent registered, child established not to exist | {F11} | F11 | `F11` | `INVALID_RUN`, **no** `TERMINATION_UNKNOWN` |
+| T37-08 | F12 holds together with a genuine independent F08 | {F12, F08} | **F12** | `F12` | `INVALID_RUN` |
+| T37-09 | one observation claimed inside an S2 **and** outside both scopes | — | — | — | **refused as incoherent**, not answered |
 
 **The section has an executable form.** `dist/observer/decide.py` implements facts 1–33, the
 subsumption rule, the total order, the same-F reason order, the reason fallback, the `VALID_RUN`
-result and the incoherence refusal. `dist/observer/test_decide_synthetic.py` asserts the twenty Stage I
-states above plus the properties a row table could not have: every Stage I code reachable (F02
+result and the incoherence refusal. `dist/observer/test_decide_synthetic.py` asserts every Stage I state listed above plus the properties a row table could not have: every Stage I code reachable (F02
 included), no single fact yielding `VALID_RUN`, and — over all 1024 subsets of a ten-fact
 representative set — the empty subset yields `VALID_RUN` with **no** primary while **each of the 1023
 non-empty coherent subsets yields exactly one primary**, always the minimum under the registered
@@ -1272,14 +1394,20 @@ being called *identity unavailable*.
 
 The decision is now two independent questions, and this table is the only rule:
 
-| location established? | relation to the frozen scopes | module role | primary F | evidence labels | strongest claim |
+| location established? | relation to the frozen scopes | module role | failure contributed | evidence labels | strongest claim |
 |---|---|---|---|---|---|
 | **no** — cannot be verified at all | unknown | any | **F05** | — | identity could not be determined; **no location statement** |
-| yes | outside **both** protected scopes | **that arm's entry**, name in S3 | **F03** | `NAME_SHADOWING`, `counted_as_f04 = false` | the entry resolved to a verified location outside both scopes |
-| yes | outside **both** protected scopes | non-entry, name in S3 | **F04** | `NAME_SHADOWING` | a name in S3 resolved outside both scopes |
-| yes | inside an **S2** scope, but no frozen source identity corresponds to it | any | **F05** | — | the observed path is recorded; it could not be tied to a frozen identity |
-| yes | on the **frozen wrong side** | **that arm's entry** | **F03** (+ **F05** if no frozen source identity corresponds to it) | `OTHER_SIDE_OBSERVED`, `counted_as_f04 = false` | the entry was not the intended object |
-| yes | on the **frozen wrong side** | non-entry | **F04** (+ **F05** if no frozen source identity corresponds to it) | `OTHER_SIDE_OBSERVED` | that module came from the other side |
+| yes | outside **both** protected scopes | **that arm's entry**, name in S3 | **F03** (F05 also if fact 15 holds) | `NAME_SHADOWING`, `counted_as_f04 = false` | the entry resolved to a verified location outside both scopes |
+| yes | outside **both** protected scopes | non-entry, name in S3 | **F04** (F05 also if fact 15 holds) | `NAME_SHADOWING` | a name in S3 resolved outside both scopes |
+| yes | inside a **permitted S2** scope, verified, but the path is **not** the registered entry path | **that arm's entry** | **F03**, and **F05** when no frozen source identity corresponds to it — `{F03, F05}`, primary F03 | — | the entry was a verified file that is not the registered one |
+| yes | inside an **S2** scope, but no frozen source identity corresponds to it | **non-entry** | **F05**, and F04 when fact 10 or 11 also holds for the same observation | — | the observed path is recorded; it could not be tied to a frozen identity |
+| yes | on the **frozen wrong side** | **that arm's entry** | **F03**, plus **F05** if no frozen source identity corresponds to it | `OTHER_SIDE_OBSERVED`, `counted_as_f04 = false` | the entry was not the intended object |
+| yes | on the **frozen wrong side** | non-entry | **F04**, plus **F05** if no frozen source identity corresponds to it | `OTHER_SIDE_OBSERVED` | that module came from the other side |
+
+This table says which failure each observation **contributes**; it does not name the primary. The
+primary is §6.1.2 Step 3's business, and this column used to say "primary F", which is how an entry
+verified as the wrong file inside its own S2 came to be reported as F05 alone while §6.1.2 said
+`{F03, F05}`. astra's T37-02 is exactly that state, and it is now `{F03, F05}` with primary F03.
 
 Three consequences are registered explicitly, because each was reachable under v3.5:
 
@@ -1625,6 +1753,8 @@ and T36-17 are comparisons, not failure-table states, so they are registered her
 | T36-15 | A0 and A1 differ only in `tissue` | **F06**, because equality is equality of the complete canonical payload; a list-only implementation that reported no difference would be reporting against this rule |
 | T36-16 | A2 and B differ only in `truth` (GATE82) | **`VALID_DIFFERENCE_OBSERVED`**, a valid difference rather than a qualification failure, because the A-versus-B comparison is B3/B4 in §9.4 and not F06/F07 |
 | T36-17 | A0's two repetitions differ **and** some cross-arm pairs differ | **F09 holds and the batch class is `NON_REPRODUCIBLE`**; the cross-arm difference is retained descriptively under the all-four-pairs rule above, with F06/F07 recorded if they are established and no causal attribution made |
+| T37-10 | A0 `[X, Y]`, the other three arms `[X, X]` | F09, **and F06 and F07 also hold**, because the all-four-pairs rule makes any internally inconsistent arm differ from every other arm. Final class `NON_REPRODUCIBLE`. **The F06/F07 results are not independent evidence of a copying or parameterisation failure** — they follow from the arm's own inconsistency — and the report must say so |
+| T37-11 | A0 `[X, Y]`, A1 `[X, Y]` | F09 and F06 both hold by the same rule even though the two arms match repetition by repetition. Recorded descriptively, with no copying attribution, and no index-pairing substitute adopted after the fact |
 
 ### 9.4 Per-run verdict and per-batch classification (C1 — rewritten, one priority order)
 
@@ -1735,8 +1865,8 @@ but are not automatically granted one.
 
 ```text
 docs/plans/wave15_20261215/
-  PREREG_WAVE15A_v3_7.md                       this document; its SHA-256 is the frozen version
-  CHANGES_v3_6_to_v3_7.md                      the change table for this version
+  PREREG_WAVE15A_v3_8.md                       this document; its SHA-256 is the frozen version
+  CHANGES_v3_7_to_v3_8.md                      the change table for this version
   FROZEN_INPUTS.json                           references EXTRACTOR_VALIDATION.json by SHA-256
   frozen/EXTRACTOR_VALIDATION.json             extractor source, inputs, determinism, cross-check
   frozen/frozen153.json  frozen/frozen82.json  the expected identity multisets
@@ -1767,7 +1897,11 @@ The registered identity is:
 
 `tools/build_frozen_inputs.py` writes this file. It is a preparation script and is **not** registered as
 a frozen tool identity, because it does not execute during a run and freezing it would add a condition
-unrelated to the experiment. Only tools that execute during a qualifying run are frozen. That statement
+unrelated to the experiment. The registered tool identities comprise the observer, canonicaliser and decision procedure used by
+the qualification harness, together with the extractor required by the frozen-inventory evidence
+chain. The extractor is a preparation-stage tool and **is** frozen, because the expected identity
+multisets are its output and cannot be audited without it. The freeze builder is a preparation utility
+outside this registered list. That statement
 is the correction to v3.6, which wrote that both files under `tools/` were hashed in
 `FROZEN_INPUTS.json`; the builder is not in the file, and the parenthetical was false.
 

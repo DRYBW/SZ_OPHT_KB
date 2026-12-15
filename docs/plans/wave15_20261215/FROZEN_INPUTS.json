@@ -3,8 +3,8 @@
  "qualification_id": "WAVE15A",
  "date": "2026-12-15",
  "preregistration": {
-  "path": "PREREG_WAVE15A_v3_7.md",
-  "sha256": "0440bbd38ad4e81a251de1b9888feeef8c83461aeafeba611df8556fa8c029ee",
+  "path": "PREREG_WAVE15A_v3_8.md",
+  "sha256": "a0778dc31ac8c625cd9e4be294ebdffd7e4c95529ceb6a8cd2eee6e5c57a5837",
   "note": "SHA-256 frozen at approval; any change to arms, frozen inputs, failure conditions, canonicalisation or acceptance rules is a new version (§0)"
  },
  "scopes": {
@@ -219,11 +219,11 @@
   },
   "canonicaliser": {
    "path": "dist/observer/canonicalise.py",
-   "sha256": "4f5d994727392a61f37835733e6c238faa0c111341598439904a2b9c5a4ca11d"
+   "sha256": "55e08bfc2a2c73f38bbae35dd80fad140e8d888096e6681d258be62523afeb3e"
   },
   "decide": {
    "path": "dist/observer/decide.py",
-   "sha256": "3bf903a629bc236036a82682e08d47763651505d6a0dbff3d48b949113dbe371"
+   "sha256": "e0285eb04d5b50ca0bf6fd0e4a9182ff5ad46a787fdf594c19ba7e22fa4ba062"
   }
  },
  "not_covered": "Python bytecode caches, site-packages, extension modules, and any code outside the two registered directory scopes. This inventory freezes every Python source file present in scope at freeze time; it does not claim that all executable code comes from these files."

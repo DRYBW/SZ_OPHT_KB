@@ -36,7 +36,19 @@ FACTS = {
         "the conditions themselves changed; no scoring claim is admissible"),
     "FROZEN_INPUT_CHANGED": (
         "F08", None, [],
-        "the run did not execute the registered configuration"),
+        "a registered scoring input, execution configuration or environment condition within the "
+        "scope of §4.3 differs from its registered value, or an applicable pre/post input-integrity "
+        "comparison fails. An object is NOT independently classified under F08 merely because its "
+        "identity is stored in FROZEN_INPUTS.json: gate originals and copies keep their dedicated "
+        "predicates (facts 6 and 32)"),
+    # Fact 2b: same registered fact number 2, because it is the same finding — the run did not
+    # execute the registered configuration. Bytes may be identical; the arm's comparison control is
+    # still lost, which is why this cannot be left to F02.
+    "GATE_EXECUTION_PATH_MISMATCH": (
+        "F08", None, [],
+        "the actual gate execution path does not resolve to the registered gate path for that arm. "
+        "A verified mismatch is F08 even when the two files have identical bytes; missing or "
+        "unverifiable execution-path evidence is F11 under fact 20 or 33, not this fact"),
     "ENV_PRECONDITION_REFUSED": (
         "F08", None, [],
         "a registered environment or configuration precondition failed and the launch was refused; "
@@ -111,7 +123,15 @@ FACTS = {
         "the executed-file argument was not recorded before the call"),
     "EXIT_RECORD_MISSING": (
         "F11", "TERMINATION_UNKNOWN", [],
-        "termination is unknown; the run is not treated as complete"),
+        "a measured-process launch was established and no required process-exit record is available"),
+    # Fact 21b: launch intent registered but the child was never created. This is NOT
+    # TERMINATION_UNKNOWN: there is independent evidence that no child existed, so no claim about a
+    # child's termination is admissible.
+    "LAUNCH_FAILED_ESTABLISHED": (
+        "F11", "F11", [],
+        "a launch attempt was registered and the child process was established NOT to have been "
+        "created; the launch record or execution infrastructure is the defect, and no "
+        "termination-unknown claim is made"),
     "MANIFEST_MISSING_OR_UNVERIFIABLE": (
         "F11", None, [],
         "no verifiable manifest exists for this run"),
@@ -139,6 +159,17 @@ FACTS = {
         "F11", None, [],
         "an applicable evidence field required by the preregistration is absent or unverifiable and "
         "no more specific fact covers it; the field is identified explicitly in the record"),
+    # Fact 33b — the state that blocked v3.7's freeze: every raw field is present, but an applicable
+    # and evaluable Stage I check (e.g. I4, the observed-vs-frozen identity multiset comparison) was
+    # never executed, or its completion cannot be verified. Without this fact such a state had an
+    # empty failure set and could even pass as VALID_RUN. Bounded the same way as 33a: a check that
+    # could not run because its prerequisite evidence is missing is already covered by the fact for
+    # that missing evidence (e.g. an unparseable raw output is fact 25b, and this fact is not added).
+    "CHECK_NOT_COMPLETED": (
+        "F11", None, [],
+        "a required and evaluable Stage I check was not completed or its completion cannot be "
+        "verified, and no more specific fact accounts for that defect; the affected check is "
+        "identified explicitly"),
 
     # -- F10: payload and scoring -------------------------------------------------------
     "OUTPUT_ABSENT": (
@@ -179,6 +210,8 @@ SUBSUMED_BY = {
 FACT_IDS = {
     "GOVERNING_DOC_CHANGED": 1,
     "FROZEN_INPUT_CHANGED": 2,
+    # Fact 2b shares priority group 2: same finding (a configuration deviation), same reason code.
+    "GATE_EXECUTION_PATH_MISMATCH": 2,
     "ENV_PRECONDITION_REFUSED": 3,
     "S1_MEMBER_ADDED": 4,
     "S1_MEMBER_DELETED_RENAMED_OR_CHANGED": 5,
@@ -198,6 +231,9 @@ FACT_IDS = {
     "P2_RECORD_MISSING": 19,
     "GATE_PATH_PASSED_MISSING": 20,
     "EXIT_RECORD_MISSING": 21,
+    # Fact 21b shares group 21. The two are mutually exclusive (a launch cannot both be established
+    # and established-not-to-have-happened), which is registered in INCOHERENT below.
+    "LAUNCH_FAILED_ESTABLISHED": 21,
     "MANIFEST_MISSING_OR_UNVERIFIABLE": 22,
     "RECORD_PRESENT_BUT_UNUSABLE": 23,
     "OUTPUT_OVERWRITTEN_OR_CHAIN_BROKEN": 24,
@@ -210,6 +246,8 @@ FACT_IDS = {
     "NO_RENDERING_RULE": 31,
     "GATE_ORIGINAL_OR_CORE_CHANGED": 32,
     "REQUIRED_FIELD_MISSING_UNCOVERED": 33,
+    # Fact 33b shares group 33: same reason code (F11), same permitted claim shape.
+    "CHECK_NOT_COMPLETED": 33,
     # Fact 25b: the same registered fact number as OUTPUT_ABSENT, because the two evidence states
     # share one reason code and one claim. The tie is immaterial by construction — both resolve to
     # CANONICALISATION_REJECTED — and stating it this way keeps the reason order from depending on
@@ -247,6 +285,11 @@ INCOHERENT = [
     ("IDENTITY_UNVERIFIABLE", "INSIDE_S2_NO_FROZEN_IDENTITY"),
     # A record cannot be both absent and present-but-unusable.
     ("P1_RECORD_MISSING", "RECORD_PRESENT_BUT_UNUSABLE"),
+    # Fact 21a requires an established launch; 21b requires the child established not to exist.
+    ("EXIT_RECORD_MISSING", "LAUNCH_FAILED_ESTABLISHED"),
+    # T37-09: fact 15 needs the location inside an S2 scope, fact 11 needs it outside both. For one
+    # and the same observation they cannot both hold, so the pair is refused rather than answered.
+    ("INSIDE_S2_NO_FROZEN_IDENTITY", "NONENTRY_OUTSIDE_BOTH_SCOPES_S3"),
 ]
 
 # Required evidence whose availability gates the VALID_RUN result. VALID_RUN is not a row: it is

@@ -111,8 +111,8 @@ def main():
         "qualification_id": args.qualification_id,
         "date": "2026-12-15",
         "preregistration": {
-            "path": "PREREG_WAVE15A_v3_7.md",
-            "sha256": sha(os.path.join(ROOT, "PREREG_WAVE15A_v3_7.md")),
+            "path": "PREREG_WAVE15A_v3_8.md",
+            "sha256": sha(os.path.join(ROOT, "PREREG_WAVE15A_v3_8.md")),
             "note": "SHA-256 frozen at approval; any change to arms, frozen inputs, failure "
                     "conditions, canonicalisation or acceptance rules is a new version (§0)",
         },

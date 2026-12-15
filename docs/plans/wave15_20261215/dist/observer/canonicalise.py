@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Canonicalise a gate's raw JSON output into the frozen scoring payload.
 
-Implements PREREG_WAVE15A_v3_7.md §9.1, which is the ONLY normative definition of the
+Implements PREREG_WAVE15A_v3_8.md §9.1, which is the ONLY normative definition of the
 construction. §5.4 of that document defines the raw whitelist and nothing else; if the two
 disagree, §9.1 governs and §5.4 is a defect.
 
