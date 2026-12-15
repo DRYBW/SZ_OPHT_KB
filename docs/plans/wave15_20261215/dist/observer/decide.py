@@ -454,6 +454,16 @@ def infer_facts(ev):
             if state == "unusable":
                 f.add("RECORD_PRESENT_BUT_UNUSABLE")       # fact 23
             continue
+        # C311-1: scope of the registration-evidence rule. Where the applicable stage has already
+        # established that the observation point was required — i.e. the gate invocation is verified —
+        # the absent record establishes fact 18 / 19 on its own, and the handler-registration evidence
+        # cannot withdraw that obligation. Registration evidence is consulted ONLY where the stage
+        # leaves the requirement open (verified non-invocation; or an invocation that could not be
+        # established for P1). The same rule therefore produces {19} for T311-01/01b/01c no matter
+        # what the registration field says, and a verified `not_registered` can no longer remove it.
+        if gate_state == "established":
+            f.add(absent_name)                             # facts 18 / 19 by the applicable stage
+            continue
         # C310-1: while the invocation state is unverifiable, the applicability of a pre-call or
         # post-call requirement is itself not established, so P1 absence cannot fire fact 18 on its
         # own. P2 keeps its own registered prerequisites (§6.4.2), which is why only P1 is named.

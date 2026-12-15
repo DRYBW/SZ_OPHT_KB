@@ -804,8 +804,76 @@ for _order in (["CHECK_NOT_COMPLETED", "REQUIRED_FIELD_MISSING_UNCOVERED"],
 ck("T310-SUBORDER the 33a/33b tie is decided by the registered sub-order, not by input order",
    not _bad, _bad)
 
+print("=== T311: the scope of the P2 registration-evidence rule (C311-1) ===")
+
+# T311-01 (C311-1): the invocation is verified, the P2 record is absent, and the registration
+# evidence cannot be verified. §6.1.2 Step 0 has already established the P2 requirement from the
+# stage, so the registration field may not withdraw it. Before the fix this state reported {33a}
+# with primary reason F11 instead of {19} with OBSERVATION_MISSING — two conforming readings of the
+# same evidence, which is why astra blocked the freeze.
+_r = D.decide_from_evidence(_ev(records={"P1": "present", "P2": "absent"},
+                                handlers={"P1": "registered", "P2": "unverifiable"}))
+ck("T311-01 verified invocation + absent P2 + unverifiable registration -> facts {19}",
+   _r["facts"] == ["P2_RECORD_MISSING"], _r["facts"])
+ck("T311-01 primary fact 19, reason OBSERVATION_MISSING, and no 33a field report",
+   _r["primary_fact"] == "P2_RECORD_MISSING"
+   and _r["primary_reason"] == "OBSERVATION_MISSING"
+   and _r["uncovered_fields"] == {}, (_r["primary_fact"], _r["uncovered_fields"]))
+ck("T311-01 {F11}, INVALID_RUN",
+   _r["failures"] == ["F11"] and _r["verdict"] == "INVALID_RUN", D._fmt(_r))
+
+# T311-01b (C311-1): the registration evidence is present and says the handler was never registered,
+# while the verified invocation proves the gate ran. A verified non-registration cannot waive an
+# obligation the stage established; without the scope rule this state produced no fact at all and
+# came within reach of VALID_RUN.
+_r = D.decide_from_evidence(_ev(records={"P1": "present", "P2": "absent"},
+                                handlers={"P1": "registered", "P2": "not_registered"}))
+ck("T311-01b verified non-registration does not waive fact 19",
+   _r["facts"] == ["P2_RECORD_MISSING"], _r["facts"])
+ck("T311-01b the run is INVALID, never VALID_RUN",
+   _r["verdict"] == "INVALID_RUN" and _r["failures"] == ["F11"], D._fmt(_r))
+ck("T311-01b primary fact 19 with the observation reason",
+   _r["primary_fact"] == "P2_RECORD_MISSING"
+   and _r["primary_reason"] == "OBSERVATION_MISSING", _r["primary_fact"])
+
+# T311-01c (C311-1): the registration evidence was never recorded at all. Silence is still not read
+# as a licence to drop the requirement, and it is not read as `registered` either: the fact comes
+# from the stage, not from the missing field.
+_r = D.decide_from_evidence(_ev(records={"P1": "present", "P2": "absent"},
+                                handlers={"P1": "registered"}))
+ck("T311-01c absent registration evidence -> facts {19}, same primary",
+   _r["facts"] == ["P2_RECORD_MISSING"]
+   and _r["primary_fact"] == "P2_RECORD_MISSING"
+   and _r["primary_reason"] == "OBSERVATION_MISSING", (_r["facts"], _r["primary_fact"]))
+ck("T311-01c no registration-field fact is created for the same point",
+   "REQUIRED_FIELD_MISSING_UNCOVERED" not in _r["facts"], _r["facts"])
+
+# T311-01d (C311-1, symmetry check): the same scope rule has to hold for P1, because the table's
+# fact-18 cross-control was removed. A verified invocation plus a missing P1 record is fact 18
+# whatever the P1 registration field says; this is a doc/code consistency assertion, not a new
+# observation point.
+_bad = []
+for _reg in ("registered", "not_registered", "unverifiable", None):
+    _h = {"P2": "registered"} if _reg is None else {"P1": _reg, "P2": "registered"}
+    _r = D.decide_from_evidence(_ev(records={"P1": "absent", "P2": "present"}, handlers=_h))
+    if _r["facts"] != ["P1_RECORD_MISSING"] or _r["primary_fact"] != "P1_RECORD_MISSING":
+        _bad.append((_reg, _r["facts"], _r["primary_fact"]))
+ck("T311-01d P1 absence under a verified invocation is fact 18 for every registration state",
+   not _bad, _bad)
+
+# The scope rule must not reach the states it was not meant to change: with a verified
+# non-invocation the stage does not establish the requirement, so registration evidence still
+# decides applicability (T310-02 / T310-02b keep their {33a, 33b}).
+ck("T311-SCOPE verified non-invocation still consults the registration evidence",
+   D.decide_from_evidence(_ev(gate_invocation="not_invoked", records={"P1": "present", "P2": "absent"},
+                              handlers={"P1": "registered", "P2": "unverifiable"}))["facts"]
+   == ["CHECK_NOT_COMPLETED", "REQUIRED_FIELD_MISSING_UNCOVERED"],
+   D.decide_from_evidence(_ev(gate_invocation="not_invoked",
+                              records={"P1": "present", "P2": "absent"},
+                              handlers={"P1": "registered", "P2": "unverifiable"}))["facts"])
+
 print("---")
 if fails:
     print(f"{len(fails)} FAILED: {fails}")
     sys.exit(1)
-print("ALL DECISION-TABLE SYNTHETIC TESTS PASSED (v3.5-v3.11: T36/T37, T38, T39 and T310 comparisons)")
+print("ALL DECISION-TABLE SYNTHETIC TESTS PASSED (v3.5-v3.12: T36/T37, T38, T39, T310 and T311 comparisons)")
