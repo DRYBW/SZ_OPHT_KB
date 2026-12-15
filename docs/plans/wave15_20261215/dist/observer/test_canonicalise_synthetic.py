@@ -175,37 +175,75 @@ def fc4_excluded_cannot_hide_unregistered():
         assert covered == set(s["top_allowed"]), (gate, set(s["top_allowed"]) - covered)
 
 
-# ---------------------------------------------------------------- FC5: 1 vs 1.0
+# ---------------------------------------------------------------- FC5: closed type domain (R09a)
+def fc5_float_vs_string_top():
+    """astra's counterexample: a retained field carrying float 1.0 versus string "1.0".
+    The string is outside the declared domain, so it must be F10, not silently equal."""
+    a = g153(); a["acc"] = 1.0
+    b = g153(); b["acc"] = "1.0"
+    must_fail("g153", b, "declared float")          # rejected before canonicalisation
+    C.canonicalise("g153", a)                      # the float is legal
+
+
+def fc5_float_vs_string_nested():
+    """Same counterexample inside a nested aggregate leaf."""
+    a = g153(); b = copy.deepcopy(a); b["by_study"]["st1"]["ok"] = "1"
+    must_fail("g153", b, "declared int")
+    c = g153(); c["by_study"]["st1"]["ok"] = 1.0
+    must_fail("g153", c, "declared int")           # float where int is declared
+
+
+def fc5_bool_vs_int():
+    """`true` and `1` must not converge: the domain per field admits exactly one of them."""
+    a = g82(); a["rows"][0]["ok"] = True
+    must_fail("g82", a, "declared int")            # 82's ok is int 0/1, not bool
+    b = g153(); b["rows"][0]["ok"] = 1
+    must_fail("g153", b, "declared bool")          # 153's ok is bool, not int
+
+
 def fc5_int_vs_float():
-    a = g153(); b = copy.deepcopy(a); b["topn"] = 100  # excluded, control
-    assert sha("g153", a) == sha("g153", b)
-    c = g153(); d = copy.deepcopy(c); d["rows"][0]["n"] = 100.0
-    assert sha("g153", c) != sha("g153", d), "int 100 and float 100.0 collapsed to one representation"
-    # and each is stable
-    assert sha("g153", c) == sha("g153", g153())
-    d2 = copy.deepcopy(c); d2["rows"][0]["n"] = 100.0
-    assert sha("g153", d) == sha("g153", d2)
+    a = g153(); b = copy.deepcopy(a); b["rows"][0]["n"] = 100.0
+    must_fail("g153", b, "declared int")
+    # the int form remains legal and stable
+    assert sha("g153", a) == sha("g153", g153())
 
 
-def fc5_acc_float_rendering():
-    a = g153(); b = copy.deepcopy(a); b["acc"] = 1
-    assert sha("g153", a) != sha("g153", b), "int 1 and float 0.5 must differ"
+def fc5_acc_is_rendered_as_repr_string():
     p = C.canonicalise("g153", g153())
-    assert p["agg"]["acc"] == "0.5", p["agg"]["acc"]
-    assert isinstance(p["agg"]["acc"], str), "floats are rendered by repr, as strings"
+    assert p["agg"]["acc"] == "0.5" and isinstance(p["agg"]["acc"], str)
+    q = C.canonicalise("g82", g82())
+    assert q["agg"]["acc"] == "0.66"
 
 
 def fc5_no_nan():
     a = g82(); a["rows"][0]["purity"] = float("nan")
     must_fail("g82", a, "non-finite")
-    b = g82(); b["rows"][0]["top3"][0][1] = float("inf")
-    must_fail("g82", b, "non-finite")
-    # a NaN in the raw text must be refused before it can be serialised as invalid JSON
+    b = g153(); b["rows"][0]["top3"][0][1] = float("inf")
+    must_fail("g153", b, "declared int")   # top3[1] is int; a non-finite float is out of domain
     try:
         C.digest({"x": float("nan")})
         raise AssertionError("json with NaN was serialised")
     except ValueError:
         pass
+
+
+def fc5_domain_is_closed_everywhere():
+    """Every retained field has a declared domain, and no field admits two colliding types."""
+    for gate, spec in C.SCHEMAS.items():
+        for k, d in spec["evidence_domains"].items():
+            assert d in C.DOMAINS, (gate, k, d)
+        for k, d in spec["aggregate_domains"].items():
+            assert d in C.DOMAINS, (gate, k, d)
+        for nested, leaves in spec["nested_domains"].items():
+            for k, d in leaves.items():
+                assert d in C.DOMAINS, (gate, nested, k, d)
+
+
+def fc5_nested_leaf_set_is_closed():
+    a = g153(); a["by_study"]["st1"]["unexpected"] = 1
+    must_fail("g153", a, "leaf set")
+    b = g82(); del b["sets"]["cn"]["ok"]
+    must_fail("g82", b, "leaf set")
 
 
 # ---------------------------------------------------------------- the two checks, separately
@@ -282,9 +320,9 @@ def genes_shape_enforced():
 
 def mode_and_collapse_not_coerced():
     a = g82(); a["mode"] = 1
-    must_fail("g82", a, "mode: must be a string")
+    must_fail("g82", a, "mode: declared str")
     b = g82(); b["collapse"] = 1
-    must_fail("g82", b, "collapse: must be a boolean")
+    must_fail("g82", b, "collapse: declared bool")
 
 
 def row_sort_is_by_identity():

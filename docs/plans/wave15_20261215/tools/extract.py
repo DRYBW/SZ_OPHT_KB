@@ -4,13 +4,13 @@
 Computes the set of items each gate will score, WITHOUT touching the scoring path.
 
 Design constraint, and the reason this file exists at all: to pre-freeze "which items
-get scored" one has to re-evaluate each gate's own inclusion rules. Every one of those
-rules sits before the single `query_marker` call, and none of them reads the knowledge
-base:
+get scored" one has to re-evaluate each gate's own inclusion rules. Each of these rules
+has been argued to be independent of the prediction outcome — NOT because it happens to
+run before the single `query_marker` call. At least one of them demonstrably does not:
 
   GATE153  N[i] >= MIN_CELLS(200)                     :273
   GATE153  top_genes(...) non-empty (MIN_DET=0.10)    :279-281
-  GATE153  ct in T2G (T2G_O / KB2G are source literals) :292-294
+  GATE153  ct in T2G (T2G_O / KB2G are source literals) :292-294   <- AFTER :283
   GATE82   purity >= 0.80 and tg != "UNMAPPED"        :96
 
 So this file never imports `eyekb_core`, never calls `query_marker`, and refuses to run
@@ -366,9 +366,11 @@ def cmd_id82(args) -> None:
 # ---------------------------------------------------------------- compare
 
 CORE_INDEPENDENT_FIELDS = {
-    # Fields the gates actually persist (GATE153.py:345-347, GATE82.py:110-113), restricted to
-    # those produced before the single query_marker call. Note GATE153's rows carry no `src`
-    # field even though its internal record does — the artefact, not the source, is authoritative.
+    # Fields whose values have been established to be independent of prediction outcomes.
+    # Note GATE153's rows carry no `src` field even though its internal record does — the
+    # artefact, not the source, is authoritative. The independence argument is about what each
+    # field's value is derived from, NOT about when the row happened to be written: the row JSON
+    # may be emitted after scoring. (R12)
     "153": ["study", "ct", "n", "want", "tissue"],
     "82": ["probe", "cluster", "n", "purity", "truth", "tg", "tissue"],
 }
@@ -402,8 +404,10 @@ def cmd_compare(args) -> None:
             "153": ["pred", "ok", "top3", "genes"],
             "82": ["pred", "ok", "top3", "genes"],
         }[args.gate],
-        "why_withheld": "these are produced by or after the single query_marker call; freezing or "
-                        "validating them here would be recovering from a scoring result",
+        "why_withheld": "their values have NOT been established to be independent of prediction "
+                        "outcomes, so validating against them would be recovering from a scoring "
+                        "result. Note this is a statement about what each value is derived from, not "
+                        "about when the row was written: the row JSON may be emitted after scoring",
         "mismatch_means": "provenance or replication consistency UNRESOLVED. The historical artefact "
                           "is not treated as the correct answer, and the extractor must not be tuned "
                           "until it agrees. A mismatch suspends freezing pending investigation of at "

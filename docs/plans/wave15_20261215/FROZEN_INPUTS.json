@@ -196,11 +196,11 @@
  },
  "extractor": {
   "path": "tools/extract.py",
-  "sha256": "08c61289df6cbc1901a445f8706a9b57c0c6b5a8ee8b349dc2b6879f5e8f1657"
+  "sha256": "41035227f08579c9b6a3bcaadacf6d406bc729d8a77f43f63d8b688467a29f6d"
  },
  "extractor_validation": {
   "path": "frozen/EXTRACTOR_VALIDATION.json",
-  "sha256": "c16cd850e04de00610c4b62c882f33966607a7af549956588e26884f29ad516d"
+  "sha256": "7414817e6ab6be391666978bea4a69de771ba695a74b4da61519f34ab50869e4"
  },
  "expected_identity_multisets": {
   "g153": {
@@ -219,7 +219,7 @@
   },
   "canonicaliser": {
    "path": "dist/observer/canonicalise.py",
-   "sha256": "6cf56071625361198361c84a41fecc3e2b5ad92f54ee87334107df159e5fcd14"
+   "sha256": "cb09b9a8568269b1465558dcbfb06be64941753514ffc720c604451676da6a78"
   }
  },
  "not_covered": "Python bytecode caches, site-packages, extension modules, and any code outside the two registered directory scopes. This inventory freezes every Python source file present in scope at freeze time; it does not claim that all executable code comes from these files."

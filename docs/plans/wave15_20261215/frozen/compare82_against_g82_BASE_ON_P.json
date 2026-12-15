@@ -15,7 +15,7 @@
   "top3",
   "genes"
  ],
- "why_withheld": "these are produced by or after the single query_marker call; freezing or validating them here would be recovering from a scoring result",
+ "why_withheld": "their values have NOT been established to be independent of prediction outcomes, so validating against them would be recovering from a scoring result. Note this is a statement about what each value is derived from, not about when the row was written: the row JSON may be emitted after scoring",
  "mismatch_means": "provenance or replication consistency UNRESOLVED. The historical artefact is not treated as the correct answer, and the extractor must not be tuned until it agrees. A mismatch suspends freezing pending investigation of at least: input version, gate version, artefact completeness, static reading of field semantics, and extractor implementation.",
  "match_means": "consistency with the historical reference within the compared scope. It does not establish correctness.",
  "n_frozen": 82,

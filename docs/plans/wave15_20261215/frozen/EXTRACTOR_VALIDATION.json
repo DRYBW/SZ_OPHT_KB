@@ -3,6 +3,12 @@
  "wave": "1.5-A",
  "purpose": "Satisfy astra condition R12: independent derivation of the expected identity multiset, plus bounded cross-validation against existing historical artefacts.",
  "date": "2026-12-15",
+ "provenance_strength": {
+  "independent_extraction": "established within the registered field scope",
+  "historical_consistency": "established within the compared fields (153/153, 82/82)",
+  "historical_provenance": "NOT established. Current file hashes, current inputs matching historical results, and present ability to rebuild the same identity set are each insufficient to show that the historical artefacts were produced by the currently inspected program and inputs at the time. No historical execution record, run manifest or generator-recorded source hash exists.",
+  "registered_statement": "The currently inspected gate files are byte-identical across the two locations. The historical artefacts agree with the independently derived inventory within the registered comparison scope. Historical execution-source identity has not been independently established."
+ },
  "what_this_is_not": [
   "not a qualification run; it does not count toward the 16",
   "not proof that the extractor's semantics are correct — only that generation is deterministic and that the result is consistent with an independent historical artefact on fields not produced by scoring",
@@ -54,7 +60,7 @@
     "top3",
     "genes"
    ],
-   "why_withheld": "these are produced by or after the single query_marker call; freezing or validating them here would be recovering from a scoring result",
+   "why_withheld": "their values have NOT been established to be independent of prediction outcomes, so validating against them would be recovering from a scoring result. Note this is a statement about what each value is derived from, not about when the row was written: the row JSON may be emitted after scoring",
    "n_frozen": 153,
    "n_artefact": 153,
    "n_identical": 153,
@@ -65,7 +71,7 @@
    "outcome": "consistent",
    "exit_code": 0,
    "report_file": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/frozen/compare153_against_REGRESSION_BASELINE_153.json",
-   "report_sha256": "2bf9d3c5a94941c8ee89127c89ee38184075ca2328e6c119cc02ac51875d13e0"
+   "report_sha256": "39b807f90e5073b4734220983debead79245fb5695d1256a11e40b0297b9aa90"
   },
   "82": {
    "artefact": {
@@ -90,7 +96,7 @@
     "top3",
     "genes"
    ],
-   "why_withheld": "these are produced by or after the single query_marker call; freezing or validating them here would be recovering from a scoring result",
+   "why_withheld": "their values have NOT been established to be independent of prediction outcomes, so validating against them would be recovering from a scoring result. Note this is a statement about what each value is derived from, not about when the row was written: the row JSON may be emitted after scoring",
    "n_frozen": 82,
    "n_artefact": 82,
    "n_identical": 82,
@@ -101,7 +107,7 @@
    "outcome": "consistent",
    "exit_code": 0,
    "report_file": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/frozen/compare82_against_g82_BASE_ON_P.json",
-   "report_sha256": "a9c9f13ba282cc1e7b941f8187794bda407afb0b3f8736df06d29b550e1de4c7"
+   "report_sha256": "ae4c4118f9ecbe686f5e8921b8fe5f71b0b20ce330c12ba42453142359b3339f"
   }
  },
  "gate_version_pinning": {
@@ -193,9 +199,9 @@
  ],
  "extractor": {
   "path": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/tools/extract.py",
-  "sha256": "7fc607f3b25186b07dcadd4dcbc229316ef17792055e3c9c9c5ec0e60efd7267",
-  "bytes": 16459,
-  "mtime": "2026-12-15T16:03:29"
+  "sha256": "41035227f08579c9b6a3bcaadacf6d406bc729d8a77f43f63d8b688467a29f6d",
+  "bytes": 19070,
+  "mtime": "2026-12-15T16:48:21"
  },
  "extractor_tests": {
   "synthetic_suite": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/tools/test_extract_synthetic.py",

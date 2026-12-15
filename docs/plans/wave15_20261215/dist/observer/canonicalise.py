@@ -50,8 +50,14 @@ SCHEMAS = {
         "top_allowed": {"total", "correct", "acc", "topn", "twin", "by_src", "by_study", "rows"},
         "top_excluded": {"topn", "twin"},
         "aggregates": ["total", "correct", "acc", "by_src", "by_study"],
-        # declared, measured on the artefacts, not assumed
-        "field_types": {"n": "int", "ok": "bool", "top3": "list2", "text": ("want", "pred", "tissue")},
+        # Closed raw type domain per retained field (R09a Option A). A value whose JSON type is
+        # not the one declared here is F10 BEFORE canonicalisation: that is what makes a float
+        # and a string with the same letters unable to collide in the payload.
+        "evidence_domains": {"want": "str", "n": "int", "pred": "str", "ok": "bool",
+                             "top3": "list2[int]", "tissue": "str"},
+        "aggregate_domains": {"total": "int", "correct": "int", "acc": "float"},
+        "nested_domains": {"by_src": {"groups": "int", "ok": "int", "cells": "int"},
+                           "by_study": {"groups": "int", "ok": "int"}},
     },
     "g82": {
         "schema": "g82.v2",
@@ -60,8 +66,12 @@ SCHEMAS = {
         "top_allowed": {"mode", "collapse", "sets", "total", "n", "acc", "rows"},
         "top_excluded": set(),
         "aggregates": ["mode", "collapse", "total", "n", "acc", "sets"],
-        "field_types": {"n": "int", "ok": "int01", "purity": "float", "top3": "list2",
-                        "genes": "liststr", "text": ("truth", "tg", "pred", "tissue")},
+        "evidence_domains": {"truth": "str", "tg": "str", "n": "int", "purity": "float",
+                             "pred": "str", "ok": "int", "top3": "list2[int]",
+                             "genes": "list[str]", "tissue": "str"},
+        "aggregate_domains": {"mode": "str", "collapse": "bool", "total": "int", "n": "int",
+                              "acc": "float"},
+        "nested_domains": {"sets": {"clusters": "int", "ok": "int"}},
     },
 }
 
@@ -71,7 +81,7 @@ class CanonError(Exception):
 
 
 def _selfcheck_schema():
-    """No unregistered field can vanish through the excluded list; no branch can drift."""
+    """No unregistered field can vanish through the excluded list; no domain can be missing."""
     for gate, s in SCHEMAS.items():
         allowed, excluded, aggs = set(s["top_allowed"]), set(s["top_excluded"]), set(s["aggregates"])
         if not excluded <= allowed:
@@ -86,37 +96,80 @@ def _selfcheck_schema():
         dup = set(s["identity_keys"]) & set(s["evidence_keys"])
         if dup:
             raise AssertionError(f"{gate}: identity keys also used as evidence: {dup}")
+        if set(s["evidence_domains"]) != set(s["evidence_keys"]):
+            raise AssertionError(
+                f"{gate}: every evidence field needs a declared raw type domain; missing "
+                f"{set(s['evidence_keys']) - set(s['evidence_domains'])}, "
+                f"extra {set(s['evidence_domains']) - set(s['evidence_keys'])}")
+        nested = set(s["nested_domains"])
+        scalar = aggs - nested
+        if set(s["aggregate_domains"]) != scalar:
+            raise AssertionError(
+                f"{gate}: scalar aggregate domains do not match aggregates minus nested: "
+                f"missing {scalar - set(s['aggregate_domains'])}, "
+                f"extra {set(s['aggregate_domains']) - scalar}")
+        if not nested <= aggs:
+            raise AssertionError(f"{gate}: nested domains for non-aggregate fields: {nested - aggs}")
 
 
 _selfcheck_schema()
 
 
-def num(x, field):
-    """Render a number under the frozen rules; refuse anything non-finite or exotic.
+DOMAINS = ("int", "bool", "float", "str", "list2[int]", "list[str]")
 
-    Type-directed: the JSON lexical form decides. int -> int, bool -> true/false,
-    float -> repr() (shortest round-trip, lossless, no rounding rule).
+
+def render(x, domain, field):
+    """Enforce the declared raw JSON type, then render it.
+
+    The raw type domain is CLOSED. A value whose type is not the declared one is F10 before any
+    canonicalisation, which is what makes a float and a string that print the same unable to
+    collide: `1.0` (float) renders "1.0" and is legal only where float is declared; `"1.0"` (str)
+    is legal only where str is declared; there is no field where both are legal.
     """
-    if isinstance(x, bool):
+    if domain not in DOMAINS:
+        raise AssertionError(f"unknown domain {domain!r}")  # construction defect, not runtime
+    # numpy scalars: convert once, then apply exactly the same rules
+    if not isinstance(x, (bool, int, float, str)) and callable(getattr(x, "item", None)):
+        x = x.item()
+
+    if domain == "int":
+        if isinstance(x, bool) or not isinstance(x, int):
+            raise CanonError(f"{field}: declared int, got {type(x).__name__} {x!r} (F10)")
         return x
-    if isinstance(x, int):
+    if domain == "bool":
+        if not isinstance(x, bool):
+            raise CanonError(f"{field}: declared bool, got {type(x).__name__} {x!r} (F10)")
         return x
-    if isinstance(x, float):
+    if domain == "float":
+        if isinstance(x, bool) or not isinstance(x, float):
+            raise CanonError(f"{field}: declared float, got {type(x).__name__} {x!r} (F10)")
         if math.isnan(x) or math.isinf(x):
             raise CanonError(f"{field}: non-finite value {x!r} (F10)")
         return repr(x)
-    item = getattr(x, "item", None)
-    if callable(item):
-        v = item()
-        if isinstance(v, bool):
-            return v
-        if isinstance(v, int):
-            return v
-        if isinstance(v, float):
-            if math.isnan(v) or math.isinf(v):
-                raise CanonError(f"{field}: non-finite value {v!r} (F10)")
-            return repr(v)
-    raise CanonError(f"{field}: unsupported numeric type {type(x).__name__} (F10)")
+    if domain == "str":
+        if not isinstance(x, str):
+            raise CanonError(f"{field}: declared str, got {type(x).__name__} {x!r} (F10)")
+        return x
+    if domain == "list2[int]":
+        if not isinstance(x, list):
+            raise CanonError(f"{field}: declared list of [str, int] pairs, got {type(x).__name__} (F10)")
+        out = []
+        for j, e in enumerate(x):
+            if not isinstance(e, list) or len(e) != 2:
+                raise CanonError(f"{field}[{j}]: not a 2-element list (F10)")
+            label, qty = e
+            if not isinstance(label, str):
+                raise CanonError(f"{field}[{j}][0]: label must be a string (F10)")
+            out.append([label, render(qty, "int", f"{field}[{j}][1]")])
+        return out
+    if domain == "list[str]":
+        if not isinstance(x, list):
+            raise CanonError(f"{field}: declared list of str, got {type(x).__name__} (F10)")
+        for j, e in enumerate(x):
+            if not isinstance(e, str):
+                raise CanonError(f"{field}[{j}]: element must be a string (F10)")
+        return x
+    raise AssertionError(f"unhandled domain {domain!r}")
 
 
 def identity_of(row, keys, where):
@@ -132,45 +185,12 @@ def identity_of(row, keys, where):
                 f"{v!r} (F10 - str() coercion is refused: str(None) is 'None')")
         if v == "":
             raise CanonError(f"{where}.{k}: empty identity element (F10)")
-        if "|" in v:
-            # Not refused: it is legitimate data. It is registered as a collision risk and
-            # detected by sort_key_uniqueness below, which reports it as a collision rather
-            # than as a duplicate identity.
-            pass
         out.append(v)
     return out
 
 
 def sort_key(identity):
     return "|".join(identity)
-
-
-def pair_list2(v, field):
-    """top3: a list of exactly [str, finite number] pairs, carried in emitted order."""
-    if not isinstance(v, list):
-        raise CanonError(f"{field}: not a list (F10)")
-    out = []
-    for j, e in enumerate(v):
-        if not isinstance(e, list) or len(e) != 2:
-            raise CanonError(f"{field}[{j}]: not a 2-element list (F10)")
-        label, qty = e
-        if not isinstance(label, str):
-            raise CanonError(f"{field}[{j}][0]: label must be a string (F10)")
-        if isinstance(qty, bool) or not isinstance(qty, (int, float)):
-            raise CanonError(f"{field}[{j}][1]: quantity must be a number (F10)")
-        out.append([label, num(qty, f"{field}[{j}][1]")])
-    return out
-
-
-def str_list(v, field):
-    if not isinstance(v, list):
-        raise CanonError(f"{field}: not a list (F10)")
-    out = []
-    for j, e in enumerate(v):
-        if not isinstance(e, str):
-            raise CanonError(f"{field}[{j}]: element must be a string (F10)")
-        out.append(e)
-    return out
 
 
 def canonicalise(gate, raw):
@@ -183,7 +203,7 @@ def canonicalise(gate, raw):
         if k not in raw:
             raise CanonError(f"missing top-level field {k!r} (F10)")
 
-    ft = spec["field_types"]
+    edom = spec["evidence_domains"]
     rows_out, idents, keys = [], [], []
     for i, row in enumerate(raw["rows"]):
         where = f"row[{i}]"
@@ -199,21 +219,7 @@ def canonicalise(gate, raw):
         ident = identity_of(row, spec["identity_keys"], where)
         out: list = [ident]
         for k in spec["evidence_keys"]:
-            v = row[k]
-            if k == "top3":
-                out.append(pair_list2(v, f"{where}.top3"))
-            elif k == "genes":
-                out.append(str_list(v, f"{where}.genes"))
-            elif k == "purity":
-                out.append(num(v, f"{where}.purity"))
-            elif k in ("n", "ok"):
-                out.append(num(v, f"{where}.{k}"))
-            elif k in ft.get("text", ()):
-                if not isinstance(v, str):
-                    raise CanonError(f"{where}.{k}: must be a string (F10)")
-                out.append(v)
-            else:
-                raise CanonError(f"{where}.{k}: no registered rendering rule (F11 - construction defect)")
+            out.append(render(row[k], edom[k], f"{where}.{k}"))
         rows_out.append(out)
         idents.append(tuple(ident))
         keys.append(sort_key(ident))
@@ -241,29 +247,28 @@ def canonicalise(gate, raw):
     rows_out.sort(key=lambda r: sort_key(r[0]))
 
     agg = {}
+    adom = spec["aggregate_domains"]
+    ndom = spec["nested_domains"]
     for k in spec["aggregates"]:
         v = raw[k]
-        if k in ("total", "correct", "n", "acc"):
-            agg[k] = num(v, k)
-        elif k == "mode":
-            if not isinstance(v, str):
-                raise CanonError(f"mode: must be a string, got {type(v).__name__} (F10)")
-            agg[k] = v
-        elif k == "collapse":
-            if not isinstance(v, bool):
-                raise CanonError(f"collapse: must be a boolean, got {type(v).__name__} (F10)")
-            agg[k] = v
-        else:  # by_src / by_study / sets
+        if k in ndom:
             if not isinstance(v, dict):
                 raise CanonError(f"{k}: not an object (F10)")
+            leaves = ndom[k]
             sub = {}
             for name, inner in v.items():
                 if not isinstance(name, str):
                     raise CanonError(f"{k}: non-string key {name!r} (F10)")
                 if not isinstance(inner, dict):
                     raise CanonError(f"{k}[{name!r}]: not an object (F10)")
-                sub[name] = {ik: num(iv, f"{k}[{name!r}].{ik}") for ik, iv in inner.items()}
+                if set(inner) != set(leaves):
+                    raise CanonError(
+                        f"{k}[{name!r}]: leaf set {sorted(inner)} != declared {sorted(leaves)} (F10)")
+                sub[name] = {ik: render(inner[ik], leaves[ik], f"{k}[{name!r}].{ik}")
+                             for ik in leaves}
             agg[k] = sub
+        else:
+            agg[k] = render(v, adom[k], k)
 
     return {"schema": spec["schema"], "rows": rows_out, "agg": agg}
 

@@ -65,6 +65,21 @@ def main():
         "purpose": "Satisfy astra condition R12: independent derivation of the expected identity "
                    "multiset, plus bounded cross-validation against existing historical artefacts.",
         "date": "2026-12-15",
+        "provenance_strength": {
+            "independent_extraction": "established within the registered field scope",
+            "historical_consistency": "established within the compared fields (153/153, 82/82)",
+            "historical_provenance": "NOT established. Current file hashes, current inputs matching "
+                                     "historical results, and present ability to rebuild the same "
+                                     "identity set are each insufficient to show that the historical "
+                                     "artefacts were produced by the currently inspected program and "
+                                     "inputs at the time. No historical execution record, run "
+                                     "manifest or generator-recorded source hash exists.",
+            "registered_statement": "The currently inspected gate files are byte-identical across the "
+                                    "two locations. The historical artefacts agree with the "
+                                    "independently derived inventory within the registered comparison "
+                                    "scope. Historical execution-source identity has not been "
+                                    "independently established.",
+        },
         "what_this_is_not": [
             "not a qualification run; it does not count toward the 16",
             "not proof that the extractor's semantics are correct — only that generation is "
