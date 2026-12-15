@@ -469,14 +469,20 @@ def infer_facts(ev):
         # own. P2 keeps its own registered prerequisites (§6.4.2), which is why only P1 is named.
         if point == "P1" and gate_state == "unverifiable" and launch == "confirmed":
             continue
-        reg = handlers.get(point, "absent")
+        # E312-2: P1 has no registered handler-registration field — the registration-evidence table
+        # governs P2 only (C311-1). Once the C310-1 guard above has not withheld the requirement, the
+        # P1 record was due, so its absence is fact 18 and `handlers` is not consulted for P1 at all.
+        if point == "P1":
+            f.add(absent_name)                             # fact 18; no registration dependency
+            continue
+        reg = handlers.get("P2", "absent")
         if reg == "registered":
-            f.add(absent_name)                             # facts 18 / 19
+            f.add(absent_name)                             # fact 19
         elif reg == "not_registered":
             continue                                       # the point never existed: NOT_APPLICABLE
         else:
             # C310-2: registration required but the registration evidence is absent or unverifiable.
-            # Fact 33a names the defective field, and fact 18/19 does NOT fire: an absent record may
+            # Fact 33a names the defective field, and fact 19 does NOT fire: an absent record may
             # not be used to infer either registration or non-registration.
             f.uncovered_field(f"{point}_HANDLER_REGISTRATION", reg)
 

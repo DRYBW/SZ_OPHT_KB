@@ -848,18 +848,25 @@ ck("T311-01c absent registration evidence -> facts {19}, same primary",
 ck("T311-01c no registration-field fact is created for the same point",
    "REQUIRED_FIELD_MISSING_UNCOVERED" not in _r["facts"], _r["facts"])
 
-# T311-01d (C311-1, symmetry check): the same scope rule has to hold for P1, because the table's
-# fact-18 cross-control was removed. A verified invocation plus a missing P1 record is fact 18
-# whatever the P1 registration field says; this is a doc/code consistency assertion, not a new
-# observation point.
+# T311-01d (C311-1, E312-2): the same scope rule has to hold for P1, because the table's fact-18
+# cross-control was removed. The registered registration field is P2's, so the case varies *that*
+# field: a verified invocation plus a missing P1 record is fact 18 whatever the P2 registration
+# evidence says. (The decision procedure takes a generic `handlers[point]` map; for P1 that key is
+# an internal parameter of the synthetic harness with no registered counterpart, which is why the
+# assertion below also pins its inertness rather than treating it as a registered field.)
 _bad = []
 for _reg in ("registered", "not_registered", "unverifiable", None):
-    _h = {"P2": "registered"} if _reg is None else {"P1": _reg, "P2": "registered"}
+    _h = {} if _reg is None else {"P2": _reg}
     _r = D.decide_from_evidence(_ev(records={"P1": "absent", "P2": "present"}, handlers=_h))
     if _r["facts"] != ["P1_RECORD_MISSING"] or _r["primary_fact"] != "P1_RECORD_MISSING":
         _bad.append((_reg, _r["facts"], _r["primary_fact"]))
-ck("T311-01d P1 absence under a verified invocation is fact 18 for every registration state",
+ck("T311-01d P1 absence under a verified invocation is fact 18 whatever P2 registration says",
    not _bad, _bad)
+ck("T311-01d the internal P1 handler key is inert and is not a registered field",
+   all(D.decide_from_evidence(_ev(records={"P1": "absent", "P2": "present"},
+                                  handlers={"P1": v}))["facts"] == ["P1_RECORD_MISSING"]
+       for v in ("registered", "not_registered", "unverifiable", "absent")),
+   "P1 handler-registration value changed the fact set")
 
 # The scope rule must not reach the states it was not meant to change: with a verified
 # non-invocation the stage does not establish the requirement, so registration evidence still

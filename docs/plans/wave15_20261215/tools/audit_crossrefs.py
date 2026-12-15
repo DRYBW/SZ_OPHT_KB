@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DOC = ROOT / "PREREG_WAVE15A_v3_12.md"
+DOC = ROOT / "PREREG_WAVE15A_v3_13.md"
 text = DOC.read_text()
 lines = text.splitlines()
 problems = []
@@ -37,6 +37,7 @@ missing = sorted(r for r in refs if r not in heads)
 ALLOWED_MISSING = {
     "11.1": "§11.1 of the v3.6 review — the text says so at the citation site",
     "14.3": "§14.3 of the v3 review — the text says so at the citation site",
+    "8.1": "§8.1 of the v3.12 review — the text says so at the citation site",
 }
 for r in missing:
     if r not in ALLOWED_MISSING:
@@ -65,13 +66,17 @@ for ln in lines:
     cells = [c.strip() for c in ln.split("|")]
     if len(cells) < 3:
         continue
-    for m in re.findall(r"(T3\d+-\d+[a-z]?)", " ".join(cells[1:2])):
+    for m in re.findall(r"(T3\d+-(?:\d+[a-z]?|[A-Z]+))", " ".join(cells[1:2])):
         table.add(m)
 suite = (ROOT / "dist" / "observer" / "test_decide_synthetic.py").read_text()
-in_suite = set(re.findall(r'"(T3\d+-\d+[a-z]?)', suite))
+in_suite = set(re.findall(r'"(T3\d+-(?:\d+[a-z]?|[A-Z]+))', suite))
 
 # Documented exceptions, each with the place in the text that says so.
 NOT_PER_RUN = {"T36-15", "T36-16", "T36-17", "T37-10", "T37-11"}   # §9.3 "deliberately not per-run"
+# Property-invariance assertions, registered by the §9.3 prose ("the naming metadata must be inert",
+# "the layer distinction ..."), not as per-run rows. They test one property over several states, so a
+# row each would be misleading; listed here so the label-coverage check stays exact.
+PROPERTY_ASSERTIONS = {"T38-LAYER", "T38-VALID", "T39-NAME", "T310-SUBORDER"}
 for lab in sorted(table - in_suite):
     if lab not in NOT_PER_RUN:
         problems.append(f"{lab}: registered in the table but not asserted in the suite")
@@ -79,6 +84,8 @@ for lab in sorted(in_suite - table):
     # §9.3 states that the suite carries extra sub-assertions labelled with a b/c suffix and that the
     # table does not enumerate them. That licence covers the suffix, not a bare new case number.
     if re.search(r"[bc]$", lab):
+        continue
+    if lab in PROPERTY_ASSERTIONS:
         continue
     problems.append(f"{lab}: asserted in the suite but not registered in the table")
 
