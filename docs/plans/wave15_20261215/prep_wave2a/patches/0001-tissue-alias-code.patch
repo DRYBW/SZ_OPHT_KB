@@ -1,0 +1,67 @@
+--- a/mcp_server/eyekb_core.py
++++ b/mcp_server/eyekb_core.py
+@@ -589,7 +589,7 @@
+                    if _antseg_is_increment(r, owner_map)]
+         status["status"] = "no_declared_scope"
+         return kept, demoted, status
+-    key = str(tissue or "").strip().casefold().replace(" ", "_")
++    key = _tissue_key(tissue)
+     if not key or not any(t in key for t in scope_tissues):
+         kept = [r for r in rank_full if not _antseg_is_increment(r, owner_map)]
+         demoted = [{"cell_type": r["cell_type"], "n_shared": r["n_shared"],
+@@ -847,6 +847,28 @@
+         return 5
+ 
+ 
++_TISSUE_ALIAS = {
++    "fovea_centralis": "retina", "macula_lutea": "retina",
++    "macula_lutea_proper": "retina", "peripheral_region_of_retina": "retina",
++    "cranial_nerve_ii": "optic_nerve", "optic_disc": "optic_nerve",
++    "corneal_epithelium": "cornea", "substantia_propria_of_cornea": "cornea",
++    "tunica_fibrosa_of_eyeball": "sclera",
++}
++
++
++def _tissue_alias_enabled():
++    """Alias layer switch. Default ON; {0,false,off,no} (casefolded) disables it."""
++    v = (os.environ.get("EYEKB_TISSUE_ALIAS") or "1").strip().lower()
++    return v not in {"0", "false", "off", "no"}
++
++
++def _tissue_key(tissue):
++    """Single normalisation entry point for every tissue lookup in this module."""
++    key = str(tissue or "").strip().casefold().replace(" ", "_")
++    if _tissue_alias_enabled():
++        key = _TISSUE_ALIAS.get(key, key)
++    return key
++
+ def _tissue_inventory(tissue):
+     """Crosswalk record for a tissue, or None when this tissue has no usable prior.
+ 
+@@ -857,7 +879,7 @@
+     cw = _load_crosswalk()
+     if not cw:
+         return None
+-    key = (tissue or "").strip().casefold().replace(" ", "_")
++    key = _tissue_key(tissue)
+     rec = (cw.get("tissues") or {}).get(key)
+     return rec
+ 
+@@ -879,7 +901,7 @@
+     if not cw:
+         status["reason"] = "crosswalk_missing"
+         return rank_full, [], status
+-    key = (tissue or "").strip().casefold().replace(" ", "_")
++    key = _tissue_key(tissue)
+     rec = (cw.get("tissues") or {}).get(key)
+     if not rec:
+         status["reason"] = "tissue_not_in_crosswalk"
+@@ -1798,7 +1820,7 @@
+     # "this tissue has no cells". It means the prior has not been built yet. Callers get an explicit
+     # gap signal plus whatever class list IS available from the crosswalk (names only, no fractions).
+     _cw = _load_crosswalk() or {}
+-    _ti = (tissue or "").strip().casefold().replace(" ", "_")
++    _ti = _tissue_key(tissue)
+     _rec = (_cw.get("tissues") or {}).get(_ti)
+     if not rows:
+         resp["inventory_status"] = "absent"

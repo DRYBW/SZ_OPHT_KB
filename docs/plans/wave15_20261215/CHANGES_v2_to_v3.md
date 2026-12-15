@@ -1,88 +1,112 @@
-# Changes: preregistration v2 → v3
+# Changes v2 → v3 (Wave 2-A pre-registration)
 
-Against `astra_prereg_v2_review.md` R01–R06. No arm, repetition or run added: still 2 gates ×
-4 arms × 2 processes = 16.
+Scope: closes `FREEZE-02` and `FREEZE-03`, corrects one pair of unsupported numbers, and adds a
+behavioural separation of the mechanism partition. Design, arms, matrix, acceptance rule and claim
+boundaries are unchanged.
 
-## R01 — A1 does not measure annex A's fallback
+## 1. Two numbers withdrawn: `P_15C`
 
-| | |
+| | v2 | v3 |
+|---|---|---|
+| `P_15C` GATE153 | 5 | **4** |
+| `P_15C` GATE82 | 29 | **4** |
+
+`P_15C` is defined in §6.4 as *`pred` changed while `ok` did not*. Under that definition the frozen
+`raw.json` pairs give 4 and 4. v2 printed 5 and 29; neither number is supported by any computation on
+disk, and no alternative definition tried (pred changed at all; changed on `ok` same side only; top-3
+set changed; one side empty) reproduces them.
+
+The likely origin of `29` is the GATE82 `D` count, which happens to be 29 — i.e. a set that means
+something else. That is a guess about provenance, not an explanation, and it is not offered as one.
+
+Both are withdrawn. The sets are now emitted with digests, so the numbers can be checked instead of
+argued about: `frozen/rowsets_wave2a/*.txt`, `frozen/ROWSETS_WAVE2A.json`, produced by
+`tools/alias_replay.py`.
+
+## 2. `FREEZE-03` — row sets emitted
+
+New artifacts:
+
+* `tools/alias_replay.py` — reconstructs every set in §6.4 from the frozen paired `raw.json`; parses the
+  alias map out of the serving core by AST rather than transcribing it; asserts composite-key
+  uniqueness and that both sides describe the same row set; asserts the two repetitions per cell are
+  row-identical; recomputes the correct counts from the rows.
+* `frozen/rowsets_wave2a/<gate>.<set>.txt` — one composite key per line, sorted, LF-terminated.
+* `frozen/ROWSETS_WAVE2A.json` — counts, digests, per-set serialisation rule, input hashes, and the
+  tissue breakdown of `D`.
+
+Reproduced counts (GATE153 / GATE82): `D` 130/29, `E` 12/12, `D ∩ E` 10/7, `E \ D` 2/5, `H00` 11/23,
+`H01` 12/12, `H10` 0/0, `H11` 130/47, `D_code_only` 88/0, `D_data_only` 40/29, `D_code_and_data` 2/0.
+
+Two facts the emitted files make checkable rather than asserted:
+
+* `E` and `H01` have identical digests on both gates — the same statement as `H10 = 0`.
+* `D_code_only + D_data_only + D_code_and_data = D` exactly (88+40+2=130, 0+29+0=29).
+
+Composite key differs by gate because the two `raw.json` schemas differ: `study|ct` for GATE153,
+`probe|cluster` for GATE82. v2 said "composite key" without saying which.
+
+Tooling hazard found and fixed: `diff`/`patch` emit localised text on this machine, so tool output is
+parsed with `LC_ALL=C` pinned. Without it, a tree comparison silently returned zero changed files.
+
+## 3. `FREEZE-02` — targets assembled and identified
+
+New artifacts: `tools/build_wave2a_targets.py`, `prep_wave2a/patches/0001-tissue-alias-code.patch`
+(`97816d30…`), `prep_wave2a/patches/0002-crosswalk-provenance-aliases.patch` (`b30f6aab…`),
+`prep_wave2a/IDENTITIES_WAVE2A.json`, `prep_wave2a/VERIFY_WAVE2A.json`.
+
+| object | identity |
 |---|---|
-| v2 said | "no claim that an unset variable reproduces original behaviour — that is A1's job to measure" |
-| wrong because | A1 executes the **shipped** line, which contains no `os.environ.get`. A1 never touches annex A, so it cannot measure annex A's fallback |
-| v3 says | §4.2: A1 measures copy fidelity only — in-place original vs byte-identical copy, same target, same conditions. The fallback default is exercised by **no arm** and is listed in §14.6 as an untested property |
-| consequence | no claim of backward compatibility for annex A anywhere in the document |
+| source snapshot (232 files) | `d8a2f22d…` |
+| `R0` | `d8a2f22d…` — asserted equal to the snapshot |
+| `R1` | `195c95a3…` |
+| core before → after | `f6e19925…` → `41f404da…` |
+| crosswalk before → after | `8e0702c9…` → `d0f2aeaf…` |
 
-## R02 — protected-module reference, observation boundaries, observer influence
+Three properties are asserted in code, not described:
 
-| item | v3 |
-|---|---|
-| protected reference | §5.1 freezes the four originals, both cores, and every module resolving under either `mcp_server`, with expected path prefixes per side; pre-frozen vs runtime-actual both stored, freeze never rewritten |
-| three snapshots unrealisable | **C05.2 was a real defect and is fixed by redesign, not rewording**: both gates execute scoring at module top level, so "after import, before scoring" does not exist. §6.1 registers **two** points — P1 `runpy.run_path` returns, P2 `atexit` — and states the limit (an import replaced before P1 is not distinguished by identity at P1) |
-| "three snapshots prove no continuous mixing" | deleted; §6.2 quotes the ruling's R02-B wording verbatim and §1 states the strongest supportable sentence |
-| A0→A1 bounds observer influence | **deleted** (§6.3). A shared observer effect cancels in the comparison. A0→A1 measures copy fidelity only; observer effect is recorded as unquantified |
-| "why it cannot be faked" | renamed to "evidence source and verification method" (§6.4); no trusted-execution model claimed |
-| `EYEKB_ROOT` as read evidence | §3 splits **configured data** from **data actually read** and claims only the former |
-| finding classes | §6.2 separates `OTHER_SIDE_OBSERVED`, `IDENTITY_REPLACED`, `SAME_SIDE_SET_CHANGED`, `EVIDENCE_MISSING`; the third may never be written as proven mixed loading (F04 row) |
+1. `R0` and `R1` differ in exactly two files (`diff -rq` against an expected list).
+2. Both patches applied by `patch(1)` into a scratch tree reproduce `R1` byte-for-byte — `R1`'s
+   identity does not rest on the string surgery that produced it.
+3. The four provenance-alias records equal their alias target in every content field, and are verified
+   against the serving record field by field. The two provenance *values* are read from the serving
+   record, so they are unverifiable by construction and are registered as such rather than claimed.
 
-## R03 — canonical payload closed
+Two defects in the first build, both caught by assertions rather than by review:
 
-| item | v3 |
-|---|---|
-| identity inside the hashed bytes | §9.1 gives the schema as `[identity, …]` with identity as the **first element of the hashed content**, not only the sort key |
-| "11 items" ambiguity | §9.1 states two schemas: GATE153 2 + 6, GATE82 2 + 9. No forced alignment |
-| aggregate fields | §9.1 fixes `total`/`correct`/`acc` (153) and `total`/`n` (82) as payload members compared **after** per-item levels, never substituting for them |
-| `purity` rounding vs exact comparison | `format(x,'.6f')` replaced by `repr(float(x))` — shortest round-trip, lossless, no rounding rule introduced |
-| `top3` | carried as emitted, serialised by `repr`, no cross-gate normalisation (ruling §14.4) |
+* Inserting the symbol block before rewriting the call sites made the block's own
+  `key = str(tissue or "").strip()…` body match the replacement pattern, turning `_tissue_key` into
+  infinite recursion. Order reversed; the count assertion now guards it.
+* The snapshot was originally `mcp_server/` + `kb/`, which cannot import its own core —
+  `eyekb_core.py:51` needs `clients/ocularkb/rag/scripts/stage3_retrieve.py`. The roots are now
+  `mcp_server/`, `kb/`, `clients/`, and they are the roots the core actually resolves from
+  `EYEKB_ROOT = Path(__file__).resolve().parents[1]`. `docs/`, `build/`, `.git/` are excluded on that
+  argument, which is stated in the identities file.
 
-## R04 — comparison level renamed, C07 claim narrowed
+## 4. The partition is now measured, not only classified
 
-`§9.3` level 4 is now **per-item supporting evidence**, not per-item score, and §5.3 states both
-what the static read closes (per-item *output* exists, so item-level comparison is implementable)
-and what it does not (per-item *output* is not per-item *score*; the two gates' `top3` second
-elements are not the same quantity).
+`tools/verify_wave2a_targets.py` imports each target's core in its own subprocess and exercises only the
+lookup. Nothing is scored; no gate is launched.
 
-## R05 — per-run verdict separated from per-batch classification
+| | GATE153 | GATE82 |
+|---|---:|---:|
+| `D` rows resolved under `R0` | 0 / 130 | 0 / 29 |
+| `D` rows resolved under `R1` | 130 / 130 | 29 / 29 |
+| rows resolved with `EYEKB_TISSUE_ALIAS=0` | 40 | 29 |
+| that set **equals** frozen `D_data_only` | yes | yes |
+| `D_code_only` ∩ switch-off resolved | empty | (set empty) |
+| `D_code_and_data` ∩ switch-off resolved | empty | (set empty) |
 
-`§9.4` now has two levels. Per run: `INVALID_RUN` or `VALID_RUN_PENDING_BATCH`, written into that
-run's manifest at run end. Per gate per batch: `NON_REPRODUCIBLE` / `HARNESS_QUALIFICATION_FAILED` /
-`VALID_MATCH_OBSERVED` / `VALID_DIFFERENCE_OBSERVED`, written once after the gate's 8 runs. A batch
-missing a valid run is `INCOMPLETE`, which is not one of the four. Storage model updated to match
-(§11).
+So `88 / 40 / 2` is not only a static classification: disabling the code component leaves exactly the
+data-only rows resolvable, and neither the code-only nor the both-increment rows. That is the strongest
+available evidence for the partition short of a scoring run, which remains unreleased.
 
-## R06 — nineteen textual inconsistencies
+## 5. §10 corrected
 
-| location | fix |
-|---|---|
-| §2 | C07 now cites §5.3 |
-| §3 | `genes` now cites §5.3 |
-| §4.2 | A1 rewritten per R01 |
-| §4.3 | four archived configurations mapped to their switches in the main text |
-| §5.1 | `full set` → **multiset with multiplicities** |
-| §5.1 | "no seed needed" → static finding quoted as a static finding, with the registered strategy stated |
-| §5.2 | per-run verdict, per R05 |
-| §6.4 | heading changed |
-| §6.3 | A0/A1 observer bound removed |
-| §8 | title → "Comparison pairs and failure classification" |
-| §9.3 | level 4 renamed |
-| §9.3 / §9.4 | all F06/F07 pairs cited, including A0 vs A2 |
-| §9.4 | "one primary class per run" → per gate per batch |
-| §11 | one storage model, explicit per-run file naming |
-| §11 | output root carries `qualification_id` |
-| CHANGES C03 | "A1 measures it" deleted |
-| CHANGES C05 | observer-influence claim narrowed |
-| CHANGES C07 | closure limited to static confirmation of per-item output |
-| CHANGES scope | "no gate modified" → originals untouched; **copies carry annex A only** |
+v2 §10 said "no target tree assembled". That is no longer true and is corrected in place. Everything
+that produces a score is still not done, and the production tree is still untouched.
 
-## Scope statement, restated
+## 6. Still open
 
-No fifth arm. No `ON_A` arm. No `OFF_*` simulation on the repository side. No code × data
-cross-factor design. No third repetition. No substitute knowledge base. No change to any core, gate
-or scoring logic. Originals are not modified; copies differ from their originals by annex A and
-nothing else. 16 qualifying process runs.
-
-## One thing v3 does not resolve, and does not paper over
-
-If the identity keys prove non-unique at freeze time, the `occurrence_index` fallback in v2 had a
-circularity: the index was defined by the gate's emission order, which cannot be known without
-running the gate. v3 removes the fallback and instead states that a non-unique key **stops the
-freeze and returns to review** (§14.3).
+`FREEZE-05` (C1–C5 closed with actual evidence) and `FREEZE-06` (new batch manifest with its stated
+relation to the frozen Wave 1.5 artefacts). The eight scoring runs remain unreleased.

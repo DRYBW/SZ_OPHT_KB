@@ -73,9 +73,8 @@ B 写的是"把 12+12 项差异定位到具体函数"。但两棵树是**成对�
 
 
 def load_key():
-    with open(CFG, encoding="utf-8") as fh:
-        cfg = yaml.safe_load(fh) or {}
-    for p in (cfg.get("custom_providers") or {}).values():
+    d = yaml.safe_load(open(CFG))
+    for p in d["custom_providers"]:
         if "999555999" in str(p.get("base_url", "")) and str(p.get("api_key", "")).startswith("sk-"):
             if "贵" in str(p.get("name", "")):
                 return p["api_key"]
@@ -94,7 +93,11 @@ def build_prompt():
 
 def main(argv):
     out = argv[1] if len(argv) > 1 else "astra_attribution_v1_review.md"
-    key = load_key()
+    try:
+        key = load_key()
+    except SystemExit as e:          # local config problem, not a transport problem: never retry
+        print(f"LOCAL_CONFIG_ERROR: {e}", file=sys.stderr)
+        return 2
     prompt = build_prompt()
     print(f"prompt chars: {len(prompt)}")
     body = json.dumps({"model": MODEL, "messages": [{"role": "user", "content": prompt}],

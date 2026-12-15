@@ -1,0 +1,148 @@
+{
+  "alias_code": {
+    "default_enabled": true,
+    "disable_switch": "EYEKB_TISSUE_ALIAS in {0,false,off,no}",
+    "mappings": {
+      "corneal_epithelium": "cornea",
+      "cranial_nerve_ii": "optic_nerve",
+      "fovea_centralis": "retina",
+      "macula_lutea": "retina",
+      "macula_lutea_proper": "retina",
+      "optic_disc": "optic_nerve",
+      "peripheral_region_of_retina": "retina",
+      "substantia_propria_of_cornea": "cornea",
+      "tunica_fibrosa_of_eyeball": "sclera"
+    },
+    "n_mappings": 9
+  },
+  "assembly_method": "patch-on-snapshot (prereg §4); serving tree read-only, never a source",
+  "crosswalk_patch_content_verification": {
+    "cornea": {
+      "alias_of": "ocular_surface",
+      "built_from": "ocular_surface",
+      "content_fields_verified_equal_to_serving": 7,
+      "provenance_fields_added": [
+        "_alias_of",
+        "_alias_reason"
+      ],
+      "provenance_values_source": "read from the serving record (not independently verified)"
+    },
+    "corneal_endothelium": {
+      "built_from": "serving own content (not an alias)",
+      "classes": [
+        "corneal endothelial cell",
+        "Corneal Endothelium",
+        "Endo"
+      ],
+      "n_excluded_classes": 28
+    },
+    "corneo-scleral_junction": {
+      "alias_of": "ocular_surface",
+      "built_from": "ocular_surface",
+      "content_fields_verified_equal_to_serving": 7,
+      "provenance_fields_added": [
+        "_alias_of",
+        "_alias_reason"
+      ],
+      "provenance_values_source": "read from the serving record (not independently verified)"
+    },
+    "eye_trabecular_meshwork": {
+      "alias_of": "trabecular_meshwork",
+      "built_from": "trabecular_meshwork",
+      "content_fields_verified_equal_to_serving": 7,
+      "provenance_fields_added": [
+        "_alias_of",
+        "_alias_reason"
+      ],
+      "provenance_values_source": "read from the serving record (not independently verified)"
+    },
+    "increment_added_extension": {
+      "block": "optic_nerve_glia_20261202",
+      "keys_added": [
+        "cornea",
+        "corneo-scleral_junction",
+        "eye_trabecular_meshwork",
+        "ocular_surface_region",
+        "corneal_endothelium"
+      ],
+      "note": "values are copied from the serving increment, which already carries these keys",
+      "repository_added_after": 16,
+      "repository_added_before": 11,
+      "serving_added": 16
+    },
+    "ocular_surface_region": {
+      "alias_of": "ocular_surface",
+      "built_from": "ocular_surface",
+      "content_fields_verified_equal_to_serving": 7,
+      "provenance_fields_added": [
+        "_alias_of",
+        "_alias_reason"
+      ],
+      "provenance_values_source": "read from the serving record (not independently verified)"
+    }
+  },
+  "generated_by": "tools/build_wave2a_targets.py",
+  "intervened_files": {
+    "kb/baselines/_tissue_class_crosswalk_v1.json": {
+      "after": "d0f2aef58ccea001275b8a2ecd1219acc86ccb47ad0c0ed72606599b6f5831eb",
+      "before": "8e0702c9888b53ed442a67948ce145a0c5b0fd27144c6af5ced18f447db0e6d2"
+    },
+    "mcp_server/eyekb_core.py": {
+      "after": "41f404da03ff23ee7493e9fdf0abaac8c00cfb45f126a56c3b2764e60cf93223",
+      "before": "f6e199257e068be5c3c65ad1ed959cf6592196aee6e8c754fb8c2d8ece48f3ce"
+    }
+  },
+  "patches": {
+    "0001-tissue-alias-code.patch": {
+      "bytes": 2615,
+      "call_sites_rewritten": 4,
+      "sha256": "97816d304cf0701af485571c2ada6c90301b31eff65c82a20644019d8b9b9cc3"
+    },
+    "0002-crosswalk-provenance-aliases.patch": {
+      "bytes": 16576,
+      "sha256": "b30f6aab296ad8a7d3f039821a3edd8894be21ff6b4f5d2cef29933a0970b79c"
+    }
+  },
+  "protected_objects_untouched": {
+    "dist/gates/GATE153.a1.py": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+    "dist/gates/GATE153.a2.py": "3916d8ba9427183dadd8e35765d83627a7ea2b9a17426cc082d2184bdab83c19",
+    "dist/gates/GATE82.a1.py": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+    "dist/gates/GATE82.a2.py": "8d103ce3aece5305cec6908866ebdf2848c4be8cb9158d41e257b5601891cbd1"
+  },
+  "source_snapshot": {
+    "digest": "d8a2f22dd63ab851a8609373982c8744129ec3a4a5572ddb95624655ef6c0194",
+    "exclusion_reason": "the core resolves only mcp_server/ (imports), clients/ (stage3_retrieve import) and kb/ (data) from EYEKB_ROOT = Path(__file__).resolve().parents[1]; no other repository root is read at runtime",
+    "n_files": 232,
+    "repository_head": "00ae872880940f694a824f5d08ac6a412d12f38e",
+    "roots_copied": [
+      "mcp_server",
+      "kb",
+      "clients"
+    ],
+    "roots_excluded": [
+      "docs",
+      "build",
+      ".git"
+    ],
+    "worktree_clean_for_mcp_server_and_kb": true
+  },
+  "targets": {
+    "R0": {
+      "core_sha256": "f6e199257e068be5c3c65ad1ed959cf6592196aee6e8c754fb8c2d8ece48f3ce",
+      "crosswalk_sha256": "8e0702c9888b53ed442a67948ce145a0c5b0fd27144c6af5ced18f447db0e6d2",
+      "digest": "d8a2f22dd63ab851a8609373982c8744129ec3a4a5572ddb95624655ef6c0194",
+      "n_files": 232
+    },
+    "R0_R1_differ_only_in": [
+      "kb/baselines/_tissue_class_crosswalk_v1.json",
+      "mcp_server/eyekb_core.py"
+    ],
+    "R1": {
+      "core_sha256": "41f404da03ff23ee7493e9fdf0abaac8c00cfb45f126a56c3b2764e60cf93223",
+      "crosswalk_sha256": "d0f2aef58ccea001275b8a2ecd1219acc86ccb47ad0c0ed72606599b6f5831eb",
+      "digest": "195c95a3c5ab8f935a570cd418d670b0e25a018765b30fafec1c1b1c36af70fb",
+      "n_files": 232
+    }
+  },
+  "verified_by_independent_patch_application": true
+}

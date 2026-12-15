@@ -1,0 +1,444 @@
+--- a/kb/baselines/_tissue_class_crosswalk_v1.json
++++ b/kb/baselines/_tissue_class_crosswalk_v1.json
+@@ -898,6 +898,410 @@
+     "oligodendrocyte precursor cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
+     "microglial cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise."
+    }
++  },
++  "cornea": {
++   "baseline_entry": "baseline_human_ocular_surface",
++   "inventory_status": "available",
++   "classes": [
++    {
++     "kb_class": "Corneal Endothelium",
++     "baseline_row": "Corneal Endothelium",
++     "basis": "exact"
++    },
++    {
++     "kb_class": "Endo",
++     "baseline_row": "Endothelium",
++     "basis": "rename"
++    },
++    {
++     "kb_class": "Fibroblast",
++     "baseline_row": "Fibroblasts",
++     "basis": "plural → singular"
++    },
++    {
++     "kb_class": "Melanocyte",
++     "baseline_row": "Melanocytes",
++     "basis": "plural → singular"
++    },
++    {
++     "kb_class": "Pericyte",
++     "baseline_row": "Pericytes",
++     "basis": "plural → singular"
++    },
++    {
++     "kb_class": "Schwann",
++     "baseline_row": "Schwann Cells",
++     "basis": "plural → singular"
++    },
++    {
++     "kb_class": "SMC",
++     "baseline_row": "Smooth Muscle Cells",
++     "basis": "plural → singular"
++    },
++    {
++     "kb_class": "Conj_epithelium_basal",
++     "baseline_row": "Epithelium",
++     "basis": "ocular surface epithelium: KB splits conjunctival epithelium into three strata",
++     "note": "allow_ambiguous"
++    },
++    {
++     "kb_class": "Conj_epithelium_superficial",
++     "baseline_row": "Epithelium",
++     "basis": "same row"
++    },
++    {
++     "kb_class": "Conj_epithelium_suprabasal",
++     "baseline_row": "Epithelium",
++     "basis": "same row"
++    },
++    {
++     "kb_class": "Mac_Tissue",
++     "baseline_row": "Immune Cells",
++     "basis": "generic immune",
++     "note": "allow_ambiguous"
++    },
++    {
++     "kb_class": "T",
++     "baseline_row": "Immune Cells",
++     "basis": "same row"
++    }
++   ],
++   "unmapped_rows": [],
++   "excluded_classes": [
++    "Rod",
++    "Cone",
++    "RGC",
++    "AC",
++    "BC",
++    "HC",
++    "MG",
++    "RPE",
++    "Astro",
++    "oligodendrocyte",
++    "oligodendrocyte precursor cell",
++    "microglial cell"
++   ],
++   "excluded_reason": "cornea/conjunctiva carry no retinal neurons, RPE or retinal glia; surface epithelium rows already cover the legitimate identities",
++   "excluded_classes_provenance": {
++    "oligodendrocyte": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
++    "oligodendrocyte precursor cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
++    "microglial cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise."
++   },
++   "_alias_of": "ocular_surface",
++   "_alias_reason": "数据侧组织名与本表键位不同名，同一解剖结构"
++  },
++  "corneo-scleral_junction": {
++   "baseline_entry": "baseline_human_ocular_surface",
++   "inventory_status": "available",
++   "classes": [
++    {
++     "kb_class": "Corneal Endothelium",
++     "baseline_row": "Corneal Endothelium",
++     "basis": "exact"
++    },
++    {
++     "kb_class": "Endo",
++     "baseline_row": "Endothelium",
++     "basis": "rename"
++    },
++    {
++     "kb_class": "Fibroblast",
++     "baseline_row": "Fibroblasts",
++     "basis": "plural → singular"
++    },
++    {
++     "kb_class": "Melanocyte",
++     "baseline_row": "Melanocytes",
++     "basis": "plural → singular"
++    },
++    {
++     "kb_class": "Pericyte",
++     "baseline_row": "Pericytes",
++     "basis": "plural → singular"
++    },
++    {
++     "kb_class": "Schwann",
++     "baseline_row": "Schwann Cells",
++     "basis": "plural → singular"
++    },
++    {
++     "kb_class": "SMC",
++     "baseline_row": "Smooth Muscle Cells",
++     "basis": "plural → singular"
++    },
++    {
++     "kb_class": "Conj_epithelium_basal",
++     "baseline_row": "Epithelium",
++     "basis": "ocular surface epithelium: KB splits conjunctival epithelium into three strata",
++     "note": "allow_ambiguous"
++    },
++    {
++     "kb_class": "Conj_epithelium_superficial",
++     "baseline_row": "Epithelium",
++     "basis": "same row"
++    },
++    {
++     "kb_class": "Conj_epithelium_suprabasal",
++     "baseline_row": "Epithelium",
++     "basis": "same row"
++    },
++    {
++     "kb_class": "Mac_Tissue",
++     "baseline_row": "Immune Cells",
++     "basis": "generic immune",
++     "note": "allow_ambiguous"
++    },
++    {
++     "kb_class": "T",
++     "baseline_row": "Immune Cells",
++     "basis": "same row"
++    }
++   ],
++   "unmapped_rows": [],
++   "excluded_classes": [
++    "Rod",
++    "Cone",
++    "RGC",
++    "AC",
++    "BC",
++    "HC",
++    "MG",
++    "RPE",
++    "Astro",
++    "oligodendrocyte",
++    "oligodendrocyte precursor cell",
++    "microglial cell"
++   ],
++   "excluded_reason": "cornea/conjunctiva carry no retinal neurons, RPE or retinal glia; surface epithelium rows already cover the legitimate identities",
++   "excluded_classes_provenance": {
++    "oligodendrocyte": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
++    "oligodendrocyte precursor cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
++    "microglial cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise."
++   },
++   "_alias_of": "ocular_surface",
++   "_alias_reason": "数据侧组织名与本表键位不同名，同一解剖结构"
++  },
++  "eye_trabecular_meshwork": {
++   "baseline_entry": "baseline_human_trabecular_meshwork",
++   "inventory_status": "available",
++   "classes": [
++    {
++     "kb_class": "Endo",
++     "baseline_row": "Endothelium",
++     "basis": "rename"
++    },
++    {
++     "kb_class": "Fibroblast",
++     "baseline_row": "Fibroblast",
++     "basis": "exact"
++    },
++    {
++     "kb_class": "Melanocyte",
++     "baseline_row": "Melanocyte",
++     "basis": "exact"
++    },
++    {
++     "kb_class": "Pericyte",
++     "baseline_row": "Pericyte",
++     "basis": "exact"
++    },
++    {
++     "kb_class": "Schwann",
++     "baseline_row": "Schwann Cell",
++     "basis": "rename"
++    },
++    {
++     "kb_class": "Mac_Tissue",
++     "baseline_row": "Immune Cell",
++     "basis": "generic immune",
++     "note": "allow_ambiguous"
++    }
++   ],
++   "unmapped_rows": [
++    {
++     "row": "CB_NPCE",
++     "reason": "listed in TM baseline but belongs to ciliary epithelium; KB has no class"
++    },
++    {
++     "row": "CB_PCE",
++     "reason": "same"
++    },
++    {
++     "row": "Ciliary_Muscle",
++     "reason": "TM baseline lists it; mapped to SMC only for ciliary_body, not here"
++    }
++   ],
++   "excluded_classes": [
++    "Rod",
++    "Cone",
++    "RGC",
++    "AC",
++    "BC",
++    "HC",
++    "RPE",
++    "Conj_epithelium_basal",
++    "Conj_epithelium_superficial",
++    "Conj_epithelium_suprabasal",
++    "Corneal Endothelium",
++    "Keratocytes",
++    "Limbus_Sclera_fibroblast_C1",
++    "oligodendrocyte",
++    "oligodendrocyte precursor cell",
++    "microglial cell"
++   ],
++   "excluded_reason": "angle tissue; neural-retina and ocular-surface identities are foreign",
++   "excluded_classes_provenance": {
++    "oligodendrocyte": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
++    "oligodendrocyte precursor cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
++    "microglial cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise."
++   },
++   "_alias_of": "trabecular_meshwork",
++   "_alias_reason": "数据侧组织名与本表键位不同名，同一解剖结构"
++  },
++  "ocular_surface_region": {
++   "baseline_entry": "baseline_human_ocular_surface",
++   "inventory_status": "available",
++   "classes": [
++    {
++     "kb_class": "Corneal Endothelium",
++     "baseline_row": "Corneal Endothelium",
++     "basis": "exact"
++    },
++    {
++     "kb_class": "Endo",
++     "baseline_row": "Endothelium",
++     "basis": "rename"
++    },
++    {
++     "kb_class": "Fibroblast",
++     "baseline_row": "Fibroblasts",
++     "basis": "plural → singular"
++    },
++    {
++     "kb_class": "Melanocyte",
++     "baseline_row": "Melanocytes",
++     "basis": "plural → singular"
++    },
++    {
++     "kb_class": "Pericyte",
++     "baseline_row": "Pericytes",
++     "basis": "plural → singular"
++    },
++    {
++     "kb_class": "Schwann",
++     "baseline_row": "Schwann Cells",
++     "basis": "plural → singular"
++    },
++    {
++     "kb_class": "SMC",
++     "baseline_row": "Smooth Muscle Cells",
++     "basis": "plural → singular"
++    },
++    {
++     "kb_class": "Conj_epithelium_basal",
++     "baseline_row": "Epithelium",
++     "basis": "ocular surface epithelium: KB splits conjunctival epithelium into three strata",
++     "note": "allow_ambiguous"
++    },
++    {
++     "kb_class": "Conj_epithelium_superficial",
++     "baseline_row": "Epithelium",
++     "basis": "same row"
++    },
++    {
++     "kb_class": "Conj_epithelium_suprabasal",
++     "baseline_row": "Epithelium",
++     "basis": "same row"
++    },
++    {
++     "kb_class": "Mac_Tissue",
++     "baseline_row": "Immune Cells",
++     "basis": "generic immune",
++     "note": "allow_ambiguous"
++    },
++    {
++     "kb_class": "T",
++     "baseline_row": "Immune Cells",
++     "basis": "same row"
++    }
++   ],
++   "unmapped_rows": [],
++   "excluded_classes": [
++    "Rod",
++    "Cone",
++    "RGC",
++    "AC",
++    "BC",
++    "HC",
++    "MG",
++    "RPE",
++    "Astro",
++    "oligodendrocyte",
++    "oligodendrocyte precursor cell",
++    "microglial cell"
++   ],
++   "excluded_reason": "cornea/conjunctiva carry no retinal neurons, RPE or retinal glia; surface epithelium rows already cover the legitimate identities",
++   "excluded_classes_provenance": {
++    "oligodendrocyte": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
++    "oligodendrocyte precursor cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
++    "microglial cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise."
++   },
++   "_alias_of": "ocular_surface",
++   "_alias_reason": "数据侧组织名与本表键位不同名，同一解剖结构"
++  },
++  "corneal_endothelium": {
++   "baseline_entry": "baseline_human_corneal_endothelium",
++   "inventory_status": "available",
++   "classes": [
++    {
++     "kb_class": "corneal endothelial cell",
++     "basis": "CL:0000132 exact"
++    },
++    {
++     "kb_class": "Corneal Endothelium",
++     "basis": "同级薄面板（L1 已知缺陷，保留以测）"
++    },
++    {
++     "kb_class": "Endo",
++     "basis": "同名不同粒度，保留"
++    }
++   ],
++   "unmapped_rows": [],
++   "excluded_classes": [
++    "Rod",
++    "Cone",
++    "RGC",
++    "AC",
++    "BC",
++    "HC",
++    "MG",
++    "Microglia",
++    "RPE",
++    "Astro",
++    "oligodendrocyte",
++    "lens epithelial cell",
++    "lens fiber cell",
++    "conjunctival epithelial cell",
++    "corneal epithelial cell",
++    "goblet cell",
++    "basal cell",
++    "transit amplifying cell",
++    "trabecular meshwork cell",
++    "ciliary muscle cell",
++    "non-pigmented ciliary epithelial cell",
++    "pigmented ciliary epithelial cell",
++    "iris pigment epithelial cell",
++    "Keratocytes",
++    "Limbus_Sclera_fibroblast_C1",
++    "progenitor cell",
++    "oligodendrocyte precursor cell",
++    "microglial cell"
++   ],
++   "exclusion_rationale": "角膜内皮层为单层六角细胞；视网膜神经元/胶质、晶体、结膜与角膜上皮、小梁网、睫状体、虹膜色素上皮、角膜基质细胞均为该解剖层之外的谱系。",
++   "excluded_classes_provenance": {
++    "oligodendrocyte precursor cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise.",
++    "microglial cell": "2026-12-02 optic-nerve glia increment (plans/optic_nerve_fill_20261202): class has no legitimate identity in this tissue; excluded so a single shared gene (e.g. SOX10/PLP1 for Schwann, ITGAX for macrophage) cannot displace the correct candidate. Withdraw row-by-row if the biology says otherwise."
++   }
+   }
+  },
+  "filter_rule": "candidates are excluded iff their base class appears in this tissue's excluded_classes. The inventory classes list is informational (and the strict-mode whitelist when strict_whitelist=true); classes simply absent from the inventory are NOT excluded, because absence from a 10-row baseline is not evidence of absence in tissue.",
+@@ -1049,6 +1453,30 @@
+     "oligodendrocyte",
+     "oligodendrocyte precursor cell",
+     "microglial cell"
++   ],
++   "cornea": [
++    "oligodendrocyte",
++    "oligodendrocyte precursor cell",
++    "microglial cell"
++   ],
++   "corneo-scleral_junction": [
++    "oligodendrocyte",
++    "oligodendrocyte precursor cell",
++    "microglial cell"
++   ],
++   "eye_trabecular_meshwork": [
++    "oligodendrocyte",
++    "oligodendrocyte precursor cell",
++    "microglial cell"
++   ],
++   "ocular_surface_region": [
++    "oligodendrocyte",
++    "oligodendrocyte precursor cell",
++    "microglial cell"
++   ],
++   "corneal_endothelium": [
++    "oligodendrocyte precursor cell",
++    "microglial cell"
+    ]
+   }
+  }

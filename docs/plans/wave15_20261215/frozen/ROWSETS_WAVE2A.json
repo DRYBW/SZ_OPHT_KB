@@ -1,0 +1,234 @@
+{
+  "alias_map": {
+    "corneal_epithelium": "cornea",
+    "cranial_nerve_ii": "optic_nerve",
+    "fovea_centralis": "retina",
+    "macula_lutea": "retina",
+    "macula_lutea_proper": "retina",
+    "optic_disc": "optic_nerve",
+    "peripheral_region_of_retina": "retina",
+    "substantia_propria_of_cornea": "cornea",
+    "tunica_fibrosa_of_eyeball": "sclera"
+  },
+  "crosswalk_keys": {
+    "n_repository": 12,
+    "n_serving": 17,
+    "repository_only": [
+      "RPE"
+    ],
+    "serving_only": [
+      "cornea",
+      "corneal_endothelium",
+      "corneo-scleral_junction",
+      "eye_trabecular_meshwork",
+      "ocular_surface_region",
+      "rpe"
+    ]
+  },
+  "derived": true,
+  "gates": {
+    "g153": {
+      "counts": {
+        "D": 130,
+        "D_code_and_data": 2,
+        "D_code_only": 88,
+        "D_data_only": 40,
+        "D_int_E": 10,
+        "D_minus_E": 120,
+        "E": 12,
+        "E_minus_D": 2,
+        "H00": 11,
+        "H01": 12,
+        "H10": 0,
+        "H11": 130,
+        "P_15C": 4
+      },
+      "digests": {
+        "D": "d4b5afb60dd0357f3c88a5cfbd8eecbc67416a7611a3b3a09dda0cd65e670327",
+        "D_code_and_data": "3df983d72db10849463c80dc1309a908e8f89ea1d57bcb9a7a7f7cd2716c6cef",
+        "D_code_only": "00484bafbde637ae23d03aa2fe19aac3e1efead543562da3a525b97f9feaf921",
+        "D_data_only": "d22425d738be7cc0ae6b805b866443188f229a85bf2dc5f374e55af8efe76ef0",
+        "D_int_E": "f19e60013cb18866229ae8fa19273869e330aa8ebcdd866da492dda3d2e0bbb3",
+        "D_minus_E": "eecee5a5019ffe7d0c6e93761b39639fea60e37378e30ce248e9402bcf25264b",
+        "E": "19eed0e2938907791c83f83c7b2cfbc3c470041a5b362eca3487e339add7918e",
+        "E_minus_D": "1182c10297923ecc9a968ab3a9250dd3b7f692fba25edef839724afeb18ea42f",
+        "H00": "a199297471480adb69ba0407c66999157912a8e684e45baee2c2506245747b5a",
+        "H01": "19eed0e2938907791c83f83c7b2cfbc3c470041a5b362eca3487e339add7918e",
+        "H10": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "H11": "790b38c55fbc010bf7b53389628e26908906f4ef7d34c391480d2741c4896137",
+        "P_15C": "e17a134650d77886a8fccbe4c0e6a80799dc6adf820684a90a8bdb02edab4730"
+      },
+      "n_rows": 153,
+      "raw_inputs": {
+        "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15C/WAVE15C_A2_g153_r1/raw.json": "4fd7ee392aa1fb801ecd07dbde1eb0a613d9b6978cf5c621366e36f3914e3cd2",
+        "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15C/WAVE15C_A2_g153_r2/raw.json": "4fd7ee392aa1fb801ecd07dbde1eb0a613d9b6978cf5c621366e36f3914e3cd2",
+        "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15C/WAVE15C_B_g153_r1/raw.json": "7b808a4d911818abf0e788f3be8a47f1f1ec4a72d50ec1bab950ac22a8e40e97",
+        "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15C/WAVE15C_B_g153_r2/raw.json": "7b808a4d911818abf0e788f3be8a47f1f1ec4a72d50ec1bab950ac22a8e40e97"
+      },
+      "repetition_identical": {
+        "A2": true,
+        "B": true
+      },
+      "scores": {
+        "repository_B": {
+          "as_reported": {
+            "acc": 0.849673,
+            "correct": 130,
+            "n": null,
+            "total": 153
+          },
+          "correct": 130,
+          "total": 153
+        },
+        "serving_A2": {
+          "as_reported": {
+            "acc": 0.928105,
+            "correct": 142,
+            "n": null,
+            "total": 153
+          },
+          "correct": 142,
+          "total": 153
+        }
+      },
+      "tissue_breakdown_of_D": {
+        "cornea": {
+          "data_only": 13
+        },
+        "corneal_endothelium": {
+          "data_only": 1
+        },
+        "corneal_epithelium": {
+          "code_and_data": 1
+        },
+        "corneo-scleral_junction": {
+          "data_only": 15
+        },
+        "cranial_nerve_ii": {
+          "code_only": 11
+        },
+        "eye_trabecular_meshwork": {
+          "data_only": 5
+        },
+        "fovea_centralis": {
+          "code_only": 9
+        },
+        "macula_lutea": {
+          "code_only": 26
+        },
+        "macula_lutea_proper": {
+          "code_only": 1
+        },
+        "ocular_surface_region": {
+          "data_only": 6
+        },
+        "optic_disc": {
+          "code_only": 23
+        },
+        "peripheral_region_of_retina": {
+          "code_only": 16
+        },
+        "substantia_propria_of_cornea": {
+          "code_and_data": 1
+        },
+        "tunica_fibrosa_of_eyeball": {
+          "code_only": 2
+        }
+      }
+    },
+    "g82": {
+      "counts": {
+        "D": 29,
+        "D_code_and_data": 0,
+        "D_code_only": 0,
+        "D_data_only": 29,
+        "D_int_E": 7,
+        "D_minus_E": 22,
+        "E": 12,
+        "E_minus_D": 5,
+        "H00": 23,
+        "H01": 12,
+        "H10": 0,
+        "H11": 47,
+        "P_15C": 4
+      },
+      "digests": {
+        "D": "caabc50f85b0b02df6f680edc0c3faea8eb7ed92cba91fe70cee4912c43322b2",
+        "D_code_and_data": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "D_code_only": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "D_data_only": "caabc50f85b0b02df6f680edc0c3faea8eb7ed92cba91fe70cee4912c43322b2",
+        "D_int_E": "b78c1a28b6079b07c13898969fc44abcb0ede34d6ffc9e85979127dc6018284a",
+        "D_minus_E": "11a7eec94dda2835b066aaaf4e3a26ce93ea76576552d23c7c3fa087dcd940b9",
+        "E": "f060c724cae6abbb78cac3f3cfb7c79915134d76799158ec30195e6950f70d7d",
+        "E_minus_D": "9bc9db4ad35196ab3ebf0756d71e4a7a9b40ff070304275eb562c4bb8a3e7571",
+        "H00": "b2a6dda8806f9fb871920735d7f294051d483c451c9fe347803fdbfe463b6d9c",
+        "H01": "f060c724cae6abbb78cac3f3cfb7c79915134d76799158ec30195e6950f70d7d",
+        "H10": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "H11": "55c685384f84b42c9e8765447152123ece85b368c3bb15f1363ed066fd638e21",
+        "P_15C": "30685515a1a24f4043ac2e39d5924b55759e7bf790fd47153ad021824965306a"
+      },
+      "n_rows": 82,
+      "raw_inputs": {
+        "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15C/WAVE15C_A2_g82_r1/raw.json": "42eae6e2de1221801a2926744dab7a3b370bf522aa68edae3b3e605d6210d356",
+        "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15C/WAVE15C_A2_g82_r2/raw.json": "42eae6e2de1221801a2926744dab7a3b370bf522aa68edae3b3e605d6210d356",
+        "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15C/WAVE15C_B_g82_r1/raw.json": "177982afc7319113dbf96ae0c3aa934604a616a114f2d5419e7bf7f74382ed26",
+        "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15C/WAVE15C_B_g82_r2/raw.json": "177982afc7319113dbf96ae0c3aa934604a616a114f2d5419e7bf7f74382ed26"
+      },
+      "repetition_identical": {
+        "A2": true,
+        "B": true
+      },
+      "scores": {
+        "repository_B": {
+          "as_reported": {
+            "acc": 0.573171,
+            "correct": null,
+            "n": 82,
+            "total": 47
+          },
+          "correct": 47,
+          "total": 82
+        },
+        "serving_A2": {
+          "as_reported": {
+            "acc": 0.719512,
+            "correct": null,
+            "n": 82,
+            "total": 59
+          },
+          "correct": 59,
+          "total": 82
+        }
+      },
+      "tissue_breakdown_of_D": {
+        "cornea": {
+          "data_only": 8
+        },
+        "corneal_endothelium": {
+          "data_only": 1
+        },
+        "corneo-scleral_junction": {
+          "data_only": 8
+        },
+        "eye_trabecular_meshwork": {
+          "data_only": 7
+        },
+        "ocular_surface_region": {
+          "data_only": 5
+        }
+      }
+    }
+  },
+  "generated_by": "tools/alias_replay.py",
+  "inputs": {
+    "crosswalk_repository": "/home/ubuntu/EYEKB_REPO/kb/baselines/_tissue_class_crosswalk_v1.json",
+    "crosswalk_repository_sha256": "8e0702c9888b53ed442a67948ce145a0c5b0fd27144c6af5ced18f447db0e6d2",
+    "crosswalk_serving": "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+    "crosswalk_serving_sha256": "dc51795f24ebae06d9b3200b10eb07c7b11d5e9a1ef24231043017843d2531c7",
+    "repository_core": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py",
+    "repository_core_sha256": "f6e199257e068be5c3c65ad1ed959cf6592196aee6e8c754fb8c2d8ece48f3ce",
+    "serving_core": "/mnt/D/EyeKB/mcp_server/eyekb_core.py",
+    "serving_core_sha256": "1ac69fdbfff16af53f713425c8190b7f92d9f5033a3c2128f3f3e448815fb1e9"
+  },
+  "serialisation": "one composite key 'study|ct' per line, sorted ascending, LF, trailing newline"
+}

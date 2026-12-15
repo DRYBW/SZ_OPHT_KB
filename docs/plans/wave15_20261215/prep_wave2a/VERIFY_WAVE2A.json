@@ -1,0 +1,78 @@
+{
+  "V4_crosswalk": {
+    "all_five_present": true,
+    "increment_added": 16,
+    "increment_lists_all_five": true
+  },
+  "V5_alias_records": {
+    "cornea": {
+      "alias_of": "ocular_surface",
+      "content_equals_target": true
+    },
+    "corneal_endothelium": {
+      "alias_of": null,
+      "n_classes": 3,
+      "own_content": true
+    },
+    "corneo-scleral_junction": {
+      "alias_of": "ocular_surface",
+      "content_equals_target": true
+    },
+    "eye_trabecular_meshwork": {
+      "alias_of": "trabecular_meshwork",
+      "content_equals_target": true
+    },
+    "ocular_surface_region": {
+      "alias_of": "ocular_surface",
+      "content_equals_target": true
+    }
+  },
+  "all_checks_pass": true,
+  "gates": {
+    "g153": {
+      "V2_lookup_replay": {
+        "distinct_tissues": 14,
+        "ok": true,
+        "resolved_under_R0": 0,
+        "resolved_under_R1": 130,
+        "rows_in_D": 130
+      },
+      "V3_alias_switch": {
+        "R0_subset_of_off": true,
+        "both_rows_not_resolved_with_switch_off": true,
+        "code_only_rows_not_resolved_with_switch_off": true,
+        "frozen_D_code_and_data": 2,
+        "frozen_D_code_only": 88,
+        "frozen_D_data_only": 40,
+        "off_equals_data_only_set": true,
+        "off_subset_of_R1": true,
+        "ok": true,
+        "switch_off_resolved_rows": 40
+      }
+    },
+    "g82": {
+      "V2_lookup_replay": {
+        "distinct_tissues": 5,
+        "ok": true,
+        "resolved_under_R0": 0,
+        "resolved_under_R1": 29,
+        "rows_in_D": 29
+      },
+      "V3_alias_switch": {
+        "R0_subset_of_off": true,
+        "both_rows_not_resolved_with_switch_off": true,
+        "code_only_rows_not_resolved_with_switch_off": true,
+        "frozen_D_code_and_data": 0,
+        "frozen_D_code_only": 0,
+        "frozen_D_data_only": 29,
+        "off_equals_data_only_set": true,
+        "off_subset_of_R1": true,
+        "ok": true,
+        "switch_off_resolved_rows": 29
+      }
+    }
+  },
+  "generated_by": "tools/verify_wave2a_targets.py",
+  "non_scoring": true,
+  "targets_unchanged_by_verification": true
+}
