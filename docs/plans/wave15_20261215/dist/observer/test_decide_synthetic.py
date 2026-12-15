@@ -594,6 +594,137 @@ ck("T38-VALIDb no evidence state reaches VALID_RUN without an established gate i
 ck("T38-LAYER the evidence layer derives 33b from a NOT_EVALUATED check without being handed 33b",
    "CHECK_NOT_COMPLETED" in D.infer_facts({"checks": {"I4": "NOT_EVALUATED"}}))
 
+print("=== T39: the six C39 conditions as executable evidence states ===")
+
+_base = {"launch": "confirmed", "exit_record": "present", "termination": "normal",
+         "baseline": "present", "records": {"P1": "present", "P2": "present"},
+         "raw": "present", "checks": {"I4": "PASS"}, "gate_invocation": "established"}
+
+
+def _ev(**kw):
+    e = {k: (dict(v) if isinstance(v, dict) else v) for k, v in _base.items()}
+    e.update({k: (dict(v) if isinstance(v, dict) else v) for k, v in kw.items()})
+    return e
+
+
+# T39-01 (C39-1): the field is present but its value cannot be verified. That is a defect in the
+# field, not a comparison that was skipped, so it is 33a and NOT 33b — and it must not be turned into
+# fact 20 (which requires the field to be absent) or into F08 (which requires a verified mismatch).
+_r = D.decide_from_evidence(_ev(gate_path_passed="unverifiable", path_conformance="not_applicable"))
+ck("T39-01 unverifiable path evidence -> facts {33a} only",
+   _r["facts"] == ["REQUIRED_FIELD_MISSING_UNCOVERED"], D._fmt(_r) + " " + str(_r["facts"]))
+ck("T39-01 F11 only: no fact 20, no 33b, no F08",
+   _r["failures"] == ["F11"] and _r["primary"] == "F11", D._fmt(_r))
+ck("T39-01 the comparison is NOT_APPLICABLE, so no check is named as skipped",
+   _r["incomplete_checks"] == [] and _r["named_check"] is None, _r["incomplete_checks"])
+
+# T39-01b (C39-1): same arm, but the field is complete and verifiable and the conformance comparison
+# itself never executed. Now it IS a skipped check, and the finding must name it.
+_r = D.decide_from_evidence(_ev(gate_path_passed="present", path_conformance="not_evaluated"))
+ck("T39-01b skipped path comparison -> fact 33b",
+   _r["facts"] == ["CHECK_NOT_COMPLETED"], _r["facts"])
+ck("T39-01b the finding names the check that was skipped",
+   _r["named_check"] == "PATH_CONFORMANCE" and _r["incomplete_checks"] == ["PATH_CONFORMANCE"],
+   _r["incomplete_checks"])
+ck("T39-01b F11, and the field problem is NOT also reported",
+   _r["failures"] == ["F11"] and "REQUIRED_FIELD_MISSING_UNCOVERED" not in _r["facts"], D._fmt(_r))
+
+# T39-02 (C39-2): the registered decoder refuses the object because a non-identity member repeats.
+# Parse-time rejection means no usable object exists, so I4 has no opportunity to run: fact 26 only.
+_r = D.decide_from_evidence(_ev(raw="decoder_rejected"))
+ck("T39-02 decoder rejection of a repeated member -> fact 26, F10",
+   _r["facts"] == ["RAW_SCHEMA_OR_DOMAIN_REJECTED"] and _r["failures"] == ["F10"]
+   and _r["primary_reason"] == "CANONICALISATION_REJECTED", D._fmt(_r))
+ck("T39-02 the same rejection adds neither 25b nor 33b",
+   "OUTPUT_UNPARSEABLE" not in _r["facts"] and _r["incomplete_checks"] == [], _r["incomplete_checks"])
+
+# T39-02b (C39-2): the repeated member is an identity element. Still fact 26, and specifically no
+# fact 27 — no identity set was ever formed, so nothing could be compared.
+_r = D.decide_from_evidence(_ev(identity_elements="illegal"))
+ck("T39-02b repeated identity member -> fact 26 only, no fact 27",
+   _r["facts"] == ["RAW_SCHEMA_OR_DOMAIN_REJECTED"]
+   and "ITEM_SET_MISMATCH_OBSERVED" not in _r["facts"], _r["facts"])
+ck("T39-02b no 33b: I4 is NOT_APPLICABLE rather than skipped",
+   _r["incomplete_checks"] == [], _r["incomplete_checks"])
+
+# T39-03 (C39-3): every pre-call field is correct, the process exited normally, and step 4 simply
+# never happened. Presence of the pre-call fields must not establish the invocation.
+_r = D.decide_from_evidence(_ev(gate_path_passed="present", path_conformance="pass",
+                                gate_invocation="not_invoked"))
+ck("T39-03 pre-call fields complete but the call never happened -> fact 33b",
+   _r["facts"] == ["CHECK_NOT_COMPLETED"], _r["facts"])
+ck("T39-03 the finding names GATE_INVOCATION as the check that did not happen",
+   _r["named_check"] == "GATE_INVOCATION", _r["named_check"])
+ck("T39-03 F11, never VALID_RUN",
+   _r["verdict"] == "INVALID_RUN" and _r["failures"] == ["F11"] and _r["primary"] == "F11",
+   D._fmt(_r))
+
+# T39-03c (C39-3): "the record does not establish the call" and "the call did not happen" are
+# different statements that share F11. The reported name has to keep them apart.
+_r = D.decide_from_evidence(_ev(gate_path_passed="present", path_conformance="pass",
+                                gate_invocation="unverifiable"))
+ck("T39-03c unverifiable invocation -> 33b named GATE_INVOCATION_VERIFICATION",
+   _r["named_check"] == "GATE_INVOCATION_VERIFICATION" and _r["facts"] == ["CHECK_NOT_COMPLETED"],
+   _r["named_check"])
+ck("T39-03c it is NOT reported as a non-invocation",
+   _r["named_check"] != "GATE_INVOCATION", _r["named_check"])
+
+# T39-03b (C39-3): the call was made and raised inside the call. That establishes the invocation, so
+# the run must be judged on its own P1/raw/termination facts and must not be filed as an unexplained
+# non-invocation.
+_r = D.decide_from_evidence(_ev(termination="abnormal", records={"P1": "absent", "P2": "present"},
+                                raw="absent", checks={}))
+ck("T39-03b in-call exception + P1 absent -> {F10,F11}, primary F11",
+   sorted(_r["failures"]) == ["F10", "F11"] and _r["primary"] == "F11", D._fmt(_r))
+ck("T39-03b the primary finding is the missing observation, not the invocation",
+   _r["primary_fact"] == "P1_RECORD_MISSING"
+   and _r["primary_reason"] == "OBSERVATION_MISSING", _r["primary_fact"])
+ck("T39-03b nothing is attributed to the invocation once it is established",
+   _r["named_check"] is None and _r["incomplete_checks"] == []
+   and _r["gate_invocation_established"] is True, _r["incomplete_checks"])
+
+# T39-04 (C39-4): applicability of P2 is (stage, handler registration). Here the handler was already
+# registered, so the point existed and its record is genuinely missing: facts 19 AND 33b, unioned.
+_r = D.decide_from_evidence(_ev(gate_invocation="not_invoked", path_conformance="pass",
+                                records={"P1": "present", "P2": "absent"},
+                                handlers={"P2": "registered"}))
+ck("T39-04 registered P2 handler + absent record -> facts {19,33b}",
+   _r["facts"] == ["CHECK_NOT_COMPLETED", "P2_RECORD_MISSING"], _r["facts"])
+ck("T39-04 both findings are reported, and the observation one is primary",
+   _r["failures"] == ["F11"] and _r["primary_reason"] == "OBSERVATION_MISSING"
+   and _r["incomplete_checks"] == ["GATE_INVOCATION"], D._fmt(_r) + str(_r["incomplete_checks"]))
+
+# T39-04b (C39-4): the handler had not been registered yet, so P2 never existed for this phase. An
+# absent record for a point that did not exist is not applicable, and fact 19 must not fire.
+_r = D.decide_from_evidence(_ev(gate_invocation="not_invoked", path_conformance="pass",
+                                records={"P1": "present", "P2": "absent"},
+                                handlers={"P2": "not_registered"}),
+                            verified=tuple(e for e in D.REQUIRED_EVIDENCE if e != "P2"))
+ck("T39-04b unregistered P2 handler -> fact 33b only, fact 19 does not fire",
+   _r["facts"] == ["CHECK_NOT_COMPLETED"] and "P2_RECORD_MISSING" not in _r["facts"], _r["facts"])
+ck("T39-04b the invocation is still the named skipped check",
+   _r["named_check"] == "GATE_INVOCATION" and _r["failures"] == ["F11"], D._fmt(_r))
+
+# The naming metadata must be inert: it may not change the failure set, the verdict, or the primary.
+_bad = []
+for _combo in (["CHECK_NOT_COMPLETED"], ["CHECK_NOT_COMPLETED", "P1_RECORD_MISSING"],
+               ["CHECK_NOT_COMPLETED", "ABNORMAL_TERMINATION_OBSERVED"]):
+    for _gate in (True, False):
+        _a = D.decide(_combo, gate_invocation_established=_gate)
+        _b = D.decide(_combo, gate_invocation_established=_gate, incomplete=["I4", "BASELINE"])
+        if (_a["failures"], _a["verdict"], _a["primary"]) != \
+           (_b["failures"], _b["verdict"], _b["primary"]):
+            _bad.append((_combo, _gate))
+ck("T39-NAME check names never change the failure set, the verdict or the primary", not _bad, _bad)
+
+# T39-05 (C39-6) is a freeze-time consistency check, not a per-run state: a mismatch between the
+# registered tool manifest and the execution tools on disk. Measured today for `tools.decide`, the
+# registered entry does not match the tool's actual sha256, so this check FAILS against v3.10 as it
+# stands. It is asserted here only in its run-time form: a verified mismatch is F08 under fact 2a.
+_r = D.decide_from_evidence(_ev(tool_identity="mismatch"))
+ck("T39-05 a verified tool-identity mismatch is F08 under fact 2a",
+   _r["failures"] == ["F08"] and _r["primary"] == "F08", D._fmt(_r))
+
 print("---")
 if fails:
     print(f"{len(fails)} FAILED: {fails}")

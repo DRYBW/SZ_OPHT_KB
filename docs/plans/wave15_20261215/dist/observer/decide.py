@@ -332,6 +332,41 @@ class IncoherentState(Exception):
     pass
 
 
+class Facts(set):
+    """A fact set that also carries the *names* of the checks it found incomplete.
+
+    The fact table is atomic on purpose — every skipped applicable check collapses to fact 33b —
+    but §6.4.2 requires the finding to name which check was skipped (C39-3, T39-01b, T39-03). The
+    names therefore ride along as metadata and never enter the fact set: `in` and set algebra
+    behave exactly as before, so a caller cannot accidentally count a name as a fact.
+    """
+
+    def __init__(self, *a):
+        super().__init__(*a)
+        self.incomplete = []
+
+    def skip(self, name):
+        self.add("CHECK_NOT_COMPLETED")
+        if name not in self.incomplete:
+            self.incomplete.append(name)
+        return self
+
+
+def _gate_state(v):
+    """Normalise the gate-invocation argument to one of the three registered states (C39-3).
+
+    Only a positive statement yields `established`. `False` is an explicit "it did not happen";
+    `None`, `"unverifiable"` and anything unrecognised mean the record does not decide it. The
+    unknown case is deliberately NOT folded into "not invoked", because that would assert something
+    the record does not contain — the distinction the reviewer required.
+    """
+    if v is True or v == "established":
+        return "established"
+    if v is False or v == "not_invoked":
+        return "not_invoked"
+    return "unverifiable"
+
+
 # ---------------------------------------------------------------------------------------------
 # Evidence -> facts. This layer exists because a test that starts from a fact set cannot show that
 # the fact-generation step is right: handing {CHECK_NOT_COMPLETED} to decide() and then asserting
@@ -345,9 +380,10 @@ class IncoherentState(Exception):
 # ---------------------------------------------------------------------------------------------
 def infer_facts(ev):
     """Derive the Stage I facts an evidence state establishes (§6.1.2 step 1)."""
-    f = set()
+    f = Facts()
     checks = dict(ev.get("checks") or {})
     records = dict(ev.get("records") or {})
+    handlers = dict(ev.get("handlers") or {})
 
     # -- launch and termination ---------------------------------------------------------------
     launch = ev.get("launch")
@@ -364,7 +400,13 @@ def infer_facts(ev):
         f.add("SCORING_EXCEPTION_EVIDENCED")               # fact 28
 
     # -- observation records ------------------------------------------------------------------
+    # C39-4: applicability is a property of (stage, handler registration), not of the file system.
+    # A point whose handler had not been registered yet never existed for that phase, so an absent
+    # record is NOT_APPLICABLE and must not fire fact 18/19. This is recorded as `handlers`, never
+    # inferred from the absence of the record itself.
     for point, absent_name in (("P1", "P1_RECORD_MISSING"), ("P2", "P2_RECORD_MISSING")):
+        if handlers.get(point) == "not_registered":
+            continue
         state = records.get(point)
         if state == "absent":
             f.add(absent_name)                             # facts 18 / 19
@@ -384,46 +426,67 @@ def infer_facts(ev):
         f.add("OUTPUT_UNPARSEABLE")                        # fact 25b
     elif raw == "schema_rejected":
         f.add("RAW_SCHEMA_OR_DOMAIN_REJECTED")             # fact 26
+    elif raw == "decoder_rejected":
+        # C39-2 / T39-02: the registered decoder refuses the object — a repeated member, or a
+        # specifically prohibited numeric literal. That is fact 26, NOT fact 25b: the bytes were not
+        # truncated, a registered admissibility rule was violated. The rejection is parse-time, so no
+        # usable object exists and I4 has no opportunity to run; no secondary 25b or 33b comes from
+        # the same rejection.
+        f.add("RAW_SCHEMA_OR_DOMAIN_REJECTED")
 
     identity = ev.get("identity_elements")
     if identity == "illegal":
         f.add("RAW_SCHEMA_OR_DOMAIN_REJECTED")             # fact 26
+
+    # -- path evidence, the four registered states (C39-1) ------------------------------------
+    # An absent gate_path_passed is fact 20; a present-but-unverifiable one is 33a, not 33b, because
+    # the defect is in the field rather than in a skipped comparison.
+    if ev.get("gate_path_passed") == "absent":
+        f.add("GATE_PATH_PASSED_MISSING")                  # fact 20
+    elif ev.get("gate_path_passed") == "unverifiable":
+        f.add("REQUIRED_FIELD_MISSING_UNCOVERED")          # fact 33a
+    if ev.get("path_conformance") == "not_evaluated":
+        f.skip("PATH_CONFORMANCE")                         # 33b, only when prerequisites usable
+    elif ev.get("path_conformance") == "mismatch":
+        f.add("GATE_EXECUTION_PATH_MISMATCH")              # fact 2b -> F08
 
     # -- registered checks and their completion states (§6.4.2) -------------------------------
     # §6.1.2 boundary 1 applied mechanically: a check whose prerequisite evidence is unusable has
     # NOT_APPLICABLE, whatever the record claims, and must never become 33b. This is the exact
     # state v3.7 could not express, so it is derived here rather than asserted downstream.
     i4_recorded = checks.pop("I4", None)
-    if raw in ("absent", "unparseable") or identity == "illegal":
+    if raw in ("absent", "unparseable", "decoder_rejected") or identity == "illegal":
         i4_effective = "NOT_APPLICABLE"
     else:
         i4_effective = i4_recorded
     if i4_effective == "FAIL":
         f.add("ITEM_SET_MISMATCH_OBSERVED")                # fact 27
     elif i4_effective == "NOT_EVALUATED":
-        f.add("CHECK_NOT_COMPLETED")                       # fact 33b
+        f.skip("I4")                                       # fact 33b
 
     # Every other registered check family that was due and did not complete is 33b as well,
     # including evidence-acquisition and comparison checks whose inputs can all be present and
     # equal while the comparison never ran (T38-04).
     for _name, state in checks.items():
         if state == "NOT_EVALUATED":
-            f.add("CHECK_NOT_COMPLETED")
+            f.skip(_name)
 
     if baseline in ("absent", "unverifiable"):
-        f.add("CHECK_NOT_COMPLETED")                       # 33b naming the baseline
+        f.skip("BASELINE")                                 # 33b naming the baseline
     if launch == "attempt_registered" and ev.get("launch_verifiable") is False:
-        f.add("CHECK_NOT_COMPLETED")                       # 33b naming launch verification
+        f.skip("LAUNCH_VERIFICATION")                      # 33b naming launch verification
 
-    # -- gate invocation as a necessary lifecycle condition (C38-3) ---------------------------
-    # A gate that was due and never called is a harness-completion defect under 33b — unless some
-    # registered ground already explains why it was not called. A refusal is decided by its own
-    # fact (step 0), so adding 33b here would be the spurious F11 astra rejected.
+    # -- gate invocation as a necessary lifecycle condition (C38-3, C39-3) --------------------
+    # Three states, and only `established` can reach VALID_RUN. A gate that was due and never called
+    # is a harness-completion defect under 33b — unless some registered ground already explains why it
+    # was not called. `unverifiable` shares F11 with `not_invoked` but MUST NOT be reported as "the
+    # gate was never invoked": the record does not say that, it says the invocation could not be
+    # established (C39-3). decide() carries the difference in `named_check`.
     gate = ev.get("gate_invocation")
     refusal_explained = bool(ev.get("refusal_ground")) or "PREFLIGHT_CONTAMINATED" in f \
         or "ENV_PRECONDITION_REFUSED" in f
-    if gate == "not_invoked" and launch == "confirmed" and not refusal_explained:
-        f.add("CHECK_NOT_COMPLETED")                       # 33b naming GATE_INVOCATION
+    if gate in ("not_invoked", "unverifiable") and launch == "confirmed" and not refusal_explained:
+        f.skip("GATE_INVOCATION" if gate == "not_invoked" else "GATE_INVOCATION_VERIFICATION")
 
     # -- registered execution-tool identities (C38-2 / T38-09) --------------------------------
     if ev.get("tool_identity") == "mismatch":
@@ -432,13 +495,22 @@ def infer_facts(ev):
 
 
 def decide_from_evidence(ev, verified=REQUIRED_EVIDENCE):
-    """Convenience: evidence -> facts -> verdict, the whole registered pipeline in one call."""
-    return decide(infer_facts(ev), verified=verified,
+    """Convenience: evidence -> facts -> verdict, the whole registered pipeline in one call.
+
+    The gate-invocation value is passed through unchanged rather than collapsed to a boolean: an
+    evidence state recorded as `unverifiable` and one recorded as `not_invoked` both fail closed, but
+    they support different statements and must be named differently (C39-3, T39-03c). C39-3 found
+    exactly this in v3.9: `== "established"` turned "could not establish" into "did not happen".
+    """
+    f = infer_facts(ev)
+    return decide(f, verified=verified,
                   obs=ev.get("obs"),
-                  gate_invocation_established=ev.get("gate_invocation") == "established")
+                  incomplete=f.incomplete,
+                  gate_invocation_established=ev.get("gate_invocation"))
 
 
-def decide(present, verified=REQUIRED_EVIDENCE, obs=None, gate_invocation_established=None):
+def decide(present, verified=REQUIRED_EVIDENCE, obs=None, gate_invocation_established=None,
+           incomplete=None):
     """Return the registered outcome for an evidence state.
 
     present  : iterable of atomic fact names established by the record
@@ -515,8 +587,11 @@ def decide(present, verified=REQUIRED_EVIDENCE, obs=None, gate_invocation_establ
     #    ran the thing the qualification exists to measure (T38-07). An undeclared invocation is
     #    treated as not established, so the default is fail-closed.
     missing_required = [e for e in REQUIRED_EVIDENCE if e not in set(verified)]
-    gate_established = gate_invocation_established is True
-    named_check = None
+    # C39-3 three states. `unverifiable` and "not declared" are NOT the same as "not invoked": the
+    # record does not show that the gate was skipped, only that its invocation could not be
+    # established. Both fail closed, and decide() reports which statement is supported.
+    gate_state = _gate_state(gate_invocation_established)
+    gate_established = gate_state == "established"
     if failures:
         verdict = "INVALID_RUN"
     elif missing_required:
@@ -528,17 +603,28 @@ def decide(present, verified=REQUIRED_EVIDENCE, obs=None, gate_invocation_establ
         primary_fact = "REQUIRED_FIELD_MISSING_UNCOVERED"
         primary_reason = "F11"
     elif not gate_established:
-        # Fact 33b naming GATE_INVOCATION. No failure set can exist here — the branch is reached only
-        # with an empty set — so the run is invalid purely because the gate was never called.
+        # Fact 33b. Both evidence statements fail closed; they differ only in what they assert.
         verdict = "INVALID_RUN"
         failures = ["F11"]
         primary = "F11"
         primary_fact = "CHECK_NOT_COMPLETED"
         primary_reason = "F11"
-        named_check = "GATE_INVOCATION"
         reasons = sorted(set(reasons) | {"F11"})
     else:
         verdict = "VALID_RUN"
+
+    # C39-3 / T39-01b / T39-03: when the reported primary finding IS the skipped check, it must name
+    # which check was skipped. The name never becomes a fact and never changes the failure set.
+    incomplete_names = sorted(set(incomplete or []))
+    named_check = None
+    if primary_fact == "CHECK_NOT_COMPLETED":
+        if not gate_established:
+            named_check = ("GATE_INVOCATION" if gate_state == "not_invoked"
+                           else "GATE_INVOCATION_VERIFICATION")
+            if named_check not in incomplete_names:
+                incomplete_names = sorted(incomplete_names + [named_check])
+        elif incomplete_names:
+            named_check = incomplete_names[0]
 
     claims = [FACTS[n][3] for n in counted]
     return {
@@ -553,6 +639,7 @@ def decide(present, verified=REQUIRED_EVIDENCE, obs=None, gate_invocation_establ
         "verdict": verdict,
         "gate_invocation_established": gate_established,
         "named_check": named_check,
+        "incomplete_checks": incomplete_names,
         "strongest_claims": claims,
     }
 
