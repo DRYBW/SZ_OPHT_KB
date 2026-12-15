@@ -1,0 +1,40 @@
+{
+ "when": "runpy returned",
+ "observed": true,
+ "modules": {
+  "softflags": {
+   "file": "/mnt/D/EyeKB/mcp_server/softflags.py",
+   "in_s3": false,
+   "side": "serving",
+   "sha256": "a2c6aebdfa454c1d226f53cad9f6e766cbb113b7173f600efb575e38a57e5a75"
+  },
+  "species_route": {
+   "file": "/mnt/D/EyeKB/mcp_server/species_route.py",
+   "in_s3": false,
+   "side": "serving",
+   "sha256": "c3610c19701430cc56c69e914ba875638ce8d5d794a6258a4cdef3a5e364134b"
+  },
+  "rewrite_cn": {
+   "file": "/mnt/D/EyeKB/mcp_server/rewrite_cn.py",
+   "in_s3": false,
+   "side": "serving",
+   "sha256": "a582e705edab87f0cd8d6b22506d7bdcd1883744a033dc4372647ce56fae1711"
+  },
+  "eyekb_core": {
+   "file": "/mnt/D/EyeKB/mcp_server/eyekb_core.py",
+   "in_s3": true,
+   "side": "serving",
+   "sha256": "1ac69fdbfff16af53f713425c8190b7f92d9f5033a3c2128f3f3e448815fb1e9"
+  }
+ },
+ "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+ "sys_path": [
+  "/mnt/D/EyeKB/clients/ocularkb/rag/scripts",
+  "/mnt/D/EyeKB/mcp_server",
+  "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer",
+  "/usr/lib/python314.zip",
+  "/usr/lib/python3.14",
+  "/usr/lib/python3.14/lib-dynload",
+  "/home/ubuntu/桌面/Hermes离线安装包/venv/lib/python3.14/site-packages"
+ ]
+}

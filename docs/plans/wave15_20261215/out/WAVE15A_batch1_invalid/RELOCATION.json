@@ -1,0 +1,30 @@
+{
+ "record": "RELOCATION_batch1",
+ "qualification_id": "WAVE15A",
+ "batch": "1",
+ "batch_state": "INCOMPLETE",
+ "cause": {
+  "kind": "invalid",
+  "run": "WAVE15A_A0_g82_r1",
+  "verdict": "INVALID_RUN",
+  "primary": "F04",
+  "fact": "SAME_SIDE_SET_CHANGED",
+  "root_cause": "observer.classify() compared PRE->P1/P2 instead of P1<->P2 (fact 13); see CHANGES_v3_13_fact13.md"
+ },
+ "relocated": [
+  {
+   "what": "sealed manifest",
+   "from": "MANIFEST_A0_g82_r1.json",
+   "to": "out/WAVE15A_batch1_invalid/MANIFEST_A0_g82_r1.json",
+   "sha256": "9f2267bf3bce5c3ff13db637a83faf3437eda5e71608f70fcae9c850c25735fa"
+  },
+  {
+   "what": "run directory + event log + seals",
+   "from": "out/WAVE15A/",
+   "to": "out/WAVE15A_batch1_invalid/runs/"
+  }
+ ],
+ "content_unchanged": true,
+ "ts": 1797338514.9776862,
+ "note": "moved, not edited: the sealed manifest's hash is identical at the new path, so this is a relocation and not a correction of the record"
+}

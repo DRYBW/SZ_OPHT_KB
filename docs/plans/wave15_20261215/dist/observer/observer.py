@@ -180,15 +180,22 @@ def classify(pre, p1, p2, target_side, inv, s1):
             classes.append({"class": "IDENTITY_REPLACED", "module": name,
                             "observed": [{"at": a, "sha256": r["sha256"]} for a, r in records]})
 
-    base = set(pre.get("modules") or {})
-    for label, snap in (("P1", p1), ("P2", p2)):
-        now = set(snap.get("modules") or {})
-        for name in sorted(now - base):
+    # Fact 13 is defined over **P1↔P2**, not over the pre-run baseline. The pre-run baseline is taken
+    # before runpy and therefore cannot contain the gate's own core imports: comparing against it
+    # makes every conforming run report a same-side appearance and fail. The comparison below is the
+    # one the registered fact describes -- the set as observed at P1 against the set as observed at P2.
+    # A point whose record is absent has no prerequisite for this check; its absence is fact 18/19 and
+    # is not converted into a set change here.
+    if p1.get("observed") and p2.get("observed"):
+        set1 = set(p1.get("modules") or {})
+        set2 = set(p2.get("modules") or {})
+        for name in sorted(set1 ^ set2):
             if any(c.get("module") == name for c in classes):
                 continue
-            classes.append({"class": "SAME_SIDE_SET_CHANGED", "at": label, "module": name,
-                            "note": "same-side appearance; fails under the conservative rule, "
-                                    "is not evidence of mixed loading"})
+            classes.append({"class": "SAME_SIDE_SET_CHANGED", "at": "P1->P2", "module": name,
+                            "present_at": "P1" if name in set1 else "P2",
+                            "note": "same-side set changed between P1 and P2; fails under the "
+                                    "conservative rule, is not evidence of mixed loading"})
 
     for row in s1["rehash"]:
         if row["status"] != "MATCH":

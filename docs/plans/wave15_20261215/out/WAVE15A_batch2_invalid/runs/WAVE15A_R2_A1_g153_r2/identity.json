@@ -1,0 +1,81 @@
+{
+ "qualification_id": "WAVE15A_R2",
+ "run_id": "WAVE15A_R2_A1_g153_r2",
+ "arm": "A1",
+ "gate": "g153",
+ "gate_path_declared": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a1.py",
+ "gate_path_passed": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a1.py",
+ "gate_sha256": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+ "core_root_passed": null,
+ "target_side": "serving",
+ "inventory_source": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+ "n_inventory": 21,
+ "s3_names": [
+  "eyekb_core",
+  "eyekb_states",
+  "eyekb_tree_matrix",
+  "tree_matrix_helper"
+ ],
+ "gate_argv": [
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts",
+  "--json",
+  "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A_R2/WAVE15A_R2_A1_g153_r2/raw.json"
+ ],
+ "inputs_before": {
+  "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json": "dc51795f24ebae06d9b3200b10eb07c7b11d5e9a1ef24231043017843d2531c7",
+  "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml": "d904099c5a9d486ba068d9123e2963e1b0e8935e69d42a8ee61a033a877c78f0",
+  "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4"
+ },
+ "exit_state": "returned",
+ "inputs_after_p1": {
+  "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json": "dc51795f24ebae06d9b3200b10eb07c7b11d5e9a1ef24231043017843d2531c7",
+  "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml": "d904099c5a9d486ba068d9123e2963e1b0e8935e69d42a8ee61a033a877c78f0",
+  "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4"
+ },
+ "phase": "FINAL",
+ "verdict": "VALID_RUN",
+ "pending_reason": "P2 is taken by the atexit handler and has not run yet",
+ "inputs_after": {
+  "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json": "dc51795f24ebae06d9b3200b10eb07c7b11d5e9a1ef24231043017843d2531c7",
+  "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml": "d904099c5a9d486ba068d9123e2963e1b0e8935e69d42a8ee61a033a877c78f0",
+  "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4"
+ },
+ "inputs_changed": [],
+ "s1_integrity": {
+  "changed_or_missing": [],
+  "members_added": {
+   "serving": [],
+   "repository": []
+  },
+  "members_missing": {
+   "serving": [],
+   "repository": []
+  }
+ },
+ "observation_classes": [],
+ "failures": []
+}

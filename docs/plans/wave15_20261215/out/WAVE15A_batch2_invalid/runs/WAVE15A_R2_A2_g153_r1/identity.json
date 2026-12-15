@@ -1,0 +1,30 @@
+{
+ "qualification_id": "WAVE15A_R2",
+ "run_id": "WAVE15A_R2_A2_g153_r1",
+ "arm": "A2",
+ "gate": "g153",
+ "gate_path_declared": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a2.py",
+ "gate_path_passed": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a2.py",
+ "gate_sha256": "3916d8ba9427183dadd8e35765d83627a7ea2b9a17426cc082d2184bdab83c19",
+ "core_root_passed": null,
+ "target_side": "serving",
+ "inventory_source": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+ "n_inventory": 21,
+ "s3_names": [
+  "eyekb_core",
+  "eyekb_states",
+  "eyekb_tree_matrix",
+  "tree_matrix_helper"
+ ],
+ "gate_argv": [
+  "--core-root",
+  "/mnt/D/EyeKB/mcp_server",
+  "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts",
+  "--json",
+  "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A_R2/WAVE15A_R2_A2_g153_r1/raw.json"
+ ],
+ "refusals": [
+  "EYEKB_GATE_CORE_ROOT is set in the environment but this arm passes none"
+ ],
+ "verdict": "INVALID_RUN"
+}

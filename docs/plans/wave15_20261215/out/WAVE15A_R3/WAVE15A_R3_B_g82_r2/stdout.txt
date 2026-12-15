@@ -1,0 +1,46 @@
+82簇四套探针门（B0，collapse=False）
+  cn: 13/23 = 0.5652
+  tm: 7/17 = 0.4118
+  as: 8/18 = 0.4444
+  ret: 19/24 = 0.7917
+TOTAL 47/82 = 0.5732
+
+=== 失败簇 ===
+  cn     9 truth=pericyte want=Pericytes pred=progenitor cell
+  cn    11 truth=Schwann cell want=Schwann Cells pred=lens epithelial cell
+  cn    12 truth=fibroblast want=Fibroblasts pred=trabecular meshwork cell
+  cn    15 truth=epithelial cell want=Epithelium pred=progenitor cell
+  cn    17 truth=monocyte want=Immune Cells pred=Microglia
+  cn    18 truth=corneal endothelial cell want=Corneal Endothelium pred=trabecular meshwork cell
+  cn    19 truth=mast cell want=Immune Cells pred=MG
+  cn    20 truth=Schwann cell want=Schwann Cells pred=MG
+  cn    24 truth=smooth muscle cell want=Smooth Muscle Cells pred=lens epithelial cell
+  cn    25 truth=myelinating Schwann cell want=Schwann Cells pred=MG
+  tm     1 truth=ciliary muscle cell want=CM pred=trabecular meshwork cell
+  tm     2 truth=fibroblast want=Fibroblasts pred=trabecular meshwork cell
+  tm     3 truth=pericyte want=Pericytes pred=trabecular meshwork cell
+  tm     5 truth=Schwann cell want=Schwann Cells pred=trabecular meshwork cell
+  tm    11 truth=mast cell want=Immune Cells pred=BC
+  tm    12 truth=blood vessel endothelial cell want=Endothelium pred=trabecular meshwork cell
+  tm    13 truth=lymphocyte want=Immune Cells pred=lens epithelial cell
+  tm    15 truth=B cell want=Immune Cells pred=trabecular meshwork cell
+  tm    16 truth=myelinating Schwann cell want=Schwann Cells pred=lens epithelial cell
+  tm    17 truth=B cell want=Immune Cells pred=lens epithelial cell
+  as     1 truth=ciliary muscle cell want=CM pred=trabecular meshwork cell
+  as     3 truth=Schwann cell want=Schwann Cells pred=trabecular meshwork cell
+  as     6 truth=pericyte want=Pericytes pred=trabecular meshwork cell
+  as     7 truth=lymphocyte want=Immune Cells pred=trabecular meshwork cell
+  as     9 truth=blood vessel endothelial cell want=Endothelium pred=trabecular meshwork cell
+  as    14 truth=myelinating Schwann cell want=Schwann Cells pred=trabecular meshwork cell
+  as    15 truth=fibroblast want=Fibroblasts pred=trabecular meshwork cell
+  as    16 truth=mast cell want=Immune Cells pred=trabecular meshwork cell
+  as    18 truth=B cell want=Immune Cells pred=trabecular meshwork cell
+  as    19 truth=non-pigmented ciliary epithelial cell want=NPCE pred=pigmented ciliary epithelial cell
+  ret    1 truth=RGC want=RGC pred=BC
+  ret    8 truth=Cone want=Cone pred=BC
+  ret    9 truth=Microglia want=Microglia pred=APC_MHCII_high
+  ret   18 truth=RGC want=RGC pred=BC
+  ret   23 truth=Microglia want=Microglia pred=AC
+
+json -> /home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A_R3/WAVE15A_R3_B_g82_r2/raw.json
+{"run_id": "WAVE15A_R3_B_g82_r2", "verdict": "VALID_RUN", "exit_state": "returned", "classes": [], "reason_code": null, "failures": []}

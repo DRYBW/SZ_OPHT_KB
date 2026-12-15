@@ -150,6 +150,40 @@ def main():
     check("a file inside a scope but absent from S1 is UNFROZEN_SOURCE", "UNFROZEN_SOURCE" in names, names)
     check("classify does not merge classes into one verdict", len(set(names)) >= 3, names)
 
+    print("== fact 13 is P1 vs P2, not baseline vs P1 ==")
+    # A gate importing its own core after the pre-run baseline is the NORMAL case. The baseline is
+    # taken before runpy, so it cannot contain those modules; treating that appearance as a set
+    # change makes every conforming run INVALID_RUN. Only a change between the two observation
+    # points is fact 13.
+    ok_side = inv["scopes"]["repository"]
+    # sha256 deliberately left None: this block tests the SET comparison only, and a side/identity
+    # finding here would be a different class that the assertions below do not read.
+    core_rec = {"file": os.path.join(ok_side, "eyekb_core.py"), "in_s3": True,
+                "side": "repository", "sha256": None}
+    e_pre = {"modules": {}}
+    e_p1 = {"observed": True, "modules": {"eyekb_core": core_rec}}
+    e_p2 = {"observed": True, "modules": {"eyekb_core": core_rec}}
+    c1 = [c["class"] for c in obs.classify(e_pre, e_p1, e_p2, "repository", inv,
+                                           obs.rehash_inventory(inv))]
+    check("a module that appears at P1 but not in the baseline is NOT a set change",
+          "SAME_SIDE_SET_CHANGED" not in c1, c1)
+
+    e_p2_gone = {"observed": True, "modules": {}}
+    c2 = [c["class"] for c in obs.classify(e_pre, e_p1, e_p2_gone, "repository", inv,
+                                           obs.rehash_inventory(inv))]
+    check("a module present at P1 and absent at P2 IS a set change",
+          "SAME_SIDE_SET_CHANGED" in c2, c2)
+
+    e_p1_empty = {"observed": True, "modules": {}}
+    c3 = [c["class"] for c in obs.classify(e_pre, e_p1_empty, e_p2, "repository", inv,
+                                           obs.rehash_inventory(inv))]
+    check("a module appearing only at P2 IS a set change", "SAME_SIDE_SET_CHANGED" in c3, c3)
+
+    c4 = [c["class"] for c in obs.classify(e_pre, {"observed": False, "modules": {}}, e_p2,
+                                           "repository", inv, obs.rehash_inventory(inv))]
+    check("an absent P1 record produces no set change (it is fact 18/19 instead)",
+          "SAME_SIDE_SET_CHANGED" not in c4, c4)
+
     print("== reason codes: SCORING_EXCEPTION vs ITEM_SET_MISMATCH ==")
     gate_scoring = os.path.join(tmp, "gate_scoring.py")
     open(gate_scoring, "w").write(

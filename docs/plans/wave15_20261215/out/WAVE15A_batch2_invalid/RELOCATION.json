@@ -1,0 +1,52 @@
+{
+ "record": "RELOCATION_batch2",
+ "qualification_id": "WAVE15A",
+ "batch": "2",
+ "batch_id_used": "WAVE15A_R2",
+ "batch_state": "INCOMPLETE",
+ "cause": {
+  "kind": "invalid",
+  "runs": 8,
+  "runs_detail": [
+   "WAVE15A_R2_A2_g153_r1",
+   "WAVE15A_R2_A2_g153_r2",
+   "WAVE15A_R2_A2_g82_r1",
+   "WAVE15A_R2_A2_g82_r2",
+   "WAVE15A_R2_B_g153_r1",
+   "WAVE15A_R2_B_g153_r2",
+   "WAVE15A_R2_B_g82_r1",
+   "WAVE15A_R2_B_g82_r2"
+  ],
+  "verdict": "INVALID_RUN",
+  "primary": "F11/F08 refusal",
+  "root_cause": "controller placed --core-root after the '--' separator, so the observer parsed no core root and its own pre-run check refused A2/B (exit 3)"
+ },
+ "valid_runs_in_this_batch": [
+  "A0 g153 r1/r2",
+  "A0 g82 r1/r2",
+  "A1 g153 r1/r2",
+  "A1 g82 r1/r2"
+ ],
+ "reuse": "none: per §9.4 no run of an INCOMPLETE batch is reused as a repetition in the replacement",
+ "content_unchanged": true,
+ "sealed_sha256": {
+  "MANIFEST_WAVE15A_R2_A0_g153_r1.json": "8c8ccc864470e4d3e3c240449f58eb93b4286f7c562d7b8edc3eb08e9a075af0",
+  "MANIFEST_WAVE15A_R2_A0_g153_r2.json": "cb24fdbe6002c98607dbb999d02893766250be4b6df6b49c39dcb6139d3fec3d",
+  "MANIFEST_WAVE15A_R2_A0_g82_r1.json": "6e6c91fd2b1c613fd4bafd09a6b2a24298e92d3723167e000dc38814da13f6b7",
+  "MANIFEST_WAVE15A_R2_A0_g82_r2.json": "77d718c409ae763943d72e661b462001185f8acbf4d1b40b212a0137c2e22a91",
+  "MANIFEST_WAVE15A_R2_A1_g153_r1.json": "603646c7a8bb6131e50e10424d3503f4682f510197ddb0f26fc8eca88320b47b",
+  "MANIFEST_WAVE15A_R2_A1_g153_r2.json": "54d7903569c250a411c587f6bbdcc6253a4f1db80d9dd79c33a8a6e5ba69bcfa",
+  "MANIFEST_WAVE15A_R2_A1_g82_r1.json": "e6ba147f179e6888c72d2ea43ff60213fab8a90cb48275d84902b08f5979946f",
+  "MANIFEST_WAVE15A_R2_A1_g82_r2.json": "b816009f915a529a39f700648fd49b2f5108a42a6fefc2f01e79c4ab92bbf99e",
+  "MANIFEST_WAVE15A_R2_A2_g153_r1.json": "2678cb2490d5f2b88cc728f81189c1bf5dff18f3db8f00f9b871050f68784f1a",
+  "MANIFEST_WAVE15A_R2_A2_g153_r2.json": "fdb30fcd6444b7c4d750b1503ef1f35c8b97f03b2c003cef8ef8539d17309f6e",
+  "MANIFEST_WAVE15A_R2_A2_g82_r1.json": "646fda1add81b948afa9fbbc1c30db2b3f60305dc502ffb14239eae2234f5bef",
+  "MANIFEST_WAVE15A_R2_A2_g82_r2.json": "dfbb09dcc8f8ea30f804b1f5ee0d25f1a9fd5b2f2edf2b7a26490cb63ed25d00",
+  "MANIFEST_WAVE15A_R2_B_g153_r1.json": "4e3604c06ba56483207cc4c22f9241c8ac0ff05304690c5baab05000e3381008",
+  "MANIFEST_WAVE15A_R2_B_g153_r2.json": "f8c8a7778bcc811598f75717ef02b25a5a5a2ea5cc1306fc8d719b3a316aaccf",
+  "MANIFEST_WAVE15A_R2_B_g82_r1.json": "e6cad7c4317dc2e8aedd284458dcdfba75447579b795f7a19e9fa4a0c1a3e42a",
+  "MANIFEST_WAVE15A_R2_B_g82_r2.json": "e99e429c064f509f88413aefabf215d99053505b42c1ac73afaca08157250c38"
+ },
+ "note": "moved, not edited",
+ "ts": 1797338836.1703444
+}

@@ -5,7 +5,7 @@
  "preregistration": {
   "path": "PREREG_WAVE15A_v3_13.md",
   "sha256": "4549467242e17d205c4f91e62e51d6b1acf40ef10444dee3b84ad47e50cebc9d",
-  "note": "SHA-256 frozen at approval; any change to arms, frozen inputs, failure conditions, canonicalisation or acceptance rules is a new version (\u00a70)"
+  "note": "SHA-256 frozen at approval; any change to arms, frozen inputs, failure conditions, canonicalisation or acceptance rules is a new version (§0)"
  },
  "scopes": {
   "serving": "/mnt/D/EyeKB/mcp_server",
@@ -215,7 +215,7 @@
  "tools": {
   "observer": {
    "path": "dist/observer/observer.py",
-   "sha256": "abe1e4d96165e574c14ec403547e82c377c643c7cf5789f122da873dcc76cbe0"
+   "sha256": "86e59796d1ce304bd559d20dff37f24fae7af18b49a8c382dc0a956c12bdac2c"
   },
   "canonicaliser": {
    "path": "dist/observer/canonicalise.py",
@@ -286,5 +286,36 @@
     "sha256": "8d103ce3aece5305cec6908866ebdf2848c4be8cb9158d41e257b5601891cbd1"
    }
   }
- }
+ },
+ "batch_controller": {
+  "path": "tools/controller.py",
+  "sha256": "1ea62a1658ee4f385e3b233693eb19963e611d6ddb91957fee4e3f5275d152fc",
+  "note": "recorded, not adjudicated: §5.2 gives the controller the launch/exit/manifest duties and §11's registered execution-tool set is unchanged. This key was added before the first qualifying run because the controller did not exist at freeze time; a mismatch is a bookkeeping finding about the record, not an F08 fact about a run."
+ },
+ "revisions": [
+  {
+   "revision": "R-2026-12-15-1",
+   "object": "tools.observer",
+   "old": "abe1e4d96165e574c14ec403547e82c377c643c7cf5789f122da873dcc76cbe0",
+   "new": "86e59796d1ce304bd559d20dff37f24fae7af18b49a8c382dc0a956c12bdac2c",
+   "reason": "conformance to registered fact 13: classify() compared PRE->P1/P2 instead of P1<->P2",
+   "detail": "docs/plans/wave15_20261215/CHANGES_v3_13_fact13.md"
+  },
+  {
+   "revision": "R-2026-12-15-1",
+   "object": "batch_controller",
+   "old": null,
+   "new": "76b560bcf9fc4936ed34e8e38c3762d60bc50f38a489206057326668faf8e9f1",
+   "reason": "add the process §5.2 assigns the launch/exit/manifest duties to",
+   "detail": "same"
+  },
+  {
+   "revision": "R-2026-12-15-2",
+   "object": "batch_controller",
+   "old": "76b560bcf9fc4936ed34e8e38c3762d60bc50f38a489206057326668faf8e9f1",
+   "new": "1ea62a1658ee4f385e3b233693eb19963e611d6ddb91957fee4e3f5275d152fc",
+   "reason": "core root was placed after the '--' separator, so the observer never parsed it; A2/B were refused by the observer's own pre-run check",
+   "detail": "docs/plans/wave15_20261215/CHANGES_v3_13_fact13.md"
+  }
+ ]
 }

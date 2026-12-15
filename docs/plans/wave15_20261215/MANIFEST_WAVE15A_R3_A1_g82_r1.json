@@ -1,0 +1,757 @@
+{
+ "record": "MANIFEST_WAVE15A_R3_A1_g82_r1",
+ "qualification_id": "WAVE15A_R3",
+ "run_id": "WAVE15A_R3_A1_g82_r1",
+ "arm": "A1",
+ "gate": "g82",
+ "repetition": 1,
+ "frozen_inputs": {
+  "path": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+  "sha256": "cb5e180b18b0f55c70d6fa7b3e019d4003596f35085660da0eb51bce38d8d94d"
+ },
+ "preregistration": {
+  "path": "PREREG_WAVE15A_v3_13.md",
+  "sha256": "4549467242e17d205c4f91e62e51d6b1acf40ef10444dee3b84ad47e50cebc9d",
+  "note": "SHA-256 frozen at approval; any change to arms, frozen inputs, failure conditions, canonicalisation or acceptance rules is a new version (§0)"
+ },
+ "plan": {
+  "run_id": "WAVE15A_R3_A1_g82_r1",
+  "arm": "A1",
+  "gate": "g82",
+  "repetition": 1,
+  "gate_file": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a1.py",
+  "gate_sha256": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+  "core_root": null,
+  "measured_side": "serving",
+  "argv": [
+   "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+   "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+   "--arm",
+   "A1",
+   "--gate",
+   "g82",
+   "--out",
+   "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A_R3/WAVE15A_R3_A1_g82_r1",
+   "--gate-file",
+   "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a1.py",
+   "--frozen",
+   "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+   "--qualification-id",
+   "WAVE15A_R3",
+   "--run-id",
+   "WAVE15A_R3_A1_g82_r1",
+   "--inputs",
+   "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+   "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+   "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+   "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+   "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+   "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+   "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+   "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+   "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+   "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+   "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+   "--",
+   "--json",
+   "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A_R3/WAVE15A_R3_A1_g82_r1/raw.json"
+  ],
+  "argv_spec": "§4.2: output is --json <path>, cache is an absolute constant; no switch",
+  "env": {
+   "EYEKB_GATE_CORE_ROOT": null,
+   "EYEKB_GATE_CORE_ROOT_empty": false,
+   "EYEKB_functional_switches_set": [],
+   "EYEKB_purged_from_parent": [],
+   "PYTHONPATH": null,
+   "PYTHONPATH_prior": null,
+   "PYTHONHOME": null,
+   "PYTHONHOME_prior": null,
+   "PYTHONHASHSEED": "0",
+   "PYTHONSTARTUP": null,
+   "PYTHONSTARTUP_prior": null,
+   "PYTHONNOUSERSITE": "1",
+   "site_used": true,
+   "sitecustomize": "/etc/python3.14/sitecustomize.py",
+   "usercustomize": null,
+   "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+   "interpreter_declared": "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+   "interpreter_resolved": "/usr/bin/python3.14",
+   "outer_python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+  },
+  "cwd_guard": {
+   "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+   "s3_names": [
+    "eyekb_core",
+    "eyekb_states",
+    "eyekb_tree_matrix",
+    "tree_matrix_helper"
+   ],
+   "shadowing_files": [],
+   "clean": true
+  },
+  "inputs_before": {
+   "part_0.npz": {
+    "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+    "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+    "bytes": 16291353
+   },
+   "part_1.npz": {
+    "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+    "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+    "bytes": 5386843
+   },
+   "part_2.npz": {
+    "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+    "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+    "bytes": 11958123
+   },
+   "part_3.npz": {
+    "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+    "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+    "bytes": 14327490
+   },
+   "probe_cache/as.tsv": {
+    "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+    "sha256": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+    "bytes": 74765
+   },
+   "probe_cache/cn.tsv": {
+    "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+    "sha256": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+    "bytes": 227903
+   },
+   "probe_cache/ret.tsv": {
+    "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+    "sha256": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+    "bytes": 158606
+   },
+   "probe_cache/tm.tsv": {
+    "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+    "sha256": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4",
+    "bytes": 65419
+   },
+   "kb/markers/markers_v4.1_clean.json": {
+    "path": "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+    "sha256": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+    "bytes": 4331
+   },
+   "kb/baselines/_tissue_class_crosswalk_v1.json": {
+    "path": "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+    "sha256": "dc51795f24ebae06d9b3200b10eb07c7b11d5e9a1ef24231043017843d2531c7",
+    "bytes": 68892
+   },
+   "kb/literature_db/EYEKB_DB_POINTER.yaml": {
+    "path": "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+    "sha256": "d904099c5a9d486ba068d9123e2963e1b0e8935e69d42a8ee61a033a877c78f0",
+    "bytes": 22959
+   }
+  }
+ },
+ "started_at": 1797338732.8599977,
+ "ended_at": 1797338735.194425,
+ "wall_seconds": 2.33,
+ "launch": {
+  "state": "confirmed",
+  "verifiable": true,
+  "pid": 368239,
+  "events_file": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A_R3/EVENTS.jsonl"
+ },
+ "exit": {
+  "record": "present",
+  "returncode": 0,
+  "termination": "normal"
+ },
+ "identity_record": {
+  "state": "present",
+  "path": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A_R3/WAVE15A_R3_A1_g82_r1/identity.json",
+  "phase": "FINAL",
+  "verdict": "VALID_RUN",
+  "failures": [],
+  "refusals": null,
+  "record": {
+   "qualification_id": "WAVE15A_R3",
+   "run_id": "WAVE15A_R3_A1_g82_r1",
+   "arm": "A1",
+   "gate": "g82",
+   "gate_path_declared": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a1.py",
+   "gate_path_passed": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a1.py",
+   "gate_sha256": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+   "core_root_passed": null,
+   "target_side": "serving",
+   "inventory_source": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+   "n_inventory": 21,
+   "s3_names": [
+    "eyekb_core",
+    "eyekb_states",
+    "eyekb_tree_matrix",
+    "tree_matrix_helper"
+   ],
+   "gate_argv": [
+    "--json",
+    "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A_R3/WAVE15A_R3_A1_g82_r1/raw.json"
+   ],
+   "inputs_before": {
+    "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json": "dc51795f24ebae06d9b3200b10eb07c7b11d5e9a1ef24231043017843d2531c7",
+    "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml": "d904099c5a9d486ba068d9123e2963e1b0e8935e69d42a8ee61a033a877c78f0",
+    "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4"
+   },
+   "exit_state": "returned",
+   "inputs_after_p1": {
+    "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json": "dc51795f24ebae06d9b3200b10eb07c7b11d5e9a1ef24231043017843d2531c7",
+    "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml": "d904099c5a9d486ba068d9123e2963e1b0e8935e69d42a8ee61a033a877c78f0",
+    "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4"
+   },
+   "phase": "FINAL",
+   "verdict": "VALID_RUN",
+   "pending_reason": "P2 is taken by the atexit handler and has not run yet",
+   "inputs_after": {
+    "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json": "dc51795f24ebae06d9b3200b10eb07c7b11d5e9a1ef24231043017843d2531c7",
+    "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml": "d904099c5a9d486ba068d9123e2963e1b0e8935e69d42a8ee61a033a877c78f0",
+    "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+    "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4"
+   },
+   "inputs_changed": [],
+   "s1_integrity": {
+    "changed_or_missing": [],
+    "members_added": {
+     "serving": [],
+     "repository": []
+    },
+    "members_missing": {
+     "serving": [],
+     "repository": []
+    }
+   },
+   "observation_classes": [],
+   "failures": []
+  }
+ },
+ "observation": {
+  "pre": {
+   "state": "present",
+   "path": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A_R3/WAVE15A_R3_A1_g82_r1/pre.json"
+  },
+  "p1": {
+   "state": "present",
+   "path": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A_R3/WAVE15A_R3_A1_g82_r1/p1.json"
+  },
+  "p2": {
+   "state": "present",
+   "path": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A_R3/WAVE15A_R3_A1_g82_r1/p2.json"
+  }
+ },
+ "raw": {
+  "path": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A_R3/WAVE15A_R3_A1_g82_r1/raw.json",
+  "sha256": "42eae6e2de1221801a2926744dab7a3b370bf522aa68edae3b3e605d6210d356",
+  "state": "present"
+ },
+ "canonical": {
+  "path": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A_R3/WAVE15A_R3_A1_g82_r1/canonical.json",
+  "sha256": "348aac30cbdf2473d97def1ca025a6785eee27e8459d910ad35787c06437b85d",
+  "schema": "g82.v2",
+  "rows": 82,
+  "bytes": 19764
+ },
+ "i4_multiset": {
+  "expected_n": 82,
+  "keys": [
+   "probe",
+   "cluster"
+  ],
+  "state": "PASS",
+  "I1_multiplicity": "PASS",
+  "repeated_identities": [],
+  "I2_sort_keys": "PASS",
+  "duplicate_sort_keys": [],
+  "I3_element_types": "PASS",
+  "emitted_n": 82,
+  "missing": [],
+  "n_missing": 0,
+  "extra": [],
+  "n_extra": 0
+ },
+ "evidence_verified": [
+  "P1",
+  "P2",
+  "exit_record",
+  "manifest",
+  "gate_path_passed",
+  "payload"
+ ],
+ "evidence_state": {
+  "launch": "confirmed",
+  "exit_record": "present",
+  "termination": "normal",
+  "records": {
+   "P1": "present",
+   "P2": "present"
+  },
+  "handlers": {
+   "P2": "unverifiable"
+  },
+  "checks": {
+   "I4": "PASS",
+   "FROZEN_OBJECTS": "PASS",
+   "CONFIGURATION": "PASS",
+   "INPUT_INTEGRITY": "PASS",
+   "BASELINE": "PASS",
+   "GATE_EXECUTION_IDENTITY": "PASS",
+   "PROTECTED_INVENTORY": "PASS",
+   "RUNTIME_IDENTITY": "PASS",
+   "OBSERVATION_EVIDENCE": "PASS",
+   "RAW_ADMISSIBILITY": "PASS",
+   "CANONICAL_CONSTRUCTION": "PASS",
+   "LIFECYCLE": "PASS"
+  },
+  "baseline": "s3_clear",
+  "gate_invocation": "established",
+  "raw": "present",
+  "identity_elements": "legal",
+  "gate_path_passed": "present",
+  "path_conformance": "match",
+  "scoring_exception": false
+ },
+ "checks_completion": {
+  "I4": "PASS",
+  "FROZEN_OBJECTS": "PASS",
+  "CONFIGURATION": "PASS",
+  "INPUT_INTEGRITY": "PASS",
+  "BASELINE": "PASS",
+  "GATE_EXECUTION_IDENTITY": "PASS",
+  "PROTECTED_INVENTORY": "PASS",
+  "RUNTIME_IDENTITY": "PASS",
+  "OBSERVATION_EVIDENCE": "PASS",
+  "RAW_ADMISSIBILITY": "PASS",
+  "CANONICAL_CONSTRUCTION": "PASS",
+  "LIFECYCLE": "PASS"
+ },
+ "frozen_objects": {
+  "summary": {
+   "n_objects": 37,
+   "by_state": {
+    "MATCH": 37
+   },
+   "blocking_facts": []
+  },
+  "rows": [
+   {
+    "object": "preregistration",
+    "path": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/PREREG_WAVE15A_v3_13.md",
+    "registered": "4549467242e17d205c4f91e62e51d6b1acf40ef10444dee3b84ad47e50cebc9d",
+    "measured": "4549467242e17d205c4f91e62e51d6b1acf40ef10444dee3b84ad47e50cebc9d",
+    "state": "MATCH"
+   },
+   {
+    "object": "tool:observer",
+    "path": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+    "registered": "86e59796d1ce304bd559d20dff37f24fae7af18b49a8c382dc0a956c12bdac2c",
+    "measured": "86e59796d1ce304bd559d20dff37f24fae7af18b49a8c382dc0a956c12bdac2c",
+    "state": "MATCH"
+   },
+   {
+    "object": "tool:canonicaliser",
+    "path": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/canonicalise.py",
+    "registered": "55e08bfc2a2c73f38bbae35dd80fad140e8d888096e6681d258be62523afeb3e",
+    "measured": "55e08bfc2a2c73f38bbae35dd80fad140e8d888096e6681d258be62523afeb3e",
+    "state": "MATCH"
+   },
+   {
+    "object": "tool:decide",
+    "path": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/decide.py",
+    "registered": "991e1b9a4a700a3ca8e613ff60036c903759cd83d2b6414fdf14ce5aaf91c307",
+    "measured": "991e1b9a4a700a3ca8e613ff60036c903759cd83d2b6414fdf14ce5aaf91c307",
+    "state": "MATCH"
+   },
+   {
+    "object": "extractor",
+    "path": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/tools/extract.py",
+    "registered": "41035227f08579c9b6a3bcaadacf6d406bc729d8a77f43f63d8b688467a29f6d",
+    "measured": "41035227f08579c9b6a3bcaadacf6d406bc729d8a77f43f63d8b688467a29f6d",
+    "state": "MATCH"
+   },
+   {
+    "object": "extractor_validation",
+    "path": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/frozen/EXTRACTOR_VALIDATION.json",
+    "registered": "7414817e6ab6be391666978bea4a69de771ba695a74b4da61519f34ab50869e4",
+    "measured": "7414817e6ab6be391666978bea4a69de771ba695a74b4da61519f34ab50869e4",
+    "state": "MATCH"
+   },
+   {
+    "object": "gate_original:serving:GATE153",
+    "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py",
+    "registered": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+    "measured": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+    "state": "MATCH"
+   },
+   {
+    "object": "gate_original:serving:GATE82",
+    "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py",
+    "registered": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+    "measured": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+    "state": "MATCH"
+   },
+   {
+    "object": "gate_original:archived_generator:GATE153",
+    "path": "/mnt/D/EyeKB/plans/core_fork_inventory_20261214/FROZEN_ARCHIVE/evaluation_harness/GATE153.py",
+    "registered": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+    "measured": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+    "state": "MATCH"
+   },
+   {
+    "object": "gate_original:archived_generator:GATE82",
+    "path": "/mnt/D/EyeKB/plans/core_fork_inventory_20261214/FROZEN_ARCHIVE/evaluation_harness/GATE82.py",
+    "registered": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+    "measured": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+    "state": "MATCH"
+   },
+   {
+    "object": "copy:GATE153:a1",
+    "path": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a1.py",
+    "registered": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+    "measured": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+    "state": "MATCH"
+   },
+   {
+    "object": "copy:GATE153:a2",
+    "path": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a2.py",
+    "registered": "3916d8ba9427183dadd8e35765d83627a7ea2b9a17426cc082d2184bdab83c19",
+    "measured": "3916d8ba9427183dadd8e35765d83627a7ea2b9a17426cc082d2184bdab83c19",
+    "state": "MATCH"
+   },
+   {
+    "object": "copy:GATE82:a1",
+    "path": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a1.py",
+    "registered": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+    "measured": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+    "state": "MATCH"
+   },
+   {
+    "object": "copy:GATE82:a2",
+    "path": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a2.py",
+    "registered": "8d103ce3aece5305cec6908866ebdf2848c4be8cb9158d41e257b5601891cbd1",
+    "measured": "8d103ce3aece5305cec6908866ebdf2848c4be8cb9158d41e257b5601891cbd1",
+    "state": "MATCH"
+   },
+   {
+    "object": "expected_identities:g153",
+    "path": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/frozen/frozen153.json",
+    "registered": "d185635209b40311dd2294f1e6114f506b66c58aa77a2aa07e8b0b2f9d5920de",
+    "measured": "d185635209b40311dd2294f1e6114f506b66c58aa77a2aa07e8b0b2f9d5920de",
+    "state": "MATCH"
+   },
+   {
+    "object": "expected_identities:g82",
+    "path": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/frozen/frozen82.json",
+    "registered": "d1a7885c5fbb1a924bbaf59834cb68aa05c61d3940b111dfdee22a0f1430a49c",
+    "measured": "d1a7885c5fbb1a924bbaf59834cb68aa05c61d3940b111dfdee22a0f1430a49c",
+    "state": "MATCH"
+   },
+   {
+    "object": "s1:serving:calllog.py",
+    "path": "/mnt/D/EyeKB/mcp_server/calllog.py",
+    "registered": "182de99d626af0867eb5cf9ae5aa9503d5d0472b2637cdee7d19ab6f8796a25d",
+    "measured": "182de99d626af0867eb5cf9ae5aa9503d5d0472b2637cdee7d19ab6f8796a25d",
+    "state": "MATCH"
+   },
+   {
+    "object": "s1:serving:eyekb_core.py",
+    "path": "/mnt/D/EyeKB/mcp_server/eyekb_core.py",
+    "registered": "1ac69fdbfff16af53f713425c8190b7f92d9f5033a3c2128f3f3e448815fb1e9",
+    "measured": "1ac69fdbfff16af53f713425c8190b7f92d9f5033a3c2128f3f3e448815fb1e9",
+    "state": "MATCH"
+   },
+   {
+    "object": "s1:serving:eyekb_states.py",
+    "path": "/mnt/D/EyeKB/mcp_server/eyekb_states.py",
+    "registered": "431074a4dcbcfef8be3b27a0037fe664f170bd01d67eb6e25c43f46a972b9128",
+    "measured": "431074a4dcbcfef8be3b27a0037fe664f170bd01d67eb6e25c43f46a972b9128",
+    "state": "MATCH"
+   },
+   {
+    "object": "s1:serving:eyekb_tree_matrix.py",
+    "path": "/mnt/D/EyeKB/mcp_server/eyekb_tree_matrix.py",
+    "registered": "e03b51fae52002ca49770a0714d94d2347d6c4cbdf49ddaac1d84ab635344eb9",
+    "measured": "e03b51fae52002ca49770a0714d94d2347d6c4cbdf49ddaac1d84ab635344eb9",
+    "state": "MATCH"
+   },
+   {
+    "object": "s1:serving:rewrite_cn.py",
+    "path": "/mnt/D/EyeKB/mcp_server/rewrite_cn.py",
+    "registered": "a582e705edab87f0cd8d6b22506d7bdcd1883744a033dc4372647ce56fae1711",
+    "measured": "a582e705edab87f0cd8d6b22506d7bdcd1883744a033dc4372647ce56fae1711",
+    "state": "MATCH"
+   },
+   {
+    "object": "s1:serving:server.py",
+    "path": "/mnt/D/EyeKB/mcp_server/server.py",
+    "registered": "6a12f7aceb95b5bdffab4bb4288c5fe003e05d0930c2b2865202038fb5dba36a",
+    "measured": "6a12f7aceb95b5bdffab4bb4288c5fe003e05d0930c2b2865202038fb5dba36a",
+    "state": "MATCH"
+   },
+   {
+    "object": "s1:serving:softflags.py",
+    "path": "/mnt/D/EyeKB/mcp_server/softflags.py",
+    "registered": "a2c6aebdfa454c1d226f53cad9f6e766cbb113b7173f600efb575e38a57e5a75",
+    "measured": "a2c6aebdfa454c1d226f53cad9f6e766cbb113b7173f600efb575e38a57e5a75",
+    "state": "MATCH"
+   },
+   {
+    "object": "s1:serving:species_route.py",
+    "path": "/mnt/D/EyeKB/mcp_server/species_route.py",
+    "registered": "c3610c19701430cc56c69e914ba875638ce8d5d794a6258a4cdef3a5e364134b",
+    "measured": "c3610c19701430cc56c69e914ba875638ce8d5d794a6258a4cdef3a5e364134b",
+    "state": "MATCH"
+   },
+   {
+    "object": "s1:serving:tree_matrix_helper.py",
+    "path": "/mnt/D/EyeKB/mcp_server/tree_matrix_helper.py",
+    "registered": "bc761d3ba6d7393327632779bb0c94dec8f978571f2a4aebb85632623bee9c9b",
+    "measured": "bc761d3ba6d7393327632779bb0c94dec8f978571f2a4aebb85632623bee9c9b",
+    "state": "MATCH"
+   },
+   {
+    "object": "s1:serving:verify_db_path_guard.py",
+    "path": "/mnt/D/EyeKB/mcp_server/verify_db_path_guard.py",
+    "registered": "751b4badd5977729d873e5a51ede6e7ccdc5f845323d68040c8e6481ce30d3bd",
+    "measured": "751b4badd5977729d873e5a51ede6e7ccdc5f845323d68040c8e6481ce30d3bd",
+    "state": "MATCH"
+   },
+   {
+    "object": "s1:repository:__init__.py",
+    "path": "/home/ubuntu/EYEKB_REPO/mcp_server/__init__.py",
+    "registered": "26bcce0f2b2da8eaf2adc1db6710cf66ef958f32e8ab4e6f7d02c387f2cfb6ec",
+    "measured": "26bcce0f2b2da8eaf2adc1db6710cf66ef958f32e8ab4e6f7d02c387f2cfb6ec",
+    "state": "MATCH"
+   },
+   {
+    "object": "s1:repository:__main__.py",
+    "path": "/home/ubuntu/EYEKB_REPO/mcp_server/__main__.py",
+    "registered": "33b86d851ad85ba2d9eb1164363e4a6aa1c011e91caf61118e3f3ea3ac5de952",
+    "measured": "33b86d851ad85ba2d9eb1164363e4a6aa1c011e91caf61118e3f3ea3ac5de952",
+    "state": "MATCH"
+   },
+   {
+    "object": "s1:repository:calllog.py",
+    "path": "/home/ubuntu/EYEKB_REPO/mcp_server/calllog.py",
+    "registered": "182de99d626af0867eb5cf9ae5aa9503d5d0472b2637cdee7d19ab6f8796a25d",
+    "measured": "182de99d626af0867eb5cf9ae5aa9503d5d0472b2637cdee7d19ab6f8796a25d",
+    "state": "MATCH"
+   },
+   {
+    "object": "s1:repository:corpus_stats.py",
+    "path": "/home/ubuntu/EYEKB_REPO/mcp_server/corpus_stats.py",
+    "registered": "5de5e966d9ac0a8f177801f2d3cc4c90e2431397fed1022701339704ec5e408c",
+    "measured": "5de5e966d9ac0a8f177801f2d3cc4c90e2431397fed1022701339704ec5e408c",
+    "state": "MATCH"
+   },
+   {
+    "object": "s1:repository:eyekb_core.py",
+    "path": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_core.py",
+    "registered": "f6e199257e068be5c3c65ad1ed959cf6592196aee6e8c754fb8c2d8ece48f3ce",
+    "measured": "f6e199257e068be5c3c65ad1ed959cf6592196aee6e8c754fb8c2d8ece48f3ce",
+    "state": "MATCH"
+   },
+   {
+    "object": "s1:repository:eyekb_states.py",
+    "path": "/home/ubuntu/EYEKB_REPO/mcp_server/eyekb_states.py",
+    "registered": "b4c35eaa3518ca5d7678149d568ce7d02bc2bc16e1d5f03232095bef8b5c6851",
+    "measured": "b4c35eaa3518ca5d7678149d568ce7d02bc2bc16e1d5f03232095bef8b5c6851",
+    "state": "MATCH"
+   },
+   {
+    "object": "s1:repository:ontology_layer.py",
+    "path": "/home/ubuntu/EYEKB_REPO/mcp_server/ontology_layer.py",
+    "registered": "bc9dc1460120bd04d022240558fc24f8b600c498bd3dcc5f3f3b076e25db5efa",
+    "measured": "bc9dc1460120bd04d022240558fc24f8b600c498bd3dcc5f3f3b076e25db5efa",
+    "state": "MATCH"
+   },
+   {
+    "object": "s1:repository:rewrite_cn.py",
+    "path": "/home/ubuntu/EYEKB_REPO/mcp_server/rewrite_cn.py",
+    "registered": "a582e705edab87f0cd8d6b22506d7bdcd1883744a033dc4372647ce56fae1711",
+    "measured": "a582e705edab87f0cd8d6b22506d7bdcd1883744a033dc4372647ce56fae1711",
+    "state": "MATCH"
+   },
+   {
+    "object": "s1:repository:server.py",
+    "path": "/home/ubuntu/EYEKB_REPO/mcp_server/server.py",
+    "registered": "d6fe0edd778c9e206ed0869cc0ba1b18291c75318ade9ef0b8c37f080a3f1e28",
+    "measured": "d6fe0edd778c9e206ed0869cc0ba1b18291c75318ade9ef0b8c37f080a3f1e28",
+    "state": "MATCH"
+   },
+   {
+    "object": "s1:repository:softflags.py",
+    "path": "/home/ubuntu/EYEKB_REPO/mcp_server/softflags.py",
+    "registered": "a2c6aebdfa454c1d226f53cad9f6e766cbb113b7173f600efb575e38a57e5a75",
+    "measured": "a2c6aebdfa454c1d226f53cad9f6e766cbb113b7173f600efb575e38a57e5a75",
+    "state": "MATCH"
+   },
+   {
+    "object": "s1:repository:species_route.py",
+    "path": "/home/ubuntu/EYEKB_REPO/mcp_server/species_route.py",
+    "registered": "c3610c19701430cc56c69e914ba875638ce8d5d794a6258a4cdef3a5e364134b",
+    "measured": "c3610c19701430cc56c69e914ba875638ce8d5d794a6258a4cdef3a5e364134b",
+    "state": "MATCH"
+   }
+  ]
+ },
+ "input_integrity": {
+  "before": {
+   "part_0.npz": {
+    "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+    "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+    "bytes": 16291353
+   },
+   "part_1.npz": {
+    "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+    "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+    "bytes": 5386843
+   },
+   "part_2.npz": {
+    "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+    "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+    "bytes": 11958123
+   },
+   "part_3.npz": {
+    "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+    "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+    "bytes": 14327490
+   },
+   "probe_cache/as.tsv": {
+    "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+    "sha256": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+    "bytes": 74765
+   },
+   "probe_cache/cn.tsv": {
+    "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+    "sha256": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+    "bytes": 227903
+   },
+   "probe_cache/ret.tsv": {
+    "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+    "sha256": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+    "bytes": 158606
+   },
+   "probe_cache/tm.tsv": {
+    "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+    "sha256": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4",
+    "bytes": 65419
+   },
+   "kb/markers/markers_v4.1_clean.json": {
+    "path": "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+    "sha256": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+    "bytes": 4331
+   },
+   "kb/baselines/_tissue_class_crosswalk_v1.json": {
+    "path": "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+    "sha256": "dc51795f24ebae06d9b3200b10eb07c7b11d5e9a1ef24231043017843d2531c7",
+    "bytes": 68892
+   },
+   "kb/literature_db/EYEKB_DB_POINTER.yaml": {
+    "path": "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+    "sha256": "d904099c5a9d486ba068d9123e2963e1b0e8935e69d42a8ee61a033a877c78f0",
+    "bytes": 22959
+   }
+  },
+  "after": {
+   "part_0.npz": {
+    "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+    "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+    "bytes": 16291353
+   },
+   "part_1.npz": {
+    "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+    "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+    "bytes": 5386843
+   },
+   "part_2.npz": {
+    "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+    "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+    "bytes": 11958123
+   },
+   "part_3.npz": {
+    "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+    "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+    "bytes": 14327490
+   },
+   "probe_cache/as.tsv": {
+    "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+    "sha256": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+    "bytes": 74765
+   },
+   "probe_cache/cn.tsv": {
+    "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+    "sha256": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+    "bytes": 227903
+   },
+   "probe_cache/ret.tsv": {
+    "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+    "sha256": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+    "bytes": 158606
+   },
+   "probe_cache/tm.tsv": {
+    "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+    "sha256": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4",
+    "bytes": 65419
+   },
+   "kb/markers/markers_v4.1_clean.json": {
+    "path": "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+    "sha256": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+    "bytes": 4331
+   },
+   "kb/baselines/_tissue_class_crosswalk_v1.json": {
+    "path": "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+    "sha256": "dc51795f24ebae06d9b3200b10eb07c7b11d5e9a1ef24231043017843d2531c7",
+    "bytes": 68892
+   },
+   "kb/literature_db/EYEKB_DB_POINTER.yaml": {
+    "path": "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+    "sha256": "d904099c5a9d486ba068d9123e2963e1b0e8935e69d42a8ee61a033a877c78f0",
+    "bytes": 22959
+   }
+  },
+  "changed": [],
+  "comparison": "performed"
+ },
+ "verdict": {
+  "facts": [],
+  "not_counted": [],
+  "labels": {},
+  "failures": [],
+  "primary": null,
+  "primary_fact": null,
+  "primary_reason": null,
+  "reasons": [],
+  "verdict": "VALID_RUN",
+  "gate_invocation_established": true,
+  "named_check": null,
+  "incomplete_checks": [],
+  "uncovered_fields": {},
+  "strongest_claims": []
+ },
+ "stdout_tail": "0/17 = 0.5882\n  as: 10/18 = 0.5556\n  ret: 19/24 = 0.7917\nTOTAL 59/82 = 0.7195\n\n=== 失败簇 ===\n  cn    17 truth=monocyte want=Immune Cells pred=Microglia\n  cn    18 truth=corneal endothelial cell want=Corneal Endothelium pred=corneal endothelial cell\n  cn    24 truth=smooth muscle cell want=Smooth Muscle Cells pred=Fibroblast\n  tm     1 truth=ciliary muscle cell want=CM pred=trabecular meshwork cell\n  tm     2 truth=fibroblast want=Fibroblasts pred=trabecular meshwork cell\n  tm     3 truth=pericyte want=Pericytes pred=trabecular meshwork cell\n  tm     5 truth=Schwann cell want=Schwann Cells pred=trabecular meshwork cell\n  tm    11 truth=mast cell want=Immune Cells pred=trabecular meshwork cell\n  tm    12 truth=blood vessel endothelial cell want=Endothelium pred=trabecular meshwork cell\n  tm    15 truth=B cell want=Immune Cells pred=trabecular meshwork cell\n  as     1 truth=ciliary muscle cell want=CM pred=trabecular meshwork cell\n  as     3 truth=Schwann cell want=Schwann Cells pred=trabecular meshwork cell\n  as     9 truth=blood vessel endothelial cell want=Endothelium pred=trabecular meshwork cell\n  as    14 truth=myelinating Schwann cell want=Schwann Cells pred=trabecular meshwork cell\n  as    15 truth=fibroblast want=Fibroblasts pred=trabecular meshwork cell\n  as    16 truth=mast cell want=Immune Cells pred=trabecular meshwork cell\n  as    18 truth=B cell want=Immune Cells pred=trabecular meshwork cell\n  as    19 truth=non-pigmented ciliary epithelial cell want=NPCE pred=pigmented ciliary epithelial cell\n  ret    1 truth=RGC want=RGC pred=BC\n  ret    8 truth=Cone want=Cone pred=BC\n  ret    9 truth=Microglia want=Microglia pred=APC_MHCII_high\n  ret   18 truth=RGC want=RGC pred=BC\n  ret   23 truth=Microglia want=Microglia pred=AC\n\njson -> /home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A_R3/WAVE15A_R3_A1_g82_r1/raw.json\n{\"run_id\": \"WAVE15A_R3_A1_g82_r1\", \"verdict\": \"VALID_RUN\", \"exit_state\": \"returned\", \"classes\": [], \"reason_code\": null, \"failures\": []}\n",
+ "stderr_tail": ""
+}

@@ -1,0 +1,3912 @@
+{
+ "g153": {
+  "frozen": {
+   "n_objects": 37,
+   "by_state": {
+    "MATCH": 37
+   },
+   "blocking_facts": []
+  },
+  "runs": [
+   {
+    "plan": {
+     "run_id": "WAVE15A_A0_g153_r1",
+     "arm": "A0",
+     "gate": "g153",
+     "repetition": 1,
+     "gate_file": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py",
+     "gate_sha256": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+     "core_root": null,
+     "measured_side": "serving",
+     "argv": [
+      "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+      "--arm",
+      "A0",
+      "--gate",
+      "g153",
+      "--out",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A0_g153_r1",
+      "--gate-file",
+      "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py",
+      "--frozen",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+      "--qualification-id",
+      "WAVE15A",
+      "--run-id",
+      "WAVE15A_A0_g153_r1",
+      "--inputs",
+      "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+      "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+      "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+      "--",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts",
+      "--json",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A0_g153_r1/raw.json"
+     ],
+     "argv_spec": "§4.2: input is ARGS[0] (the NPZ directory); output is --json <path>; no switch",
+     "env": {
+      "EYEKB_GATE_CORE_ROOT": null,
+      "EYEKB_GATE_CORE_ROOT_empty": false,
+      "EYEKB_functional_switches_set": [],
+      "EYEKB_purged_from_parent": [],
+      "PYTHONPATH": null,
+      "PYTHONPATH_prior": null,
+      "PYTHONHOME": null,
+      "PYTHONHOME_prior": null,
+      "PYTHONHASHSEED": "0",
+      "PYTHONSTARTUP": null,
+      "PYTHONSTARTUP_prior": null,
+      "PYTHONNOUSERSITE": "1",
+      "site_used": true,
+      "sitecustomize": "/etc/python3.14/sitecustomize.py",
+      "usercustomize": null,
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "interpreter_declared": "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "interpreter_resolved": "/usr/bin/python3.14",
+      "outer_python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+     },
+     "cwd_guard": {
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "s3_names": [
+       "eyekb_core",
+       "eyekb_states",
+       "eyekb_tree_matrix",
+       "tree_matrix_helper"
+      ],
+      "shadowing_files": [],
+      "clean": true
+     },
+     "inputs_before": {
+      "part_0.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+       "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+       "bytes": 16291353
+      },
+      "part_1.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+       "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+       "bytes": 5386843
+      },
+      "part_2.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+       "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+       "bytes": 11958123
+      },
+      "part_3.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+       "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+       "bytes": 14327490
+      },
+      "probe_cache/as.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+       "sha256": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+       "bytes": 74765
+      },
+      "probe_cache/cn.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+       "sha256": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+       "bytes": 227903
+      },
+      "probe_cache/ret.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+       "sha256": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+       "bytes": 158606
+      },
+      "probe_cache/tm.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+       "sha256": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4",
+       "bytes": 65419
+      },
+      "kb/markers/markers_v4.1_clean.json": {
+       "path": "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+       "sha256": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+       "bytes": 4331
+      },
+      "kb/baselines/_tissue_class_crosswalk_v1.json": {
+       "path": "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+       "sha256": "dc51795f24ebae06d9b3200b10eb07c7b11d5e9a1ef24231043017843d2531c7",
+       "bytes": 68892
+      },
+      "kb/literature_db/EYEKB_DB_POINTER.yaml": {
+       "path": "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+       "sha256": "d904099c5a9d486ba068d9123e2963e1b0e8935e69d42a8ee61a033a877c78f0",
+       "bytes": 22959
+      }
+     }
+    },
+    "dry_run": true,
+    "would_launch": [
+     "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+     "--arm",
+     "A0",
+     "--gate",
+     "g153",
+     "--out",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A0_g153_r1",
+     "--gate-file",
+     "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py",
+     "--frozen",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+     "--qualification-id",
+     "WAVE15A",
+     "--run-id",
+     "WAVE15A_A0_g153_r1",
+     "--inputs",
+     "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+     "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+     "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+     "--",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts",
+     "--json",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A0_g153_r1/raw.json"
+    ],
+    "negative_control": {
+     "evidence_state": {
+      "launch": "confirmed",
+      "exit_record": "present",
+      "termination": "normal",
+      "records": {
+       "P1": "absent",
+       "P2": "absent"
+      },
+      "handlers": {
+       "P2": "unverifiable"
+      },
+      "checks": {
+       "I4": "NOT_EVALUATED",
+       "FROZEN_OBJECTS": "PASS",
+       "CONFIGURATION": "PASS",
+       "INPUT_INTEGRITY": "PASS",
+       "BASELINE": "NOT_APPLICABLE",
+       "GATE_EXECUTION_IDENTITY": "NOT_APPLICABLE",
+       "PROTECTED_INVENTORY": "NOT_EVALUATED",
+       "RUNTIME_IDENTITY": "NOT_APPLICABLE",
+       "OBSERVATION_EVIDENCE": "NOT_APPLICABLE",
+       "RAW_ADMISSIBILITY": "NOT_APPLICABLE",
+       "CANONICAL_CONSTRUCTION": "NOT_APPLICABLE",
+       "LIFECYCLE": "PASS"
+      },
+      "baseline": "absent",
+      "gate_invocation": "unverifiable",
+      "raw": "absent",
+      "identity_elements": "legal",
+      "gate_path_passed": "absent",
+      "path_conformance": "not_applicable",
+      "scoring_exception": false
+     },
+     "verdict": {
+      "facts": [
+       "CHECK_NOT_COMPLETED",
+       "GATE_PATH_PASSED_MISSING",
+       "REQUIRED_FIELD_MISSING_UNCOVERED"
+      ],
+      "not_counted": [],
+      "labels": {
+       "EVIDENCE_MISSING": true
+      },
+      "failures": [
+       "F11"
+      ],
+      "primary": "F11",
+      "primary_fact": "GATE_PATH_PASSED_MISSING",
+      "primary_reason": "OBSERVATION_MISSING",
+      "reasons": [
+       "OBSERVATION_MISSING"
+      ],
+      "verdict": "INVALID_RUN",
+      "gate_invocation_established": false,
+      "named_check": null,
+      "incomplete_checks": [
+       "BASELINE",
+       "GATE_INVOCATION_VERIFICATION",
+       "PROTECTED_INVENTORY"
+      ],
+      "uncovered_fields": {
+       "P2_HANDLER_REGISTRATION": "unverifiable"
+      },
+      "strongest_claims": [
+       "a required and evaluable Stage I check was not completed or its completion cannot be verified, and no more specific fact accounts for that defect; the affected check is identified explicitly",
+       "an applicable evidence field required by the preregistration is absent or unverifiable and no more specific fact covers it; the field is identified explicitly in the record",
+       "the executed-file argument was not recorded before the call"
+      ]
+     }
+    }
+   },
+   {
+    "plan": {
+     "run_id": "WAVE15A_A0_g153_r2",
+     "arm": "A0",
+     "gate": "g153",
+     "repetition": 2,
+     "gate_file": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py",
+     "gate_sha256": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+     "core_root": null,
+     "measured_side": "serving",
+     "argv": [
+      "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+      "--arm",
+      "A0",
+      "--gate",
+      "g153",
+      "--out",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A0_g153_r2",
+      "--gate-file",
+      "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py",
+      "--frozen",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+      "--qualification-id",
+      "WAVE15A",
+      "--run-id",
+      "WAVE15A_A0_g153_r2",
+      "--inputs",
+      "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+      "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+      "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+      "--",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts",
+      "--json",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A0_g153_r2/raw.json"
+     ],
+     "argv_spec": "§4.2: input is ARGS[0] (the NPZ directory); output is --json <path>; no switch",
+     "env": {
+      "EYEKB_GATE_CORE_ROOT": null,
+      "EYEKB_GATE_CORE_ROOT_empty": false,
+      "EYEKB_functional_switches_set": [],
+      "EYEKB_purged_from_parent": [],
+      "PYTHONPATH": null,
+      "PYTHONPATH_prior": null,
+      "PYTHONHOME": null,
+      "PYTHONHOME_prior": null,
+      "PYTHONHASHSEED": "0",
+      "PYTHONSTARTUP": null,
+      "PYTHONSTARTUP_prior": null,
+      "PYTHONNOUSERSITE": "1",
+      "site_used": true,
+      "sitecustomize": "/etc/python3.14/sitecustomize.py",
+      "usercustomize": null,
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "interpreter_declared": "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "interpreter_resolved": "/usr/bin/python3.14",
+      "outer_python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+     },
+     "cwd_guard": {
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "s3_names": [
+       "eyekb_core",
+       "eyekb_states",
+       "eyekb_tree_matrix",
+       "tree_matrix_helper"
+      ],
+      "shadowing_files": [],
+      "clean": true
+     },
+     "inputs_before": {
+      "part_0.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+       "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+       "bytes": 16291353
+      },
+      "part_1.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+       "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+       "bytes": 5386843
+      },
+      "part_2.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+       "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+       "bytes": 11958123
+      },
+      "part_3.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+       "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+       "bytes": 14327490
+      },
+      "probe_cache/as.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+       "sha256": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+       "bytes": 74765
+      },
+      "probe_cache/cn.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+       "sha256": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+       "bytes": 227903
+      },
+      "probe_cache/ret.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+       "sha256": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+       "bytes": 158606
+      },
+      "probe_cache/tm.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+       "sha256": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4",
+       "bytes": 65419
+      },
+      "kb/markers/markers_v4.1_clean.json": {
+       "path": "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+       "sha256": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+       "bytes": 4331
+      },
+      "kb/baselines/_tissue_class_crosswalk_v1.json": {
+       "path": "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+       "sha256": "dc51795f24ebae06d9b3200b10eb07c7b11d5e9a1ef24231043017843d2531c7",
+       "bytes": 68892
+      },
+      "kb/literature_db/EYEKB_DB_POINTER.yaml": {
+       "path": "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+       "sha256": "d904099c5a9d486ba068d9123e2963e1b0e8935e69d42a8ee61a033a877c78f0",
+       "bytes": 22959
+      }
+     }
+    },
+    "dry_run": true,
+    "would_launch": [
+     "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+     "--arm",
+     "A0",
+     "--gate",
+     "g153",
+     "--out",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A0_g153_r2",
+     "--gate-file",
+     "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py",
+     "--frozen",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+     "--qualification-id",
+     "WAVE15A",
+     "--run-id",
+     "WAVE15A_A0_g153_r2",
+     "--inputs",
+     "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+     "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+     "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+     "--",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts",
+     "--json",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A0_g153_r2/raw.json"
+    ],
+    "negative_control": {
+     "evidence_state": {
+      "launch": "confirmed",
+      "exit_record": "present",
+      "termination": "normal",
+      "records": {
+       "P1": "absent",
+       "P2": "absent"
+      },
+      "handlers": {
+       "P2": "unverifiable"
+      },
+      "checks": {
+       "I4": "NOT_EVALUATED",
+       "FROZEN_OBJECTS": "PASS",
+       "CONFIGURATION": "PASS",
+       "INPUT_INTEGRITY": "PASS",
+       "BASELINE": "NOT_APPLICABLE",
+       "GATE_EXECUTION_IDENTITY": "NOT_APPLICABLE",
+       "PROTECTED_INVENTORY": "NOT_EVALUATED",
+       "RUNTIME_IDENTITY": "NOT_APPLICABLE",
+       "OBSERVATION_EVIDENCE": "NOT_APPLICABLE",
+       "RAW_ADMISSIBILITY": "NOT_APPLICABLE",
+       "CANONICAL_CONSTRUCTION": "NOT_APPLICABLE",
+       "LIFECYCLE": "PASS"
+      },
+      "baseline": "absent",
+      "gate_invocation": "unverifiable",
+      "raw": "absent",
+      "identity_elements": "legal",
+      "gate_path_passed": "absent",
+      "path_conformance": "not_applicable",
+      "scoring_exception": false
+     },
+     "verdict": {
+      "facts": [
+       "CHECK_NOT_COMPLETED",
+       "GATE_PATH_PASSED_MISSING",
+       "REQUIRED_FIELD_MISSING_UNCOVERED"
+      ],
+      "not_counted": [],
+      "labels": {
+       "EVIDENCE_MISSING": true
+      },
+      "failures": [
+       "F11"
+      ],
+      "primary": "F11",
+      "primary_fact": "GATE_PATH_PASSED_MISSING",
+      "primary_reason": "OBSERVATION_MISSING",
+      "reasons": [
+       "OBSERVATION_MISSING"
+      ],
+      "verdict": "INVALID_RUN",
+      "gate_invocation_established": false,
+      "named_check": null,
+      "incomplete_checks": [
+       "BASELINE",
+       "GATE_INVOCATION_VERIFICATION",
+       "PROTECTED_INVENTORY"
+      ],
+      "uncovered_fields": {
+       "P2_HANDLER_REGISTRATION": "unverifiable"
+      },
+      "strongest_claims": [
+       "a required and evaluable Stage I check was not completed or its completion cannot be verified, and no more specific fact accounts for that defect; the affected check is identified explicitly",
+       "an applicable evidence field required by the preregistration is absent or unverifiable and no more specific fact covers it; the field is identified explicitly in the record",
+       "the executed-file argument was not recorded before the call"
+      ]
+     }
+    }
+   },
+   {
+    "plan": {
+     "run_id": "WAVE15A_A1_g153_r1",
+     "arm": "A1",
+     "gate": "g153",
+     "repetition": 1,
+     "gate_file": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a1.py",
+     "gate_sha256": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+     "core_root": null,
+     "measured_side": "serving",
+     "argv": [
+      "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+      "--arm",
+      "A1",
+      "--gate",
+      "g153",
+      "--out",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A1_g153_r1",
+      "--gate-file",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a1.py",
+      "--frozen",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+      "--qualification-id",
+      "WAVE15A",
+      "--run-id",
+      "WAVE15A_A1_g153_r1",
+      "--inputs",
+      "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+      "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+      "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+      "--",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts",
+      "--json",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A1_g153_r1/raw.json"
+     ],
+     "argv_spec": "§4.2: input is ARGS[0] (the NPZ directory); output is --json <path>; no switch",
+     "env": {
+      "EYEKB_GATE_CORE_ROOT": null,
+      "EYEKB_GATE_CORE_ROOT_empty": false,
+      "EYEKB_functional_switches_set": [],
+      "EYEKB_purged_from_parent": [],
+      "PYTHONPATH": null,
+      "PYTHONPATH_prior": null,
+      "PYTHONHOME": null,
+      "PYTHONHOME_prior": null,
+      "PYTHONHASHSEED": "0",
+      "PYTHONSTARTUP": null,
+      "PYTHONSTARTUP_prior": null,
+      "PYTHONNOUSERSITE": "1",
+      "site_used": true,
+      "sitecustomize": "/etc/python3.14/sitecustomize.py",
+      "usercustomize": null,
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "interpreter_declared": "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "interpreter_resolved": "/usr/bin/python3.14",
+      "outer_python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+     },
+     "cwd_guard": {
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "s3_names": [
+       "eyekb_core",
+       "eyekb_states",
+       "eyekb_tree_matrix",
+       "tree_matrix_helper"
+      ],
+      "shadowing_files": [],
+      "clean": true
+     },
+     "inputs_before": {
+      "part_0.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+       "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+       "bytes": 16291353
+      },
+      "part_1.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+       "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+       "bytes": 5386843
+      },
+      "part_2.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+       "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+       "bytes": 11958123
+      },
+      "part_3.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+       "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+       "bytes": 14327490
+      },
+      "probe_cache/as.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+       "sha256": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+       "bytes": 74765
+      },
+      "probe_cache/cn.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+       "sha256": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+       "bytes": 227903
+      },
+      "probe_cache/ret.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+       "sha256": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+       "bytes": 158606
+      },
+      "probe_cache/tm.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+       "sha256": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4",
+       "bytes": 65419
+      },
+      "kb/markers/markers_v4.1_clean.json": {
+       "path": "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+       "sha256": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+       "bytes": 4331
+      },
+      "kb/baselines/_tissue_class_crosswalk_v1.json": {
+       "path": "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+       "sha256": "dc51795f24ebae06d9b3200b10eb07c7b11d5e9a1ef24231043017843d2531c7",
+       "bytes": 68892
+      },
+      "kb/literature_db/EYEKB_DB_POINTER.yaml": {
+       "path": "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+       "sha256": "d904099c5a9d486ba068d9123e2963e1b0e8935e69d42a8ee61a033a877c78f0",
+       "bytes": 22959
+      }
+     }
+    },
+    "dry_run": true,
+    "would_launch": [
+     "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+     "--arm",
+     "A1",
+     "--gate",
+     "g153",
+     "--out",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A1_g153_r1",
+     "--gate-file",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a1.py",
+     "--frozen",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+     "--qualification-id",
+     "WAVE15A",
+     "--run-id",
+     "WAVE15A_A1_g153_r1",
+     "--inputs",
+     "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+     "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+     "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+     "--",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts",
+     "--json",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A1_g153_r1/raw.json"
+    ],
+    "negative_control": {
+     "evidence_state": {
+      "launch": "confirmed",
+      "exit_record": "present",
+      "termination": "normal",
+      "records": {
+       "P1": "absent",
+       "P2": "absent"
+      },
+      "handlers": {
+       "P2": "unverifiable"
+      },
+      "checks": {
+       "I4": "NOT_EVALUATED",
+       "FROZEN_OBJECTS": "PASS",
+       "CONFIGURATION": "PASS",
+       "INPUT_INTEGRITY": "PASS",
+       "BASELINE": "NOT_APPLICABLE",
+       "GATE_EXECUTION_IDENTITY": "NOT_APPLICABLE",
+       "PROTECTED_INVENTORY": "NOT_EVALUATED",
+       "RUNTIME_IDENTITY": "NOT_APPLICABLE",
+       "OBSERVATION_EVIDENCE": "NOT_APPLICABLE",
+       "RAW_ADMISSIBILITY": "NOT_APPLICABLE",
+       "CANONICAL_CONSTRUCTION": "NOT_APPLICABLE",
+       "LIFECYCLE": "PASS"
+      },
+      "baseline": "absent",
+      "gate_invocation": "unverifiable",
+      "raw": "absent",
+      "identity_elements": "legal",
+      "gate_path_passed": "absent",
+      "path_conformance": "not_applicable",
+      "scoring_exception": false
+     },
+     "verdict": {
+      "facts": [
+       "CHECK_NOT_COMPLETED",
+       "GATE_PATH_PASSED_MISSING",
+       "REQUIRED_FIELD_MISSING_UNCOVERED"
+      ],
+      "not_counted": [],
+      "labels": {
+       "EVIDENCE_MISSING": true
+      },
+      "failures": [
+       "F11"
+      ],
+      "primary": "F11",
+      "primary_fact": "GATE_PATH_PASSED_MISSING",
+      "primary_reason": "OBSERVATION_MISSING",
+      "reasons": [
+       "OBSERVATION_MISSING"
+      ],
+      "verdict": "INVALID_RUN",
+      "gate_invocation_established": false,
+      "named_check": null,
+      "incomplete_checks": [
+       "BASELINE",
+       "GATE_INVOCATION_VERIFICATION",
+       "PROTECTED_INVENTORY"
+      ],
+      "uncovered_fields": {
+       "P2_HANDLER_REGISTRATION": "unverifiable"
+      },
+      "strongest_claims": [
+       "a required and evaluable Stage I check was not completed or its completion cannot be verified, and no more specific fact accounts for that defect; the affected check is identified explicitly",
+       "an applicable evidence field required by the preregistration is absent or unverifiable and no more specific fact covers it; the field is identified explicitly in the record",
+       "the executed-file argument was not recorded before the call"
+      ]
+     }
+    }
+   },
+   {
+    "plan": {
+     "run_id": "WAVE15A_A1_g153_r2",
+     "arm": "A1",
+     "gate": "g153",
+     "repetition": 2,
+     "gate_file": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a1.py",
+     "gate_sha256": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+     "core_root": null,
+     "measured_side": "serving",
+     "argv": [
+      "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+      "--arm",
+      "A1",
+      "--gate",
+      "g153",
+      "--out",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A1_g153_r2",
+      "--gate-file",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a1.py",
+      "--frozen",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+      "--qualification-id",
+      "WAVE15A",
+      "--run-id",
+      "WAVE15A_A1_g153_r2",
+      "--inputs",
+      "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+      "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+      "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+      "--",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts",
+      "--json",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A1_g153_r2/raw.json"
+     ],
+     "argv_spec": "§4.2: input is ARGS[0] (the NPZ directory); output is --json <path>; no switch",
+     "env": {
+      "EYEKB_GATE_CORE_ROOT": null,
+      "EYEKB_GATE_CORE_ROOT_empty": false,
+      "EYEKB_functional_switches_set": [],
+      "EYEKB_purged_from_parent": [],
+      "PYTHONPATH": null,
+      "PYTHONPATH_prior": null,
+      "PYTHONHOME": null,
+      "PYTHONHOME_prior": null,
+      "PYTHONHASHSEED": "0",
+      "PYTHONSTARTUP": null,
+      "PYTHONSTARTUP_prior": null,
+      "PYTHONNOUSERSITE": "1",
+      "site_used": true,
+      "sitecustomize": "/etc/python3.14/sitecustomize.py",
+      "usercustomize": null,
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "interpreter_declared": "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "interpreter_resolved": "/usr/bin/python3.14",
+      "outer_python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+     },
+     "cwd_guard": {
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "s3_names": [
+       "eyekb_core",
+       "eyekb_states",
+       "eyekb_tree_matrix",
+       "tree_matrix_helper"
+      ],
+      "shadowing_files": [],
+      "clean": true
+     },
+     "inputs_before": {
+      "part_0.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+       "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+       "bytes": 16291353
+      },
+      "part_1.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+       "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+       "bytes": 5386843
+      },
+      "part_2.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+       "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+       "bytes": 11958123
+      },
+      "part_3.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+       "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+       "bytes": 14327490
+      },
+      "probe_cache/as.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+       "sha256": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+       "bytes": 74765
+      },
+      "probe_cache/cn.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+       "sha256": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+       "bytes": 227903
+      },
+      "probe_cache/ret.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+       "sha256": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+       "bytes": 158606
+      },
+      "probe_cache/tm.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+       "sha256": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4",
+       "bytes": 65419
+      },
+      "kb/markers/markers_v4.1_clean.json": {
+       "path": "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+       "sha256": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+       "bytes": 4331
+      },
+      "kb/baselines/_tissue_class_crosswalk_v1.json": {
+       "path": "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+       "sha256": "dc51795f24ebae06d9b3200b10eb07c7b11d5e9a1ef24231043017843d2531c7",
+       "bytes": 68892
+      },
+      "kb/literature_db/EYEKB_DB_POINTER.yaml": {
+       "path": "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+       "sha256": "d904099c5a9d486ba068d9123e2963e1b0e8935e69d42a8ee61a033a877c78f0",
+       "bytes": 22959
+      }
+     }
+    },
+    "dry_run": true,
+    "would_launch": [
+     "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+     "--arm",
+     "A1",
+     "--gate",
+     "g153",
+     "--out",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A1_g153_r2",
+     "--gate-file",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a1.py",
+     "--frozen",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+     "--qualification-id",
+     "WAVE15A",
+     "--run-id",
+     "WAVE15A_A1_g153_r2",
+     "--inputs",
+     "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+     "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+     "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+     "--",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts",
+     "--json",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A1_g153_r2/raw.json"
+    ],
+    "negative_control": {
+     "evidence_state": {
+      "launch": "confirmed",
+      "exit_record": "present",
+      "termination": "normal",
+      "records": {
+       "P1": "absent",
+       "P2": "absent"
+      },
+      "handlers": {
+       "P2": "unverifiable"
+      },
+      "checks": {
+       "I4": "NOT_EVALUATED",
+       "FROZEN_OBJECTS": "PASS",
+       "CONFIGURATION": "PASS",
+       "INPUT_INTEGRITY": "PASS",
+       "BASELINE": "NOT_APPLICABLE",
+       "GATE_EXECUTION_IDENTITY": "NOT_APPLICABLE",
+       "PROTECTED_INVENTORY": "NOT_EVALUATED",
+       "RUNTIME_IDENTITY": "NOT_APPLICABLE",
+       "OBSERVATION_EVIDENCE": "NOT_APPLICABLE",
+       "RAW_ADMISSIBILITY": "NOT_APPLICABLE",
+       "CANONICAL_CONSTRUCTION": "NOT_APPLICABLE",
+       "LIFECYCLE": "PASS"
+      },
+      "baseline": "absent",
+      "gate_invocation": "unverifiable",
+      "raw": "absent",
+      "identity_elements": "legal",
+      "gate_path_passed": "absent",
+      "path_conformance": "not_applicable",
+      "scoring_exception": false
+     },
+     "verdict": {
+      "facts": [
+       "CHECK_NOT_COMPLETED",
+       "GATE_PATH_PASSED_MISSING",
+       "REQUIRED_FIELD_MISSING_UNCOVERED"
+      ],
+      "not_counted": [],
+      "labels": {
+       "EVIDENCE_MISSING": true
+      },
+      "failures": [
+       "F11"
+      ],
+      "primary": "F11",
+      "primary_fact": "GATE_PATH_PASSED_MISSING",
+      "primary_reason": "OBSERVATION_MISSING",
+      "reasons": [
+       "OBSERVATION_MISSING"
+      ],
+      "verdict": "INVALID_RUN",
+      "gate_invocation_established": false,
+      "named_check": null,
+      "incomplete_checks": [
+       "BASELINE",
+       "GATE_INVOCATION_VERIFICATION",
+       "PROTECTED_INVENTORY"
+      ],
+      "uncovered_fields": {
+       "P2_HANDLER_REGISTRATION": "unverifiable"
+      },
+      "strongest_claims": [
+       "a required and evaluable Stage I check was not completed or its completion cannot be verified, and no more specific fact accounts for that defect; the affected check is identified explicitly",
+       "an applicable evidence field required by the preregistration is absent or unverifiable and no more specific fact covers it; the field is identified explicitly in the record",
+       "the executed-file argument was not recorded before the call"
+      ]
+     }
+    }
+   },
+   {
+    "plan": {
+     "run_id": "WAVE15A_A2_g153_r1",
+     "arm": "A2",
+     "gate": "g153",
+     "repetition": 1,
+     "gate_file": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a2.py",
+     "gate_sha256": "3916d8ba9427183dadd8e35765d83627a7ea2b9a17426cc082d2184bdab83c19",
+     "core_root": "/mnt/D/EyeKB/mcp_server",
+     "measured_side": "serving",
+     "argv": [
+      "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+      "--arm",
+      "A2",
+      "--gate",
+      "g153",
+      "--out",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A2_g153_r1",
+      "--gate-file",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a2.py",
+      "--frozen",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+      "--qualification-id",
+      "WAVE15A",
+      "--run-id",
+      "WAVE15A_A2_g153_r1",
+      "--inputs",
+      "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+      "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+      "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+      "--",
+      "--core-root",
+      "/mnt/D/EyeKB/mcp_server",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts",
+      "--json",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A2_g153_r1/raw.json"
+     ],
+     "argv_spec": "§4.2: input is ARGS[0] (the NPZ directory); output is --json <path>; no switch",
+     "env": {
+      "EYEKB_GATE_CORE_ROOT": "/mnt/D/EyeKB/mcp_server",
+      "EYEKB_GATE_CORE_ROOT_empty": false,
+      "EYEKB_functional_switches_set": [],
+      "EYEKB_purged_from_parent": [],
+      "PYTHONPATH": null,
+      "PYTHONPATH_prior": null,
+      "PYTHONHOME": null,
+      "PYTHONHOME_prior": null,
+      "PYTHONHASHSEED": "0",
+      "PYTHONSTARTUP": null,
+      "PYTHONSTARTUP_prior": null,
+      "PYTHONNOUSERSITE": "1",
+      "site_used": true,
+      "sitecustomize": "/etc/python3.14/sitecustomize.py",
+      "usercustomize": null,
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "interpreter_declared": "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "interpreter_resolved": "/usr/bin/python3.14",
+      "outer_python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+     },
+     "cwd_guard": {
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "s3_names": [
+       "eyekb_core",
+       "eyekb_states",
+       "eyekb_tree_matrix",
+       "tree_matrix_helper"
+      ],
+      "shadowing_files": [],
+      "clean": true
+     },
+     "inputs_before": {
+      "part_0.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+       "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+       "bytes": 16291353
+      },
+      "part_1.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+       "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+       "bytes": 5386843
+      },
+      "part_2.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+       "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+       "bytes": 11958123
+      },
+      "part_3.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+       "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+       "bytes": 14327490
+      },
+      "probe_cache/as.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+       "sha256": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+       "bytes": 74765
+      },
+      "probe_cache/cn.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+       "sha256": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+       "bytes": 227903
+      },
+      "probe_cache/ret.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+       "sha256": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+       "bytes": 158606
+      },
+      "probe_cache/tm.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+       "sha256": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4",
+       "bytes": 65419
+      },
+      "kb/markers/markers_v4.1_clean.json": {
+       "path": "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+       "sha256": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+       "bytes": 4331
+      },
+      "kb/baselines/_tissue_class_crosswalk_v1.json": {
+       "path": "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+       "sha256": "dc51795f24ebae06d9b3200b10eb07c7b11d5e9a1ef24231043017843d2531c7",
+       "bytes": 68892
+      },
+      "kb/literature_db/EYEKB_DB_POINTER.yaml": {
+       "path": "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+       "sha256": "d904099c5a9d486ba068d9123e2963e1b0e8935e69d42a8ee61a033a877c78f0",
+       "bytes": 22959
+      }
+     }
+    },
+    "dry_run": true,
+    "would_launch": [
+     "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+     "--arm",
+     "A2",
+     "--gate",
+     "g153",
+     "--out",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A2_g153_r1",
+     "--gate-file",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a2.py",
+     "--frozen",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+     "--qualification-id",
+     "WAVE15A",
+     "--run-id",
+     "WAVE15A_A2_g153_r1",
+     "--inputs",
+     "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+     "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+     "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+     "--",
+     "--core-root",
+     "/mnt/D/EyeKB/mcp_server",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts",
+     "--json",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A2_g153_r1/raw.json"
+    ],
+    "negative_control": {
+     "evidence_state": {
+      "launch": "confirmed",
+      "exit_record": "present",
+      "termination": "normal",
+      "records": {
+       "P1": "absent",
+       "P2": "absent"
+      },
+      "handlers": {
+       "P2": "unverifiable"
+      },
+      "checks": {
+       "I4": "NOT_EVALUATED",
+       "FROZEN_OBJECTS": "PASS",
+       "CONFIGURATION": "PASS",
+       "INPUT_INTEGRITY": "PASS",
+       "BASELINE": "NOT_APPLICABLE",
+       "GATE_EXECUTION_IDENTITY": "NOT_APPLICABLE",
+       "PROTECTED_INVENTORY": "NOT_EVALUATED",
+       "RUNTIME_IDENTITY": "NOT_APPLICABLE",
+       "OBSERVATION_EVIDENCE": "NOT_APPLICABLE",
+       "RAW_ADMISSIBILITY": "NOT_APPLICABLE",
+       "CANONICAL_CONSTRUCTION": "NOT_APPLICABLE",
+       "LIFECYCLE": "PASS"
+      },
+      "baseline": "absent",
+      "gate_invocation": "unverifiable",
+      "raw": "absent",
+      "identity_elements": "legal",
+      "gate_path_passed": "absent",
+      "path_conformance": "not_applicable",
+      "scoring_exception": false
+     },
+     "verdict": {
+      "facts": [
+       "CHECK_NOT_COMPLETED",
+       "GATE_PATH_PASSED_MISSING",
+       "REQUIRED_FIELD_MISSING_UNCOVERED"
+      ],
+      "not_counted": [],
+      "labels": {
+       "EVIDENCE_MISSING": true
+      },
+      "failures": [
+       "F11"
+      ],
+      "primary": "F11",
+      "primary_fact": "GATE_PATH_PASSED_MISSING",
+      "primary_reason": "OBSERVATION_MISSING",
+      "reasons": [
+       "OBSERVATION_MISSING"
+      ],
+      "verdict": "INVALID_RUN",
+      "gate_invocation_established": false,
+      "named_check": null,
+      "incomplete_checks": [
+       "BASELINE",
+       "GATE_INVOCATION_VERIFICATION",
+       "PROTECTED_INVENTORY"
+      ],
+      "uncovered_fields": {
+       "P2_HANDLER_REGISTRATION": "unverifiable"
+      },
+      "strongest_claims": [
+       "a required and evaluable Stage I check was not completed or its completion cannot be verified, and no more specific fact accounts for that defect; the affected check is identified explicitly",
+       "an applicable evidence field required by the preregistration is absent or unverifiable and no more specific fact covers it; the field is identified explicitly in the record",
+       "the executed-file argument was not recorded before the call"
+      ]
+     }
+    }
+   },
+   {
+    "plan": {
+     "run_id": "WAVE15A_A2_g153_r2",
+     "arm": "A2",
+     "gate": "g153",
+     "repetition": 2,
+     "gate_file": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a2.py",
+     "gate_sha256": "3916d8ba9427183dadd8e35765d83627a7ea2b9a17426cc082d2184bdab83c19",
+     "core_root": "/mnt/D/EyeKB/mcp_server",
+     "measured_side": "serving",
+     "argv": [
+      "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+      "--arm",
+      "A2",
+      "--gate",
+      "g153",
+      "--out",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A2_g153_r2",
+      "--gate-file",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a2.py",
+      "--frozen",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+      "--qualification-id",
+      "WAVE15A",
+      "--run-id",
+      "WAVE15A_A2_g153_r2",
+      "--inputs",
+      "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+      "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+      "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+      "--",
+      "--core-root",
+      "/mnt/D/EyeKB/mcp_server",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts",
+      "--json",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A2_g153_r2/raw.json"
+     ],
+     "argv_spec": "§4.2: input is ARGS[0] (the NPZ directory); output is --json <path>; no switch",
+     "env": {
+      "EYEKB_GATE_CORE_ROOT": "/mnt/D/EyeKB/mcp_server",
+      "EYEKB_GATE_CORE_ROOT_empty": false,
+      "EYEKB_functional_switches_set": [],
+      "EYEKB_purged_from_parent": [],
+      "PYTHONPATH": null,
+      "PYTHONPATH_prior": null,
+      "PYTHONHOME": null,
+      "PYTHONHOME_prior": null,
+      "PYTHONHASHSEED": "0",
+      "PYTHONSTARTUP": null,
+      "PYTHONSTARTUP_prior": null,
+      "PYTHONNOUSERSITE": "1",
+      "site_used": true,
+      "sitecustomize": "/etc/python3.14/sitecustomize.py",
+      "usercustomize": null,
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "interpreter_declared": "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "interpreter_resolved": "/usr/bin/python3.14",
+      "outer_python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+     },
+     "cwd_guard": {
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "s3_names": [
+       "eyekb_core",
+       "eyekb_states",
+       "eyekb_tree_matrix",
+       "tree_matrix_helper"
+      ],
+      "shadowing_files": [],
+      "clean": true
+     },
+     "inputs_before": {
+      "part_0.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+       "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+       "bytes": 16291353
+      },
+      "part_1.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+       "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+       "bytes": 5386843
+      },
+      "part_2.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+       "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+       "bytes": 11958123
+      },
+      "part_3.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+       "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+       "bytes": 14327490
+      },
+      "probe_cache/as.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+       "sha256": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+       "bytes": 74765
+      },
+      "probe_cache/cn.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+       "sha256": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+       "bytes": 227903
+      },
+      "probe_cache/ret.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+       "sha256": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+       "bytes": 158606
+      },
+      "probe_cache/tm.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+       "sha256": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4",
+       "bytes": 65419
+      },
+      "kb/markers/markers_v4.1_clean.json": {
+       "path": "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+       "sha256": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+       "bytes": 4331
+      },
+      "kb/baselines/_tissue_class_crosswalk_v1.json": {
+       "path": "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+       "sha256": "dc51795f24ebae06d9b3200b10eb07c7b11d5e9a1ef24231043017843d2531c7",
+       "bytes": 68892
+      },
+      "kb/literature_db/EYEKB_DB_POINTER.yaml": {
+       "path": "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+       "sha256": "d904099c5a9d486ba068d9123e2963e1b0e8935e69d42a8ee61a033a877c78f0",
+       "bytes": 22959
+      }
+     }
+    },
+    "dry_run": true,
+    "would_launch": [
+     "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+     "--arm",
+     "A2",
+     "--gate",
+     "g153",
+     "--out",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A2_g153_r2",
+     "--gate-file",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a2.py",
+     "--frozen",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+     "--qualification-id",
+     "WAVE15A",
+     "--run-id",
+     "WAVE15A_A2_g153_r2",
+     "--inputs",
+     "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+     "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+     "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+     "--",
+     "--core-root",
+     "/mnt/D/EyeKB/mcp_server",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts",
+     "--json",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A2_g153_r2/raw.json"
+    ],
+    "negative_control": {
+     "evidence_state": {
+      "launch": "confirmed",
+      "exit_record": "present",
+      "termination": "normal",
+      "records": {
+       "P1": "absent",
+       "P2": "absent"
+      },
+      "handlers": {
+       "P2": "unverifiable"
+      },
+      "checks": {
+       "I4": "NOT_EVALUATED",
+       "FROZEN_OBJECTS": "PASS",
+       "CONFIGURATION": "PASS",
+       "INPUT_INTEGRITY": "PASS",
+       "BASELINE": "NOT_APPLICABLE",
+       "GATE_EXECUTION_IDENTITY": "NOT_APPLICABLE",
+       "PROTECTED_INVENTORY": "NOT_EVALUATED",
+       "RUNTIME_IDENTITY": "NOT_APPLICABLE",
+       "OBSERVATION_EVIDENCE": "NOT_APPLICABLE",
+       "RAW_ADMISSIBILITY": "NOT_APPLICABLE",
+       "CANONICAL_CONSTRUCTION": "NOT_APPLICABLE",
+       "LIFECYCLE": "PASS"
+      },
+      "baseline": "absent",
+      "gate_invocation": "unverifiable",
+      "raw": "absent",
+      "identity_elements": "legal",
+      "gate_path_passed": "absent",
+      "path_conformance": "not_applicable",
+      "scoring_exception": false
+     },
+     "verdict": {
+      "facts": [
+       "CHECK_NOT_COMPLETED",
+       "GATE_PATH_PASSED_MISSING",
+       "REQUIRED_FIELD_MISSING_UNCOVERED"
+      ],
+      "not_counted": [],
+      "labels": {
+       "EVIDENCE_MISSING": true
+      },
+      "failures": [
+       "F11"
+      ],
+      "primary": "F11",
+      "primary_fact": "GATE_PATH_PASSED_MISSING",
+      "primary_reason": "OBSERVATION_MISSING",
+      "reasons": [
+       "OBSERVATION_MISSING"
+      ],
+      "verdict": "INVALID_RUN",
+      "gate_invocation_established": false,
+      "named_check": null,
+      "incomplete_checks": [
+       "BASELINE",
+       "GATE_INVOCATION_VERIFICATION",
+       "PROTECTED_INVENTORY"
+      ],
+      "uncovered_fields": {
+       "P2_HANDLER_REGISTRATION": "unverifiable"
+      },
+      "strongest_claims": [
+       "a required and evaluable Stage I check was not completed or its completion cannot be verified, and no more specific fact accounts for that defect; the affected check is identified explicitly",
+       "an applicable evidence field required by the preregistration is absent or unverifiable and no more specific fact covers it; the field is identified explicitly in the record",
+       "the executed-file argument was not recorded before the call"
+      ]
+     }
+    }
+   },
+   {
+    "plan": {
+     "run_id": "WAVE15A_B_g153_r1",
+     "arm": "B",
+     "gate": "g153",
+     "repetition": 1,
+     "gate_file": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a2.py",
+     "gate_sha256": "3916d8ba9427183dadd8e35765d83627a7ea2b9a17426cc082d2184bdab83c19",
+     "core_root": "/home/ubuntu/EYEKB_REPO/mcp_server",
+     "measured_side": "repository",
+     "argv": [
+      "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+      "--arm",
+      "B",
+      "--gate",
+      "g153",
+      "--out",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_B_g153_r1",
+      "--gate-file",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a2.py",
+      "--frozen",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+      "--qualification-id",
+      "WAVE15A",
+      "--run-id",
+      "WAVE15A_B_g153_r1",
+      "--inputs",
+      "/home/ubuntu/EYEKB_REPO/kb/baselines/_tissue_class_crosswalk_v1.json",
+      "/home/ubuntu/EYEKB_REPO/kb/literature_db/EYEKB_DB_POINTER.yaml",
+      "/home/ubuntu/EYEKB_REPO/kb/markers/markers_v4.1_clean.json",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+      "--",
+      "--core-root",
+      "/home/ubuntu/EYEKB_REPO/mcp_server",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts",
+      "--json",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_B_g153_r1/raw.json"
+     ],
+     "argv_spec": "§4.2: input is ARGS[0] (the NPZ directory); output is --json <path>; no switch",
+     "env": {
+      "EYEKB_GATE_CORE_ROOT": "/home/ubuntu/EYEKB_REPO/mcp_server",
+      "EYEKB_GATE_CORE_ROOT_empty": false,
+      "EYEKB_functional_switches_set": [],
+      "EYEKB_purged_from_parent": [],
+      "PYTHONPATH": null,
+      "PYTHONPATH_prior": null,
+      "PYTHONHOME": null,
+      "PYTHONHOME_prior": null,
+      "PYTHONHASHSEED": "0",
+      "PYTHONSTARTUP": null,
+      "PYTHONSTARTUP_prior": null,
+      "PYTHONNOUSERSITE": "1",
+      "site_used": true,
+      "sitecustomize": "/etc/python3.14/sitecustomize.py",
+      "usercustomize": null,
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "interpreter_declared": "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "interpreter_resolved": "/usr/bin/python3.14",
+      "outer_python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+     },
+     "cwd_guard": {
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "s3_names": [
+       "eyekb_core",
+       "eyekb_states",
+       "eyekb_tree_matrix",
+       "tree_matrix_helper"
+      ],
+      "shadowing_files": [],
+      "clean": true
+     },
+     "inputs_before": {
+      "part_0.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+       "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+       "bytes": 16291353
+      },
+      "part_1.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+       "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+       "bytes": 5386843
+      },
+      "part_2.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+       "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+       "bytes": 11958123
+      },
+      "part_3.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+       "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+       "bytes": 14327490
+      },
+      "probe_cache/as.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+       "sha256": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+       "bytes": 74765
+      },
+      "probe_cache/cn.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+       "sha256": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+       "bytes": 227903
+      },
+      "probe_cache/ret.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+       "sha256": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+       "bytes": 158606
+      },
+      "probe_cache/tm.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+       "sha256": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4",
+       "bytes": 65419
+      },
+      "kb/markers/markers_v4.1_clean.json": {
+       "path": "/home/ubuntu/EYEKB_REPO/kb/markers/markers_v4.1_clean.json",
+       "sha256": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+       "bytes": 4331
+      },
+      "kb/baselines/_tissue_class_crosswalk_v1.json": {
+       "path": "/home/ubuntu/EYEKB_REPO/kb/baselines/_tissue_class_crosswalk_v1.json",
+       "sha256": "8e0702c9888b53ed442a67948ce145a0c5b0fd27144c6af5ced18f447db0e6d2",
+       "bytes": 53984
+      },
+      "kb/literature_db/EYEKB_DB_POINTER.yaml": {
+       "path": "/home/ubuntu/EYEKB_REPO/kb/literature_db/EYEKB_DB_POINTER.yaml",
+       "sha256": "4efd958c7bfe36b7efb6802853cbed79da2d33ad88cec3cd2821cb3de436cb16",
+       "bytes": 8852
+      }
+     }
+    },
+    "dry_run": true,
+    "would_launch": [
+     "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+     "--arm",
+     "B",
+     "--gate",
+     "g153",
+     "--out",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_B_g153_r1",
+     "--gate-file",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a2.py",
+     "--frozen",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+     "--qualification-id",
+     "WAVE15A",
+     "--run-id",
+     "WAVE15A_B_g153_r1",
+     "--inputs",
+     "/home/ubuntu/EYEKB_REPO/kb/baselines/_tissue_class_crosswalk_v1.json",
+     "/home/ubuntu/EYEKB_REPO/kb/literature_db/EYEKB_DB_POINTER.yaml",
+     "/home/ubuntu/EYEKB_REPO/kb/markers/markers_v4.1_clean.json",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+     "--",
+     "--core-root",
+     "/home/ubuntu/EYEKB_REPO/mcp_server",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts",
+     "--json",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_B_g153_r1/raw.json"
+    ],
+    "negative_control": {
+     "evidence_state": {
+      "launch": "confirmed",
+      "exit_record": "present",
+      "termination": "normal",
+      "records": {
+       "P1": "absent",
+       "P2": "absent"
+      },
+      "handlers": {
+       "P2": "unverifiable"
+      },
+      "checks": {
+       "I4": "NOT_EVALUATED",
+       "FROZEN_OBJECTS": "PASS",
+       "CONFIGURATION": "PASS",
+       "INPUT_INTEGRITY": "PASS",
+       "BASELINE": "NOT_APPLICABLE",
+       "GATE_EXECUTION_IDENTITY": "NOT_APPLICABLE",
+       "PROTECTED_INVENTORY": "NOT_EVALUATED",
+       "RUNTIME_IDENTITY": "NOT_APPLICABLE",
+       "OBSERVATION_EVIDENCE": "NOT_APPLICABLE",
+       "RAW_ADMISSIBILITY": "NOT_APPLICABLE",
+       "CANONICAL_CONSTRUCTION": "NOT_APPLICABLE",
+       "LIFECYCLE": "PASS"
+      },
+      "baseline": "absent",
+      "gate_invocation": "unverifiable",
+      "raw": "absent",
+      "identity_elements": "legal",
+      "gate_path_passed": "absent",
+      "path_conformance": "not_applicable",
+      "scoring_exception": false
+     },
+     "verdict": {
+      "facts": [
+       "CHECK_NOT_COMPLETED",
+       "GATE_PATH_PASSED_MISSING",
+       "REQUIRED_FIELD_MISSING_UNCOVERED"
+      ],
+      "not_counted": [],
+      "labels": {
+       "EVIDENCE_MISSING": true
+      },
+      "failures": [
+       "F11"
+      ],
+      "primary": "F11",
+      "primary_fact": "GATE_PATH_PASSED_MISSING",
+      "primary_reason": "OBSERVATION_MISSING",
+      "reasons": [
+       "OBSERVATION_MISSING"
+      ],
+      "verdict": "INVALID_RUN",
+      "gate_invocation_established": false,
+      "named_check": null,
+      "incomplete_checks": [
+       "BASELINE",
+       "GATE_INVOCATION_VERIFICATION",
+       "PROTECTED_INVENTORY"
+      ],
+      "uncovered_fields": {
+       "P2_HANDLER_REGISTRATION": "unverifiable"
+      },
+      "strongest_claims": [
+       "a required and evaluable Stage I check was not completed or its completion cannot be verified, and no more specific fact accounts for that defect; the affected check is identified explicitly",
+       "an applicable evidence field required by the preregistration is absent or unverifiable and no more specific fact covers it; the field is identified explicitly in the record",
+       "the executed-file argument was not recorded before the call"
+      ]
+     }
+    }
+   },
+   {
+    "plan": {
+     "run_id": "WAVE15A_B_g153_r2",
+     "arm": "B",
+     "gate": "g153",
+     "repetition": 2,
+     "gate_file": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a2.py",
+     "gate_sha256": "3916d8ba9427183dadd8e35765d83627a7ea2b9a17426cc082d2184bdab83c19",
+     "core_root": "/home/ubuntu/EYEKB_REPO/mcp_server",
+     "measured_side": "repository",
+     "argv": [
+      "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+      "--arm",
+      "B",
+      "--gate",
+      "g153",
+      "--out",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_B_g153_r2",
+      "--gate-file",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a2.py",
+      "--frozen",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+      "--qualification-id",
+      "WAVE15A",
+      "--run-id",
+      "WAVE15A_B_g153_r2",
+      "--inputs",
+      "/home/ubuntu/EYEKB_REPO/kb/baselines/_tissue_class_crosswalk_v1.json",
+      "/home/ubuntu/EYEKB_REPO/kb/literature_db/EYEKB_DB_POINTER.yaml",
+      "/home/ubuntu/EYEKB_REPO/kb/markers/markers_v4.1_clean.json",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+      "--",
+      "--core-root",
+      "/home/ubuntu/EYEKB_REPO/mcp_server",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts",
+      "--json",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_B_g153_r2/raw.json"
+     ],
+     "argv_spec": "§4.2: input is ARGS[0] (the NPZ directory); output is --json <path>; no switch",
+     "env": {
+      "EYEKB_GATE_CORE_ROOT": "/home/ubuntu/EYEKB_REPO/mcp_server",
+      "EYEKB_GATE_CORE_ROOT_empty": false,
+      "EYEKB_functional_switches_set": [],
+      "EYEKB_purged_from_parent": [],
+      "PYTHONPATH": null,
+      "PYTHONPATH_prior": null,
+      "PYTHONHOME": null,
+      "PYTHONHOME_prior": null,
+      "PYTHONHASHSEED": "0",
+      "PYTHONSTARTUP": null,
+      "PYTHONSTARTUP_prior": null,
+      "PYTHONNOUSERSITE": "1",
+      "site_used": true,
+      "sitecustomize": "/etc/python3.14/sitecustomize.py",
+      "usercustomize": null,
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "interpreter_declared": "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "interpreter_resolved": "/usr/bin/python3.14",
+      "outer_python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+     },
+     "cwd_guard": {
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "s3_names": [
+       "eyekb_core",
+       "eyekb_states",
+       "eyekb_tree_matrix",
+       "tree_matrix_helper"
+      ],
+      "shadowing_files": [],
+      "clean": true
+     },
+     "inputs_before": {
+      "part_0.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+       "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+       "bytes": 16291353
+      },
+      "part_1.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+       "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+       "bytes": 5386843
+      },
+      "part_2.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+       "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+       "bytes": 11958123
+      },
+      "part_3.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+       "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+       "bytes": 14327490
+      },
+      "probe_cache/as.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+       "sha256": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+       "bytes": 74765
+      },
+      "probe_cache/cn.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+       "sha256": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+       "bytes": 227903
+      },
+      "probe_cache/ret.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+       "sha256": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+       "bytes": 158606
+      },
+      "probe_cache/tm.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+       "sha256": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4",
+       "bytes": 65419
+      },
+      "kb/markers/markers_v4.1_clean.json": {
+       "path": "/home/ubuntu/EYEKB_REPO/kb/markers/markers_v4.1_clean.json",
+       "sha256": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+       "bytes": 4331
+      },
+      "kb/baselines/_tissue_class_crosswalk_v1.json": {
+       "path": "/home/ubuntu/EYEKB_REPO/kb/baselines/_tissue_class_crosswalk_v1.json",
+       "sha256": "8e0702c9888b53ed442a67948ce145a0c5b0fd27144c6af5ced18f447db0e6d2",
+       "bytes": 53984
+      },
+      "kb/literature_db/EYEKB_DB_POINTER.yaml": {
+       "path": "/home/ubuntu/EYEKB_REPO/kb/literature_db/EYEKB_DB_POINTER.yaml",
+       "sha256": "4efd958c7bfe36b7efb6802853cbed79da2d33ad88cec3cd2821cb3de436cb16",
+       "bytes": 8852
+      }
+     }
+    },
+    "dry_run": true,
+    "would_launch": [
+     "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+     "--arm",
+     "B",
+     "--gate",
+     "g153",
+     "--out",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_B_g153_r2",
+     "--gate-file",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE153.a2.py",
+     "--frozen",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+     "--qualification-id",
+     "WAVE15A",
+     "--run-id",
+     "WAVE15A_B_g153_r2",
+     "--inputs",
+     "/home/ubuntu/EYEKB_REPO/kb/baselines/_tissue_class_crosswalk_v1.json",
+     "/home/ubuntu/EYEKB_REPO/kb/literature_db/EYEKB_DB_POINTER.yaml",
+     "/home/ubuntu/EYEKB_REPO/kb/markers/markers_v4.1_clean.json",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+     "--",
+     "--core-root",
+     "/home/ubuntu/EYEKB_REPO/mcp_server",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts",
+     "--json",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_B_g153_r2/raw.json"
+    ],
+    "negative_control": {
+     "evidence_state": {
+      "launch": "confirmed",
+      "exit_record": "present",
+      "termination": "normal",
+      "records": {
+       "P1": "absent",
+       "P2": "absent"
+      },
+      "handlers": {
+       "P2": "unverifiable"
+      },
+      "checks": {
+       "I4": "NOT_EVALUATED",
+       "FROZEN_OBJECTS": "PASS",
+       "CONFIGURATION": "PASS",
+       "INPUT_INTEGRITY": "PASS",
+       "BASELINE": "NOT_APPLICABLE",
+       "GATE_EXECUTION_IDENTITY": "NOT_APPLICABLE",
+       "PROTECTED_INVENTORY": "NOT_EVALUATED",
+       "RUNTIME_IDENTITY": "NOT_APPLICABLE",
+       "OBSERVATION_EVIDENCE": "NOT_APPLICABLE",
+       "RAW_ADMISSIBILITY": "NOT_APPLICABLE",
+       "CANONICAL_CONSTRUCTION": "NOT_APPLICABLE",
+       "LIFECYCLE": "PASS"
+      },
+      "baseline": "absent",
+      "gate_invocation": "unverifiable",
+      "raw": "absent",
+      "identity_elements": "legal",
+      "gate_path_passed": "absent",
+      "path_conformance": "not_applicable",
+      "scoring_exception": false
+     },
+     "verdict": {
+      "facts": [
+       "CHECK_NOT_COMPLETED",
+       "GATE_PATH_PASSED_MISSING",
+       "REQUIRED_FIELD_MISSING_UNCOVERED"
+      ],
+      "not_counted": [],
+      "labels": {
+       "EVIDENCE_MISSING": true
+      },
+      "failures": [
+       "F11"
+      ],
+      "primary": "F11",
+      "primary_fact": "GATE_PATH_PASSED_MISSING",
+      "primary_reason": "OBSERVATION_MISSING",
+      "reasons": [
+       "OBSERVATION_MISSING"
+      ],
+      "verdict": "INVALID_RUN",
+      "gate_invocation_established": false,
+      "named_check": null,
+      "incomplete_checks": [
+       "BASELINE",
+       "GATE_INVOCATION_VERIFICATION",
+       "PROTECTED_INVENTORY"
+      ],
+      "uncovered_fields": {
+       "P2_HANDLER_REGISTRATION": "unverifiable"
+      },
+      "strongest_claims": [
+       "a required and evaluable Stage I check was not completed or its completion cannot be verified, and no more specific fact accounts for that defect; the affected check is identified explicitly",
+       "an applicable evidence field required by the preregistration is absent or unverifiable and no more specific fact covers it; the field is identified explicitly in the record",
+       "the executed-file argument was not recorded before the call"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "g82": {
+  "frozen": {
+   "n_objects": 37,
+   "by_state": {
+    "MATCH": 37
+   },
+   "blocking_facts": []
+  },
+  "runs": [
+   {
+    "plan": {
+     "run_id": "WAVE15A_A0_g82_r1",
+     "arm": "A0",
+     "gate": "g82",
+     "repetition": 1,
+     "gate_file": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py",
+     "gate_sha256": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+     "core_root": null,
+     "measured_side": "serving",
+     "argv": [
+      "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+      "--arm",
+      "A0",
+      "--gate",
+      "g82",
+      "--out",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A0_g82_r1",
+      "--gate-file",
+      "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py",
+      "--frozen",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+      "--qualification-id",
+      "WAVE15A",
+      "--run-id",
+      "WAVE15A_A0_g82_r1",
+      "--inputs",
+      "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+      "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+      "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+      "--",
+      "--json",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A0_g82_r1/raw.json"
+     ],
+     "argv_spec": "§4.2: output is --json <path>, cache is an absolute constant; no switch",
+     "env": {
+      "EYEKB_GATE_CORE_ROOT": null,
+      "EYEKB_GATE_CORE_ROOT_empty": false,
+      "EYEKB_functional_switches_set": [],
+      "EYEKB_purged_from_parent": [],
+      "PYTHONPATH": null,
+      "PYTHONPATH_prior": null,
+      "PYTHONHOME": null,
+      "PYTHONHOME_prior": null,
+      "PYTHONHASHSEED": "0",
+      "PYTHONSTARTUP": null,
+      "PYTHONSTARTUP_prior": null,
+      "PYTHONNOUSERSITE": "1",
+      "site_used": true,
+      "sitecustomize": "/etc/python3.14/sitecustomize.py",
+      "usercustomize": null,
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "interpreter_declared": "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "interpreter_resolved": "/usr/bin/python3.14",
+      "outer_python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+     },
+     "cwd_guard": {
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "s3_names": [
+       "eyekb_core",
+       "eyekb_states",
+       "eyekb_tree_matrix",
+       "tree_matrix_helper"
+      ],
+      "shadowing_files": [],
+      "clean": true
+     },
+     "inputs_before": {
+      "part_0.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+       "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+       "bytes": 16291353
+      },
+      "part_1.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+       "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+       "bytes": 5386843
+      },
+      "part_2.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+       "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+       "bytes": 11958123
+      },
+      "part_3.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+       "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+       "bytes": 14327490
+      },
+      "probe_cache/as.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+       "sha256": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+       "bytes": 74765
+      },
+      "probe_cache/cn.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+       "sha256": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+       "bytes": 227903
+      },
+      "probe_cache/ret.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+       "sha256": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+       "bytes": 158606
+      },
+      "probe_cache/tm.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+       "sha256": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4",
+       "bytes": 65419
+      },
+      "kb/markers/markers_v4.1_clean.json": {
+       "path": "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+       "sha256": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+       "bytes": 4331
+      },
+      "kb/baselines/_tissue_class_crosswalk_v1.json": {
+       "path": "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+       "sha256": "dc51795f24ebae06d9b3200b10eb07c7b11d5e9a1ef24231043017843d2531c7",
+       "bytes": 68892
+      },
+      "kb/literature_db/EYEKB_DB_POINTER.yaml": {
+       "path": "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+       "sha256": "d904099c5a9d486ba068d9123e2963e1b0e8935e69d42a8ee61a033a877c78f0",
+       "bytes": 22959
+      }
+     }
+    },
+    "dry_run": true,
+    "would_launch": [
+     "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+     "--arm",
+     "A0",
+     "--gate",
+     "g82",
+     "--out",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A0_g82_r1",
+     "--gate-file",
+     "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py",
+     "--frozen",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+     "--qualification-id",
+     "WAVE15A",
+     "--run-id",
+     "WAVE15A_A0_g82_r1",
+     "--inputs",
+     "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+     "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+     "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+     "--",
+     "--json",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A0_g82_r1/raw.json"
+    ],
+    "negative_control": {
+     "evidence_state": {
+      "launch": "confirmed",
+      "exit_record": "present",
+      "termination": "normal",
+      "records": {
+       "P1": "absent",
+       "P2": "absent"
+      },
+      "handlers": {
+       "P2": "unverifiable"
+      },
+      "checks": {
+       "I4": "NOT_EVALUATED",
+       "FROZEN_OBJECTS": "PASS",
+       "CONFIGURATION": "PASS",
+       "INPUT_INTEGRITY": "PASS",
+       "BASELINE": "NOT_APPLICABLE",
+       "GATE_EXECUTION_IDENTITY": "NOT_APPLICABLE",
+       "PROTECTED_INVENTORY": "NOT_EVALUATED",
+       "RUNTIME_IDENTITY": "NOT_APPLICABLE",
+       "OBSERVATION_EVIDENCE": "NOT_APPLICABLE",
+       "RAW_ADMISSIBILITY": "NOT_APPLICABLE",
+       "CANONICAL_CONSTRUCTION": "NOT_APPLICABLE",
+       "LIFECYCLE": "PASS"
+      },
+      "baseline": "absent",
+      "gate_invocation": "unverifiable",
+      "raw": "absent",
+      "identity_elements": "legal",
+      "gate_path_passed": "absent",
+      "path_conformance": "not_applicable",
+      "scoring_exception": false
+     },
+     "verdict": {
+      "facts": [
+       "CHECK_NOT_COMPLETED",
+       "GATE_PATH_PASSED_MISSING",
+       "REQUIRED_FIELD_MISSING_UNCOVERED"
+      ],
+      "not_counted": [],
+      "labels": {
+       "EVIDENCE_MISSING": true
+      },
+      "failures": [
+       "F11"
+      ],
+      "primary": "F11",
+      "primary_fact": "GATE_PATH_PASSED_MISSING",
+      "primary_reason": "OBSERVATION_MISSING",
+      "reasons": [
+       "OBSERVATION_MISSING"
+      ],
+      "verdict": "INVALID_RUN",
+      "gate_invocation_established": false,
+      "named_check": null,
+      "incomplete_checks": [
+       "BASELINE",
+       "GATE_INVOCATION_VERIFICATION",
+       "PROTECTED_INVENTORY"
+      ],
+      "uncovered_fields": {
+       "P2_HANDLER_REGISTRATION": "unverifiable"
+      },
+      "strongest_claims": [
+       "a required and evaluable Stage I check was not completed or its completion cannot be verified, and no more specific fact accounts for that defect; the affected check is identified explicitly",
+       "an applicable evidence field required by the preregistration is absent or unverifiable and no more specific fact covers it; the field is identified explicitly in the record",
+       "the executed-file argument was not recorded before the call"
+      ]
+     }
+    }
+   },
+   {
+    "plan": {
+     "run_id": "WAVE15A_A0_g82_r2",
+     "arm": "A0",
+     "gate": "g82",
+     "repetition": 2,
+     "gate_file": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py",
+     "gate_sha256": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+     "core_root": null,
+     "measured_side": "serving",
+     "argv": [
+      "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+      "--arm",
+      "A0",
+      "--gate",
+      "g82",
+      "--out",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A0_g82_r2",
+      "--gate-file",
+      "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py",
+      "--frozen",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+      "--qualification-id",
+      "WAVE15A",
+      "--run-id",
+      "WAVE15A_A0_g82_r2",
+      "--inputs",
+      "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+      "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+      "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+      "--",
+      "--json",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A0_g82_r2/raw.json"
+     ],
+     "argv_spec": "§4.2: output is --json <path>, cache is an absolute constant; no switch",
+     "env": {
+      "EYEKB_GATE_CORE_ROOT": null,
+      "EYEKB_GATE_CORE_ROOT_empty": false,
+      "EYEKB_functional_switches_set": [],
+      "EYEKB_purged_from_parent": [],
+      "PYTHONPATH": null,
+      "PYTHONPATH_prior": null,
+      "PYTHONHOME": null,
+      "PYTHONHOME_prior": null,
+      "PYTHONHASHSEED": "0",
+      "PYTHONSTARTUP": null,
+      "PYTHONSTARTUP_prior": null,
+      "PYTHONNOUSERSITE": "1",
+      "site_used": true,
+      "sitecustomize": "/etc/python3.14/sitecustomize.py",
+      "usercustomize": null,
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "interpreter_declared": "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "interpreter_resolved": "/usr/bin/python3.14",
+      "outer_python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+     },
+     "cwd_guard": {
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "s3_names": [
+       "eyekb_core",
+       "eyekb_states",
+       "eyekb_tree_matrix",
+       "tree_matrix_helper"
+      ],
+      "shadowing_files": [],
+      "clean": true
+     },
+     "inputs_before": {
+      "part_0.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+       "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+       "bytes": 16291353
+      },
+      "part_1.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+       "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+       "bytes": 5386843
+      },
+      "part_2.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+       "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+       "bytes": 11958123
+      },
+      "part_3.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+       "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+       "bytes": 14327490
+      },
+      "probe_cache/as.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+       "sha256": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+       "bytes": 74765
+      },
+      "probe_cache/cn.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+       "sha256": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+       "bytes": 227903
+      },
+      "probe_cache/ret.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+       "sha256": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+       "bytes": 158606
+      },
+      "probe_cache/tm.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+       "sha256": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4",
+       "bytes": 65419
+      },
+      "kb/markers/markers_v4.1_clean.json": {
+       "path": "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+       "sha256": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+       "bytes": 4331
+      },
+      "kb/baselines/_tissue_class_crosswalk_v1.json": {
+       "path": "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+       "sha256": "dc51795f24ebae06d9b3200b10eb07c7b11d5e9a1ef24231043017843d2531c7",
+       "bytes": 68892
+      },
+      "kb/literature_db/EYEKB_DB_POINTER.yaml": {
+       "path": "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+       "sha256": "d904099c5a9d486ba068d9123e2963e1b0e8935e69d42a8ee61a033a877c78f0",
+       "bytes": 22959
+      }
+     }
+    },
+    "dry_run": true,
+    "would_launch": [
+     "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+     "--arm",
+     "A0",
+     "--gate",
+     "g82",
+     "--out",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A0_g82_r2",
+     "--gate-file",
+     "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py",
+     "--frozen",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+     "--qualification-id",
+     "WAVE15A",
+     "--run-id",
+     "WAVE15A_A0_g82_r2",
+     "--inputs",
+     "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+     "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+     "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+     "--",
+     "--json",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A0_g82_r2/raw.json"
+    ],
+    "negative_control": {
+     "evidence_state": {
+      "launch": "confirmed",
+      "exit_record": "present",
+      "termination": "normal",
+      "records": {
+       "P1": "absent",
+       "P2": "absent"
+      },
+      "handlers": {
+       "P2": "unverifiable"
+      },
+      "checks": {
+       "I4": "NOT_EVALUATED",
+       "FROZEN_OBJECTS": "PASS",
+       "CONFIGURATION": "PASS",
+       "INPUT_INTEGRITY": "PASS",
+       "BASELINE": "NOT_APPLICABLE",
+       "GATE_EXECUTION_IDENTITY": "NOT_APPLICABLE",
+       "PROTECTED_INVENTORY": "NOT_EVALUATED",
+       "RUNTIME_IDENTITY": "NOT_APPLICABLE",
+       "OBSERVATION_EVIDENCE": "NOT_APPLICABLE",
+       "RAW_ADMISSIBILITY": "NOT_APPLICABLE",
+       "CANONICAL_CONSTRUCTION": "NOT_APPLICABLE",
+       "LIFECYCLE": "PASS"
+      },
+      "baseline": "absent",
+      "gate_invocation": "unverifiable",
+      "raw": "absent",
+      "identity_elements": "legal",
+      "gate_path_passed": "absent",
+      "path_conformance": "not_applicable",
+      "scoring_exception": false
+     },
+     "verdict": {
+      "facts": [
+       "CHECK_NOT_COMPLETED",
+       "GATE_PATH_PASSED_MISSING",
+       "REQUIRED_FIELD_MISSING_UNCOVERED"
+      ],
+      "not_counted": [],
+      "labels": {
+       "EVIDENCE_MISSING": true
+      },
+      "failures": [
+       "F11"
+      ],
+      "primary": "F11",
+      "primary_fact": "GATE_PATH_PASSED_MISSING",
+      "primary_reason": "OBSERVATION_MISSING",
+      "reasons": [
+       "OBSERVATION_MISSING"
+      ],
+      "verdict": "INVALID_RUN",
+      "gate_invocation_established": false,
+      "named_check": null,
+      "incomplete_checks": [
+       "BASELINE",
+       "GATE_INVOCATION_VERIFICATION",
+       "PROTECTED_INVENTORY"
+      ],
+      "uncovered_fields": {
+       "P2_HANDLER_REGISTRATION": "unverifiable"
+      },
+      "strongest_claims": [
+       "a required and evaluable Stage I check was not completed or its completion cannot be verified, and no more specific fact accounts for that defect; the affected check is identified explicitly",
+       "an applicable evidence field required by the preregistration is absent or unverifiable and no more specific fact covers it; the field is identified explicitly in the record",
+       "the executed-file argument was not recorded before the call"
+      ]
+     }
+    }
+   },
+   {
+    "plan": {
+     "run_id": "WAVE15A_A1_g82_r1",
+     "arm": "A1",
+     "gate": "g82",
+     "repetition": 1,
+     "gate_file": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a1.py",
+     "gate_sha256": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+     "core_root": null,
+     "measured_side": "serving",
+     "argv": [
+      "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+      "--arm",
+      "A1",
+      "--gate",
+      "g82",
+      "--out",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A1_g82_r1",
+      "--gate-file",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a1.py",
+      "--frozen",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+      "--qualification-id",
+      "WAVE15A",
+      "--run-id",
+      "WAVE15A_A1_g82_r1",
+      "--inputs",
+      "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+      "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+      "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+      "--",
+      "--json",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A1_g82_r1/raw.json"
+     ],
+     "argv_spec": "§4.2: output is --json <path>, cache is an absolute constant; no switch",
+     "env": {
+      "EYEKB_GATE_CORE_ROOT": null,
+      "EYEKB_GATE_CORE_ROOT_empty": false,
+      "EYEKB_functional_switches_set": [],
+      "EYEKB_purged_from_parent": [],
+      "PYTHONPATH": null,
+      "PYTHONPATH_prior": null,
+      "PYTHONHOME": null,
+      "PYTHONHOME_prior": null,
+      "PYTHONHASHSEED": "0",
+      "PYTHONSTARTUP": null,
+      "PYTHONSTARTUP_prior": null,
+      "PYTHONNOUSERSITE": "1",
+      "site_used": true,
+      "sitecustomize": "/etc/python3.14/sitecustomize.py",
+      "usercustomize": null,
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "interpreter_declared": "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "interpreter_resolved": "/usr/bin/python3.14",
+      "outer_python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+     },
+     "cwd_guard": {
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "s3_names": [
+       "eyekb_core",
+       "eyekb_states",
+       "eyekb_tree_matrix",
+       "tree_matrix_helper"
+      ],
+      "shadowing_files": [],
+      "clean": true
+     },
+     "inputs_before": {
+      "part_0.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+       "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+       "bytes": 16291353
+      },
+      "part_1.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+       "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+       "bytes": 5386843
+      },
+      "part_2.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+       "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+       "bytes": 11958123
+      },
+      "part_3.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+       "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+       "bytes": 14327490
+      },
+      "probe_cache/as.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+       "sha256": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+       "bytes": 74765
+      },
+      "probe_cache/cn.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+       "sha256": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+       "bytes": 227903
+      },
+      "probe_cache/ret.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+       "sha256": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+       "bytes": 158606
+      },
+      "probe_cache/tm.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+       "sha256": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4",
+       "bytes": 65419
+      },
+      "kb/markers/markers_v4.1_clean.json": {
+       "path": "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+       "sha256": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+       "bytes": 4331
+      },
+      "kb/baselines/_tissue_class_crosswalk_v1.json": {
+       "path": "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+       "sha256": "dc51795f24ebae06d9b3200b10eb07c7b11d5e9a1ef24231043017843d2531c7",
+       "bytes": 68892
+      },
+      "kb/literature_db/EYEKB_DB_POINTER.yaml": {
+       "path": "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+       "sha256": "d904099c5a9d486ba068d9123e2963e1b0e8935e69d42a8ee61a033a877c78f0",
+       "bytes": 22959
+      }
+     }
+    },
+    "dry_run": true,
+    "would_launch": [
+     "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+     "--arm",
+     "A1",
+     "--gate",
+     "g82",
+     "--out",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A1_g82_r1",
+     "--gate-file",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a1.py",
+     "--frozen",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+     "--qualification-id",
+     "WAVE15A",
+     "--run-id",
+     "WAVE15A_A1_g82_r1",
+     "--inputs",
+     "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+     "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+     "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+     "--",
+     "--json",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A1_g82_r1/raw.json"
+    ],
+    "negative_control": {
+     "evidence_state": {
+      "launch": "confirmed",
+      "exit_record": "present",
+      "termination": "normal",
+      "records": {
+       "P1": "absent",
+       "P2": "absent"
+      },
+      "handlers": {
+       "P2": "unverifiable"
+      },
+      "checks": {
+       "I4": "NOT_EVALUATED",
+       "FROZEN_OBJECTS": "PASS",
+       "CONFIGURATION": "PASS",
+       "INPUT_INTEGRITY": "PASS",
+       "BASELINE": "NOT_APPLICABLE",
+       "GATE_EXECUTION_IDENTITY": "NOT_APPLICABLE",
+       "PROTECTED_INVENTORY": "NOT_EVALUATED",
+       "RUNTIME_IDENTITY": "NOT_APPLICABLE",
+       "OBSERVATION_EVIDENCE": "NOT_APPLICABLE",
+       "RAW_ADMISSIBILITY": "NOT_APPLICABLE",
+       "CANONICAL_CONSTRUCTION": "NOT_APPLICABLE",
+       "LIFECYCLE": "PASS"
+      },
+      "baseline": "absent",
+      "gate_invocation": "unverifiable",
+      "raw": "absent",
+      "identity_elements": "legal",
+      "gate_path_passed": "absent",
+      "path_conformance": "not_applicable",
+      "scoring_exception": false
+     },
+     "verdict": {
+      "facts": [
+       "CHECK_NOT_COMPLETED",
+       "GATE_PATH_PASSED_MISSING",
+       "REQUIRED_FIELD_MISSING_UNCOVERED"
+      ],
+      "not_counted": [],
+      "labels": {
+       "EVIDENCE_MISSING": true
+      },
+      "failures": [
+       "F11"
+      ],
+      "primary": "F11",
+      "primary_fact": "GATE_PATH_PASSED_MISSING",
+      "primary_reason": "OBSERVATION_MISSING",
+      "reasons": [
+       "OBSERVATION_MISSING"
+      ],
+      "verdict": "INVALID_RUN",
+      "gate_invocation_established": false,
+      "named_check": null,
+      "incomplete_checks": [
+       "BASELINE",
+       "GATE_INVOCATION_VERIFICATION",
+       "PROTECTED_INVENTORY"
+      ],
+      "uncovered_fields": {
+       "P2_HANDLER_REGISTRATION": "unverifiable"
+      },
+      "strongest_claims": [
+       "a required and evaluable Stage I check was not completed or its completion cannot be verified, and no more specific fact accounts for that defect; the affected check is identified explicitly",
+       "an applicable evidence field required by the preregistration is absent or unverifiable and no more specific fact covers it; the field is identified explicitly in the record",
+       "the executed-file argument was not recorded before the call"
+      ]
+     }
+    }
+   },
+   {
+    "plan": {
+     "run_id": "WAVE15A_A1_g82_r2",
+     "arm": "A1",
+     "gate": "g82",
+     "repetition": 2,
+     "gate_file": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a1.py",
+     "gate_sha256": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+     "core_root": null,
+     "measured_side": "serving",
+     "argv": [
+      "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+      "--arm",
+      "A1",
+      "--gate",
+      "g82",
+      "--out",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A1_g82_r2",
+      "--gate-file",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a1.py",
+      "--frozen",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+      "--qualification-id",
+      "WAVE15A",
+      "--run-id",
+      "WAVE15A_A1_g82_r2",
+      "--inputs",
+      "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+      "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+      "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+      "--",
+      "--json",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A1_g82_r2/raw.json"
+     ],
+     "argv_spec": "§4.2: output is --json <path>, cache is an absolute constant; no switch",
+     "env": {
+      "EYEKB_GATE_CORE_ROOT": null,
+      "EYEKB_GATE_CORE_ROOT_empty": false,
+      "EYEKB_functional_switches_set": [],
+      "EYEKB_purged_from_parent": [],
+      "PYTHONPATH": null,
+      "PYTHONPATH_prior": null,
+      "PYTHONHOME": null,
+      "PYTHONHOME_prior": null,
+      "PYTHONHASHSEED": "0",
+      "PYTHONSTARTUP": null,
+      "PYTHONSTARTUP_prior": null,
+      "PYTHONNOUSERSITE": "1",
+      "site_used": true,
+      "sitecustomize": "/etc/python3.14/sitecustomize.py",
+      "usercustomize": null,
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "interpreter_declared": "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "interpreter_resolved": "/usr/bin/python3.14",
+      "outer_python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+     },
+     "cwd_guard": {
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "s3_names": [
+       "eyekb_core",
+       "eyekb_states",
+       "eyekb_tree_matrix",
+       "tree_matrix_helper"
+      ],
+      "shadowing_files": [],
+      "clean": true
+     },
+     "inputs_before": {
+      "part_0.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+       "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+       "bytes": 16291353
+      },
+      "part_1.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+       "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+       "bytes": 5386843
+      },
+      "part_2.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+       "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+       "bytes": 11958123
+      },
+      "part_3.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+       "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+       "bytes": 14327490
+      },
+      "probe_cache/as.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+       "sha256": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+       "bytes": 74765
+      },
+      "probe_cache/cn.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+       "sha256": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+       "bytes": 227903
+      },
+      "probe_cache/ret.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+       "sha256": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+       "bytes": 158606
+      },
+      "probe_cache/tm.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+       "sha256": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4",
+       "bytes": 65419
+      },
+      "kb/markers/markers_v4.1_clean.json": {
+       "path": "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+       "sha256": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+       "bytes": 4331
+      },
+      "kb/baselines/_tissue_class_crosswalk_v1.json": {
+       "path": "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+       "sha256": "dc51795f24ebae06d9b3200b10eb07c7b11d5e9a1ef24231043017843d2531c7",
+       "bytes": 68892
+      },
+      "kb/literature_db/EYEKB_DB_POINTER.yaml": {
+       "path": "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+       "sha256": "d904099c5a9d486ba068d9123e2963e1b0e8935e69d42a8ee61a033a877c78f0",
+       "bytes": 22959
+      }
+     }
+    },
+    "dry_run": true,
+    "would_launch": [
+     "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+     "--arm",
+     "A1",
+     "--gate",
+     "g82",
+     "--out",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A1_g82_r2",
+     "--gate-file",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a1.py",
+     "--frozen",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+     "--qualification-id",
+     "WAVE15A",
+     "--run-id",
+     "WAVE15A_A1_g82_r2",
+     "--inputs",
+     "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+     "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+     "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+     "--",
+     "--json",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A1_g82_r2/raw.json"
+    ],
+    "negative_control": {
+     "evidence_state": {
+      "launch": "confirmed",
+      "exit_record": "present",
+      "termination": "normal",
+      "records": {
+       "P1": "absent",
+       "P2": "absent"
+      },
+      "handlers": {
+       "P2": "unverifiable"
+      },
+      "checks": {
+       "I4": "NOT_EVALUATED",
+       "FROZEN_OBJECTS": "PASS",
+       "CONFIGURATION": "PASS",
+       "INPUT_INTEGRITY": "PASS",
+       "BASELINE": "NOT_APPLICABLE",
+       "GATE_EXECUTION_IDENTITY": "NOT_APPLICABLE",
+       "PROTECTED_INVENTORY": "NOT_EVALUATED",
+       "RUNTIME_IDENTITY": "NOT_APPLICABLE",
+       "OBSERVATION_EVIDENCE": "NOT_APPLICABLE",
+       "RAW_ADMISSIBILITY": "NOT_APPLICABLE",
+       "CANONICAL_CONSTRUCTION": "NOT_APPLICABLE",
+       "LIFECYCLE": "PASS"
+      },
+      "baseline": "absent",
+      "gate_invocation": "unverifiable",
+      "raw": "absent",
+      "identity_elements": "legal",
+      "gate_path_passed": "absent",
+      "path_conformance": "not_applicable",
+      "scoring_exception": false
+     },
+     "verdict": {
+      "facts": [
+       "CHECK_NOT_COMPLETED",
+       "GATE_PATH_PASSED_MISSING",
+       "REQUIRED_FIELD_MISSING_UNCOVERED"
+      ],
+      "not_counted": [],
+      "labels": {
+       "EVIDENCE_MISSING": true
+      },
+      "failures": [
+       "F11"
+      ],
+      "primary": "F11",
+      "primary_fact": "GATE_PATH_PASSED_MISSING",
+      "primary_reason": "OBSERVATION_MISSING",
+      "reasons": [
+       "OBSERVATION_MISSING"
+      ],
+      "verdict": "INVALID_RUN",
+      "gate_invocation_established": false,
+      "named_check": null,
+      "incomplete_checks": [
+       "BASELINE",
+       "GATE_INVOCATION_VERIFICATION",
+       "PROTECTED_INVENTORY"
+      ],
+      "uncovered_fields": {
+       "P2_HANDLER_REGISTRATION": "unverifiable"
+      },
+      "strongest_claims": [
+       "a required and evaluable Stage I check was not completed or its completion cannot be verified, and no more specific fact accounts for that defect; the affected check is identified explicitly",
+       "an applicable evidence field required by the preregistration is absent or unverifiable and no more specific fact covers it; the field is identified explicitly in the record",
+       "the executed-file argument was not recorded before the call"
+      ]
+     }
+    }
+   },
+   {
+    "plan": {
+     "run_id": "WAVE15A_A2_g82_r1",
+     "arm": "A2",
+     "gate": "g82",
+     "repetition": 1,
+     "gate_file": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a2.py",
+     "gate_sha256": "8d103ce3aece5305cec6908866ebdf2848c4be8cb9158d41e257b5601891cbd1",
+     "core_root": "/mnt/D/EyeKB/mcp_server",
+     "measured_side": "serving",
+     "argv": [
+      "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+      "--arm",
+      "A2",
+      "--gate",
+      "g82",
+      "--out",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A2_g82_r1",
+      "--gate-file",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a2.py",
+      "--frozen",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+      "--qualification-id",
+      "WAVE15A",
+      "--run-id",
+      "WAVE15A_A2_g82_r1",
+      "--inputs",
+      "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+      "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+      "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+      "--",
+      "--core-root",
+      "/mnt/D/EyeKB/mcp_server",
+      "--json",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A2_g82_r1/raw.json"
+     ],
+     "argv_spec": "§4.2: output is --json <path>, cache is an absolute constant; no switch",
+     "env": {
+      "EYEKB_GATE_CORE_ROOT": "/mnt/D/EyeKB/mcp_server",
+      "EYEKB_GATE_CORE_ROOT_empty": false,
+      "EYEKB_functional_switches_set": [],
+      "EYEKB_purged_from_parent": [],
+      "PYTHONPATH": null,
+      "PYTHONPATH_prior": null,
+      "PYTHONHOME": null,
+      "PYTHONHOME_prior": null,
+      "PYTHONHASHSEED": "0",
+      "PYTHONSTARTUP": null,
+      "PYTHONSTARTUP_prior": null,
+      "PYTHONNOUSERSITE": "1",
+      "site_used": true,
+      "sitecustomize": "/etc/python3.14/sitecustomize.py",
+      "usercustomize": null,
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "interpreter_declared": "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "interpreter_resolved": "/usr/bin/python3.14",
+      "outer_python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+     },
+     "cwd_guard": {
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "s3_names": [
+       "eyekb_core",
+       "eyekb_states",
+       "eyekb_tree_matrix",
+       "tree_matrix_helper"
+      ],
+      "shadowing_files": [],
+      "clean": true
+     },
+     "inputs_before": {
+      "part_0.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+       "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+       "bytes": 16291353
+      },
+      "part_1.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+       "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+       "bytes": 5386843
+      },
+      "part_2.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+       "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+       "bytes": 11958123
+      },
+      "part_3.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+       "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+       "bytes": 14327490
+      },
+      "probe_cache/as.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+       "sha256": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+       "bytes": 74765
+      },
+      "probe_cache/cn.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+       "sha256": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+       "bytes": 227903
+      },
+      "probe_cache/ret.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+       "sha256": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+       "bytes": 158606
+      },
+      "probe_cache/tm.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+       "sha256": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4",
+       "bytes": 65419
+      },
+      "kb/markers/markers_v4.1_clean.json": {
+       "path": "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+       "sha256": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+       "bytes": 4331
+      },
+      "kb/baselines/_tissue_class_crosswalk_v1.json": {
+       "path": "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+       "sha256": "dc51795f24ebae06d9b3200b10eb07c7b11d5e9a1ef24231043017843d2531c7",
+       "bytes": 68892
+      },
+      "kb/literature_db/EYEKB_DB_POINTER.yaml": {
+       "path": "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+       "sha256": "d904099c5a9d486ba068d9123e2963e1b0e8935e69d42a8ee61a033a877c78f0",
+       "bytes": 22959
+      }
+     }
+    },
+    "dry_run": true,
+    "would_launch": [
+     "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+     "--arm",
+     "A2",
+     "--gate",
+     "g82",
+     "--out",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A2_g82_r1",
+     "--gate-file",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a2.py",
+     "--frozen",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+     "--qualification-id",
+     "WAVE15A",
+     "--run-id",
+     "WAVE15A_A2_g82_r1",
+     "--inputs",
+     "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+     "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+     "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+     "--",
+     "--core-root",
+     "/mnt/D/EyeKB/mcp_server",
+     "--json",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A2_g82_r1/raw.json"
+    ],
+    "negative_control": {
+     "evidence_state": {
+      "launch": "confirmed",
+      "exit_record": "present",
+      "termination": "normal",
+      "records": {
+       "P1": "absent",
+       "P2": "absent"
+      },
+      "handlers": {
+       "P2": "unverifiable"
+      },
+      "checks": {
+       "I4": "NOT_EVALUATED",
+       "FROZEN_OBJECTS": "PASS",
+       "CONFIGURATION": "PASS",
+       "INPUT_INTEGRITY": "PASS",
+       "BASELINE": "NOT_APPLICABLE",
+       "GATE_EXECUTION_IDENTITY": "NOT_APPLICABLE",
+       "PROTECTED_INVENTORY": "NOT_EVALUATED",
+       "RUNTIME_IDENTITY": "NOT_APPLICABLE",
+       "OBSERVATION_EVIDENCE": "NOT_APPLICABLE",
+       "RAW_ADMISSIBILITY": "NOT_APPLICABLE",
+       "CANONICAL_CONSTRUCTION": "NOT_APPLICABLE",
+       "LIFECYCLE": "PASS"
+      },
+      "baseline": "absent",
+      "gate_invocation": "unverifiable",
+      "raw": "absent",
+      "identity_elements": "legal",
+      "gate_path_passed": "absent",
+      "path_conformance": "not_applicable",
+      "scoring_exception": false
+     },
+     "verdict": {
+      "facts": [
+       "CHECK_NOT_COMPLETED",
+       "GATE_PATH_PASSED_MISSING",
+       "REQUIRED_FIELD_MISSING_UNCOVERED"
+      ],
+      "not_counted": [],
+      "labels": {
+       "EVIDENCE_MISSING": true
+      },
+      "failures": [
+       "F11"
+      ],
+      "primary": "F11",
+      "primary_fact": "GATE_PATH_PASSED_MISSING",
+      "primary_reason": "OBSERVATION_MISSING",
+      "reasons": [
+       "OBSERVATION_MISSING"
+      ],
+      "verdict": "INVALID_RUN",
+      "gate_invocation_established": false,
+      "named_check": null,
+      "incomplete_checks": [
+       "BASELINE",
+       "GATE_INVOCATION_VERIFICATION",
+       "PROTECTED_INVENTORY"
+      ],
+      "uncovered_fields": {
+       "P2_HANDLER_REGISTRATION": "unverifiable"
+      },
+      "strongest_claims": [
+       "a required and evaluable Stage I check was not completed or its completion cannot be verified, and no more specific fact accounts for that defect; the affected check is identified explicitly",
+       "an applicable evidence field required by the preregistration is absent or unverifiable and no more specific fact covers it; the field is identified explicitly in the record",
+       "the executed-file argument was not recorded before the call"
+      ]
+     }
+    }
+   },
+   {
+    "plan": {
+     "run_id": "WAVE15A_A2_g82_r2",
+     "arm": "A2",
+     "gate": "g82",
+     "repetition": 2,
+     "gate_file": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a2.py",
+     "gate_sha256": "8d103ce3aece5305cec6908866ebdf2848c4be8cb9158d41e257b5601891cbd1",
+     "core_root": "/mnt/D/EyeKB/mcp_server",
+     "measured_side": "serving",
+     "argv": [
+      "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+      "--arm",
+      "A2",
+      "--gate",
+      "g82",
+      "--out",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A2_g82_r2",
+      "--gate-file",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a2.py",
+      "--frozen",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+      "--qualification-id",
+      "WAVE15A",
+      "--run-id",
+      "WAVE15A_A2_g82_r2",
+      "--inputs",
+      "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+      "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+      "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+      "--",
+      "--core-root",
+      "/mnt/D/EyeKB/mcp_server",
+      "--json",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A2_g82_r2/raw.json"
+     ],
+     "argv_spec": "§4.2: output is --json <path>, cache is an absolute constant; no switch",
+     "env": {
+      "EYEKB_GATE_CORE_ROOT": "/mnt/D/EyeKB/mcp_server",
+      "EYEKB_GATE_CORE_ROOT_empty": false,
+      "EYEKB_functional_switches_set": [],
+      "EYEKB_purged_from_parent": [],
+      "PYTHONPATH": null,
+      "PYTHONPATH_prior": null,
+      "PYTHONHOME": null,
+      "PYTHONHOME_prior": null,
+      "PYTHONHASHSEED": "0",
+      "PYTHONSTARTUP": null,
+      "PYTHONSTARTUP_prior": null,
+      "PYTHONNOUSERSITE": "1",
+      "site_used": true,
+      "sitecustomize": "/etc/python3.14/sitecustomize.py",
+      "usercustomize": null,
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "interpreter_declared": "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "interpreter_resolved": "/usr/bin/python3.14",
+      "outer_python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+     },
+     "cwd_guard": {
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "s3_names": [
+       "eyekb_core",
+       "eyekb_states",
+       "eyekb_tree_matrix",
+       "tree_matrix_helper"
+      ],
+      "shadowing_files": [],
+      "clean": true
+     },
+     "inputs_before": {
+      "part_0.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+       "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+       "bytes": 16291353
+      },
+      "part_1.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+       "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+       "bytes": 5386843
+      },
+      "part_2.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+       "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+       "bytes": 11958123
+      },
+      "part_3.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+       "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+       "bytes": 14327490
+      },
+      "probe_cache/as.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+       "sha256": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+       "bytes": 74765
+      },
+      "probe_cache/cn.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+       "sha256": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+       "bytes": 227903
+      },
+      "probe_cache/ret.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+       "sha256": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+       "bytes": 158606
+      },
+      "probe_cache/tm.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+       "sha256": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4",
+       "bytes": 65419
+      },
+      "kb/markers/markers_v4.1_clean.json": {
+       "path": "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+       "sha256": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+       "bytes": 4331
+      },
+      "kb/baselines/_tissue_class_crosswalk_v1.json": {
+       "path": "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+       "sha256": "dc51795f24ebae06d9b3200b10eb07c7b11d5e9a1ef24231043017843d2531c7",
+       "bytes": 68892
+      },
+      "kb/literature_db/EYEKB_DB_POINTER.yaml": {
+       "path": "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+       "sha256": "d904099c5a9d486ba068d9123e2963e1b0e8935e69d42a8ee61a033a877c78f0",
+       "bytes": 22959
+      }
+     }
+    },
+    "dry_run": true,
+    "would_launch": [
+     "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+     "--arm",
+     "A2",
+     "--gate",
+     "g82",
+     "--out",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A2_g82_r2",
+     "--gate-file",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a2.py",
+     "--frozen",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+     "--qualification-id",
+     "WAVE15A",
+     "--run-id",
+     "WAVE15A_A2_g82_r2",
+     "--inputs",
+     "/mnt/D/EyeKB/kb/baselines/_tissue_class_crosswalk_v1.json",
+     "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+     "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+     "--",
+     "--core-root",
+     "/mnt/D/EyeKB/mcp_server",
+     "--json",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_A2_g82_r2/raw.json"
+    ],
+    "negative_control": {
+     "evidence_state": {
+      "launch": "confirmed",
+      "exit_record": "present",
+      "termination": "normal",
+      "records": {
+       "P1": "absent",
+       "P2": "absent"
+      },
+      "handlers": {
+       "P2": "unverifiable"
+      },
+      "checks": {
+       "I4": "NOT_EVALUATED",
+       "FROZEN_OBJECTS": "PASS",
+       "CONFIGURATION": "PASS",
+       "INPUT_INTEGRITY": "PASS",
+       "BASELINE": "NOT_APPLICABLE",
+       "GATE_EXECUTION_IDENTITY": "NOT_APPLICABLE",
+       "PROTECTED_INVENTORY": "NOT_EVALUATED",
+       "RUNTIME_IDENTITY": "NOT_APPLICABLE",
+       "OBSERVATION_EVIDENCE": "NOT_APPLICABLE",
+       "RAW_ADMISSIBILITY": "NOT_APPLICABLE",
+       "CANONICAL_CONSTRUCTION": "NOT_APPLICABLE",
+       "LIFECYCLE": "PASS"
+      },
+      "baseline": "absent",
+      "gate_invocation": "unverifiable",
+      "raw": "absent",
+      "identity_elements": "legal",
+      "gate_path_passed": "absent",
+      "path_conformance": "not_applicable",
+      "scoring_exception": false
+     },
+     "verdict": {
+      "facts": [
+       "CHECK_NOT_COMPLETED",
+       "GATE_PATH_PASSED_MISSING",
+       "REQUIRED_FIELD_MISSING_UNCOVERED"
+      ],
+      "not_counted": [],
+      "labels": {
+       "EVIDENCE_MISSING": true
+      },
+      "failures": [
+       "F11"
+      ],
+      "primary": "F11",
+      "primary_fact": "GATE_PATH_PASSED_MISSING",
+      "primary_reason": "OBSERVATION_MISSING",
+      "reasons": [
+       "OBSERVATION_MISSING"
+      ],
+      "verdict": "INVALID_RUN",
+      "gate_invocation_established": false,
+      "named_check": null,
+      "incomplete_checks": [
+       "BASELINE",
+       "GATE_INVOCATION_VERIFICATION",
+       "PROTECTED_INVENTORY"
+      ],
+      "uncovered_fields": {
+       "P2_HANDLER_REGISTRATION": "unverifiable"
+      },
+      "strongest_claims": [
+       "a required and evaluable Stage I check was not completed or its completion cannot be verified, and no more specific fact accounts for that defect; the affected check is identified explicitly",
+       "an applicable evidence field required by the preregistration is absent or unverifiable and no more specific fact covers it; the field is identified explicitly in the record",
+       "the executed-file argument was not recorded before the call"
+      ]
+     }
+    }
+   },
+   {
+    "plan": {
+     "run_id": "WAVE15A_B_g82_r1",
+     "arm": "B",
+     "gate": "g82",
+     "repetition": 1,
+     "gate_file": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a2.py",
+     "gate_sha256": "8d103ce3aece5305cec6908866ebdf2848c4be8cb9158d41e257b5601891cbd1",
+     "core_root": "/home/ubuntu/EYEKB_REPO/mcp_server",
+     "measured_side": "repository",
+     "argv": [
+      "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+      "--arm",
+      "B",
+      "--gate",
+      "g82",
+      "--out",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_B_g82_r1",
+      "--gate-file",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a2.py",
+      "--frozen",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+      "--qualification-id",
+      "WAVE15A",
+      "--run-id",
+      "WAVE15A_B_g82_r1",
+      "--inputs",
+      "/home/ubuntu/EYEKB_REPO/kb/baselines/_tissue_class_crosswalk_v1.json",
+      "/home/ubuntu/EYEKB_REPO/kb/literature_db/EYEKB_DB_POINTER.yaml",
+      "/home/ubuntu/EYEKB_REPO/kb/markers/markers_v4.1_clean.json",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+      "--",
+      "--core-root",
+      "/home/ubuntu/EYEKB_REPO/mcp_server",
+      "--json",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_B_g82_r1/raw.json"
+     ],
+     "argv_spec": "§4.2: output is --json <path>, cache is an absolute constant; no switch",
+     "env": {
+      "EYEKB_GATE_CORE_ROOT": "/home/ubuntu/EYEKB_REPO/mcp_server",
+      "EYEKB_GATE_CORE_ROOT_empty": false,
+      "EYEKB_functional_switches_set": [],
+      "EYEKB_purged_from_parent": [],
+      "PYTHONPATH": null,
+      "PYTHONPATH_prior": null,
+      "PYTHONHOME": null,
+      "PYTHONHOME_prior": null,
+      "PYTHONHASHSEED": "0",
+      "PYTHONSTARTUP": null,
+      "PYTHONSTARTUP_prior": null,
+      "PYTHONNOUSERSITE": "1",
+      "site_used": true,
+      "sitecustomize": "/etc/python3.14/sitecustomize.py",
+      "usercustomize": null,
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "interpreter_declared": "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "interpreter_resolved": "/usr/bin/python3.14",
+      "outer_python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+     },
+     "cwd_guard": {
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "s3_names": [
+       "eyekb_core",
+       "eyekb_states",
+       "eyekb_tree_matrix",
+       "tree_matrix_helper"
+      ],
+      "shadowing_files": [],
+      "clean": true
+     },
+     "inputs_before": {
+      "part_0.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+       "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+       "bytes": 16291353
+      },
+      "part_1.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+       "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+       "bytes": 5386843
+      },
+      "part_2.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+       "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+       "bytes": 11958123
+      },
+      "part_3.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+       "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+       "bytes": 14327490
+      },
+      "probe_cache/as.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+       "sha256": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+       "bytes": 74765
+      },
+      "probe_cache/cn.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+       "sha256": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+       "bytes": 227903
+      },
+      "probe_cache/ret.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+       "sha256": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+       "bytes": 158606
+      },
+      "probe_cache/tm.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+       "sha256": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4",
+       "bytes": 65419
+      },
+      "kb/markers/markers_v4.1_clean.json": {
+       "path": "/home/ubuntu/EYEKB_REPO/kb/markers/markers_v4.1_clean.json",
+       "sha256": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+       "bytes": 4331
+      },
+      "kb/baselines/_tissue_class_crosswalk_v1.json": {
+       "path": "/home/ubuntu/EYEKB_REPO/kb/baselines/_tissue_class_crosswalk_v1.json",
+       "sha256": "8e0702c9888b53ed442a67948ce145a0c5b0fd27144c6af5ced18f447db0e6d2",
+       "bytes": 53984
+      },
+      "kb/literature_db/EYEKB_DB_POINTER.yaml": {
+       "path": "/home/ubuntu/EYEKB_REPO/kb/literature_db/EYEKB_DB_POINTER.yaml",
+       "sha256": "4efd958c7bfe36b7efb6802853cbed79da2d33ad88cec3cd2821cb3de436cb16",
+       "bytes": 8852
+      }
+     }
+    },
+    "dry_run": true,
+    "would_launch": [
+     "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+     "--arm",
+     "B",
+     "--gate",
+     "g82",
+     "--out",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_B_g82_r1",
+     "--gate-file",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a2.py",
+     "--frozen",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+     "--qualification-id",
+     "WAVE15A",
+     "--run-id",
+     "WAVE15A_B_g82_r1",
+     "--inputs",
+     "/home/ubuntu/EYEKB_REPO/kb/baselines/_tissue_class_crosswalk_v1.json",
+     "/home/ubuntu/EYEKB_REPO/kb/literature_db/EYEKB_DB_POINTER.yaml",
+     "/home/ubuntu/EYEKB_REPO/kb/markers/markers_v4.1_clean.json",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+     "--",
+     "--core-root",
+     "/home/ubuntu/EYEKB_REPO/mcp_server",
+     "--json",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_B_g82_r1/raw.json"
+    ],
+    "negative_control": {
+     "evidence_state": {
+      "launch": "confirmed",
+      "exit_record": "present",
+      "termination": "normal",
+      "records": {
+       "P1": "absent",
+       "P2": "absent"
+      },
+      "handlers": {
+       "P2": "unverifiable"
+      },
+      "checks": {
+       "I4": "NOT_EVALUATED",
+       "FROZEN_OBJECTS": "PASS",
+       "CONFIGURATION": "PASS",
+       "INPUT_INTEGRITY": "PASS",
+       "BASELINE": "NOT_APPLICABLE",
+       "GATE_EXECUTION_IDENTITY": "NOT_APPLICABLE",
+       "PROTECTED_INVENTORY": "NOT_EVALUATED",
+       "RUNTIME_IDENTITY": "NOT_APPLICABLE",
+       "OBSERVATION_EVIDENCE": "NOT_APPLICABLE",
+       "RAW_ADMISSIBILITY": "NOT_APPLICABLE",
+       "CANONICAL_CONSTRUCTION": "NOT_APPLICABLE",
+       "LIFECYCLE": "PASS"
+      },
+      "baseline": "absent",
+      "gate_invocation": "unverifiable",
+      "raw": "absent",
+      "identity_elements": "legal",
+      "gate_path_passed": "absent",
+      "path_conformance": "not_applicable",
+      "scoring_exception": false
+     },
+     "verdict": {
+      "facts": [
+       "CHECK_NOT_COMPLETED",
+       "GATE_PATH_PASSED_MISSING",
+       "REQUIRED_FIELD_MISSING_UNCOVERED"
+      ],
+      "not_counted": [],
+      "labels": {
+       "EVIDENCE_MISSING": true
+      },
+      "failures": [
+       "F11"
+      ],
+      "primary": "F11",
+      "primary_fact": "GATE_PATH_PASSED_MISSING",
+      "primary_reason": "OBSERVATION_MISSING",
+      "reasons": [
+       "OBSERVATION_MISSING"
+      ],
+      "verdict": "INVALID_RUN",
+      "gate_invocation_established": false,
+      "named_check": null,
+      "incomplete_checks": [
+       "BASELINE",
+       "GATE_INVOCATION_VERIFICATION",
+       "PROTECTED_INVENTORY"
+      ],
+      "uncovered_fields": {
+       "P2_HANDLER_REGISTRATION": "unverifiable"
+      },
+      "strongest_claims": [
+       "a required and evaluable Stage I check was not completed or its completion cannot be verified, and no more specific fact accounts for that defect; the affected check is identified explicitly",
+       "an applicable evidence field required by the preregistration is absent or unverifiable and no more specific fact covers it; the field is identified explicitly in the record",
+       "the executed-file argument was not recorded before the call"
+      ]
+     }
+    }
+   },
+   {
+    "plan": {
+     "run_id": "WAVE15A_B_g82_r2",
+     "arm": "B",
+     "gate": "g82",
+     "repetition": 2,
+     "gate_file": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a2.py",
+     "gate_sha256": "8d103ce3aece5305cec6908866ebdf2848c4be8cb9158d41e257b5601891cbd1",
+     "core_root": "/home/ubuntu/EYEKB_REPO/mcp_server",
+     "measured_side": "repository",
+     "argv": [
+      "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+      "--arm",
+      "B",
+      "--gate",
+      "g82",
+      "--out",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_B_g82_r2",
+      "--gate-file",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a2.py",
+      "--frozen",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+      "--qualification-id",
+      "WAVE15A",
+      "--run-id",
+      "WAVE15A_B_g82_r2",
+      "--inputs",
+      "/home/ubuntu/EYEKB_REPO/kb/baselines/_tissue_class_crosswalk_v1.json",
+      "/home/ubuntu/EYEKB_REPO/kb/literature_db/EYEKB_DB_POINTER.yaml",
+      "/home/ubuntu/EYEKB_REPO/kb/markers/markers_v4.1_clean.json",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+      "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+      "--",
+      "--core-root",
+      "/home/ubuntu/EYEKB_REPO/mcp_server",
+      "--json",
+      "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_B_g82_r2/raw.json"
+     ],
+     "argv_spec": "§4.2: output is --json <path>, cache is an absolute constant; no switch",
+     "env": {
+      "EYEKB_GATE_CORE_ROOT": "/home/ubuntu/EYEKB_REPO/mcp_server",
+      "EYEKB_GATE_CORE_ROOT_empty": false,
+      "EYEKB_functional_switches_set": [],
+      "EYEKB_purged_from_parent": [],
+      "PYTHONPATH": null,
+      "PYTHONPATH_prior": null,
+      "PYTHONHOME": null,
+      "PYTHONHOME_prior": null,
+      "PYTHONHASHSEED": "0",
+      "PYTHONSTARTUP": null,
+      "PYTHONSTARTUP_prior": null,
+      "PYTHONNOUSERSITE": "1",
+      "site_used": true,
+      "sitecustomize": "/etc/python3.14/sitecustomize.py",
+      "usercustomize": null,
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "interpreter_declared": "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+      "interpreter_resolved": "/usr/bin/python3.14",
+      "outer_python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+     },
+     "cwd_guard": {
+      "cwd": "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215",
+      "s3_names": [
+       "eyekb_core",
+       "eyekb_states",
+       "eyekb_tree_matrix",
+       "tree_matrix_helper"
+      ],
+      "shadowing_files": [],
+      "clean": true
+     },
+     "inputs_before": {
+      "part_0.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+       "sha256": "9c9f97f2d3146ca7f5133f1e7f2ab3dc37a9919477e56c8baeeeba6d7a23a564",
+       "bytes": 16291353
+      },
+      "part_1.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+       "sha256": "5f7669feefce3e4da1119a4932f261b2b92076cbd679de655e4036250c55f2e2",
+       "bytes": 5386843
+      },
+      "part_2.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+       "sha256": "65f3147b3656071f1c6074b9ad5934977812eb11bb47567da9a72f344b762c41",
+       "bytes": 11958123
+      },
+      "part_3.npz": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+       "sha256": "1e340df06da3044f595c983b2bf6220fb5584e3d5d4541d2266af65f13fcde09",
+       "bytes": 14327490
+      },
+      "probe_cache/as.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+       "sha256": "684fd27a4f40a7c703727e5cd513de0007cc064801fea1759930c3a79aaf7a35",
+       "bytes": 74765
+      },
+      "probe_cache/cn.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+       "sha256": "5b7519bf5f57716742ee35515a637a1ebe16d91b40448ee231cab478da7dcad4",
+       "bytes": 227903
+      },
+      "probe_cache/ret.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+       "sha256": "33de6fa2b10043589adbd6beefd9e7ddd5a356680e035a713940f34954807820",
+       "bytes": 158606
+      },
+      "probe_cache/tm.tsv": {
+       "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+       "sha256": "8745e40515078b407c3d43551961ef93f5dde53cad3b24d110a6cc433c509ea4",
+       "bytes": 65419
+      },
+      "kb/markers/markers_v4.1_clean.json": {
+       "path": "/home/ubuntu/EYEKB_REPO/kb/markers/markers_v4.1_clean.json",
+       "sha256": "3047082ff6ed681f1f4268913874a386bad17a2fc1482602fb4c5f489f81600f",
+       "bytes": 4331
+      },
+      "kb/baselines/_tissue_class_crosswalk_v1.json": {
+       "path": "/home/ubuntu/EYEKB_REPO/kb/baselines/_tissue_class_crosswalk_v1.json",
+       "sha256": "8e0702c9888b53ed442a67948ce145a0c5b0fd27144c6af5ced18f447db0e6d2",
+       "bytes": 53984
+      },
+      "kb/literature_db/EYEKB_DB_POINTER.yaml": {
+       "path": "/home/ubuntu/EYEKB_REPO/kb/literature_db/EYEKB_DB_POINTER.yaml",
+       "sha256": "4efd958c7bfe36b7efb6802853cbed79da2d33ad88cec3cd2821cb3de436cb16",
+       "bytes": 8852
+      }
+     }
+    },
+    "dry_run": true,
+    "would_launch": [
+     "/home/ubuntu/桌面/Hermes离线安装包/venv/bin/python3",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/observer/observer.py",
+     "--arm",
+     "B",
+     "--gate",
+     "g82",
+     "--out",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_B_g82_r2",
+     "--gate-file",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/dist/gates/GATE82.a2.py",
+     "--frozen",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/FROZEN_INPUTS.json",
+     "--qualification-id",
+     "WAVE15A",
+     "--run-id",
+     "WAVE15A_B_g82_r2",
+     "--inputs",
+     "/home/ubuntu/EYEKB_REPO/kb/baselines/_tissue_class_crosswalk_v1.json",
+     "/home/ubuntu/EYEKB_REPO/kb/literature_db/EYEKB_DB_POINTER.yaml",
+     "/home/ubuntu/EYEKB_REPO/kb/markers/markers_v4.1_clean.json",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_0.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_1.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_2.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/parts/part_3.npz",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/as.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/cn.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/ret.tsv",
+     "/mnt/D/EyeKB/plans/refmap_plan_20261201/probe_cache/tm.tsv",
+     "--",
+     "--core-root",
+     "/home/ubuntu/EYEKB_REPO/mcp_server",
+     "--json",
+     "/home/ubuntu/EYEKB_REPO/docs/plans/wave15_20261215/out/WAVE15A/WAVE15A_B_g82_r2/raw.json"
+    ],
+    "negative_control": {
+     "evidence_state": {
+      "launch": "confirmed",
+      "exit_record": "present",
+      "termination": "normal",
+      "records": {
+       "P1": "absent",
+       "P2": "absent"
+      },
+      "handlers": {
+       "P2": "unverifiable"
+      },
+      "checks": {
+       "I4": "NOT_EVALUATED",
+       "FROZEN_OBJECTS": "PASS",
+       "CONFIGURATION": "PASS",
+       "INPUT_INTEGRITY": "PASS",
+       "BASELINE": "NOT_APPLICABLE",
+       "GATE_EXECUTION_IDENTITY": "NOT_APPLICABLE",
+       "PROTECTED_INVENTORY": "NOT_EVALUATED",
+       "RUNTIME_IDENTITY": "NOT_APPLICABLE",
+       "OBSERVATION_EVIDENCE": "NOT_APPLICABLE",
+       "RAW_ADMISSIBILITY": "NOT_APPLICABLE",
+       "CANONICAL_CONSTRUCTION": "NOT_APPLICABLE",
+       "LIFECYCLE": "PASS"
+      },
+      "baseline": "absent",
+      "gate_invocation": "unverifiable",
+      "raw": "absent",
+      "identity_elements": "legal",
+      "gate_path_passed": "absent",
+      "path_conformance": "not_applicable",
+      "scoring_exception": false
+     },
+     "verdict": {
+      "facts": [
+       "CHECK_NOT_COMPLETED",
+       "GATE_PATH_PASSED_MISSING",
+       "REQUIRED_FIELD_MISSING_UNCOVERED"
+      ],
+      "not_counted": [],
+      "labels": {
+       "EVIDENCE_MISSING": true
+      },
+      "failures": [
+       "F11"
+      ],
+      "primary": "F11",
+      "primary_fact": "GATE_PATH_PASSED_MISSING",
+      "primary_reason": "OBSERVATION_MISSING",
+      "reasons": [
+       "OBSERVATION_MISSING"
+      ],
+      "verdict": "INVALID_RUN",
+      "gate_invocation_established": false,
+      "named_check": null,
+      "incomplete_checks": [
+       "BASELINE",
+       "GATE_INVOCATION_VERIFICATION",
+       "PROTECTED_INVENTORY"
+      ],
+      "uncovered_fields": {
+       "P2_HANDLER_REGISTRATION": "unverifiable"
+      },
+      "strongest_claims": [
+       "a required and evaluable Stage I check was not completed or its completion cannot be verified, and no more specific fact accounts for that defect; the affected check is identified explicitly",
+       "an applicable evidence field required by the preregistration is absent or unverifiable and no more specific fact covers it; the field is identified explicitly in the record",
+       "the executed-file argument was not recorded before the call"
+      ]
+     }
+    }
+   }
+  ]
+ }
+}
