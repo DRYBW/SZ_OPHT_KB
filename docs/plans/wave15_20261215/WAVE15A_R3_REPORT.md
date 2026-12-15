@@ -77,20 +77,24 @@ Two things are recorded alongside, and nothing beyond them:
    Per §3 this is **not** offered as the cause of the difference. Core source and data vary together
    between the arms and no arm in this design separates them.
 
-## 4. The fourth baseline, as measured
+## 4. The repository-side scores observed here — and what they are not
 
-The repository-side reference scores under the same 153/82 gates, same inputs, same truth, same
-observation conditions:
+**§12 forbids promoting qualification output to the formal repository-side baseline: "Qualification output
+is not promoted to the formal repository-side baseline. A separate baseline run under the approved
+instrument is required."** The numbers below are therefore qualification measurements. They are not the
+fourth baseline, they may not be filed as one, and Wave 2 may not consume them as one.
 
-| gate | repository core | items wrong | serving core, same conditions |
+Observed under the same 153/82 gates, same inputs, same truth, same observation conditions:
+
+| gate | repository core (arm B) | items wrong | serving core, same conditions (arm A2) |
 |---|---|---|---|
 | GATE153 | **130/153 = 0.849673** | 23 | 142/153 = 0.928105 |
 | GATE82 | **47/82 = 0.573171** | 35 | 59/82 = 0.719512 |
 
-These are the numbers Wave 2 needs, and they carry one qualification that matters more than the size of
-the gap: **they are a baseline, not an equivalence proof.** §4.2's wording applies unchanged — A1 measured
-copy fidelity under the registered observation conditions, and no arm here establishes that the two cores
-are equivalent anywhere outside `ON_P`.
+What these numbers legitimately support is narrow and is stated in full: under the registered conditions,
+the gate responds to which core root it is given, and the difference is not confined to one gate. What
+they do not support: that the repository core is worse for any named reason (§3), and that the formal
+baseline is now known (§12).
 
 ## 5. What the gates can and cannot see (the Wave 1 worry, answered)
 
