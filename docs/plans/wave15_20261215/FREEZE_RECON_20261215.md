@@ -1,20 +1,28 @@
 # Freeze-time identity reconciliation — Wave 1.5-A
 
 Candidate text: `PREREG_WAVE15A_v3_13.md` = `4549467242e17d205c4f91e62e51d6b1acf40ef10444dee3b84ad47e50cebc9d`  
-Manifest: `FROZEN_INPUTS.json` = `c1ff942f01d25efef535c7c3c7ffcbca734b544db44319c49c50e5dfab0b897b`  
-Objects: **30** — compared **29**, not compared **0**, mismatch **1**
+Manifest: `FROZEN_INPUTS.json` = `201e445d5f425b6928c561e878982b7f407a1481565c24521d3114520c9ad3be`  
+Objects: **38** — compared **37**, not compared **0**, mismatch **0**
 
 | object | registered | measured now | verdict |
 |---|---|---|---|
-| `preregistration` | `a0778dc31ac8c625…` | `a0778dc31ac8c625…` | **match** |
+| `preregistration` | `4549467242e17d20…` | `4549467242e17d20…` | **match** |
 | `preregistration_candidate` | `—` | `4549467242e17d20…` | **not_registered** |
 | `tools.observer` | `abe1e4d96165e574…` | `abe1e4d96165e574…` | **match** |
 | `tools.canonicaliser` | `55e08bfc2a2c73f3…` | `55e08bfc2a2c73f3…` | **match** |
-| `tools.decide` | `e0285eb04d5b50ca…` | `991e1b9a4a700a3c…` | **mismatch** |
+| `tools.decide` | `991e1b9a4a700a3c…` | `991e1b9a4a700a3c…` | **match** |
 | `extractor` | `41035227f08579c9…` | `41035227f08579c9…` | **match** |
 | `extractor_validation` | `7414817e6ab6be39…` | `7414817e6ab6be39…` | **match** |
 | `expected_identity.g153` | `d185635209b40311…` | `d185635209b40311…` | **match** |
 | `expected_identity.g82` | `d1a7885c5fbb1a92…` | `d1a7885c5fbb1a92…` | **match** |
+| `gate_original.serving.GATE153` | `387c1e0446b0150f…` | `387c1e0446b0150f…` | **match** |
+| `gate_original.serving.GATE82` | `70b331254acd1357…` | `70b331254acd1357…` | **match** |
+| `gate_original.archived_generator.GATE153` | `387c1e0446b0150f…` | `387c1e0446b0150f…` | **match** |
+| `gate_original.archived_generator.GATE82` | `70b331254acd1357…` | `70b331254acd1357…` | **match** |
+| `gate_copy.GATE153.a1` | `387c1e0446b0150f…` | `387c1e0446b0150f…` | **match** |
+| `gate_copy.GATE153.a2` | `3916d8ba9427183d…` | `3916d8ba9427183d…` | **match** |
+| `gate_copy.GATE82.a1` | `70b331254acd1357…` | `70b331254acd1357…` | **match** |
+| `gate_copy.GATE82.a2` | `8d103ce3aece5305…` | `8d103ce3aece5305…` | **match** |
 | `s1.serving/calllog.py` | `182de99d626af086…` | `182de99d626af086…` | **match** |
 | `s1.serving/eyekb_core.py` | `1ac69fdbfff16af5…` | `1ac69fdbfff16af5…` | **match** |
 | `s1.serving/eyekb_states.py` | `431074a4dcbcfef8…` | `431074a4dcbcfef8…` | **match** |

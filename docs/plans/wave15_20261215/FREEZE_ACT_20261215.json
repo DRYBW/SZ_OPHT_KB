@@ -1,0 +1,57 @@
+{
+ "record": "FREEZE_ACT",
+ "wave": "1.5-A",
+ "date": "2026-12-15",
+ "candidate": "PREREG_WAVE15A_v3_13.md",
+ "candidate_sha256": "4549467242e17d205c4f91e62e51d6b1acf40ef10444dee3b84ad47e50cebc9d",
+ "before": {
+  "prereg_path": "PREREG_WAVE15A_v3_8.md",
+  "prereg_sha": "a0778dc31ac8c625cd9e4be294ebdffd7e4c95529ceb6a8cd2eee6e5c57a5837",
+  "decide": "e0285eb04d5b50ca0bf6fd0e4a9182ff5ad46a787fdf594c19ba7e22fa4ba062",
+  "manifest_sha": "c1ff942f01d25efef535c7c3c7ffcbca734b544db44319c49c50e5dfab0b897b"
+ },
+ "after": {
+  "prereg_path": "PREREG_WAVE15A_v3_13.md",
+  "prereg_sha": "4549467242e17d205c4f91e62e51d6b1acf40ef10444dee3b84ad47e50cebc9d",
+  "decide": "991e1b9a4a700a3ca8e613ff60036c903759cd83d2b6414fdf14ce5aaf91c307",
+  "manifest_sha": "201e445d5f425b6928c561e878982b7f407a1481565c24521d3114520c9ad3be"
+ },
+ "review_basis": "astra_prereg_v312_review.md (C311-1 CLOSED, design review COMPLETE)",
+ "changed_fields": [
+  "preregistration.path",
+  "preregistration.sha256",
+  "tools.decide.sha256",
+  "gate_originals",
+  "annex_a",
+  "expected_copy_identities"
+ ],
+ "not_changed": [
+  "scopes",
+  "s3_names",
+  "s1_inventory",
+  "s3_rationale",
+  "extractor",
+  "extractor_validation",
+  "expected_identity_multisets",
+  "tools.observer",
+  "tools.canonicaliser",
+  "not_covered",
+  "qualification_id",
+  "date"
+ ],
+ "copy_identities": {
+  "GATE153": {
+   "a1": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+   "a2": "3916d8ba9427183dadd8e35765d83627a7ea2b9a17426cc082d2184bdab83c19"
+  },
+  "GATE82": {
+   "a1": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+   "a2": "8d103ce3aece5305cec6908866ebdf2848c4be8cb9158d41e257b5601891cbd1"
+  }
+ },
+ "archived_generator": {
+  "GATE153": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+  "GATE82": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca"
+ },
+ "byte_identity": "A1 copies are byte-identical to the originals and to the FROZEN_ARCHIVE copies: GATE153 387c1e04\u2026, GATE82 70b33125\u2026"
+}

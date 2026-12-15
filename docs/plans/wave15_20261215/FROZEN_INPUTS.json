@@ -3,9 +3,9 @@
  "qualification_id": "WAVE15A",
  "date": "2026-12-15",
  "preregistration": {
-  "path": "PREREG_WAVE15A_v3_8.md",
-  "sha256": "a0778dc31ac8c625cd9e4be294ebdffd7e4c95529ceb6a8cd2eee6e5c57a5837",
-  "note": "SHA-256 frozen at approval; any change to arms, frozen inputs, failure conditions, canonicalisation or acceptance rules is a new version (§0)"
+  "path": "PREREG_WAVE15A_v3_13.md",
+  "sha256": "4549467242e17d205c4f91e62e51d6b1acf40ef10444dee3b84ad47e50cebc9d",
+  "note": "SHA-256 frozen at approval; any change to arms, frozen inputs, failure conditions, canonicalisation or acceptance rules is a new version (\u00a70)"
  },
  "scopes": {
   "serving": "/mnt/D/EyeKB/mcp_server",
@@ -223,8 +223,68 @@
   },
   "decide": {
    "path": "dist/observer/decide.py",
-   "sha256": "e0285eb04d5b50ca0bf6fd0e4a9182ff5ad46a787fdf594c19ba7e22fa4ba062"
+   "sha256": "991e1b9a4a700a3ca8e613ff60036c903759cd83d2b6414fdf14ce5aaf91c307"
   }
  },
- "not_covered": "Python bytecode caches, site-packages, extension modules, and any code outside the two registered directory scopes. This inventory freezes every Python source file present in scope at freeze time; it does not claim that all executable code comes from these files."
+ "not_covered": "Python bytecode caches, site-packages, extension modules, and any code outside the two registered directory scopes. This inventory freezes every Python source file present in scope at freeze time; it does not claim that all executable code comes from these files.",
+ "gate_originals": {
+  "serving": {
+   "GATE153": {
+    "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py",
+    "sha256": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+    "bytes": 16206
+   },
+   "GATE82": {
+    "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py",
+    "sha256": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+    "bytes": 6080
+   }
+  },
+  "archived_generator": {
+   "GATE153": {
+    "path": "/mnt/D/EyeKB/plans/core_fork_inventory_20261214/FROZEN_ARCHIVE/evaluation_harness/GATE153.py",
+    "sha256": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+    "bytes": 16206
+   },
+   "GATE82": {
+    "path": "/mnt/D/EyeKB/plans/core_fork_inventory_20261214/FROZEN_ARCHIVE/evaluation_harness/GATE82.py",
+    "sha256": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+    "bytes": 6080
+   }
+  }
+ },
+ "annex_a": {
+  "GATE153": {
+   "line": 13,
+   "old": "sys.path.insert(0, \"/mnt/D/EyeKB/mcp_server\")",
+   "new": "sys.path.insert(0, os.environ.get(\"EYEKB_GATE_CORE_ROOT\", \"/mnt/D/EyeKB/mcp_server\"))"
+  },
+  "GATE82": {
+   "line": 20,
+   "old": "sys.path.insert(0, \"/mnt/D/EyeKB/mcp_server\")",
+   "new": "sys.path.insert(0, os.environ.get(\"EYEKB_GATE_CORE_ROOT\", \"/mnt/D/EyeKB/mcp_server\"))"
+  }
+ },
+ "expected_copy_identities": {
+  "GATE153": {
+   "a1": {
+    "path": "dist/gates/GATE153.a1.py",
+    "sha256": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6"
+   },
+   "a2": {
+    "path": "dist/gates/GATE153.a2.py",
+    "sha256": "3916d8ba9427183dadd8e35765d83627a7ea2b9a17426cc082d2184bdab83c19"
+   }
+  },
+  "GATE82": {
+   "a1": {
+    "path": "dist/gates/GATE82.a1.py",
+    "sha256": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca"
+   },
+   "a2": {
+    "path": "dist/gates/GATE82.a2.py",
+    "sha256": "8d103ce3aece5305cec6908866ebdf2848c4be8cb9158d41e257b5601891cbd1"
+   }
+  }
+ }
 }

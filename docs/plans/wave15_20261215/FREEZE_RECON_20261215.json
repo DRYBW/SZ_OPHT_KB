@@ -3,27 +3,25 @@
  "wave": "1.5-A",
  "date": "2026-12-15",
  "manifest": "FROZEN_INPUTS.json",
- "manifest_sha256": "c1ff942f01d25efef535c7c3c7ffcbca734b544db44319c49c50e5dfab0b897b",
+ "manifest_sha256": "201e445d5f425b6928c561e878982b7f407a1481565c24521d3114520c9ad3be",
  "candidate_text": "PREREG_WAVE15A_v3_13.md",
  "candidate_text_sha256": "4549467242e17d205c4f91e62e51d6b1acf40ef10444dee3b84ad47e50cebc9d",
  "counts": {
-  "objects": 30,
-  "compared": 29,
+  "objects": 38,
+  "compared": 37,
   "not_compared": 0,
-  "mismatch": 1
+  "mismatch": 0
  },
- "verdict": "IDENTITIES_CONSISTENT_EXCEPT_DECLARED",
- "declared_mismatches": [
-  "tools.decide"
- ],
+ "verdict": "IDENTITIES_CONSISTENT",
+ "declared_mismatches": [],
  "rows": [
   {
    "object": "preregistration",
-   "path": "PREREG_WAVE15A_v3_8.md",
-   "registered": "a0778dc31ac8c625cd9e4be294ebdffd7e4c95529ceb6a8cd2eee6e5c57a5837",
-   "measured": "a0778dc31ac8c625cd9e4be294ebdffd7e4c95529ceb6a8cd2eee6e5c57a5837",
+   "path": "PREREG_WAVE15A_v3_13.md",
+   "registered": "4549467242e17d205c4f91e62e51d6b1acf40ef10444dee3b84ad47e50cebc9d",
+   "measured": "4549467242e17d205c4f91e62e51d6b1acf40ef10444dee3b84ad47e50cebc9d",
    "verdict": "match",
-   "bytes": 150688
+   "bytes": 214453
   },
   {
    "object": "preregistration_candidate",
@@ -52,9 +50,9 @@
   {
    "object": "tools.decide",
    "path": "dist/observer/decide.py",
-   "registered": "e0285eb04d5b50ca0bf6fd0e4a9182ff5ad46a787fdf594c19ba7e22fa4ba062",
+   "registered": "991e1b9a4a700a3ca8e613ff60036c903759cd83d2b6414fdf14ce5aaf91c307",
    "measured": "991e1b9a4a700a3ca8e613ff60036c903759cd83d2b6414fdf14ce5aaf91c307",
-   "verdict": "mismatch",
+   "verdict": "match",
    "bytes": 41430
   },
   {
@@ -88,6 +86,70 @@
    "measured": "d1a7885c5fbb1a924bbaf59834cb68aa05c61d3940b111dfdee22a0f1430a49c",
    "verdict": "match",
    "bytes": 29790
+  },
+  {
+   "object": "gate_original.serving.GATE153",
+   "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py",
+   "registered": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+   "measured": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+   "verdict": "match",
+   "bytes": 16206
+  },
+  {
+   "object": "gate_original.serving.GATE82",
+   "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py",
+   "registered": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+   "measured": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+   "verdict": "match",
+   "bytes": 6080
+  },
+  {
+   "object": "gate_original.archived_generator.GATE153",
+   "path": "/mnt/D/EyeKB/plans/core_fork_inventory_20261214/FROZEN_ARCHIVE/evaluation_harness/GATE153.py",
+   "registered": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+   "measured": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+   "verdict": "match",
+   "bytes": 16206
+  },
+  {
+   "object": "gate_original.archived_generator.GATE82",
+   "path": "/mnt/D/EyeKB/plans/core_fork_inventory_20261214/FROZEN_ARCHIVE/evaluation_harness/GATE82.py",
+   "registered": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+   "measured": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+   "verdict": "match",
+   "bytes": 6080
+  },
+  {
+   "object": "gate_copy.GATE153.a1",
+   "path": "dist/gates/GATE153.a1.py",
+   "registered": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+   "measured": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+   "verdict": "match",
+   "bytes": 16206
+  },
+  {
+   "object": "gate_copy.GATE153.a2",
+   "path": "dist/gates/GATE153.a2.py",
+   "registered": "3916d8ba9427183dadd8e35765d83627a7ea2b9a17426cc082d2184bdab83c19",
+   "measured": "3916d8ba9427183dadd8e35765d83627a7ea2b9a17426cc082d2184bdab83c19",
+   "verdict": "match",
+   "bytes": 16246
+  },
+  {
+   "object": "gate_copy.GATE82.a1",
+   "path": "dist/gates/GATE82.a1.py",
+   "registered": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+   "measured": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+   "verdict": "match",
+   "bytes": 6080
+  },
+  {
+   "object": "gate_copy.GATE82.a2",
+   "path": "dist/gates/GATE82.a2.py",
+   "registered": "8d103ce3aece5305cec6908866ebdf2848c4be8cb9158d41e257b5601891cbd1",
+   "measured": "8d103ce3aece5305cec6908866ebdf2848c4be8cb9158d41e257b5601891cbd1",
+   "verdict": "match",
+   "bytes": 6120
   },
   {
    "object": "s1.serving/calllog.py",

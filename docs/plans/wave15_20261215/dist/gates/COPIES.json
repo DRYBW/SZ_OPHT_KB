@@ -1,0 +1,65 @@
+{
+ "record": "GATE_COPIES",
+ "wave": "1.5-A",
+ "annex_a": {
+  "GATE153": {
+   "source": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py",
+   "line": 13,
+   "old": "sys.path.insert(0, \"/mnt/D/EyeKB/mcp_server\")",
+   "new": "sys.path.insert(0, os.environ.get(\"EYEKB_GATE_CORE_ROOT\", \"/mnt/D/EyeKB/mcp_server\"))",
+   "os_import_line": 11
+  },
+  "GATE82": {
+   "source": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py",
+   "line": 20,
+   "old": "sys.path.insert(0, \"/mnt/D/EyeKB/mcp_server\")",
+   "new": "sys.path.insert(0, os.environ.get(\"EYEKB_GATE_CORE_ROOT\", \"/mnt/D/EyeKB/mcp_server\"))",
+   "os_import_line": 17
+  }
+ },
+ "copies": {
+  "GATE153": {
+   "original": {
+    "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE153.py",
+    "sha256": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+    "bytes": 16206
+   },
+   "a1": {
+    "path": "dist/gates/GATE153.a1.py",
+    "sha256": "387c1e0446b0150f65391c558f20f2cc0bda2af2cc5141860b7349fc8aa1b7b6",
+    "bytes": 16206,
+    "byte_identical_to_original": true
+   },
+   "a2": {
+    "path": "dist/gates/GATE153.a2.py",
+    "sha256": "3916d8ba9427183dadd8e35765d83627a7ea2b9a17426cc082d2184bdab83c19",
+    "bytes": 16246,
+    "differs_on_lines": [
+     13
+    ]
+   }
+  },
+  "GATE82": {
+   "original": {
+    "path": "/mnt/D/EyeKB/plans/panel_ops_20261203/GATE82.py",
+    "sha256": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+    "bytes": 6080
+   },
+   "a1": {
+    "path": "dist/gates/GATE82.a1.py",
+    "sha256": "70b331254acd135722baa8948b17459f057265fd3087a1669c71177a084dcaca",
+    "bytes": 6080,
+    "byte_identical_to_original": true
+   },
+   "a2": {
+    "path": "dist/gates/GATE82.a2.py",
+    "sha256": "8d103ce3aece5305cec6908866ebdf2848c4be8cb9158d41e257b5601891cbd1",
+    "bytes": 6120,
+    "differs_on_lines": [
+     20
+    ]
+   }
+  }
+ },
+ "problems": []
+}

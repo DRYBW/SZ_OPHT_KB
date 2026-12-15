@@ -75,6 +75,14 @@ def main(argv):
     for gate, spec in d["expected_identity_multisets"].items():
         rows.append(check(f"expected_identity.{gate}", spec["path"], spec["sha256"]))
 
+    # -- gate originals and the arm copies (annex A / §4.1) ------------------------------------
+    for group, members in (d.get("gate_originals") or {}).items():
+        for gate, spec in members.items():
+            rows.append(check(f"gate_original.{group}.{gate}", spec["path"], spec["sha256"]))
+    for gate, spec in (d.get("expected_copy_identities") or {}).items():
+        for arm_file, entry in spec.items():
+            rows.append(check(f"gate_copy.{gate}.{arm_file}", entry["path"], entry["sha256"]))
+
     # -- S1 inventory, both sides -------------------------------------------------------------
     for item in d["s1_inventory"]:
         p = Path(item["abspath"])
