@@ -1461,5 +1461,13 @@
    "excluded_nonadult_units": null,
    "source": "/mnt/D/OcularKB/data/GSE158629/GSE158629_scrRNA_RPE_donors1-4.RData.gz"
   }
+ },
+ "source_errata": {
+  "date": "2026-12-16",
+  "errata_file": "ERRATA_HRA_MISLABEL_20261216 (errata record; not distributed in this repository)",
+  "legacy_label": "HRA006282 = optic_nerve; HRA000728 = trabecular_meshwork + ciliary_body",
+  "legacy_label_where": "directory path text in by_tissue.<tissue>.source (legacy mislabelled directory names)",
+  "correct_source": "optic_nerve: CELLxGENE collection 05e3d0fc-c9dd-4f14-9163-2b242b3bb5c2; dataset 3c364ffe-d599-44d5-a77f-6c5fd7038cf6; dataset_version b27057d6-a6a0-40e8-a4ba-5373a03746d2; trabecular_meshwork + ciliary_body: CELLxGENE collection 0cbf8ef8-87bd-4b51-8521-ec3f68183e11; dataset 978a566a-dc27-478d-b306-26daba116c1f; dataset_version aa6ebee3-68cc-41b4-80b2-5ef5c3317e14",
+  "note": "The directory names are a legacy mislabel (HRA006282 = GSA-Human fetal retina study PRJCA021844 / PMID 40055379; HRA000728 = Human keratoconus study PRJCA004735 / PMID 35821117) and are unrelated to this entry; path fields are kept unchanged."
  }
 }

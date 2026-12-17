@@ -56,6 +56,42 @@ D002 = "/mnt/D/OcularKB/data/D002_ocularsurface/D002_allcells_578K.h5ad"
 INVENTORY = "/mnt/D/OcularKB/plans/tissue_reference_inventory_20260923/inventory.json"
 OLD_RETINA = EYEKB / "kb/priors/composition/human_retina.json"
 GEN = "build_baselines.py (KB1v2 t_16c3e020; KB2c separate developmental axis t_be336eee)"
+
+# ---- provenance errata (2026-12-16): legacy directory-name mislabel HRA006282 / HRA000728 ----
+ERRATA_FILE = "ERRATA_HRA_MISLABEL_20261216 (errata record; not distributed in this repository)"
+_ERRATA_COL_ON = ("CELLxGENE collection 05e3d0fc-c9dd-4f14-9163-2b242b3bb5c2; "
+                  "dataset 3c364ffe-d599-44d5-a77f-6c5fd7038cf6; "
+                  "dataset_version b27057d6-a6a0-40e8-a4ba-5373a03746d2")
+_ERRATA_COL_TMCB = ("CELLxGENE collection 0cbf8ef8-87bd-4b51-8521-ec3f68183e11; "
+                    "dataset 978a566a-dc27-478d-b306-26daba116c1f; "
+                    "dataset_version aa6ebee3-68cc-41b4-80b2-5ef5c3317e14")
+SOURCE_ERRATA_OPTIC_NERVE = {
+    "date": "2026-12-16",
+    "errata_file": ERRATA_FILE,
+    "legacy_label": "HRA006282",
+    "legacy_label_where": "directory/file name (HRA006282_optic_nerve/) and the former title / evidence_source / sources[].label text",
+    "correct_source": _ERRATA_COL_ON,
+    "note": "HRA006282 is a different study in GSA-Human (Spatiotemporal transcriptome of the developing human retina; PRJCA021844 / PMID 40055379) and is unrelated to this entry. The directory name and the path fields are a legacy mislabel and are kept unchanged.",
+}
+SOURCE_ERRATA_TMCB = {
+    "date": "2026-12-16",
+    "errata_file": ERRATA_FILE,
+    "legacy_label": "HRA000728",
+    "legacy_label_where": "directory/file name (HRA000728_tm_cb/) and the local_path / sources[].path path text (title and evidence_source carry no HRA accession)",
+    "correct_source": _ERRATA_COL_TMCB,
+    "note": "HRA000728 is a different study in GSA-Human (Human keratoconus study; PRJCA004735 / PMID 35821117) and is unrelated to this entry. The directory name and the path fields are a legacy mislabel and are kept unchanged.",
+}
+SOURCE_ERRATA_STAGE_DISCLOSURE = {
+    "date": "2026-12-16",
+    "errata_file": ERRATA_FILE,
+    "legacy_label": "HRA006282 = optic_nerve; HRA000728 = trabecular_meshwork + ciliary_body",
+    "legacy_label_where": "directory path text in by_tissue.<tissue>.source (legacy mislabelled directory names)",
+    "correct_source": "optic_nerve: " + _ERRATA_COL_ON + "; trabecular_meshwork + ciliary_body: " + _ERRATA_COL_TMCB,
+    "note": "The directory names are a legacy mislabel (HRA006282 = GSA-Human fetal retina study PRJCA021844 / PMID 40055379; HRA000728 = Human keratoconus study PRJCA004735 / PMID 35821117) and are unrelated to this entry; path fields are kept unchanged.",
+}
+SOURCE_ERRATA_BY_TISSUE = {"optic_nerve": SOURCE_ERRATA_OPTIC_NERVE,
+                           "trabecular_meshwork": SOURCE_ERRATA_TMCB,
+                           "ciliary_body": SOURCE_ERRATA_TMCB}
 TODAY = "2026-09-23"
 
 USAGE_SCOPE = ("Usage scope (fixed by the 6.1sol T2 adjudication): this baseline = identity reference + "
@@ -634,7 +670,7 @@ def build_ocular_surface():
     return entry
 
 
-# ------------------------------------------------- optic_nerve (HRA006282 / OA-D003)
+# ------------------------------------------------- optic_nerve (CELLxGENE 05e3d0fc / OA-D003; legacy directory label HRA006282)
 ON = "/mnt/D/OcularKB/data/HRA006282_optic_nerve/HRA006282_optic_nerve.h5ad"
 ON_TISSUE_LABEL = {"cranial nerve II": "ON (Optic Nerve)",
                    "optic disc": "ONH (Optic Nerve Head/Papilla)"}
@@ -706,7 +742,7 @@ def build_optic_nerve():
         "schema": "eyekb-baseline/1.0",
         "entry_id": "baseline_human_optic_nerve",
         "tissue": "optic_nerve", "species": "human",
-        "title": "Composition baseline: Human (normal) optic nerve + optic nerve head snRNA adult-only master file (OA-D003 HRA006282, donor-level conditional reference distribution, KB2c developmental axis listed separately).",
+        "title": "Composition baseline: Human (normal) optic nerve + optic nerve head snRNA adult-only master file (OA-D003 CELLxGENE 05e3d0fc, donor-level conditional reference distribution, KB2c developmental axis listed separately).",
         "status": "filled_donor_level",
         "generated": TODAY, "generator": GEN, "card": "t_bad1fbab",
         "anchor": {
@@ -729,7 +765,7 @@ def build_optic_nerve():
                        + " (sample_preservation=frozen in liquid nitrogen; collection=surgical resection)",
             "Donor count": f"{n_donors} unique donor_id; stratified by source|site|donor yielding {main_nd} donor units",
             "Count denominator": f"{n:,} nuclei (majorclass fully annotated)",
-            "Evidence source": "Local empirical recalculation (A) + CELLxGENE HRA006282 collection official annotations (portal) + Registry OA-D003.",
+            "Evidence source": "Local empirical recalculation (A) + CELLxGENE 05e3d0fc collection (dataset 3c364ffe / version b27057d6) official annotations (portal) + Registry OA-D003.",
         },
         "usage_scope": USAGE_SCOPE,
         "evidence_grades": EVIDENCE_GRADES,
@@ -769,7 +805,7 @@ def build_optic_nerve():
             {"sid": "ON_LOCAL", "kind": "dataset", "label": f"Local file {ON}", "path": ON,
              "computation": f"{__file__} build_optic_nerve()"},
             {"sid": "ON_PORTAL", "kind": "dataset",
-             "label": "Human Optic Nerve / Optic Nerve Head Atlas, CELLxGENE collection HRA006282 "
+             "label": "Human Optic Nerve / Optic Nerve Head Atlas, CELLxGENE collection 05e3d0fc "
                       "(portal official annotation; registry OA-D003, verified 2026-08-11)",
              "url": "https://cellxgene.cziscience.com/collections/05e3d0fc-c9dd-4f14-9163-2b242b3bb5c2"},
         ],
@@ -798,11 +834,13 @@ def build_optic_nerve():
     return entry
 
 
-# ------------------------------------------------- TM + CB (HRA000728_tm_cb / HASA)
+# ------------------------------------------------- TM + CB (legacy directory label HRA000728_tm_cb / HASA)
 # Local file is actually a HASA anterior segment snRNA integration artifact (obs study=chen_tm_cb + sanes_GSE199013);
 # t_6f5cc731 inventory: TM primary reference base = GSE199013/HASA (OA-D004=OA-D016) snRNA 1,102,250 nuclei ——
 # Precisely matches the measured n=1,102,250 in this file; identified as the same resource. Directory name HRA000728 and registry OA-D028
 # (Keratoconus cornea) Name mismatch — content adjudication takes precedence; registry misalignment logged separately; this entry does not cite OA-D028.
+# Provenance erratum (2026-12-16): the true source is CELLxGENE collection 0cbf8ef8 / dataset 978a566a (version aa6ebee3);
+# see ERRATA_HRA_MISLABEL_20261216 (errata record; not distributed in this repository)
 TMCB = "/mnt/D/OcularKB/data/HRA000728_tm_cb/HRA000728_tm_cb.h5ad"
 TMCB_UVEA_EXCLUDED = 53406  # tissue=uvea component (5 donors, including sanes layer) excluded from TM/CB sections
 
@@ -1404,6 +1442,18 @@ def render_md(e):
             L.append(f"| `{s['sid']}` | {s.get('kind','')} | {s.get('label','')} "
                      f"{'(PMID '+str(s.get('pmid'))+')' if s.get('pmid') else ''} |")
         L.append("")
+    if e.get("source_errata"):
+        se = e["source_errata"]
+        L.append("---")
+        L.append("")
+        L.append(f"## Source errata ({se.get('date', '')})")
+        L.append("")
+        L.append(f"- Provenance accession erratum: legacy label `{se.get('legacy_label', '')}`"
+                 f" ({se.get('legacy_label_where', '')}); true source = {se.get('correct_source', '')}.")
+        L.append(f"- {se.get('note', '')}")
+        L.append(f"- See `{se.get('errata_file', '')}`; machine-readable copy: top-level `source_errata` block"
+                 f" in `{e.get('tissue', '')}.json`.")
+        L.append("")
     return "\n".join(L) + "\n"
 
 
@@ -1447,6 +1497,8 @@ def main():
                 tids[key]: sha256_obj({"tier": tids[key],
                                        "organism_stage": e["organism_stage"],
                                        "donor_level_main": e.get("donor_level_main")})}
+        if e.get("tissue") in SOURCE_ERRATA_BY_TISSUE and str(e.get("entry_id", "")).startswith("baseline_human_"):
+            e["source_errata"] = dict(SOURCE_ERRATA_BY_TISSUE[e["tissue"]])
     index = {"schema": "eyekb-baselines-index/1.1", "generated": TODAY,
              "generator": GEN, "card": "t_be336eee",
              "supersedes": "index 1.0 (card t_16c3e020)",
@@ -1501,7 +1553,8 @@ def main():
                     "card": "t_be336eee",
                     "note": "KB2c red line 2: in adult baseline, all non-adult donors/unknown sources disclosed row by row; "
                             "fetal period measured value=0 (contamination source is actually newborn/child/adolescent).",
-                    "by_tissue": disc}, ensure_ascii=False, indent=1), encoding="utf-8")
+                    "by_tissue": disc,
+                    "source_errata": SOURCE_ERRATA_STAGE_DISCLOSURE}, ensure_ascii=False, indent=1), encoding="utf-8")
     dl = ["# Developmental Axis Row-by-Row Disclosure Table (KB2c t_be336eee — Red Line 2: Silent omission prohibited)", "",
           f"> schema: eyekb-stage-disclosure/1.0 | Generated: {TODAY} | Generator: {GEN}",
           "> Adult main archive = donor_age>=18y (Adjudication Q2); The table below lists all non-adult donor units for each filled entry.",
@@ -1519,6 +1572,10 @@ def main():
                 dl.append(f"- unknown disclosure: {x.get('source')} — {x.get('rule')}; "
                           f"Literature grade: {x.get('literature_grade_B','')}")
         dl.append("")
+    dl += ["---", "",
+           "## Source errata (2026-12-16)", "",
+           "- The directory names `HRA006282_optic_nerve/` and `HRA000728_tm_cb/` in `by_tissue.<tissue>.source` are legacy mislabels; the true sources are CELLxGENE collections `05e3d0fc` (dataset `3c364ffe`) and `0cbf8ef8` (dataset `978a566a`). Path fields are kept unchanged.",
+           f"- See `{ERRATA_FILE}`; machine-readable copy: top-level `source_errata` block in `_STAGE_DISCLOSURE.json`.", ""]
     (OUT_DIR / "_STAGE_DISCLOSURE.md").write_text("\n".join(dl) + "\n", encoding="utf-8")
     # ---- KB2c Q5: Fetal/developing transitional state concept entries (no actual computation) ----
     fetal = {

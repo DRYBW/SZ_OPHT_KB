@@ -54,3 +54,9 @@
 ## RPE (Main record organism_stage=unknown)
 - unknown disclosure: GSE158629 cells_meta (all 4 donors) — no age column → silent assignment to adult prohibited (Red Line 2); Literature level: GEO: 'RPE cells were isolated from four adult human donor eyes'
 
+---
+
+## Source errata (2026-12-16)
+
+- The directory names `HRA006282_optic_nerve/` and `HRA000728_tm_cb/` in `by_tissue.<tissue>.source` are legacy mislabels; the true sources are CELLxGENE collections `05e3d0fc` (dataset `3c364ffe`) and `0cbf8ef8` (dataset `978a566a`). Path fields are kept unchanged.
+- See `ERRATA_HRA_MISLABEL_20261216 (errata record; not distributed in this repository)`; machine-readable copy: top-level `source_errata` block in `_STAGE_DISCLOSURE.json`.

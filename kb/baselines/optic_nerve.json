@@ -3,7 +3,7 @@
  "entry_id": "baseline_human_optic_nerve",
  "tissue": "optic_nerve",
  "species": "human",
- "title": "Composition baseline: Human (normal) optic nerve + optic nerve head snRNA adult-only master file (OA-D003 HRA006282, donor-level conditional reference distribution, KB2c developmental axis listed separately).",
+ "title": "Composition baseline: Human (normal) optic nerve + optic nerve head snRNA adult-only master file (OA-D003 CELLxGENE 05e3d0fc, donor-level conditional reference distribution, KB2c developmental axis listed separately).",
  "status": "filled_donor_level",
  "generated": "2026-09-23",
  "generator": "build_baselines.py (KB1v2 t_16c3e020; KB2c developmental axis single column t_be336eee)",
@@ -24,7 +24,7 @@
   "dissociation_method": "mechanical dissociation,enzymatic dissociation×813,508 nuclei; mechanical dissociation,centrifugation×146,121 nuclei (sample_preservation=frozen in liquid nitrogen; collection=surgical resection).",
   "donor_count": "Primary tier adult-only 74 donors / 98 donor units; control tier adult_pool 83 donors / 107 units (includes 9 non-adult donors including newborn 15,177 nuclei → see excluded_nonadult_units row-by-row)",
   "counting_denominator": "959,629 nuclei (majorclass fully annotated).",
-  "evidence_source": "Local empirical recalculation (A) + CELLxGENE HRA006282 collection official annotations (portal) + Registry OA-D003."
+  "evidence_source": "Local empirical recalculation (A) + CELLxGENE 05e3d0fc collection (dataset 3c364ffe / version b27057d6) official annotations (portal) + Registry OA-D003."
  },
  "usage_scope": "Usage scope (6.1sol T2 adjudication fixed): This baseline = identity reference for cell composition captured by this sampling material under this experimental workflow + background control; **must not be treated as a composition compliance threshold**. Sampling subjects of disease surgical materials ≠ healthy organs (e.g., PDR fibrovascular membrane must not be validated against healthy retina composition acceptance); appearance of identities outside the annotation data list → trigger unexpected flag only, do not force change to in-list identities (label acceptance requires contextual consistency check, not whitelist positioning).",
  "evidence_grades": {
@@ -3357,7 +3357,7 @@
   {
    "sid": "ON_PORTAL",
    "kind": "dataset",
-   "label": "Human Optic Nerve / Optic Nerve Head Atlas, CELLxGENE collection HRA006282 (portal official annotations; registry OA-D003, verified 2026-08-11).",
+   "label": "Human Optic Nerve / Optic Nerve Head Atlas, CELLxGENE collection 05e3d0fc (portal official annotations; registry OA-D003, verified 2026-08-11).",
    "url": "https://cellxgene.cziscience.com/collections/05e3d0fc-c9dd-4f14-9163-2b242b3bb5c2"
   }
  ],
@@ -4073,5 +4073,13 @@
  "identity_signature": {
   "baseline_human_optic_nerve__adult_only__kb2c": "sha256:04ed21d9e901a33d18bc424e039086fc35c699e1efafa7955b7dfd067ed48169",
   "baseline_human_optic_nerve__adult_pool__v1.0": "sha256:ae33cb20e12c6b8a3e1e87af05fb9d76b821b046796ff17dec0ff2e9bd06eac9"
+ },
+ "source_errata": {
+  "date": "2026-12-16",
+  "errata_file": "ERRATA_HRA_MISLABEL_20261216 (errata record; not distributed in this repository)",
+  "legacy_label": "HRA006282",
+  "legacy_label_where": "directory/file name (HRA006282_optic_nerve/) and the former title / evidence_source / sources[].label text",
+  "correct_source": "CELLxGENE collection 05e3d0fc-c9dd-4f14-9163-2b242b3bb5c2; dataset 3c364ffe-d599-44d5-a77f-6c5fd7038cf6; dataset_version b27057d6-a6a0-40e8-a4ba-5373a03746d2",
+  "note": "HRA006282 is a different study in GSA-Human (Spatiotemporal transcriptome of the developing human retina; PRJCA021844 / PMID 40055379) and is unrelated to this entry. The directory name and the path fields are a legacy mislabel and are kept unchanged."
  }
 }

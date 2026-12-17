@@ -13,7 +13,7 @@
 | nAMD/GA | RPE_choroid | adult | **placeholder** | Tissue-side RPE/choroid baseline is currently skeletal → backfill W1 skeleton before addressing disease cells |
 | RRD | subretinal/ERM membrane | adult | **placeholder** | GSE165784 RRD-ERM n=1 —— Single sample can only report 'observed in this sample', no universal entry created (T3) |
 | ERM (idiopathic) | membrane | adult | **placeholder** | Same material as PDR membrane but different disease — reuse concept ID, establish separate cell |
-| glaucoma | optic_nerve_RGC | adult | **placeholder** | Tissue-side optic_nerve skeleton mapping backfilled (HRA006282 locally computable) |
+| glaucoma | optic_nerve_RGC | adult | **placeholder** | Tissue-side optic_nerve skeleton mapping backfilled (CELLxGENE 05e3d0fc locally computable) |
 | keratoconus | cornea | adult | **placeholder** | Tissue-side ocular_surface baseline filled → lowest evidence threshold for this cell |
 | Fuchs/endothelial decompensation | corneal_endothelium | adult | **placeholder** | D002 endothelial layer has only 404 cells, expand tissue baseline first |
 | uveitis (intermediate) | vitreous | adult | **placeholder** | Shares material concept with PDR__vitreous |
@@ -35,3 +35,5 @@
 | ROP (Retinopathy of Prematurity) | developing_retina_vascular | **fetal_neonatal** | RESERVED —— Developmental axis vascular proliferative disease, never pooled/cross-referenced with PDR adult cells; Prerequisite for filling = developmental data/literature anchors + passing adjudication |
 
 > Placeholder implementation for Architecture Rule 6: Adult cell array rows=12 remains unchanged (regression lock), reserved cells use independent key development_axis_reservations (dual lock).
+
+> Source errata (2026-12-16): `HRA006282` is a legacy mislabel; the true source is CELLxGENE collection `05e3d0fc` (dataset `3c364ffe` / version `b27057d6`); see `ERRATA_HRA_MISLABEL_20261216 (errata record; not distributed in this repository)`.

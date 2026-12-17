@@ -171,3 +171,10 @@
 | `CILIARY_BODY_LOCAL` | dataset | Local file /mnt/D/OcularKB/data/HRA000728_tm_cb/HRA000728_tm_cb.h5ad |
 | `CILIARY_BODY_HASA` | dataset | HASA/anterior segment snRNA collection (t_6f5cc731 inventory mapping OA-D004/OA-D016; this section = the ciliary_body component of its chen_tm_cb+sanes integration) |
 
+---
+
+## Source errata (2026-12-16)
+
+- Provenance accession erratum: the directory/file name `HRA000728_tm_cb/` is a legacy mislabel; the data are CELLxGENE collection `0cbf8ef8` (dataset `978a566a` / version `aa6ebee3`), **not** GSA-Human HRA000728 (that accession belongs to another study: Human keratoconus study, PRJCA004735 / PMID 35821117).
+- The title / evidence-source fields carry no HRA accession; only `local_path` / `sources[].path` and the source-list path carry the legacy label, and those path fields are kept unchanged.
+- See `ERRATA_HRA_MISLABEL_20261216 (errata record; not distributed in this repository)`; machine-readable copy: top-level `source_errata` block in `ciliary_body.json`.

@@ -1,4 +1,4 @@
-# Composition Baseline: Human (Normal) Optic Nerve + Optic Disc snRNA adult-only main archive (OA-D003 HRA006282, donor-level conditional reference distribution, KB2c developmental axis listed separately)
+# Composition Baseline: Human (Normal) Optic Nerve + Optic Disc snRNA adult-only main archive (OA-D003 CELLxGENE 05e3d0fc, donor-level conditional reference distribution, KB2c developmental axis listed separately)
 
 > schema: `eyekb-baseline/1.1` | entry_id: `baseline_human_optic_nerve` | Status: filled_donor_level | Developmental Axis: **organism_stage=adult** | Generated: 2026-09-23 | Card: t_bad1fbab
 > **KB3 development record (Card t_5425a7ca)**: development_stage=**adult** —— KB3 prohibition (PI Red Line 2026-09-23): developmental data must not enter the adult baseline statistical pool, and vice versa —— fetal ≠ adult for the same tissue; adult/fetal do not serve as mutual references.
@@ -31,7 +31,7 @@
 - **Dissociation Method**: mechanical dissociation,enzymatic dissociation×813,508 nuclei; mechanical dissociation,centrifugation×146,121 nuclei (sample_preservation=frozen in liquid nitrogen; collection=surgical resection)
 - **Donor Count**: Main archive adult-only 74 donors / 98 donor units; Contrast archive adult_pool 83 donors / 107 units (includes 9 non-adult donors including newborn 15,177 nuclei → row-by-row details see excluded_nonadult_units)
 - **Counting Denominator**: 959,629 nuclei (majorclass fully annotated)
-- **Evidence Source**: Local measured recalculation (A) + CELLxGENE HRA006282 collection official annotation (portal) + Registry OA-D003
+- **Evidence Source**: Local measured recalculation (A) + CELLxGENE 05e3d0fc collection (dataset 3c364ffe / version b27057d6) official annotation (portal) + Registry OA-D003
 
 ## Primary Reference: Donor-level conditional reference distribution (excluding sorting design layer)
 > ⚠ KB3 prohibition (PI red line 2026-09-23): Developmental-stage data must not enter adult baseline statistical pools, and vice versa —— fetal ≠ adult for the same tissue; adult/fetal are not mutual references.
@@ -317,5 +317,12 @@
 | sid | Type | Label |
 |---|---|---|
 | `ON_LOCAL` | dataset | Local file /mnt/D/OcularKB/data/HRA006282_optic_nerve/HRA006282_optic_nerve.h5ad |
-| `ON_PORTAL` | dataset | Human Optic Nerve / Optic Nerve Head Atlas, CELLxGENE collection HRA006282 (portal official annotation; registry OA-D003, verified 2026-08-11) |
+| `ON_PORTAL` | dataset | Human Optic Nerve / Optic Nerve Head Atlas, CELLxGENE collection 05e3d0fc (portal official annotation; registry OA-D003, verified 2026-08-11) |
 
+---
+
+## Source errata (2026-12-16)
+
+- Provenance accession erratum: the directory/file name `HRA006282_optic_nerve/` is a legacy mislabel; the data are CELLxGENE collection `05e3d0fc` (dataset `3c364ffe` / version `b27057d6`), **not** GSA-Human HRA006282 (that accession belongs to another study: fetal retina spatiotemporal transcriptome, PRJCA021844 / PMID 40055379).
+- See `ERRATA_HRA_MISLABEL_20261216 (errata record; not distributed in this repository)`; path fields (`local_path` / `path` / `sources[].path`) are kept unchanged (they mirror the real file name on disk).
+- Machine-readable copy: top-level `source_errata` block in `optic_nerve.json`.

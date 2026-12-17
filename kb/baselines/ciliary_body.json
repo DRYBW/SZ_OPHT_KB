@@ -1248,5 +1248,13 @@
  "identity_signature": {
   "baseline_human_ciliary_body__adult_only__kb2c": "sha256:cae64435669886a46bca669fe454ee0f5a63e531bcde0dfb349e40e9d18dcb31",
   "baseline_human_ciliary_body__adult_pool__v1.0": "sha256:bc6209994212835d719554490832c6100c0ab12d793672f3196029a9dcf16bc1"
+ },
+ "source_errata": {
+  "date": "2026-12-16",
+  "errata_file": "ERRATA_HRA_MISLABEL_20261216 (errata record; not distributed in this repository)",
+  "legacy_label": "HRA000728",
+  "legacy_label_where": "directory/file name (HRA000728_tm_cb/) and the local_path / sources[].path path text (title and evidence_source carry no HRA accession)",
+  "correct_source": "CELLxGENE collection 0cbf8ef8-87bd-4b51-8521-ec3f68183e11; dataset 978a566a-dc27-478d-b306-26daba116c1f; dataset_version aa6ebee3-68cc-41b4-80b2-5ef5c3317e14",
+  "note": "HRA000728 is a different study in GSA-Human (Human keratoconus study; PRJCA004735 / PMID 35821117) and is unrelated to this entry. The directory name and the path fields are a legacy mislabel and are kept unchanged."
  }
 }

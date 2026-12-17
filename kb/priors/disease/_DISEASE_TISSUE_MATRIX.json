@@ -65,7 +65,7 @@
    "disease": "glaucoma",
    "material": "optic_nerve_RGC",
    "status": "placeholder",
-   "note": "Optic_nerve skeleton on tissue side backfilled with mapping (HRA006282 locally computable)",
+   "note": "Optic_nerve skeleton on tissue side backfilled with mapping (CELLxGENE 05e3d0fc locally computable)",
    "organism_stage": "adult",
    "development_axis": "adult"
   },
@@ -117,5 +117,13 @@
   }
  ],
  "kb3_note": "KB3 (t_5425a7ca): Development axis promoted to explicit matrix column development_axis; current 12 cells all adult (hardcoded); disease cells on development axis use development_axis_reservations placeholder (prevents mixing with adult cells, dual-lock regression).",
- "kb3_card": "t_5425a7ca"
+ "kb3_card": "t_5425a7ca",
+ "source_errata": {
+  "date": "2026-12-16",
+  "errata_file": "ERRATA_HRA_MISLABEL_20261216 (errata record; not distributed in this repository)",
+  "legacy_label": "HRA006282",
+  "legacy_label_where": "note text of the glaucoma x optic_nerve_RGC row (former wording 'HRA006282 locally computable')",
+  "correct_source": "CELLxGENE collection 05e3d0fc-c9dd-4f14-9163-2b242b3bb5c2; dataset 3c364ffe-d599-44d5-a77f-6c5fd7038cf6; dataset_version b27057d6-a6a0-40e8-a4ba-5373a03746d2",
+  "note": "HRA006282 is a different study in GSA-Human (Spatiotemporal transcriptome of the developing human retina; PRJCA021844 / PMID 40055379) and is unrelated to this matrix; the optic_nerve skeleton refers to CELLxGENE 05e3d0fc."
+ }
 }

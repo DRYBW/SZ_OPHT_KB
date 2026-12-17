@@ -24,6 +24,19 @@ OLD = json.loads((DIS_DIR / "proliferative_DR.json").read_text(encoding="utf-8")
 TODAY = "2026-09-23"
 GEN = "build_disease_v2.py (KB1v2 t_16c3e020)"
 
+# ---- provenance errata (2026-12-16): legacy directory-name mislabel HRA006282 (optic_nerve) ----
+ERRATA_FILE = "ERRATA_HRA_MISLABEL_20261216 (errata record; not distributed in this repository)"
+SOURCE_ERRATA_MATRIX = {
+    "date": "2026-12-16",
+    "errata_file": ERRATA_FILE,
+    "legacy_label": "HRA006282",
+    "legacy_label_where": "note text of the glaucoma x optic_nerve_RGC row (former wording 'HRA006282 locally computable')",
+    "correct_source": ("CELLxGENE collection 05e3d0fc-c9dd-4f14-9163-2b242b3bb5c2; "
+                       "dataset 3c364ffe-d599-44d5-a77f-6c5fd7038cf6; "
+                       "dataset_version b27057d6-a6a0-40e8-a4ba-5373a03746d2"),
+    "note": "HRA006282 is a different study in GSA-Human (Spatiotemporal transcriptome of the developing human retina; PRJCA021844 / PMID 40055379) and is unrelated to this matrix; the optic_nerve skeleton refers to CELLxGENE 05e3d0fc.",
+}
+
 # ---------------------------------------------------------------- Concept ID mapping
 # (concept_id, canonical name, Chinese, synonyms, original naming source, hierarchy, notes)
 CONCEPTS = [
@@ -229,7 +242,7 @@ MATRIX_ROWS = [
     ("nAMD/GA", "RPE_choroid", "placeholder", "Tissue baseline side RPE/choroid currently skeleton → backfill W1 skeleton first before discussing disease grids"),
     ("RRD", "subretinal/ERM membrane", "placeholder", "GSE165784 RRD-ERM n=1 — Single sample may only report 'observed in this sample'; no universal entry created (T3)"),
     ("ERM (idiopathic)", "membrane", "placeholder", "Same material as PDR membrane but different disease — reuse concept ID, establish separate cell"),
-    ("glaucoma", "optic_nerve_RGC", "placeholder", "Optic_nerve skeleton on tissue side backfilled with mapping (HRA006282 locally computable)"),
+    ("glaucoma", "optic_nerve_RGC", "placeholder", "Optic_nerve skeleton on tissue side backfilled with mapping (CELLxGENE 05e3d0fc locally computable)"),
     ("keratoconus", "cornea", "placeholder", "Ocular_surface baseline on tissue side filled → lowest evidence threshold for this cell"),
     ("Fuchs/endothelial decompensation", "corneal_endothelium", "placeholder", "D002 endothelium has only 404 cells; expand baseline side first"),
     ("Uveitis (intermediate type)", "vitreous", "placeholder", "Shares material concept with PDR__vitreous"),
@@ -330,6 +343,9 @@ def render_matrix_md():
           "5. Each cell links to: Tissue baseline file ↔ RAG reason-tag (evidence_meta sidecar) ↔ Literature index page ↔ Concept table (W5 four-way link).",
           "6. **Developmental axis separate column (KB2c)**: grid keys include organism_stage; adult disease grids only accept adult materials, "
           "Developmental disease samples (e.g., pediatric ROP membrane) form separate new grids, prohibited from merging into adult grids (PI red line).", ""]
+    L += ["> Source errata (2026-12-16): `HRA006282` is a legacy mislabel; the true source is CELLxGENE "
+           "collection `05e3d0fc` (dataset `3c364ffe` / version `b27057d6`); see "
+           f"`{ERRATA_FILE}`."]
     return "\n".join(L)
 
 
@@ -359,7 +375,8 @@ def main():
                        "Never merge cells, never serve as mutual references (these fetal/preterm infant entities are incorrect even if from the same tissue as adult counterparts)."
                        "Cell-filling prerequisite = obtain developmental-stage material/literature anchor (e.g., ROP retinal organoid or cadaveric single-cell data—both must first pass"
                        "Discipline for separating the developmental axis; grid-filling actions must pass adjudication and synchronously update regression double-locks (rows/reservations)."),
-              "reserved_by": {"card": "t_5425a7ca", "date": "2026-09-24"}}]}
+              "reserved_by": {"card": "t_5425a7ca", "date": "2026-09-24"}}],
+          "source_errata": SOURCE_ERRATA_MATRIX}
     (DIS_DIR / "_DISEASE_TISSUE_MATRIX.json").write_text(
         json.dumps(mx, ensure_ascii=False, indent=1), encoding="utf-8")
     (DIS_DIR / "_DISEASE_TISSUE_MATRIX.md").write_text(render_matrix_md(), encoding="utf-8")
