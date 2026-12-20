@@ -97,6 +97,12 @@ def search_literature(cell_type, species=None, tissue=None, top_k=5,
     hard filter on that stage; the gate stands down so the stage's own papers stay reachable
     (fetal/developing material is listed separately, never deleted). Without this pass-through the
     gate would be a one-way door: fetal work excluded from the adult face and unreachable by request.
+
+    Same-study de-duplication (2026-10-27): where a study sits in the library as both a preprint and
+    its published version, the answer keeps the published copy and drops the preprint, so one study
+    uses one slot. Display-only -- the library keeps both records and nothing is re-ranked beyond the
+    freed slot. High-confidence pairs only (map built from the library by build_preprint_pairs.py);
+    switch EYEKB_PREPRINT_DEDUP=0 restores the pre-feature answer exactly.
     """
     db_dir = str(db) if db else _default_db_dir()
     # Query-rewrite layer wiring point: rewrite only when an explicit query exists and the switch is
@@ -297,6 +303,20 @@ MARKER_LIBS = {"retina": MARKER_JSON,
     #   REGISTERED_DEFAULT_OFF: not part of the default `all` set unless EYEKB_ACT_ANTSEG is set;
     #   activation of the default surface requires separate PI approval. Rollback = delete this line.
     "antseg_v10": MARKER_DIR / "markers_v10_antseg_increment.json",
+    # optic_nerve_v12 = optic-nerve / optic-disc glia increment (2026-12-02):
+    #   3 entries, each with a CL id — oligodendrocyte (CL:0000128, panel identical to the
+    #   antseg_v10 registration, re-registered here because that copy is unreachable on optic nerve:
+    #   antseg_guard demotes it with out_of_declared_tissue_scope), oligodendrocyte precursor cell
+    #   (CL:0002453, new class), microglial cell (CL:0000129, snRNA-calibrated panel).
+    #   Candidate genes harvested from the project literature corpus (3,869 papers) restricted to
+    #   symbols in the assay, then validated per gene on CX15_optic_nerve_all with a pre-registered
+    #   two-segment rule (anchor: detected in <=5% of the strongest neighbour; support: ratio>=3 and
+    #   detection>=0.25). snRNA calibration note: anchor genes are naturally sparse in nuclear data
+    #   (TMEM119 0.046, CX3CR1 0.193), so the anchor segment is gated on exclusivity, not absolute
+    #   detection.
+    #   A/B on the 5,805,655-cell coverage set: 130/153 -> 134/153 (+4, paired bootstrap CI95
+    #   [1,8], P(delta>0)=0.985), no source decreasing. Rollback = delete this line.
+    "optic_nerve_v12": MARKER_DIR / "markers_v12_optic_nerve_increment.json",
     # lensiris_v11 = the lens/iris declared-gap increment (2026-10-21): 3 entries carrying the
     #   author-side class names that `docs/TISSUE_COVERAGE_DECLARATION.md` records as absent from
     #   the vocabulary (anterior lens cell CL:0002223, secondary lens fiber CL:0002225, pigmented
@@ -392,6 +412,19 @@ def _k9_act_enabled():
 # of 2026-10-20 (PI override, see `_antseg_act_enabled`).  Semantics: {0,false,off,no} = OFF;
 # unset/empty/any other value = ON.
 ANTSEG_DEFAULT_LIBS = ("antseg_v10",)
+
+
+# [OPTICV12 2026-12-02] optic-nerve glia increment whitelist. On the default `all` route because the
+# A/B gate (no source decreasing, +4/153) was met; {0,false,off,no} = OFF and reverts to the exact
+# pre-change bytes (verified on 14 fixed queries, see plans/optic_nerve_fill_20261202/bytes_*.json).
+OPTIC_V12_DEFAULT_LIBS = ("optic_nerve_v12",)
+
+
+
+def _optic_v12_act_enabled():
+    """env EYEKB_ACT_OPTIC — {0,false,off,no} = OFF; unset/empty/anything else = ON."""
+    v = (os.environ.get("EYEKB_ACT_OPTIC") or "").strip().casefold()
+    return v not in {"0", "false", "off", "no"}
 
 
 # [ONFIBRO t_42df17c2 · ACTIVATED 2026-10-22 by PI decision] whitelist for the optic-nerve
@@ -1038,6 +1071,8 @@ def _load_marker_dbs(library="all"):
             names = names + list(K9_DEFAULT_LIBS)  # [ACT t_abfebe59] k9_ocs append; no injectable lib names
         if _antseg_act_enabled():
             names = names + list(ANTSEG_DEFAULT_LIBS)  # [ANTSEG] non-retinal increment, ON since 2026-10-20
+        if _optic_v12_act_enabled():
+            names = names + list(OPTIC_V12_DEFAULT_LIBS)  # [OPTICV12] optic-nerve glia increment
         if _onfibro_act_enabled():
             names = names + list(ONFIBRO_DEFAULT_LIBS)  # [ONFIBRO] empty whitelist: appends nothing,
             # and the branch is kept so the OFF state is auditable rather than implicit
@@ -1051,7 +1086,7 @@ def _load_marker_dbs(library="all"):
         names = [lib]
     else:
         raise ValueError("library must be one of retina|membrane|retina_interneuron|retina_v6|"
-                         "face_v6|lacrimal_v6|k9_ocs|retina_v7|retina_dev|antseg_v10|"
+                         "face_v6|lacrimal_v6|k9_ocs|retina_v7|retina_dev|antseg_v10|optic_nerve_v12|"
                          "lensiris_v11|holefill_v12|onfibro_v13|subtype_v14|cl56_v15|all, got: "
                          + repr(library))
     dbs = []
@@ -2021,7 +2056,7 @@ def _reason_map():
 
 
 # ---------------------------------------------------------------- Tool 6: annotation evidence
-# Reader-facing evidence trail for a cell-type entry. This is a disclosure
+# [LINKSPINE 2026-10-21] Reader-facing evidence trail for a cell-type entry. This is a disclosure
 # surface: it reports what identifies an entry, where the knowledge came from, which pages describe
 # it and which papers in the shipped corpus back it. Like the retrieval service, it must not be
 # consumed as input to any score, weighting, ranking or confidence measure.
