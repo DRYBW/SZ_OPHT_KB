@@ -143,49 +143,14 @@ def list_kb_pages():
     return out
 
 
-def _first_heading(path):
-    """First markdown heading of a page, used only by the summary view."""
-    try:
-        with open(path, "r", encoding="utf-8") as fh:
-            for line in fh:
-                s = line.strip()
-                if s.startswith("#"):
-                    return s.lstrip("#").strip()
-                if s:
-                    return s[:80]
-    except OSError:
-        return None
-    return None
-
-
-def get_kb_page(scope, name="", summary=False):
+def get_kb_page(scope, name=""):
     """Read raw VK index pages. Whitelist anti-traversal:
     - only *.md inside kb/vk_literature_index/ allowed
     - name allows only [A-Za-z0-9_-]; after resolution the realpath must still be inside the
       whitelisted directory
-
-    summary=True returns the page inventory (one row per page: title, path, size) instead of the
-    full text. The catalogue page runs to ~139k characters, which is more than a caller usually
-    wants when it only needs to see what exists. summary only reshapes the response; it never
-    changes which pages are visible or how they are addressed, and the default path
-    (summary=False) is byte-identical to before.
     """
     scope = (scope or "").strip().lower()
     name = (name or "").strip()
-    if summary:
-        rows = []
-        for p in list_kb_pages():
-            fname = p["file"] if isinstance(p, dict) else os.path.basename(str(p))
-            f = (VK_DIR / fname).resolve()
-            ok = f.is_file()
-            rows.append({
-                "page": p.get("page") if isinstance(p, dict) else fname,
-                "scope": p.get("scope") if isinstance(p, dict) else None,
-                "exists": ok,
-                "chars": f.stat().st_size if ok else None,
-                "title": _first_heading(f) if ok else None,
-            })
-        return {"scope": "summary", "n_pages": len(rows), "pages": rows}
     if scope == "index":
         fname = "INDEX.md"
     elif scope == "topic":
@@ -323,77 +288,7 @@ MARKER_LIBS = {"retina": MARKER_JSON,
     #   52 donors / author_cell_type; donor-group-equal CPM log2FC; exclusive-first ranking; top 20;
     #   housekeeping genes excluded). Registered on the default `all` route; rollback = delete this
     #   line + the whitelist row below.
-    "choroid_v16": MARKER_DIR / "markers_v16_choroid_increment.json",
-    # lensiris_v11 = the lens/iris declared-gap increment (2026-10-21): 3 entries carrying the
-    #   author-side class names that `docs/TISSUE_COVERAGE_DECLARATION.md` records as absent from
-    #   the vocabulary (anterior lens cell CL:0002223, secondary lens fiber CL:0002225, pigmented
-    #   epithelial cell CL:0000529). Candidate genes were harvested from the project literature
-    #   corpus; identity segment ranked by paper support, discrimination segment by
-    #   target-vs-neighbour detection ratio. REGISTERED_DEFAULT_OFF and NOT in any whitelist, so
-    #   the default `all` route is byte-identical in every state; reachable only by naming
-    #   library="lensiris_v11". Merging it into `all` needs its own admission guard and separate
-    #   PI approval. Rollback = delete this line.
-    "lensiris_v11": MARKER_DIR / "markers_v11_lensiris_increment.json",
-    # holefill_v12 = the measured-coverage-hole increment (2026-10-21): 17 entries carrying the
-    #   Cell Ontology labels of the classes an external 28-volume / 721-cluster run measured as
-    #   unanswered -- vascular endothelium in retina/choroid (CL:0000115 and the arterial, venous,
-    #   arteriolar, capillary, fenestrated, vein and lymphatic partitions), macrophage and monocyte
-    #   separated from microglia (CL:0000235 / CL:0000576 / the two monocyte children), a deepened
-    #   retinal rod cell panel (CL:0000604, was 5 genes) and a deepened retinal pigment epithelial
-    #   cell panel (CL:0002586). Candidate genes were harvested from the project literature corpus;
-    #   identity segment ranked by paper support, discrimination segment by target-vs-neighbour
-    #   detection ratio; genes of the shipped entry for the same ontology term are retained so the
-    #   deepening does not lose identity genes. Two entries (classical / non-classical monocyte) do
-    #   not clear the pre-registered coverage bar and are recorded as FAIL, not claimed.
-    #   REGISTERED_DEFAULT_OFF and NOT in any whitelist, so the default `all` route is byte-identical
-    #   in every state; reachable only by naming library="holefill_v12". Merging it into `all` needs
-    #   its own admission guard and separate PI approval. Rollback = delete this line.
-    # [RESTORED t_be11fd4a 2026-10-22] The registration line below was DROPPED by commit
-    #   0312016 (card t_0c40c7b1) as a side effect of appending the next entry: the new block
-    #   replaced the dictionary closing line, which was this entry. Restored here, with the
-    #   default route proven byte-identical -- see
-    #   docs/plans/activate_holefill_20261022/PREREG_ACTIVATION_HOLEFILL_20261022.md section 1b.
-    "holefill_v12": MARKER_DIR / "markers_v12_holefill_increment.json",
-    # onfibro_v13 = the optic-nerve fibroblast carrier (2026-10-22, card t_0c40c7b1): ONE entry,
-    #   named by the Cell Ontology label of the generic family term it carries (CL:0000057
-    #   `fibroblast`, resolved against the in-repo ontology release), holding the 10 genes of the
-    #   shipped generic `Fibroblast` panel plus 2 genes of the motivating cluster's recorded window
-    #   (BICC1, EYA2) so the family's coarse carrier can clear the >=2 shared-gene bar.
-    #   Why it exists: kb/baselines/_tissue_class_crosswalk_v1.json excludes
-    #   `Limbus_Sclera_fibroblast_C1` for optic_nerve, and with EYEKB_TISSUE_SCOPE on (default) that
-    #   removal left the family with no reachable carrier at all, so a coarse-but-family-correct
-    #   answer degraded to an abstention (measured: CX15_optic_nerve_all cluster 31, 1,822 cells,
-    #   -2.53pp cell-weighted on that volume).
-    #   REGISTERED_DEFAULT_OFF with an EMPTY whitelist: nothing is merged into `all` in any state,
-    #   so the shipped default route is byte-identical; merging it needs its own measured harm line
-    #   and separate PI approval. Rollback = delete this line and the file.
-    "onfibro_v13": MARKER_DIR / "markers_v13_onfibro_increment.json",
-    # subtype_v14 = the second-marker increment for the 26 one-gene-thick subtype panels
-    #   (2026-10-22, card t_7509a1a2): 16 entries, one per literature-consensus retinal subtype the
-    #   frozen consensus wave measured as having exactly one marker clearing its pre-registered gate,
-    #   each named by the Cell Ontology label of the term it carries and holding the frozen panel plus
-    #   at most 2 literature-sourced candidates (segment-level attribution against the in-repo
-    #   literature corpus; every candidate carries its paper ids and its per-volume measurability in
-    #   the file itself).
-    #   Why the anchor line above is REPEATED in this replacement: the previous wave's append dropped
-    #   that very line from the dictionary (measured: the default route raised KeyError onfibro_v13),
-    #   so an append that does not echo its anchor is a known way to break the shipped surface.
-    #   REGISTERED_DEFAULT_OFF with an EMPTY whitelist: nothing is merged into `all` in any state, so
-    #   the shipped default route is byte-identical; merging it needs its own measured harm line and
-    #   separate PI approval. Rollback = delete the subtype_v14 lines and the file.
-    "subtype_v14": MARKER_DIR / "markers_v14_subtype_second_increment.json",
-    # cl56_v15 = the corpus-supported Cell-Ontology child-term adoption (2026-10-24, card
-    #   t_fabddb85): one entry per adopted (our class -> finer author-side CL term) pair, named by
-    #   the frozen snapshot's own preferred name for the child term and carrying only that term's
-    #   discriminating positive genes (parent-shared genes removed), so the finer name can be
-    #   produced without re-stating the parent's identity genes. Scope, floor and acceptance rule:
-    #   plans/cl56_adopt_20261022/PREREG_ADOPT_CL56_20261022.md.
-    #   REGISTERED_DEFAULT_OFF with an EMPTY whitelist: nothing is merged into `all` in any state,
-    #   so the shipped default route is byte-identical; merging it needs the pre-registered
-    #   acceptance rule to pass and a separate PI decision. Rollback = delete this line and the file.
-    #   The anchor line below is ECHOED because appending to this dictionary without echoing it is
-    #   how `holefill_v12` was lost once (see the note above).
-    "cl56_v15": MARKER_DIR / "markers_v15_cl56_increment.json"}
+    "choroid_v16": MARKER_DIR / "markers_v16_choroid_increment.json"}
 
 # [ACT t_5d5853c9] v6-merge whitelist for the default all — hard-coded; env values can only toggle the
 # whole feature, never inject any library
@@ -441,80 +336,6 @@ def _optic_v12_act_enabled():
 def _choroid_v16_act_enabled():
     """env EYEKB_ACT_CHOROID — {0,false,off,no} = OFF; unset/empty/anything else = ON."""
     v = (os.environ.get("EYEKB_ACT_CHOROID") or "").strip().casefold()
-    return v not in {"0", "false", "off", "no"}
-
-
-
-
-# [ONFIBRO t_42df17c2 · ACTIVATED 2026-10-22 by PI decision] whitelist for the optic-nerve
-# fibroblast carrier.  NON-EMPTY AS OF THIS CARD: whenever the feature is on, the library is merged
-# into the default `all` route.  Semantics follow the ACT-v6 discipline:
-# {0,false,off,no} = OFF, and OFF restores the pre-flip default byte-for-byte (measured, not
-# asserted: the recorded query set is replayed at the same absolute path -- see
-# docs/plans/activate_onfibro_20261022/REPORT.md); unset/empty/anything else = ON = the carrier is
-# part of the default route.
-# WHY IT IS ON: card t_0c40c7b1 built and gated this carrier default-OFF after the optic-nerve
-# regression it repairs was localised to one cluster (CX15_optic_nerve_all c31, 1,822 cells) and one
-# exclusion row; the project owner then authorised the activation in writing.  This is a PI-signed
-# ACTIVATION decision, recorded as such -- not an audit pass and not a validation.  The reading is
-# IN-SAMPLE on the volumes the carrier was selected on.
-# MEASURED: no dataset's cell-weighted `consistent` share falls under either declaration set
-# (28 volumes / 721 clusters / 1,495,330 cells; harness of docs/plans/noregr_20261022, reused).
-# KILL SWITCH: EYEKB_ACT_ONFIBRO=0.  Rollback = restore `()` here; the pre-flip file is kept as a
-# pre-image by this card (pre_images/eyekb_core.py.pre_activation).
-ONFIBRO_DEFAULT_LIBS = ("onfibro_v13",)
-
-
-def _onfibro_act_enabled():
-    """env EYEKB_ACT_ONFIBRO in {0,false,off,no} = OFF; unset/anything else = ON.
-
-    Since card t_42df17c2 (PI-signed activation, 2026-10-22) ON means the optic-nerve fibroblast
-    carrier is part of the default `all` route, and OFF restores the pre-flip default
-    byte-for-byte (measured by replaying the recorded query set at the same absolute path). OFF
-    remains the documented kill switch, exactly as the ACT-v6 discipline prescribes.
-    """
-    v = (os.environ.get("EYEKB_ACT_ONFIBRO") or "").strip().casefold()
-    return v not in {"0", "false", "off", "no"}
-
-
-# [SUBTYPE2 t_7509a1a2] whitelist for the second-marker subtype increment.  EMPTY BY DESIGN: the
-# registration is deliberately unreachable from the default `all` set, so this predicate exists to
-# make the OFF state explicit and machine-readable rather than to open a route.  Semantics follow the
-# ACT-v6 discipline so a future activation wave inherits an obvious shape:
-# {0,false,off,no} = OFF; unset/empty/anything else = the value of this switch, which -- with an
-# empty whitelist -- still merges nothing.
-SUBTYPE_DEFAULT_LIBS = ()
-
-
-def _subtype_act_enabled():
-    """env EYEKB_ACT_SUBTYPE in {0,false,off,no} = OFF; unset/anything else = ON.
-
-    ON still injects nothing: SUBTYPE_DEFAULT_LIBS is empty by design (card t_7509a1a2 red line --
-    this registration may not change the default response bytes). The library is reachable by name
-    only, and the panel it carries is a measurement artefact, not a shipped route.
-    """
-    v = (os.environ.get("EYEKB_ACT_SUBTYPE") or "").strip().casefold()
-    return v not in {"0", "false", "off", "no"}
-
-
-# [CL56 t_fabddb85] whitelist for the corpus-supported child-term naming increment.  EMPTY BY
-# DESIGN while the registration is measured: the increment is deliberately unreachable from the
-# default `all` set, so this predicate exists to make the OFF state explicit and machine-readable.
-# Semantics follow the ACT-v6 discipline so a future adoption step inherits the same shape:
-# {0,false,off,no} = OFF; unset/empty/anything else = ON, which with an empty whitelist still
-# merges nothing.
-CL56_DEFAULT_LIBS = ()
-
-
-def _cl56_act_enabled():
-    """env EYEKB_ACT_CL56 in {0,false,off,no} = OFF; unset/anything else = ON.
-
-    ON still injects nothing while CL56_DEFAULT_LIBS is empty by design (card t_fabddb85: the
-    registration may not change the default response bytes). The library is reachable by name only
-    until the pre-registered acceptance rule passes on the recorded set and the whitelist is
-    flipped in one recorded step, with EYEKB_ACT_CL56=0 remaining the documented kill switch.
-    """
-    v = (os.environ.get("EYEKB_ACT_CL56") or "").strip().casefold()
     return v not in {"0", "false", "off", "no"}
 
 
@@ -630,31 +451,6 @@ def _inc_scope_excludes(declared_scope, tissue_key):
     return not any(t in tissue_key for t in scope)
 
 
-def _production_lib_basenames():
-    """Filenames of the libraries the SHIPPED default `all` route loads — i.e. the incumbents.
-
-    Why this exists (defect fix, 2026-10-28; prereg =
-    eyekb_indep_validation_20261022/PREREG_ANTSEG_GUARD_FIX_20261028.md): the incumbent margin
-    used to be computed as "every candidate that is not owned by this increment file", which made
-    **any other increment library's entries count as incumbents**. Loading two increments on the
-    same route therefore lifted the admission bar for this one: measured on 2026-10-28, adding
-    lensiris_v11 (n_shared=1 entries) to `all` raised the bar from 2 to 3 shared genes and
-    demoted legitimately-eligible antseg candidates (n_shared=2) on the cornea.
-
-    The set is DERIVED from the activation whitelists, never restated: activating a new increment
-    only edits its own whitelist and this set follows, so there is no second list to drift. Empty
-    whitelists (subtype_v14 / cl56_v15 today) contribute nothing. Staging libraries — registered
-    default-OFF and reachable by name only — are deliberately absent, so they cannot raise the bar
-    here. `retina`/`membrane`/`retina_interneuron` are the three base libraries of the default
-    route and are appended explicitly.
-    """
-    names = ["retina", "membrane", "retina_interneuron"]
-    for wl in (V6_DEFAULT_LIBS, K9_DEFAULT_LIBS, ANTSEG_DEFAULT_LIBS,
-               ONFIBRO_DEFAULT_LIBS, SUBTYPE_DEFAULT_LIBS, CL56_DEFAULT_LIBS):
-        names.extend(wl)
-    return frozenset(Path(MARKER_LIBS[n]).name for n in names if n in MARKER_LIBS)
-
-
 def _antseg_scope_tissues(dbs):
     """Declared anterior-segment scope, read from the increment file itself (never hard-coded).
 
@@ -696,12 +492,13 @@ def _gene_evidence_scope_enabled():
     return v not in {"0", "false", "off", "no"}
 
 
-def _antseg_is_increment(r, owner_map):
-    """True iff this candidate's owning library is the increment file (ownership = file basename)."""
-    return Path(owner_map.get(r["cell_type"], "")).name == ANTSEG_LIB_BASENAME
+def _antseg_is_increment(r, owner_map, libs=(ANTSEG_LIB_BASENAME,)):
+    """True iff this candidate's owning library is one of the increment files (ownership = file basename)."""
+    return Path(owner_map.get(r["cell_type"], "")).name in libs
 
 
-def _antseg_guard_split(rank_full, owner_map, tissue, scope_tissues, is_state_entry):
+def _antseg_guard_split(rank_full, owner_map, tissue, scope_tissues, is_state_entry,
+                        libs=(ANTSEG_LIB_BASENAME,), scope_map=None):
     """Return (kept, demoted, status). A hard set filter — it never touches any score.
 
     `is_state_entry(e)` lets the caller exclude non-competing state_program entries from the
@@ -710,42 +507,48 @@ def _antseg_guard_split(rank_full, owner_map, tissue, scope_tissues, is_state_en
     A return of (rank_full, [], None) means "the guard did not apply" (no increment candidate
     present) and the caller must not add any key to the response.
     """
-    inc = [r for r in rank_full if _antseg_is_increment(r, owner_map)]
+    def _inc_of(r):
+        return _antseg_is_increment(r, owner_map, libs)
+
+    def _scopes_of(r):
+        """Declared scope of the candidate's own library (falls back to the legacy single-library arg)."""
+        if scope_map is not None:
+            return scope_map.get(Path(owner_map.get(r["cell_type"], "")).name, ())
+        return scope_tissues
+
+    inc = [r for r in rank_full if _inc_of(r)]
     if not inc:
         return rank_full, [], None
-    status = {"library": ANTSEG_LIB_BASENAME, "min_shared": ANTSEG_MIN_SHARED,
+    _lib_label = libs[0] if len(libs) == 1 else ",".join(libs)
+    status = {"library": _lib_label, "min_shared": ANTSEG_MIN_SHARED,
               "margin": ANTSEG_MARGIN, "applies_to": "increment_classes_only"}
-    if not scope_tissues:
-        kept = [r for r in rank_full if not _antseg_is_increment(r, owner_map)]
+    _unscoped = [r for r in inc if not _scopes_of(r)]
+    if _unscoped:
+        kept = [r for r in rank_full if not _inc_of(r)]
         demoted = [{"cell_type": r["cell_type"], "n_shared": r["n_shared"],
                     "reason": "no_declared_scope"} for r in rank_full
-                   if _antseg_is_increment(r, owner_map)]
+                   if _inc_of(r)]
         status["status"] = "no_declared_scope"
         return kept, demoted, status
-    key = str(tissue or "").strip().casefold().replace(" ", "_")
-    if not key or not any(t in key for t in scope_tissues):
-        kept = [r for r in rank_full if not _antseg_is_increment(r, owner_map)]
-        demoted = [{"cell_type": r["cell_type"], "n_shared": r["n_shared"],
-                    "reason": "out_of_declared_tissue_scope"} for r in rank_full
-                   if _antseg_is_increment(r, owner_map)]
+    key = _tissue_key(tissue)
+    # 1) 逐候选按其自身库的组织声明做范围过滤（多库在场时按库分别判定）
+    #    判定本体 = _inc_scope_excludes（与证据层共用同一个函数，禁止另写一套）
+    _out = [r for r in inc if _inc_scope_excludes(_scopes_of(r), key)]
+    _out_ids = {id(r) for r in _out}
+    kept0 = [r for r in rank_full if (not _inc_of(r)) or (id(r) not in _out_ids)]
+    demoted = [{"cell_type": r["cell_type"], "n_shared": r["n_shared"],
+                "reason": "out_of_declared_tissue_scope"} for r in _out]
+    _inc_left = [r for r in kept0 if _inc_of(r)]
+    if not _inc_left:
         status["status"] = "out_of_scope"
         status["tissue"] = tissue
-        return kept, demoted, status
-    # The incumbent margin is measured against the libraries the SHIPPED route loads. A candidate
-    # owned by a staging (registered default-OFF) increment is not an incumbent: it has not been
-    # admitted to the production surface, so it may not raise this library's admission bar. Before
-    # 2026-10-28 the filter read "not owned by this increment file", which let a *sibling* staging
-    # increment raise the bar (two increments on one route) — see `_production_lib_basenames`.
-    prod = _production_lib_basenames()
-
-    def _is_incumbent(x):
-        b = Path(owner_map.get(x["cell_type"], "")).name
-        return b in prod and b != ANTSEG_LIB_BASENAME and not is_state_entry(x)
-
-    best_inc = max([r["n_shared"] for r in rank_full if _is_incumbent(r)] or [0])
-    kept, demoted = [], []
-    for r in rank_full:
-        if _antseg_is_increment(r, owner_map) and (
+        return kept0, demoted, status
+    # 2) 剩下的在范围候选再走准入线（min_shared / incumbent+margin），与 antseg 原语义一致
+    best_inc = max([r["n_shared"] for r in kept0
+                    if not _inc_of(r) and not is_state_entry(r)] or [0])
+    kept = []
+    for r in kept0:
+        if _inc_of(r) and (
                 r["n_shared"] < ANTSEG_MIN_SHARED
                 or r["n_shared"] < best_inc + ANTSEG_MARGIN):
             demoted.append({"cell_type": r["cell_type"], "n_shared": r["n_shared"],
@@ -754,7 +557,7 @@ def _antseg_guard_split(rank_full, owner_map, tissue, scope_tissues, is_state_en
                             "needs_n_shared": max(ANTSEG_MIN_SHARED, best_inc + ANTSEG_MARGIN)})
             continue
         kept.append(r)
-    status["status"] = "in_scope"
+    status["status"] = "in_scope" if not _out else "in_scope_partial"
     status["tissue"] = tissue
     status["best_incumbent_n_shared"] = best_inc
     return kept, demoted, status
@@ -1022,44 +825,6 @@ def _tissue_scope_enabled():
     return v not in {"0", "false", "off", "no"}
 
 
-def _abstain_reason_enabled():
-    """env EYEKB_ABSTAIN_REASON = 1/on/true/yes enables the diagnostic abstention record.
-
-    Default OFF (unset = OFF, the inverse polarity of _tissue_scope_enabled): this key exists only
-    so callers and reports can tell a coverage gap from a deliberate withhold. Writing it changes
-    response bytes, so it must stay opt-in to keep the frozen default-face anchor intact.
-    """
-    v = (os.environ.get("EYEKB_ABSTAIN_REASON") or "").strip().casefold()
-    return v in {"1", "on", "true", "yes"}
-
-
-def _fallback_widen_enabled(tissue=None):
-    """env EYEKB_FALLBACK_WIDEN turns on the fallback widening for empty rankings.
-
-    Default OFF: unset means the whole mechanism is skipped, so the response is byte-identical to
-    the pre-wiring baseline. EYEKB_FALLBACK_WIDEN_DENY_TISSUES holds a comma-separated tissue list
-    the mechanism must not run on (an empty entry list means "all tissues allowed").
-
-    Criteria source: plans/retina_deep_20261020/PREREG_FALLBACK_WIDEN_V3_20261021.md. This is a
-    caller-visible behaviour switch, not a scoring change: the scorer, the panels, the admission
-    floor and the tie-break rules are untouched.
-    """
-    v = (os.environ.get("EYEKB_FALLBACK_WIDEN") or "").strip().casefold()
-    if v not in {"1", "on", "true", "yes"}:
-        return False
-    deny = [t.strip().casefold() for t in
-            (os.environ.get("EYEKB_FALLBACK_WIDEN_DENY_TISSUES") or "").split(",") if t.strip()]
-    return not (tissue and tissue.strip().casefold() in deny)
-
-
-def _fallback_widen_floor():
-    """Acceptance floor for a widened answer: shared genes between query and winning class."""
-    try:
-        return int((os.environ.get("EYEKB_FALLBACK_WIDEN_MIN_SHARED") or "5").strip())
-    except ValueError:
-        return 5
-
-
 def _tissue_inventory(tissue):
     """Crosswalk record for a tissue, or None when this tissue has no usable prior.
 
@@ -1255,21 +1020,12 @@ def _load_marker_dbs(library="all"):
             names = names + list(OPTIC_V12_DEFAULT_LIBS)  # [OPTICV12] optic-nerve glia increment
         if _choroid_v16_act_enabled():
             names = names + list(CHOROID_V16_DEFAULT_LIBS)  # [CHOROIDV16] choroid increment (STEP-C)
-        if _onfibro_act_enabled():
-            names = names + list(ONFIBRO_DEFAULT_LIBS)  # [ONFIBRO] empty whitelist: appends nothing,
-            # and the branch is kept so the OFF state is auditable rather than implicit
-        if _subtype_act_enabled():
-            names = names + list(SUBTYPE_DEFAULT_LIBS)  # [SUBTYPE2] empty whitelist: appends nothing,
-            # and the branch is kept so the OFF state is auditable rather than implicit
-        if _cl56_act_enabled():
-            names = names + list(CL56_DEFAULT_LIBS)  # [CL56] empty whitelist: appends nothing,
-            # and the branch is kept so the OFF state is auditable rather than implicit
     elif lib in MARKER_LIBS:
         names = [lib]
     else:
         raise ValueError("library must be one of retina|membrane|retina_interneuron|retina_v6|"
                          "face_v6|lacrimal_v6|k9_ocs|retina_v7|retina_dev|antseg_v10|optic_nerve_v12|"
-                         "lensiris_v11|holefill_v12|onfibro_v13|subtype_v14|cl56_v15|all, got: "
+                         "choroid_v16|all, got: "
                          + repr(library))
     dbs = []
     for n in names:
@@ -1470,8 +1226,7 @@ def _org_demote_enabled():
 
 
 def query_marker(genes=None, cell_type=None, library="all",
-                 species=None, volume_id=None, volume_species=None, tissue=None,
-                 fallback_genes=None, _widen_depth=0):
+                 species=None, volume_id=None, volume_species=None, tissue=None):
     """Local authoritative marker library query (multi-library; see MARKER_LIBS).
     - cell_type mode: return that class's markers (retina library attaches micro/rpe detail)
     - genes mode: which classes each gene reverse-hits
@@ -1638,11 +1393,13 @@ def query_marker(genes=None, cell_type=None, library="all",
         antseg_demoted = []
         antseg_guard = None
         _state_km = _x4b_state_map()   # one snapshot shared by the guard and the split below
-        if (str(library or "all").strip().lower() == "all"
-                and any(Path(owner[c]).name == ANTSEG_LIB_BASENAME for c in owner)):
+        _inc_present = tuple(b for b in SCOPED_INC_LIBS
+                             if any(Path(owner[c]).name == b for c in owner))
+        if str(library or "all").strip().lower() == "all" and _inc_present:
             rank_full, antseg_demoted, antseg_guard = _antseg_guard_split(
                 rank_full, owner, tissue, _antseg_scope_tissues(dbs),
-                lambda e: _x4b_state_kind(e, _state_km) == "state_program")
+                lambda e: _x4b_state_kind(e, _state_km) == "state_program",
+                libs=_inc_present, scope_map=_inc_scope_map(dbs))
         # [CLKEY 2026-10-20] same-cell-ontology-term merge (assembly layer, never a score change).
         # OFF (default) = skipped entirely → bytes equal the pre-wiring response. Runs after the
         # anti-union, tissue-scope and increment-eligibility filters so it merges what actually
@@ -1651,13 +1408,29 @@ def query_marker(genes=None, cell_type=None, library="all",
         if _cl_key_enabled():
             rank_full, cl_demoted, _cl_attached = _cl_dedup_split(rank_full, _cl_labelmap())
         rank_kept, state_ann = _x4b_split_state_ranking(rank_full, _state_km)
+        # [SPECRANK 2026-12-02] specificity-weighted re-ranking (hit>=2 first, then
+        # n_shared/panel_size). OFF (default) = skipped entirely -> response bytes equal the
+        # pre-wiring response. Runs after every filter/split so it only re-orders what survived,
+        # and after the state split so state_program entries keep their bucket untouched.
+        specrank_meta = None
+        if _specrank_enabled():
+            rank_kept, specrank_meta = _specrank_split(rank_kept, markers)
         # compatibility field: on a single library the top-level auc_threshold semantics are kept
         auc = next((d.get("auc_threshold") for _, _, d in dbs if d.get("auc_threshold")), None)
         resp = {"mode": "genes", "query": gl, "gene_to_celltypes": hits,
                 "celltype_ranking": rank_kept,
                 "auc_threshold": auc, "provenance": prov}
+        # [ORGDEMOTE 2026-12-03] 审计键：只在开关 ON 且确有基因被排除时出现（OFF 态字节不变）
+        if org_demoted:
+            resp["org_gene_demoted"] = sorted(set(org_demoted))
+        # [GENEEVIDSCOPE 2026-12-03] 审计键：只在开关 ON 且确有证据被移出时出现（OFF 态字节不变）
+        if gene_evidence_out_of_scope:
+            resp["gene_evidence_out_of_scope"] = gene_evidence_out_of_scope
         if state_ann:
             resp["state_annotations"] = state_ann
+        # [SPECRANK 2026-12-02] additive audit key, present only when the switch is ON.
+        if specrank_meta is not None:
+            resp["specificity_rank"] = specrank_meta
         if composite_demoted:
             resp["composite_demoted"] = composite_demoted
         # [TISSUESCOPE 2026-10-20] additive keys, present only when a tissue was supplied
@@ -1673,68 +1446,6 @@ def query_marker(genes=None, cell_type=None, library="all",
             resp["antseg_guard"] = antseg_guard
         if antseg_demoted:
             resp["antseg_guard_demoted"] = antseg_demoted
-        # [ABSTAINREASON 2026-10-21] Why did this query get no answer? Additive key, opt-in only.
-        # Default OFF (EYEKB_ABSTAIN_REASON unset) -> key never written -> default bytes unchanged.
-        # Motivation: abstention is 17.79pp of the evaluation corpus and callers had no way to tell
-        # "we have no evidence" (a coverage gap) from "we deliberately withheld a candidate" (the
-        # guards doing their job). Those two need opposite responses from a user.
-        if _abstain_reason_enabled() and not rank_kept:
-            causes = []
-            if not score:
-                causes.append("no_marker_overlap")
-            if composite_demoted:
-                causes.append("composite_superset")
-            if tissue_excluded:
-                causes.append("tissue_out_of_scope")
-            if antseg_demoted:
-                causes.append("increment_guard")
-            if state_ann:
-                causes.append("state_program_only")
-            if cl_demoted:
-                causes.append("cl_duplicate_collapse")
-            resp["abstain_reason"] = {
-                "cause": causes[0] if len(causes) == 1 else ("multiple" if causes else "unknown"),
-                "causes": causes,
-                "n_query_genes": len(gl),
-                "n_genes_with_hit": sum(1 for g in gl if hits.get(g)),
-                "n_scored_classes": len(score),
-                "demoted": {"composite_superset": len(composite_demoted),
-                            "tissue_out_of_scope": len(tissue_excluded),
-                            "increment_guard": len(antseg_demoted),
-                            "state_program_only": len(state_ann or []),
-                            "cl_duplicate_collapse": len(cl_demoted)},
-            }
-            # [ABSTAINNEAR 2026-10-22 · PI approved in chat · card = plans/abstain_grade_20261022/CARD.md]
-            # An abstention currently reads as one blank bit. This additive key answers the next
-            # question a caller has: what came close, and by how much did it miss.
-            #
-            # Whitelist is deliberately narrow — ONLY the two demotion causes whose meaning is
-            # "the class is right, the release bar was not met":
-            #   * state_program_only          the entry is a state/program, not a named cell type
-            #   * below_increment_eligibility  right class, too few shared genes vs the incumbent
-            # The other two antseg sub-reasons (out_of_declared_tissue_scope, no_declared_scope)
-            # and composite/tissue exclusions mean "this class is wrong here" and are NEVER
-            # surfaced — a tissue filter that leaks its own exclusions is not a filter (PI red
-            # line, amendment 1). Numbers are copied verbatim from the guard; nothing is scored.
-            # Key is written only when non-empty, so an all-empty abstention keeps its old bytes.
-            _nm = []
-            for _s in (state_ann or []):
-                if _s.get("cell_type"):
-                    _nm.append({"cell_type": _s.get("cell_type"),
-                                "n_shared": _s.get("n_shared"),
-                                "shared_genes": _s.get("shared_genes"),
-                                "why": "state_program_only"})
-            for _d in (antseg_demoted or []):
-                if _d.get("reason") == "below_increment_eligibility" and _d.get("cell_type"):
-                    _nm.append({"cell_type": _d.get("cell_type"),
-                                "n_shared": _d.get("n_shared"),
-                                "shared_genes": _d.get("shared_genes"),
-                                "why": "increment_guard",
-                                "needs_n_shared": _d.get("needs_n_shared"),
-                                "best_incumbent_n_shared": _d.get("best_incumbent_n_shared")})
-            if _nm:
-                _nm.sort(key=lambda x: -(x.get("n_shared") or 0))
-                resp["abstain_reason"]["near_miss"] = _nm[:3]
         # [X4B-FIX F3] off-domain low-confidence advisory (additive key only; criterion frozen in
         # PREREG §3.1 — the dev-panel file being absent on this surface makes the probe inert, zero
         # drift). Attached on the default all-route only — the "adult vocabulary on fetal material"
@@ -1748,27 +1459,6 @@ def query_marker(genes=None, cell_type=None, library="all",
         if _kbgov_b5_enabled():
             _kbgov_govern_genes_resp(resp, raw_gl, species=species, volume_id=volume_id,
                                      volume_species=volume_species)
-        # [FALLBACKWIDEN 2026-10-21] Empty ranking + a wider gene list offered by the caller ->
-        # re-ask once on that wider list and accept the answer only if the winner shares at least
-        # _fallback_widen_floor() genes. Caller-visible behaviour switch, default OFF: in the OFF
-        # state this block never runs, so default bytes are unchanged. Nothing here re-scores,
-        # re-ranks or relaxes a guard - the second call is the same query on more genes, and the
-        # answer is only adopted when the evidence meets the floor.
-        if (fallback_genes and _widen_depth == 0 and not resp["celltype_ranking"]
-                and _fallback_widen_enabled(tissue)):
-            fb_resp = query_marker(genes=fallback_genes, library=library, species=species,
-                                  volume_id=volume_id, volume_species=volume_species,
-                                  tissue=tissue, _widen_depth=1)
-            fb_rank = fb_resp.get("celltype_ranking") or []
-            if fb_rank and fb_rank[0].get("n_shared", 0) >= _fallback_widen_floor():
-                fb_resp["fallback_widen"] = {
-                    "from_genes": len(gl),
-                    "to_genes": len(fb_resp.get("query") or []),
-                    "n_shared": fb_rank[0].get("n_shared"),
-                    "floor": _fallback_widen_floor(),
-                    "reason": "empty_ranking_at_narrow_query",
-                }
-                return fb_resp
         return _sf.wrap_resp(resp, markers, "genes", query_genes=gl,
                              ranking=resp["celltype_ranking"], provenance=prov)
 
@@ -1913,66 +1603,7 @@ def _resolve_sources(entry):
             for s in entry.get("sources", [])}
 
 
-# KB2c developmental-stage contract at the query surface (ruling Q1, red line 2).
-# The four level names are fetal / adult / developing / unknown. "" means "not specified" and
-# resolves to the adult main file; the documented synonyms fold onto a level and say so; every
-# other literal -- organoid, organoid_Day30, a misspelling -- resolves to the unknown tier with a
-# flag naming it. The builder side has implemented this rule since KB2c
-# (scripts/baselines/build_baselines.py:classify_uberon -> "organoid -> unknown + flag", and the
-# stage_axis block shipped with every baseline carries the same unknown_rule); the query path used
-# to fall through to the adult baseline instead, which is the silent adult assignment the ruling
-# forbids.
-STAGE_TIERS = ("fetal", "adult", "developing", "unknown")
-STAGE_FOLD = {"any": "adult", "postnatal": "developing"}
-STAGE_FOLD_RULE = {
-    "adult": 'documented synonym: "any" = the main-file caliber (adult-only entries)',
-    "developing": "postnatal -> developing (KB2c ruling Q1 mapping)",
-}
-STAGE_UNRECOGNISED_RULE = ("unrecognised development_stage literal -> the unknown tier (KB2c ruling "
-                           "Q1: organoid is neither fetal tissue nor adult; red line 2: no stage is "
-                           "ever silently assigned to adult)")
-STAGE_ACCEPTED_LITERALS = ("", "fetal", "adult", "developing", "unknown", "postnatal", "any")
-
-
-def _stage_literal_note(requested, tier, recognised, rule):
-    """Disclosure block for a development_stage literal that was not itself a contract tier name.
-
-    It names the caller's literal, whether it is a recognised spelling, the tier it resolved to and
-    the accepted spellings, so a caller can see that its input was folded rather than matched. It is
-    disclosure only: it changes no row, no interval and no name.
-    """
-    return {"requested": requested, "recognised_literal": recognised, "tier": tier,
-            "flag": "stage_literal_folded" if recognised
-                    else "unrecognised_development_stage_literal",
-            "accepted_literals": list(STAGE_ACCEPTED_LITERALS), "rule": rule}
-
-
-def _composition_answer_view(resp):
-    """Return only the parts of a composition response that answer the question.
-
-    Rows carry their own citations (sources_resolved per row), so the provenance lookup, the
-    stratum breakdown, the stage disclosure and the caliber metadata can be left out without
-    losing evidence. What is dropped is named in omitted_fields, and repeated calls with
-    detail="full" (the default) return everything exactly as before.
-    """
-    keep = ("entry_id", "title", "species", "tissue", "disease", "organism_stage",
-            "development_stage", "rows", "states", "fine_types", "flags", "caveats",
-            "source_file", "usage_redline", "usage_scope", "inventory_status", "inventory_note",
-            "baseline_status", "distribution_method", "composition_status", "stage_query_note",
-            "stage_literal")
-    out = {k: resp[k] for k in keep if k in resp}
-    dropped = sorted(k for k in resp if k not in out)
-    out["detail"] = "answer"
-    out["omitted_fields"] = dropped
-    out["omitted_note"] = (
-        "These fields were left out to keep the response readable. Their absence is a size choice, "
-        "not a statement that the evidence is missing: every row still carries its own citations "
-        "in sources_resolved. Call again with detail=\"full\" (the default) for strata, "
-        "stage_disclosure, provenance and the rest of the caliber metadata.")
-    return out
-
-
-def get_tissue_composition(species, tissue, disease="", development_stage="", detail="full"):
+def get_tissue_composition(species, tissue, disease="", development_stage=""):
     """Composition-baseline query: cell-composition list + fraction intervals + citations for this
     species and tissue (optionally with a disease).
     species: human|mouse|...; tissue: retina|fibrovascular_membrane|...; disease optional.
@@ -1980,31 +1611,16 @@ def get_tissue_composition(species, tissue, disease="", development_stage="", de
     adult = adult main file;
     fetal|developing = returns the transition-state concept entry (borrowing the adult bucket is
     forbidden, PI red line); unknown = only the unknown-tier entries
-    (e.g. GSE158629 RPE, a source with no age column).
-    The literal is resolved, never guessed: "any" and "" reach the adult main file, postnatal folds
-    to developing, and every other literal -- organoid, organoid_Day30, a misspelling -- resolves to
-    the unknown tier (ruling Q1: organoid→unknown+flag). A folded or unrecognised literal adds a
-    stage_literal block naming the literal and the tier it reached, so no stage is ever silently
-    assigned to adult (red line 2).
+    (e.g. GSE158629 RPE, a source with no age column). postnatal→developing, organoid→unknown+flag
+    (ruling Q1 mapping).
     Returned rows = main table (normal entries major_classes / disease membrane entries
     major_compartments) + state layer + flags + caveats + provenance. Evidence and QC flags only,
     never for scoring."""
-    requested = development_stage or ""
-    want = requested.strip().lower()
-    stage_literal = None        # disclosure block; set only when the literal was not a tier name
-    if want in STAGE_FOLD:
-        want = STAGE_FOLD[want]
-        stage_literal = _stage_literal_note(requested, want, True, STAGE_FOLD_RULE[want])
-    elif want and want not in STAGE_TIERS:
-        # KB2c red line 2: an unrecognised literal must not reach the adult baseline by falling
-        # through -- it resolves to the unknown tier, and says so.
-        want = "unknown"
-        stage_literal = _stage_literal_note(requested, "unknown", False, STAGE_UNRECOGNISED_RULE)
+    want = (development_stage or "").strip().lower()
+    if want == "postnatal":
+        want = "developing"
     if want in ("fetal", "developing"):
-        resp = _fetal_concept_response(want)
-        if stage_literal:
-            resp["stage_literal"] = stage_literal
-        return resp
+        return _fetal_concept_response(want)
     priors = _load_priors()
     sp = (species or "").strip().lower()
     ti = (tissue or "").strip().lower()
@@ -2025,29 +1641,20 @@ def get_tissue_composition(species, tissue, disease="", development_stage="", de
             continue
         cands.append((0 if not dis else 1, e))
     if not cands:
-        resp = {"error": f"no matching composition entry (species={species!r} tissue={tissue!r} disease={disease!r})",
+        return {"error": f"no matching composition entry (species={species!r} tissue={tissue!r} disease={disease!r})",
                 "available": [{"entry_id": e["entry_id"], "species": e.get("species"),
                                "tissue": e.get("tissue"), "disease": e.get("disease")}
                               for e in priors.values()]}
-        # The literal was resolved before this branch. Carry the disclosure here too, so the one
-        # case where nothing answered at all is still the case where the caller can see that its
-        # literal was folded rather than matched (the block claims exactly that, unconditionally).
-        if stage_literal:
-            resp["stage_literal"] = stage_literal
-        return resp
     cands.sort(key=lambda x: (x[0], 0 if x[1].get("_kind") == "baseline" else 1))
     # KB2c: development_stage=unknown → only the unknown-tier entries (e.g. RPE); adult/"" → the current main file
     if want == "unknown":
         unk = [c for c in cands if str(c[1].get("organism_stage", "")).startswith("unknown")]
         if not unk:
-            resp = {"mode": "no_unknown_stage_entry", "request_stage": "unknown",
+            return {"mode": "no_unknown_stage_entry", "request_stage": "unknown",
                     "note": (f"this query has no organism_stage=unknown tier entry (species={species!r} "
                              f"tissue={tissue!r}); the unknown-tier source list is in "
                              f"kb/baselines/_STAGE_DISCLOSURE.md"),
                     "disclosure_file": str(BASELINES_DIR / "_STAGE_DISCLOSURE.md")}
-            if stage_literal:
-                resp["stage_literal"] = stage_literal
-            return resp
         cands = unk
     entry = cands[0][1]
     rows = entry.get("major_classes") or entry.get("major_compartments") or []
@@ -2136,10 +1743,6 @@ def get_tissue_composition(species, tissue, disease="", development_stage="", de
     # and the citation
     if entry.get("marker_repair"):
         resp["marker_repair"] = entry["marker_repair"]
-    if stage_literal:
-        resp["stage_literal"] = stage_literal
-    if (detail or "").strip().lower() in ("answer", "compact", "brief", "short"):
-        return _composition_answer_view(resp)
     return resp
 
 
@@ -2335,89 +1938,6 @@ def _link_norm(s):
     return re.sub(r"[^a-z0-9]", "", (s or "").lower())
 
 
-# Cell Ontology alignment: short library names ("MG", "Rod") mapped to their official CL label
-# ("Mueller cell", "retinal rod cell"). Used only to widen the lookup, so a reader who searches by
-# the standard ontology name lands on the same entry as one who searches by the library's own name.
-# A reader who knows the cell type should not be told it is unknown because they used CL's spelling.
-CL_ALIGNMENT = KB / "markers" / "markers_cl_alignment_v2_unified.json"
-_cl_label_cache = {"mtime": None, "by_label": {}}
-
-
-def _cl_label_lookup():
-    """{normalised CL label: short library name}."""
-    try:
-        mt = CL_ALIGNMENT.stat().st_mtime
-    except OSError:
-        return {}
-    if _cl_label_cache["mtime"] != mt:
-        by_label = {}
-        try:
-            labels = json.loads(CL_ALIGNMENT.read_text(encoding="utf-8")).get("labels", {})
-            for short, meta in labels.items():
-                cl_label = (meta or {}).get("cl_label")
-                if cl_label:
-                    by_label.setdefault(_link_norm(cl_label), short)
-        except Exception:
-            by_label = {}
-        _cl_label_cache["by_label"] = by_label
-        _cl_label_cache["mtime"] = mt
-    return _cl_label_cache["by_label"]
-
-
-# The gene x paper index records, per (gene, paper), where the symbol occurs in the shipped corpus.
-# It is the row-level proof behind a citation's gene-match flag: a citation may claim `gene_match`
-# only if this index has a row for that (paper, gene). Loaded lazily and cached by mtime.
-GENE_PAPER_INDEX = KB / "link_registry" / "out" / "GENE_PAPER_INDEX_v1.tsv"
-_gene_index_cache = {"mtime": None, "by_pmid": {}}
-
-
-def _gene_index():
-    """{pmid: {gene, ...}} for the (paper, gene) pairs actually present in the shipped index."""
-    try:
-        mt = GENE_PAPER_INDEX.stat().st_mtime
-    except OSError:
-        return {}
-    if _gene_index_cache["mtime"] != mt:
-        by_pmid = {}
-        try:
-            with GENE_PAPER_INDEX.open(encoding="utf-8") as fh:
-                header = fh.readline().rstrip("\n").split("\t")
-                ix = {name: i for i, name in enumerate(header)}
-                gi = ix.get("gene")
-                pi = ix.get("pmid", ix.get("paper_id"))
-                if gi is not None and pi is not None:
-                    for line in fh:
-                        parts = line.rstrip("\n").split("\t")
-                        if len(parts) > max(gi, pi):
-                            by_pmid.setdefault(parts[pi], set()).add(parts[gi])
-        except Exception:
-            by_pmid = {}
-        _gene_index_cache["by_pmid"] = by_pmid
-        _gene_index_cache["mtime"] = mt
-    return _gene_index_cache["by_pmid"]
-
-
-def _citation_view(c):
-    """One citation, with the evidence that lets a reader check it against the paper's own text."""
-    indexed = _gene_index().get(str(c.get("pmid")), set())
-    genes_in_text = [g for g in (c.get("genes_in_text") or []) if g in indexed]
-    verified = bool(genes_in_text)
-    out = {"pmid": c.get("pmid"), "title": c.get("title"),
-           "journal": c.get("journal"), "year": c.get("year"),
-           "tissues": c.get("tissues"), "marker_genes": c.get("marker_genes"),
-           "relevance": c.get("relevance"), "snippet": c.get("chunk")}
-    if verified:
-        out["gene_match"] = True
-        out["genes_in_text"] = genes_in_text
-        out["evidence_locator"] = c.get("evidence_locator")
-        out["evidence_source"] = c.get("evidence_source")
-    else:
-        out["gene_match"] = False
-        out["note"] = ("topical match only — this paper is about the cell type but its text does "
-                       "not name the marker genes used here, so they should not be expected in it")
-    return out
-
-
 def explain_annotation(cell_type, tissue=None, top_k=5):
     """Evidence bundle behind a cell-type entry.
 
@@ -2429,15 +1949,6 @@ def explain_annotation(cell_type, tissue=None, top_k=5):
     default answer surface or only by explicit routing, the knowledge-base pages that describe it,
     any textbook edition+page anchor behind its definition, and the papers in the shipped corpus
     that back it — each with journal and year, so the trail can be checked without network access.
-
-    Each citation also says whether it was verified against the paper's own full text: `gene_match`
-    is true when at least one of the entry's marker genes actually occurs in that paper's text,
-    `genes_in_text` lists which ones, and `evidence_locator` gives the chunk and section where the
-    first of them was found. A citation with `gene_match: false` is a topical match only — the paper
-    is about this cell type but its text does not name the genes used here, so a reader should not
-    expect to find them there. A citation is counted as verified only when the shipped gene index
-    has a row for it, so the flag cannot be set by hand.
-
     Unknown labels return the nearest available entries instead of an empty object.
     """
     rows = _link_rows()
@@ -2447,19 +1958,8 @@ def explain_annotation(cell_type, tissue=None, top_k=5):
                 "hint": "rebuild it with kb/link_registry/scripts/build_link_registry.py"}
     want = _link_norm(cell_type)
     exact = [r for r in rows if _link_norm(r.get("cell_type")) == want]
-    matched_by = "library name"
-    if not exact and want:
-        # The reader may have used the Cell Ontology's own label ("Mueller cell") instead of the
-        # library's short name ("MG"). Resolve through the alignment before giving up.
-        short = _cl_label_lookup().get(want)
-        if short:
-            exact = [r for r in rows if _link_norm(r.get("cell_type")) == _link_norm(short)]
-            if exact:
-                matched_by = "cell ontology label"
     if not exact and want:
         exact = [r for r in rows if want in _link_norm(r.get("cell_type"))]
-        if exact:
-            matched_by = "partial name"
     if not exact:
         return {"found": False, "cell_type": cell_type,
                 "available": sorted({r.get("cell_type", "") for r in rows if r.get("cell_type")})}
@@ -2471,7 +1971,6 @@ def explain_annotation(cell_type, tissue=None, top_k=5):
             filt = [c for c in cites if t in str(c.get("tissues", "")).lower()]
             if filt:
                 cites = filt
-        views = [_citation_view(c) for c in cites[:int(top_k)]]
         hits.append({
             "entry_id": r.get("entry_id"),
             "cell_type": r.get("cell_type"),
@@ -2480,13 +1979,15 @@ def explain_annotation(cell_type, tissue=None, top_k=5):
             "n_genes": r.get("n_genes"),
             "wiki_pages": r.get("wiki_pages", []),
             "textbook_anchors": [{"book": b, "page": p} for b, p in r.get("book_anchors", [])],
-            "citations": views,
-            "citations_verified": sum(1 for v in views if v.get("gene_match")),
+            "citations": [{"pmid": c.get("pmid"), "title": c.get("title"),
+                           "journal": c.get("journal"), "year": c.get("year"),
+                           "tissues": c.get("tissues"), "marker_genes": c.get("marker_genes"),
+                           "relevance": c.get("relevance"), "snippet": c.get("chunk")}
+                          for c in cites[:int(top_k)]],
             "mcp_route": r.get("mcp_route"),
             "skill": r.get("skill_trigger"),
         })
     return {"found": True, "cell_type": cell_type, "n_matches": len(hits),
-            "matched_by": matched_by,
             "entries": hits,
             "discipline": "evidence disclosure only — not an input to any score, weighting or ranking"}
 
