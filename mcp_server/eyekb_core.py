@@ -580,6 +580,56 @@ CHOROID_LIB_BASENAME = "markers_v16_choroid_increment.json"
 SCOPED_INC_LIBS = (ANTSEG_LIB_BASENAME, CHOROID_LIB_BASENAME)
 
 
+def _declared_scope(db):
+    """Normalize one library's `scope_tissues` declaration into a tuple of casefolded tokens.
+
+    Missing / empty / non-list declaration -> () — every caller must read () as "no declared
+    scope", never as "applies everywhere" (the increment route fails CLOSED on it).
+    """
+    v = db.get("scope_tissues")
+    return tuple(str(x).strip().casefold() for x in v if str(x).strip()) if isinstance(v, list) else ()
+
+
+def _scoped_inc_registry(dbs):
+    """{library basename: declared scope_tissues} for EVERY loaded library that declares one.
+
+    [GENEEVIDSCOPE 2026-12-03 t_9c77c61e] This is the EVIDENCE-LAYER view of the same declaration:
+    it is driven by the file itself, so a newly registered increment library is covered without
+    editing any list here (card item 4 — no choroid-only patch). The ranking guard keeps its own
+    participation set `_inc_scope_map` (restricted to the activation-registered SCOPED_INC_LIBS,
+    unchanged by this card); both layers call the SAME predicate `_inc_scope_excludes`, so they can
+    never disagree about WHAT out-of-scope means — only about which libraries they police, which is
+    each layer's own registration decision.
+    """
+    out = {}
+    for _n, path, db in dbs:
+        s = _declared_scope(db)
+        if s:
+            out[Path(path).name] = s
+    return out
+
+
+def _inc_scope_excludes(declared_scope, tissue_key):
+    """THE single tissue-scope decision, shared by the ranking guard and the evidence layer.
+
+    Out of scope iff (a) the library declares no scope (fail closed), or (b) the caller's tissue
+    key matches none of the declared tokens — which includes the no-tissue case (key == "" ⇒
+    nothing to match ⇒ out of scope). (b) is the exact semantics the ranking guard has carried
+    since 2026-10-20 (`_antseg_guard_split` step 1); publishing it as one function is what keeps
+    the two layers from drifting (BRIEF §2.1 — a second copy of this rule is forbidden).
+
+    Substring matching (token in key) is deliberate and unchanged: declaration tokens are stems
+    ('conjunctiv', 'ciliary'), not full tissue names. This validates the caller's tissue STRING
+    against the declaration; it does not establish that the tissue metadata is itself correct.
+    """
+    scope = tuple(declared_scope or ())
+    if not scope:
+        return True
+    if not tissue_key:
+        return True
+    return not any(t in tissue_key for t in scope)
+
+
 def _production_lib_basenames():
     """Filenames of the libraries the SHIPPED default `all` route loads — i.e. the incumbents.
 
@@ -615,10 +665,35 @@ def _antseg_scope_tissues(dbs):
     """
     for _n, path, db in dbs:
         if Path(path).name == ANTSEG_LIB_BASENAME:
-            v = db.get("scope_tissues")
-            if isinstance(v, list):
-                return tuple(str(x).strip().casefold() for x in v if str(x).strip())
+            return _declared_scope(db)
     return ()
+
+
+def _inc_scope_map(dbs):
+    """{library basename: declared scope_tissues} for the scoped increment libraries present."""
+    reg = _scoped_inc_registry(dbs)
+    out = {}
+    for _n, path, db in dbs:
+        b = Path(path).name
+        if b not in SCOPED_INC_LIBS:
+            continue
+        out[b] = reg.get(b, _declared_scope(db))
+    return out
+
+
+def _gene_evidence_scope_enabled():
+    """env EYEKB_GENE_EVIDENCE_SCOPE — {0,false,off,no} = OFF (evidence layer back to the
+    pre-change bytes, contradiction included); unset/empty/anything else = ON (default).
+
+    [GENEEVIDSCOPE 2026-12-03 t_9c77c61e] Default ON: the state it repairs is a contradiction
+    inside ONE response — `celltype_ranking` already drops out-of-scope increment classes
+    (ANTSEGGUARD since 2026-10-20) while `gene_to_celltypes` kept reporting them as evidence
+    (measured at tissue='retina': 20 choroid evidence hits with ranking top1 = Myofibroblast;
+    plans/gene_evidence_scope_20261203/RESULT.md). This switch moves EVIDENCE only, never a
+    score: 153-group / 82-cluster / PROBE production readings are unchanged in both states.
+    """
+    v = (os.environ.get("EYEKB_GENE_EVIDENCE_SCOPE") or "").strip().casefold()
+    return v not in {"0", "false", "off", "no"}
 
 
 def _antseg_is_increment(r, owner_map):
@@ -1401,6 +1476,33 @@ def query_marker(genes=None, cell_type=None, library="all",
             raw_gl = [str(g).strip() for g in genes if str(g).strip()]
         gl = [g.upper() for g in raw_gl]  # verbatim-equivalent to the old per-element strip().upper() (proved by the OFF full-equality gate)
         hits = {g: gene2ct.get(g, []) for g in gl}
+        # [GENEEVIDSCOPE 2026-12-03 t_9c77c61e] 证据层与排名层守卫对齐（BRIEF §2.1–2.3）。
+        # 同一个响应里 celltype_ranking 已按 scope_tissues 排除的增量类，证据层原来还在报
+        # （tissue='retina' 仍出脉络膜命中）——同一个查询说出两句互相矛盾的话。这里改为：
+        #   * 命中类按**它自己所属库**的 scope_tissues 判定（_inc_scope_excludes，与排名守卫同一函数）；
+        #   * 出界的**不丢弃**，移到 additive 键 gene_evidence_out_of_scope（带 library +
+        #     declared_scope），并集可还原（G7）；
+        #   * 只在默认 all 路由生效——显式 library=X 的调用已经自己选了范围，保持零变动；
+        #   * 只动证据，不动任何分数（153 组 / 82 簇 / PROBE 两态逐位相同）；
+        #   * EYEKB_GENE_EVIDENCE_SCOPE=0 → 整段不起作用 → 逐字节回到改动前。
+        gene_evidence_out_of_scope = {}
+        if _gene_evidence_scope_enabled() and str(library or "all").strip().lower() == "all":
+            _ev_reg = _scoped_inc_registry(dbs)
+            _ev_key = _tissue_key(tissue)
+            _ev_excl = {lib: _inc_scope_excludes(scope, _ev_key) for lib, scope in _ev_reg.items()}
+            if any(_ev_excl.values()):
+                for _g in gl:
+                    _keep, _moved = [], []
+                    for _ct in hits.get(_g, []):
+                        _lb = os.path.basename(str(owner.get(_ct, "")))
+                        if _ev_excl.get(_lb):
+                            _moved.append({"cell_type": _ct, "library": _lb,
+                                           "declared_scope": list(_ev_reg[_lb])})
+                        else:
+                            _keep.append(_ct)
+                    if _moved:
+                        gene_evidence_out_of_scope[_g] = _moved
+                        hits[_g] = _keep
         score = {}
         for ct in markers:
             n = sum(1 for g in gl if g in markers[ct])
