@@ -828,6 +828,63 @@ CL_LABELMAP_FILE = MARKER_DIR / "markers_cl_alignment_v2_unified.json"
 _CL_LABELMAP_CACHE = {}  # {"path": str, "mtime": float, "map": dict} once loaded
 
 
+def _specrank_enabled():
+    """env EYEKB_SPECIFICITY_RANK — default OFF.
+
+    Only {1,true,on,yes} (casefold) turns it on; unset/empty/anything else keeps the current
+    behaviour, so the OFF state is byte-identical to the pre-wiring response (same convention as
+    EYEKB_ANTIUNION / EYEKB_TISSUE_SCOPE / EYEKB_CL_KEY / KBGOV-B5).
+
+    Rationale: raw `n_shared` has no denominator, so a 30-gene panel hitting 5 genes outranks a
+    4-gene panel hitting 3 — that is what lets wide "absorption sink" panels (trabecular meshwork,
+    lens epithelial, progenitor) swallow unrelated clusters. Evidence and ablations:
+    plans/refmap_plan_20261201/L3_SPECIFICITY_RANK_20261202.md
+    """
+    v = (os.environ.get("EYEKB_SPECIFICITY_RANK") or "").strip().casefold()
+    return v in {"1", "true", "on", "yes"}
+
+
+def _specrank_split(rank_kept, markers):
+    """Re-order the genes-mode ranking: candidates with >=2 shared genes first, then by
+    n_shared / panel_size (specificity). Entry bodies are untouched — only the order changes,
+    plus an additive audit record per entry.
+
+    The >=2 floor matters: precision alone lets a 1-3 gene panel reach score 1.0 and hijack
+    unrelated clusters (documented, retina AC -> Corneal Endothelium, 3 regressions).
+    """
+    size_union = {}
+    for ct, gs in (markers or {}).items():
+        b = str(ct).split("::")[-1]
+        size_union.setdefault(b, set()).update(str(g).upper() for g in gs)
+    size = {k: max(len(v), 1) for k, v in size_union.items()}
+
+    def _base(e):
+        return str(e.get("cell_type", "")).split("::")[-1]
+
+    # Consolidate same-base duplicates (AC / retina_v6::AC / retina_interneuron::AC): keep the
+    # entry with the highest n_shared. Without this the scoring is computed on split votes and
+    # the offline-validated numbers are not reproduced.
+    best = {}
+    for e in rank_kept:
+        b = _base(e)
+        n = int(e.get("n_shared") or 0)
+        if b not in best or n > int(best[b].get("n_shared") or 0):
+            best[b] = e
+
+    def _key(e):
+        n = int(e.get("n_shared") or 0)
+        return (int(n >= 2), n / size.get(_base(e), 1))
+
+    out = sorted(best.values(), key=_key, reverse=True)
+    entries = []
+    for e in out:
+        n = int(e.get("n_shared") or 0)
+        s = size.get(_base(e), 1)
+        entries.append({"cell_type": e.get("cell_type"), "n_shared": n,
+                        "panel_size": s, "score": round(n / s, 6)})
+    return out, {"mode": "hit_ge2_then_precision", "entries": entries}
+
+
 def _cl_key_enabled():
     """env EYEKB_CL_KEY ∈ {1,true,on,yes} (casefold) = ON; unset/anything else = OFF."""
     v = (os.environ.get("EYEKB_CL_KEY") or "").strip().casefold()
@@ -1386,6 +1443,32 @@ def _x4b_off_domain_flag(gl, kept_ranking):
     return None
 
 
+# ------------------------------------------------------------------ ORGDEMOTE 2026-12-03
+# [PANEL-OPS Step B t_08cad4ee] 组织条件化的逐基因排除（不是权重、不是删库）。
+#   引擎现状（本轮侦察实测，见 plans/panel_ops_20261203/STEP_B_RESULT.md §1）：
+#     * 打分 = 命中数 n_shared（markers[cls] 是纯基因字符串列表，**无逐基因权重**可用）；
+#     * 已有的组织条件化机制都是**类级**的：TISSUESCOPE 的 per-tissue excluded_classes 硬排除、
+#       ANTSEGGUARD 的 applicability/scope_tissues 出界降级 —— 没有**逐基因**的组织条件化。
+#   因此按 BRIEF §Step B.3 做最小接线：一张「基因 × 面板族」排除表 + 独立开关。
+#   表的口径由**面板所属库**决定（不写死类名，用 owner 路径），即「在眼前节/角膜类面板里排除」
+#   = 在 antseg_v10 这一族面板里排除；成纤维类面板（membrane 等）保持完全生效。
+#   这样：脉络膜/视网膜查询里，眼前节面板不能靠 DCN/APOD 这类泛基质基因抢读数；
+#         而角膜/眼前节查询里成纤维面板仍用 DCN/APOD 正常判别（实测：若连成纤维面板也排除，
+#         153 组 −3、82 簇 −1，见 out/GATES_B_on_v1_tissuedirection.json）。
+#   OFF（默认：unset 或非 {1,true,on,yes}）= 与改动前逐字节相同
+#         （自证：14 条固定查询，BYTES_PRE_EDIT.json vs BYTES_OFF_STEPB.json 逐条相同）。
+ORG_GENE_DEMOTE = {
+    "DCN": ("markers_v10_antseg_increment.json",),
+    "APOD": ("markers_v10_antseg_increment.json",),
+}
+
+
+def _org_demote_enabled():
+    """env EYEKB_ORG_GENE_DEMOTE ∈ {1,true,on,yes} = ON; 其它（含未设）= OFF（与改动前字节相同）。"""
+    v = (os.environ.get("EYEKB_ORG_GENE_DEMOTE") or "").strip().casefold()
+    return v in {"1", "true", "on", "yes"}
+
+
 def query_marker(genes=None, cell_type=None, library="all",
                  species=None, volume_id=None, volume_species=None, tissue=None,
                  fallback_genes=None, _widen_depth=0):
@@ -1475,6 +1558,10 @@ def query_marker(genes=None, cell_type=None, library="all",
         else:
             raw_gl = [str(g).strip() for g in genes if str(g).strip()]
         gl = [g.upper() for g in raw_gl]  # verbatim-equivalent to the old per-element strip().upper() (proved by the OFF full-equality gate)
+        # [ORGDEMOTE 2026-12-03] 逐基因 × 面板族排除（见 ORG_GENE_DEMOTE 注释块）。
+        # OFF（默认）= 整段不起作用 → 计分与响应字节与改动前相同。
+        _org_on = _org_demote_enabled()
+        org_demoted = []
         hits = {g: gene2ct.get(g, []) for g in gl}
         # [GENEEVIDSCOPE 2026-12-03 t_9c77c61e] 证据层与排名层守卫对齐（BRIEF §2.1–2.3）。
         # 同一个响应里 celltype_ranking 已按 scope_tissues 排除的增量类，证据层原来还在报
@@ -1505,10 +1592,17 @@ def query_marker(genes=None, cell_type=None, library="all",
                         hits[_g] = _keep
         score = {}
         for ct in markers:
-            n = sum(1 for g in gl if g in markers[ct])
+            _gs = markers[ct]
+            _deny = ()
+            if _org_on:
+                _own = os.path.basename(str(owner.get(ct, "")))
+                _deny = tuple(g for g in gl if g in _gs and _own in ORG_GENE_DEMOTE.get(g, ()))
+                if _deny:
+                    org_demoted.extend(_deny)
+            n = sum(1 for g in gl if g in _gs and g not in _deny)
             if n:
                 score[ct] = {"n_shared": n, "shared_genes":
-                             [g for g in gl if g in markers[ct]], "library": owner[ct]}
+                             [g for g in gl if g in _gs and g not in _deny], "library": owner[ct]}
         ranked = sorted(score.items(), key=lambda kv: -kv[1]["n_shared"])
         # [X4B-FIX F1] concept-kind stratification on the ranking surface: state_program entries are
         # moved out into the additive key state_annotations (present only when non-empty; kept
