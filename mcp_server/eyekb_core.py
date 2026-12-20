@@ -317,6 +317,13 @@ MARKER_LIBS = {"retina": MARKER_JSON,
     #   A/B on the 5,805,655-cell coverage set: 130/153 -> 134/153 (+4, paired bootstrap CI95
     #   [1,8], P(delta>0)=0.985), no source decreasing. Rollback = delete this line.
     "optic_nerve_v12": MARKER_DIR / "markers_v12_optic_nerve_increment.json",
+    # choroid_v16 = choroid increment (2026-12-03, card t_08cad4ee STEP-C): 7 classes the retinal /
+    #   membrane / antseg dictionaries never carried (fibroblast / pericyte / SMC / choriocapillaris /
+    #   artery / vein / melanocyte). Panels built from the pooled chorioretinal volume (612,646 cells /
+    #   52 donors / author_cell_type; donor-group-equal CPM log2FC; exclusive-first ranking; top 20;
+    #   housekeeping genes excluded). Registered on the default `all` route; rollback = delete this
+    #   line + the whitelist row below.
+    "choroid_v16": MARKER_DIR / "markers_v16_choroid_increment.json",
     # lensiris_v11 = the lens/iris declared-gap increment (2026-10-21): 3 entries carrying the
     #   author-side class names that `docs/TISSUE_COVERAGE_DECLARATION.md` records as absent from
     #   the vocabulary (anterior lens cell CL:0002223, secondary lens fiber CL:0002225, pigmented
@@ -419,12 +426,24 @@ ANTSEG_DEFAULT_LIBS = ("antseg_v10",)
 # pre-change bytes (verified on 14 fixed queries, see plans/optic_nerve_fill_20261202/bytes_*.json).
 OPTIC_V12_DEFAULT_LIBS = ("optic_nerve_v12",)
 
+# [CHOROIDV16 2026-12-03 t_08cad4ee STEP-C] choroid increment whitelist. On the default `all` route
+# because the STEP-C regression gates (153 groups / 82 four-probe clusters, both arms) show no source
+# and no probe-set decrease; {0,false,off,no} = OFF and reverts to the exact pre-change route.
+CHOROID_V16_DEFAULT_LIBS = ("choroid_v16",)
 
 
 def _optic_v12_act_enabled():
     """env EYEKB_ACT_OPTIC — {0,false,off,no} = OFF; unset/empty/anything else = ON."""
     v = (os.environ.get("EYEKB_ACT_OPTIC") or "").strip().casefold()
     return v not in {"0", "false", "off", "no"}
+
+
+def _choroid_v16_act_enabled():
+    """env EYEKB_ACT_CHOROID — {0,false,off,no} = OFF; unset/empty/anything else = ON."""
+    v = (os.environ.get("EYEKB_ACT_CHOROID") or "").strip().casefold()
+    return v not in {"0", "false", "off", "no"}
+
+
 
 
 # [ONFIBRO t_42df17c2 · ACTIVATED 2026-10-22 by PI decision] whitelist for the optic-nerve
@@ -553,6 +572,12 @@ def _antseg_act_enabled():
 ANTSEG_LIB_BASENAME = "markers_v10_antseg_increment.json"
 ANTSEG_MIN_SHARED = 2
 ANTSEG_MARGIN = 2
+# [CHOROIDV16 2026-12-03 t_08cad4ee STEP-C] 同一套增量准入守卫扩到脉络膜增量：
+#   守卫的判定对象从「单一 antseg 库」推广为「带 scope_tissues 声明的增量库集合」，
+#   每个候选按**它自己所属库**的声明的组织范围判定；准入线（min_shared/margin）两库相同。
+#   单一库在场时 status["library"] 仍是原字符串 → antseg 既有响应字节不变（14 条固定查询自证）。
+CHOROID_LIB_BASENAME = "markers_v16_choroid_increment.json"
+SCOPED_INC_LIBS = (ANTSEG_LIB_BASENAME, CHOROID_LIB_BASENAME)
 
 
 def _production_lib_basenames():
@@ -829,6 +854,29 @@ def _load_crosswalk():
     return _CROSSWALK["data"]
 
 
+_TISSUE_ALIAS = {
+    # 本机已标注数据用的组织名与 crosswalk 键不统一 → 组织闸一直 fail-open。
+    # 别名只做名称归一，不改任何组织写死的排除清单。
+    "macula_lutea": "retina", "fovea_centralis": "retina",
+    "peripheral_region_of_retina": "retina", "macula_lutea_proper": "retina",
+    "cranial_nerve_ii": "optic_nerve", "optic_disc": "optic_nerve",
+    "corneal_epithelium": "cornea", "substantia_propria_of_cornea": "cornea",
+    "tunica_fibrosa_of_eyeball": "sclera",
+}
+
+
+def _tissue_alias_enabled():
+    v = (os.environ.get("EYEKB_TISSUE_ALIAS") or "1").strip().lower()
+    return v not in {"0", "false", "off", "no"}
+
+
+def _tissue_key(tissue):
+    key = str(tissue or "").strip().casefold().replace(" ", "_")
+    if _tissue_alias_enabled():
+        key = _TISSUE_ALIAS.get(key, key)
+    return key
+
+
 def _tissue_scope_enabled():
     """env EYEKB_TISSUE_SCOPE ∈ {0,false,off,no} (casefold) = explicit OFF revert; unset/any other
     value = ON (default-on, same semantics as EYEKB_KBGOV_B5 above).
@@ -890,7 +938,7 @@ def _tissue_inventory(tissue):
     cw = _load_crosswalk()
     if not cw:
         return None
-    key = (tissue or "").strip().casefold().replace(" ", "_")
+    key = _tissue_key(tissue)
     rec = (cw.get("tissues") or {}).get(key)
     return rec
 
@@ -912,7 +960,7 @@ def _tissue_scope_split(rank_full, tissue):
     if not cw:
         status["reason"] = "crosswalk_missing"
         return rank_full, [], status
-    key = (tissue or "").strip().casefold().replace(" ", "_")
+    key = _tissue_key(tissue)
     rec = (cw.get("tissues") or {}).get(key)
     if not rec:
         status["reason"] = "tissue_not_in_crosswalk"
@@ -1073,6 +1121,8 @@ def _load_marker_dbs(library="all"):
             names = names + list(ANTSEG_DEFAULT_LIBS)  # [ANTSEG] non-retinal increment, ON since 2026-10-20
         if _optic_v12_act_enabled():
             names = names + list(OPTIC_V12_DEFAULT_LIBS)  # [OPTICV12] optic-nerve glia increment
+        if _choroid_v16_act_enabled():
+            names = names + list(CHOROID_V16_DEFAULT_LIBS)  # [CHOROIDV16] choroid increment (STEP-C)
         if _onfibro_act_enabled():
             names = names + list(ONFIBRO_DEFAULT_LIBS)  # [ONFIBRO] empty whitelist: appends nothing,
             # and the branch is kept so the OFF state is auditable rather than implicit
@@ -1833,7 +1883,7 @@ def get_tissue_composition(species, tissue, disease="", development_stage="", de
     # "this tissue has no cells". It means the prior has not been built yet. Callers get an explicit
     # gap signal plus whatever class list IS available from the crosswalk (names only, no fractions).
     _cw = _load_crosswalk() or {}
-    _ti = (tissue or "").strip().casefold().replace(" ", "_")
+    _ti = _tissue_key(tissue)
     _rec = (_cw.get("tissues") or {}).get(_ti)
     if not rows:
         resp["inventory_status"] = "absent"
