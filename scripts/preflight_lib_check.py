@@ -16,7 +16,9 @@ Usage:
     out_tsv      optional; when given the per-library table is written there (stdout always
                  receives the summary JSON line)
 
-Exit codes: 0 = 12/12 identity + 12/12 v2 block + default-all missing 0; 2 = otherwise.
+Exit codes: 0 = 17/17 identity + 17/17 v2 block + default-all missing 0; 2 = otherwise.
+(W5e-1 card t_706d8f99: 12 -> 17 registered libraries: lensiris_v11 / holefill_v12 / onfibro_v13 /
+subtype_v14 / cl56_v15 joined MARKER_LIBS; their whitelists stay empty.)
 Stdlib only, read-only.
 """
 import json
@@ -25,7 +27,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_ROOT = os.path.dirname(HERE)
-LIB_MARKERS = 12
+LIB_MARKERS = 17
 
 
 def default_all_names(kb):
@@ -35,7 +37,10 @@ def default_all_names(kb):
                                 ("_k9_act_enabled", "K9_DEFAULT_LIBS"),
                                 ("_antseg_act_enabled", "ANTSEG_DEFAULT_LIBS"),
                                 ("_optic_v12_act_enabled", "OPTIC_V12_DEFAULT_LIBS"),
-                                ("_choroid_v16_act_enabled", "CHOROID_V16_DEFAULT_LIBS")):
+                                ("_choroid_v16_act_enabled", "CHOROID_V16_DEFAULT_LIBS"),
+                                ("_onfibro_act_enabled", "ONFIBRO_DEFAULT_LIBS"),
+                                ("_subtype_act_enabled", "SUBTYPE_DEFAULT_LIBS"),
+                                ("_cl56_act_enabled", "CL56_DEFAULT_LIBS")):
         fn = getattr(kb, fn_attr, None)
         extra = getattr(kb, extra_attr, ())
         if fn is not None and fn():

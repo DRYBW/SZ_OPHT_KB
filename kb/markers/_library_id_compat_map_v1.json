@@ -3,7 +3,7 @@
  "created": "2026-12-20",
  "card": "t_06b0d175",
  "cutoff_wave": "W5f (remove map at the wave; missing library_id then becomes fail-loud)",
- "note": "only used when a library file declares no library_id; emits [LIBID-DEPRECATED] once per basename",
+ "note": "only used when a library file declares no library_id; emits [LIBID-DEPRECATED] once per basename | W5e-1 (card t_706d8f99): five pre-Q2 repo-side registrations (2026-10-21..24) enter the identity layer here; their files ALSO ship in-file library_id, so the compat entry is never consulted for a normal load.",
  "basename_to_id": {
   "markers_v4.1_clean.json": "eyekb.markers.retina_core",
   "markers_membrane_v1.json": "eyekb.markers.membrane",
@@ -16,6 +16,12 @@
   "markers_v9_dev_retina.json": "eyekb.markers.dev_retina",
   "markers_v10_antseg_increment.json": "eyekb.markers.antseg_increment",
   "markers_v12_optic_nerve_increment.json": "eyekb.markers.optic_nerve_increment",
-  "markers_v16_choroid_increment.json": "eyekb.markers.choroid_increment"
- }
+  "markers_v16_choroid_increment.json": "eyekb.markers.choroid_increment",
+  "markers_v11_lensiris_increment.json": "eyekb.markers.lensiris_increment",
+  "markers_v12_holefill_increment.json": "eyekb.markers.holefill_increment",
+  "markers_v13_onfibro_increment.json": "eyekb.markers.onfibro_increment",
+  "markers_v14_subtype_second_increment.json": "eyekb.markers.subtype_increment",
+  "markers_v15_cl56_increment.json": "eyekb.markers.cl56_increment"
+ },
+ "w5e1_card": "t_706d8f99"
 }

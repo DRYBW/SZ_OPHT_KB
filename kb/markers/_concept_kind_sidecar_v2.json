@@ -1,11 +1,11 @@
 {
  "schema": "eyekb-concept-kind/2.0",
- "version": "concept-kind-x4bfix-v2-libid",
+ "version": "concept-kind-x4bfix-v2-libid-w5e1",
  "created": "2026-12-20",
  "card": "t_06b0d175",
  "supersedes": "_concept_kind_sidecar_v1.json",
  "match_key": "library_id (in-file stable identity) -> entry name (original case); conflict alias uses '::' suffix",
- "note": "v1 keyed libs by file basename; that is the Q2 defect (a rename silently erased the state_program layer). v2 keys by library_id. v1 retained read-only during the compat window; removed at the cutoff wave.",
+ "note": "v1 keyed libs by file basename; that is the Q2 defect (a rename silently erased the state_program layer). v2 keys by library_id. v1 retained read-only during the compat window; removed at the cutoff wave. | W5e-1 (card t_706d8f99) extends v2 to the five repo-side registered libraries (lensiris/holefill/onfibro/subtype/cl56); each gained an empty block with its basis recorded (no state_program entry).",
  "libs": {
   "eyekb.markers.retina_core": {
    "AC": {
@@ -498,6 +498,57 @@
     "concept_kind": "cell_type",
     "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
    }
+  },
+  "eyekb.markers.lensiris_increment": {
+   "__basis__": {
+    "card": "t_706d8f99",
+    "wave": "W5e-1",
+    "reviewed": "2026-12-21",
+    "n_entries": 3,
+    "concept_kind_review": "no state_program entry found",
+    "basis": "all 3 entries are identity cell-type classes (anterior lens cell / secondary lens fiber / pigmented epithelial cell); none is a proliferation or disease-state program; block left empty by design (concept_kind defaults to cell_type)"
+   }
+  },
+  "eyekb.markers.holefill_increment": {
+   "__basis__": {
+    "card": "t_706d8f99",
+    "wave": "W5e-1",
+    "reviewed": "2026-12-21",
+    "n_entries": 17,
+    "concept_kind_review": "no state_program entry found",
+    "basis": "all 17 entries are identity cell-type classes (vascular endothelium partitions, macrophage / monocyte, retinal rod cell, RPE); none is a proliferation or disease-state program; block left empty by design (concept_kind defaults to cell_type)"
+   }
+  },
+  "eyekb.markers.onfibro_increment": {
+   "__basis__": {
+    "card": "t_706d8f99",
+    "wave": "W5e-1",
+    "reviewed": "2026-12-21",
+    "n_entries": 1,
+    "concept_kind_review": "no state_program entry found",
+    "basis": "the single entry is the generic fibroblast family carrier (CL:0000057); not a state program; block left empty by design (concept_kind defaults to cell_type)"
+   }
+  },
+  "eyekb.markers.subtype_increment": {
+   "__basis__": {
+    "card": "t_706d8f99",
+    "wave": "W5e-1",
+    "reviewed": "2026-12-21",
+    "n_entries": 16,
+    "concept_kind_review": "no state_program entry found",
+    "basis": "all 16 entries are retinal subtype identity classes (horizontal / bipolar / amacrine subtypes); none is a proliferation or disease-state program; block left empty by design (concept_kind defaults to cell_type)"
+   }
+  },
+  "eyekb.markers.cl56_increment": {
+   "__basis__": {
+    "card": "t_706d8f99",
+    "wave": "W5e-1",
+    "reviewed": "2026-12-21",
+    "n_entries": 3,
+    "concept_kind_review": "no state_program entry found",
+    "basis": "all 3 entries are finer Cell-Ontology child terms of identity classes (rod bipolar cell / keratocyte / S cone cell); none is a proliferation or disease-state program; block left empty by design (concept_kind defaults to cell_type)"
+   }
   }
- }
+ },
+ "w5e1_card": "t_706d8f99"
 }

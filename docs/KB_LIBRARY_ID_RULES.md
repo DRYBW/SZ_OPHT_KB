@@ -1,6 +1,9 @@
 # KB library identity (`library_id`) — rules, resolution order, deprecation window
 
 Card **t_fa9e461c** (KB-Q2-LIBID) · branch `q2-libid-20261221` · design `plans/coord_20261220/Q2_DESIGN.md`
+Extended by W5e-1 (card t_706d8f99, branch `w5e1-libreg-20261221`): five repo-side registrations
+(lensiris_v11 / holefill_v12 / onfibro_v13 / subtype_v14 / cl56_v15) enter the identity layer
+(registry rows 13-17).
 Machine-readable list of issued IDs: `docs/KB_LIBRARY_ID_REGISTRY.tsv`.
 
 ## Why
@@ -50,7 +53,10 @@ with the library content, not with its path.
 ## Sidecar v2 (concept-kind) and fail-loud
 
 - `kb/markers/_concept_kind_sidecar_v2.json` is keyed by **`library_id`** (v1 keyed by basename and
-  is kept read-only during the compat window). v2 covers **12/12** registered libraries; v1 covered
+  is kept read-only during the compat window). v2 covers **17/17** registered libraries (12 from
+  Q2 + the five repo-side registrations lensiris_v11 / holefill_v12 / onfibro_v13 / subtype_v14 /
+  cl56_v15 added by W5e-1 card t_706d8f99 — each with an empty block + recorded basis, no
+  state_program entry); v1 covered
   9/12 (antseg_v10 / optic_nerve_v12 / choroid_v16 had no block; the v1-only orphan
   `markers_v8_dev_retina.json` is not a `MARKER_LIBS` path and is not in v2).
 - With the state guard ON (default), a missing / unreadable sidecar file, or a loaded library with
@@ -59,7 +65,7 @@ with the library content, not with its path.
 - With `EYEKB_STATE_GUARD=0` the sidecar is not read and nothing is enforced — the OFF branch is
   unchanged.
 - Pre-flight before any fail-loud release: `python3 scripts/preflight_lib_check.py` (exit 0 only if
-  12/12 identity resolvable, 12/12 v2 blocks, default-`all` missing = 0).
+  17/17 identity resolvable, 17/17 v2 blocks, default-`all` missing = 0).
 
 ## Deprecation window (compat map)
 
