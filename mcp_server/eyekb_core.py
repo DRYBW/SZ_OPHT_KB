@@ -445,22 +445,23 @@ def _choroid_v16_act_enabled():
     return v not in {"0", "false", "off", "no"}
 
 
-# [ONFIBRO t_42df17c2 · W5e-1 registration] whitelist for the optic-nerve fibroblast carrier.
-# W5e-1 (card t_706d8f99) registers the library and keeps the whitelist EMPTY: the 2026-10-22
-# PI-signed activation (repo main: ONFIBRO_DEFAULT_LIBS = ("onfibro_v13",)) is NOT replayed here --
-# it changes the shipped default route (MIGRATION_PLAN_v1 §3 D8 / conflict C1) and is allocated to
-# W5e-2, which needs a new-baseline approval. Semantics follow the ACT-v6 discipline:
-# {0,false,off,no} = OFF; unset/empty/anything else = ON, which with an empty whitelist still
-# merges nothing. Rollback = delete this block.
-ONFIBRO_DEFAULT_LIBS = ()
+# [ONFIBRO t_42df17c2 · W5e-1 registration · W5e-2 activation replay] whitelist for the optic-nerve
+# fibroblast carrier.  W5e-1 (card t_706d8f99) registered the library with the whitelist EMPTY.
+# W5e-2 (card t_e0034370) replays the 2026-10-22 PI-signed activation as ONE functional line: the
+# constant is non-empty again, so ON merges the carrier into the default `all` route (MIGRATION_PLAN
+# §3 conflict C1 / D8 -- this moves the shipped default face, hence a NEW-BASELINE PROPOSAL awaiting
+# PI approval; branch w5e2-onfibro-20261221 stays local until then). Semantics follow the ACT-v6
+# discipline: {0,false,off,no} = OFF (restores the W5e-1 default face byte-for-byte);
+# unset/empty/anything else = ON. Rollback = set this back to `()`.
+ONFIBRO_DEFAULT_LIBS = ("onfibro_v13",)
 
 
 def _onfibro_act_enabled():
     """env EYEKB_ACT_ONFIBRO in {0,false,off,no} = OFF; unset/anything else = ON.
 
-    W5e-1 (card t_706d8f99): the predicate is kept -- ON stays auditable rather than implicit --
-    while ONFIBRO_DEFAULT_LIBS is empty by design, so ON injects nothing and the shipped default
-    route is byte-identical in every state. The PI-signed activation is W5e-2.
+    W5e-2 (card t_e0034370): with the whitelist replayed non-empty (PI-signed 2026-10-22), ON means
+    the optic-nerve fibroblast carrier joins the default `all` route, and OFF reproduces the W5e-1
+    (empty-whitelist) default face byte-for-byte. The predicate is unchanged since W5e-1.
     """
     v = (os.environ.get("EYEKB_ACT_ONFIBRO") or "").strip().casefold()
     return v not in {"0", "false", "off", "no"}
@@ -697,10 +698,12 @@ def _production_lib_keys():
 
     The set is DERIVED from the activation whitelists, never restated: activating a new increment
     only edits its own whitelist and this set follows, so there is no second list to drift. Empty
-    whitelists (onfibro_v13 / subtype_v14 / cl56_v15 at W5e-1) contribute nothing. Staging
-    libraries — registered default-OFF and reachable by name only — are deliberately absent, so
-    they cannot raise the bar here. `retina`/`membrane`/`retina_interneuron` are the three base
-    libraries of the default route and are appended explicitly.
+    whitelists contribute exactly their members: `onfibro_v13` enters the set at W5e-2 (card
+    t_e0034370 replays the 2026-10-22 PI-signed activation), while the two still-empty ones
+    (subtype_v14 / cl56_v15) contribute nothing. Staging libraries — registered default-OFF and
+    reachable by name only — are deliberately absent, so they cannot raise the bar here.
+    `retina`/`membrane`/`retina_interneuron` are the three base libraries of the default route and
+    are appended explicitly.
     """
     names = ["retina", "membrane", "retina_interneuron"]
     for wl in (V6_DEFAULT_LIBS, K9_DEFAULT_LIBS, ANTSEG_DEFAULT_LIBS,
@@ -1350,8 +1353,8 @@ def _load_marker_dbs(library="all"):
         if _choroid_v16_act_enabled():
             names = names + list(CHOROID_V16_DEFAULT_LIBS)  # [CHOROIDV16] choroid increment (STEP-C)
         if _onfibro_act_enabled():
-            names = names + list(ONFIBRO_DEFAULT_LIBS)  # [ONFIBRO] empty whitelist: appends nothing,
-            # and the branch is kept so the OFF state is auditable rather than implicit
+            names = names + list(ONFIBRO_DEFAULT_LIBS)  # [ONFIBRO] W5e-2: whitelist replayed non-empty
+            # (2026-10-22 PI-signed activation); OFF via EYEKB_ACT_ONFIBRO=0 appends nothing
         if _subtype_act_enabled():
             names = names + list(SUBTYPE_DEFAULT_LIBS)  # [SUBTYPE2] empty whitelist: appends nothing,
             # and the branch is kept so the OFF state is auditable rather than implicit
