@@ -1,0 +1,3448 @@
+{
+ "total": 153,
+ "correct": 142,
+ "acc": 0.928105,
+ "topn": 100,
+ "twin": true,
+ "by_src": {
+  "HRCA": {
+   "groups": 52,
+   "ok": 48,
+   "cells": 3176481
+  },
+  "HRA000728_tm_cb": {
+   "groups": 18,
+   "ok": 17,
+   "cells": 1102250
+  },
+  "HRA006282_optic_nerve": {
+   "groups": 34,
+   "ok": 30,
+   "cells": 950299
+  },
+  "D002_ocularsurface": {
+   "groups": 49,
+   "ok": 47,
+   "cells": 576625
+  }
+ },
+ "by_study": {
+  "Chen_ancestry": {
+   "groups": 10,
+   "ok": 9
+  },
+  "Chen_a": {
+   "groups": 9,
+   "ok": 8
+  },
+  "Chen_b_GSE226108": {
+   "groups": 9,
+   "ok": 8
+  },
+  "Chen_c_GSE247157": {
+   "groups": 9,
+   "ok": 8
+  },
+  "Chen_rgc": {
+   "groups": 6,
+   "ok": 6
+  },
+  "Shekhar_GSE237204": {
+   "groups": 9,
+   "ok": 9
+  },
+  "chen_tm_cb": {
+   "groups": 9,
+   "ok": 9
+  },
+  "sanes_GSE199013": {
+   "groups": 9,
+   "ok": 8
+  },
+  "Chen": {
+   "groups": 17,
+   "ok": 15
+  },
+  "Sanes": {
+   "groups": 17,
+   "ok": 15
+  },
+  "chakravarti_GSE218123": {
+   "groups": 5,
+   "ok": 5
+  },
+  "chen_cornea": {
+   "groups": 7,
+   "ok": 7
+  },
+  "chen_limbus": {
+   "groups": 8,
+   "ok": 8
+  },
+  "chen_pub_GSE153515": {
+   "groups": 2,
+   "ok": 2
+  },
+  "chen_sclera": {
+   "groups": 8,
+   "ok": 7
+  },
+  "dickman_GSE186433": {
+   "groups": 3,
+   "ok": 3
+  },
+  "lako_adult_GSE155683": {
+   "groups": 6,
+   "ok": 6
+  },
+  "li_GSE147979": {
+   "groups": 3,
+   "ok": 3
+  },
+  "shi_GSE157474": {
+   "groups": 7,
+   "ok": 6
+  }
+ },
+ "rows": [
+  {
+   "study": "Chen_ancestry",
+   "ct": "AC",
+   "want": "AC",
+   "n": 160236,
+   "pred": "AC",
+   "ok": true,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "AC",
+     10
+    ],
+    [
+     "HC",
+     1
+    ],
+    [
+     "Schwann",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_ancestry",
+   "ct": "Astrocyte",
+   "want": "Astro",
+   "n": 8693,
+   "pred": "Astro",
+   "ok": true,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "Astro",
+     3
+    ],
+    [
+     "MG",
+     2
+    ],
+    [
+     "B",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_ancestry",
+   "ct": "BC",
+   "want": "BC",
+   "n": 276953,
+   "pred": "BC",
+   "ok": true,
+   "tissue": "fovea centralis",
+   "top3": [
+    [
+     "BC",
+     24
+    ],
+    [
+     "pDC",
+     1
+    ],
+    [
+     "AC",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_ancestry",
+   "ct": "Cone",
+   "want": "Cone",
+   "n": 59250,
+   "pred": "Cone",
+   "ok": true,
+   "tissue": "fovea centralis",
+   "top3": [
+    [
+     "Cone",
+     2
+    ]
+   ]
+  },
+  {
+   "study": "Chen_ancestry",
+   "ct": "HC",
+   "want": "HC",
+   "n": 57298,
+   "pred": "HC",
+   "ok": true,
+   "tissue": "fovea centralis",
+   "top3": [
+    [
+     "HC",
+     18
+    ],
+    [
+     "AC",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_ancestry",
+   "ct": "MG",
+   "want": "MG",
+   "n": 107608,
+   "pred": "MG",
+   "ok": true,
+   "tissue": "fovea centralis",
+   "top3": [
+    [
+     "MG",
+     2
+    ],
+    [
+     "Endo",
+     2
+    ],
+    [
+     "Astro",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_ancestry",
+   "ct": "Microglia",
+   "want": "Microglia",
+   "n": 2524,
+   "pred": "APC_MHCII_high",
+   "ok": false,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "APC_MHCII_high",
+     4
+    ],
+    [
+     "microglial cell",
+     4
+    ],
+    [
+     "Mac_DAM_LAM",
+     2
+    ]
+   ]
+  },
+  {
+   "study": "Chen_ancestry",
+   "ct": "RGC",
+   "want": "RGC",
+   "n": 227155,
+   "pred": "RGC",
+   "ok": true,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "RGC",
+     1
+    ],
+    [
+     "Schwann",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_ancestry",
+   "ct": "RPE",
+   "want": "RPE",
+   "n": 307,
+   "pred": "RPE",
+   "ok": true,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "RPE",
+     6
+    ],
+    [
+     "MG",
+     1
+    ],
+    [
+     "pDC",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_ancestry",
+   "ct": "Rod",
+   "want": "Rod",
+   "n": 452105,
+   "pred": "Rod",
+   "ok": true,
+   "tissue": "peripheral region of retina",
+   "top3": [
+    [
+     "Rod",
+     3
+    ],
+    [
+     "cDC1",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_a",
+   "ct": "AC",
+   "want": "AC",
+   "n": 214840,
+   "pred": "AC",
+   "ok": true,
+   "tissue": "peripheral region of retina",
+   "top3": [
+    [
+     "AC",
+     6
+    ],
+    [
+     "HC",
+     1
+    ],
+    [
+     "Schwann",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_a",
+   "ct": "Astrocyte",
+   "want": "Astro",
+   "n": 2532,
+   "pred": "Astro",
+   "ok": true,
+   "tissue": "peripheral region of retina",
+   "top3": [
+    [
+     "Astro",
+     3
+    ],
+    [
+     "MG",
+     2
+    ],
+    [
+     "Fibroblast",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_a",
+   "ct": "BC",
+   "want": "BC",
+   "n": 312442,
+   "pred": "BC",
+   "ok": true,
+   "tissue": "peripheral region of retina",
+   "top3": [
+    [
+     "BC",
+     27
+    ],
+    [
+     "pDC",
+     1
+    ],
+    [
+     "Melanocyte",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_a",
+   "ct": "Cone",
+   "want": "Cone",
+   "n": 45687,
+   "pred": "Cone",
+   "ok": true,
+   "tissue": "peripheral region of retina",
+   "top3": [
+    [
+     "Cone",
+     2
+    ],
+    [
+     "microglial cell",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_a",
+   "ct": "HC",
+   "want": "HC",
+   "n": 5399,
+   "pred": "HC",
+   "ok": true,
+   "tissue": "peripheral region of retina",
+   "top3": [
+    [
+     "HC",
+     17
+    ],
+    [
+     "AC",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_a",
+   "ct": "MG",
+   "want": "MG",
+   "n": 77075,
+   "pred": "MG",
+   "ok": true,
+   "tissue": "peripheral region of retina",
+   "top3": [
+    [
+     "MG",
+     2
+    ],
+    [
+     "Astro",
+     1
+    ],
+    [
+     "Endo",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_a",
+   "ct": "Microglia",
+   "want": "Microglia",
+   "n": 1541,
+   "pred": "APC_MHCII_high",
+   "ok": false,
+   "tissue": "peripheral region of retina",
+   "top3": [
+    [
+     "APC_MHCII_high",
+     6
+    ],
+    [
+     "microglial cell",
+     4
+    ],
+    [
+     "Mac_DAM_LAM",
+     3
+    ]
+   ]
+  },
+  {
+   "study": "Chen_a",
+   "ct": "RGC",
+   "want": "RGC",
+   "n": 1881,
+   "pred": "RGC",
+   "ok": true,
+   "tissue": "peripheral region of retina",
+   "top3": [
+    [
+     "RGC",
+     2
+    ],
+    [
+     "Schwann",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_a",
+   "ct": "Rod",
+   "want": "Rod",
+   "n": 400646,
+   "pred": "Rod",
+   "ok": true,
+   "tissue": "peripheral region of retina",
+   "top3": [
+    [
+     "Rod",
+     5
+    ],
+    [
+     "cDC1",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_b_GSE226108",
+   "ct": "AC",
+   "want": "AC",
+   "n": 57861,
+   "pred": "AC",
+   "ok": true,
+   "tissue": "peripheral region of retina",
+   "top3": [
+    [
+     "AC",
+     7
+    ],
+    [
+     "HC",
+     1
+    ],
+    [
+     "Schwann",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_b_GSE226108",
+   "ct": "Astrocyte",
+   "want": "Astro",
+   "n": 828,
+   "pred": "Astro",
+   "ok": true,
+   "tissue": "fovea centralis",
+   "top3": [
+    [
+     "Astro",
+     2
+    ],
+    [
+     "MG",
+     1
+    ],
+    [
+     "Fibroblast",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_b_GSE226108",
+   "ct": "BC",
+   "want": "BC",
+   "n": 58086,
+   "pred": "BC",
+   "ok": true,
+   "tissue": "fovea centralis",
+   "top3": [
+    [
+     "BC",
+     26
+    ],
+    [
+     "cDC1",
+     1
+    ],
+    [
+     "pDC",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_b_GSE226108",
+   "ct": "Cone",
+   "want": "Cone",
+   "n": 11718,
+   "pred": "Cone",
+   "ok": true,
+   "tissue": "fovea centralis",
+   "top3": [
+    [
+     "Cone",
+     2
+    ]
+   ]
+  },
+  {
+   "study": "Chen_b_GSE226108",
+   "ct": "HC",
+   "want": "HC",
+   "n": 11650,
+   "pred": "HC",
+   "ok": true,
+   "tissue": "fovea centralis",
+   "top3": [
+    [
+     "HC",
+     18
+    ],
+    [
+     "AC",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_b_GSE226108",
+   "ct": "MG",
+   "want": "MG",
+   "n": 17143,
+   "pred": "MG",
+   "ok": true,
+   "tissue": "fovea centralis",
+   "top3": [
+    [
+     "MG",
+     3
+    ],
+    [
+     "Astro",
+     2
+    ],
+    [
+     "Endo",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_b_GSE226108",
+   "ct": "Microglia",
+   "want": "Microglia",
+   "n": 225,
+   "pred": "APC_MHCII_high",
+   "ok": false,
+   "tissue": "peripheral region of retina",
+   "top3": [
+    [
+     "APC_MHCII_high",
+     4
+    ],
+    [
+     "microglial cell",
+     4
+    ],
+    [
+     "AC",
+     2
+    ]
+   ]
+  },
+  {
+   "study": "Chen_b_GSE226108",
+   "ct": "RGC",
+   "want": "RGC",
+   "n": 11673,
+   "pred": "RGC",
+   "ok": true,
+   "tissue": "peripheral region of retina",
+   "top3": [
+    [
+     "RGC",
+     2
+    ],
+    [
+     "Schwann",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_b_GSE226108",
+   "ct": "Rod",
+   "want": "Rod",
+   "n": 100141,
+   "pred": "Rod",
+   "ok": true,
+   "tissue": "macula lutea proper",
+   "top3": [
+    [
+     "Rod",
+     5
+    ],
+    [
+     "cDC1",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_c_GSE247157",
+   "ct": "AC",
+   "want": "AC",
+   "n": 12095,
+   "pred": "AC",
+   "ok": true,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "AC",
+     3
+    ],
+    [
+     "Mac_DAM_LAM",
+     2
+    ],
+    [
+     "Mac_Tissue",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_c_GSE247157",
+   "ct": "Astrocyte",
+   "want": "Astro",
+   "n": 1584,
+   "pred": "Astro",
+   "ok": true,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "Astro",
+     3
+    ],
+    [
+     "MG",
+     2
+    ],
+    [
+     "Mac_DAM_LAM",
+     2
+    ]
+   ]
+  },
+  {
+   "study": "Chen_c_GSE247157",
+   "ct": "BC",
+   "want": "BC",
+   "n": 32434,
+   "pred": "BC",
+   "ok": true,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "BC",
+     14
+    ],
+    [
+     "Mac_DAM_LAM",
+     2
+    ],
+    [
+     "Melanocyte",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_c_GSE247157",
+   "ct": "Cone",
+   "want": "Cone",
+   "n": 6720,
+   "pred": "Cone",
+   "ok": true,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "Cone",
+     2
+    ]
+   ]
+  },
+  {
+   "study": "Chen_c_GSE247157",
+   "ct": "HC",
+   "want": "HC",
+   "n": 4661,
+   "pred": "HC",
+   "ok": true,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "HC",
+     14
+    ],
+    [
+     "AC",
+     1
+    ],
+    [
+     "Mac_DAM_LAM",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_c_GSE247157",
+   "ct": "MG",
+   "want": "MG",
+   "n": 16009,
+   "pred": "MG",
+   "ok": true,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "MG",
+     3
+    ],
+    [
+     "Mac_DAM_LAM",
+     3
+    ],
+    [
+     "Astro",
+     2
+    ]
+   ]
+  },
+  {
+   "study": "Chen_c_GSE247157",
+   "ct": "Microglia",
+   "want": "Microglia",
+   "n": 312,
+   "pred": "APC_MHCII_high",
+   "ok": false,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "APC_MHCII_high",
+     8
+    ],
+    [
+     "Mac_DAM_LAM",
+     4
+    ],
+    [
+     "microglial cell",
+     3
+    ]
+   ]
+  },
+  {
+   "study": "Chen_c_GSE247157",
+   "ct": "RGC",
+   "want": "RGC",
+   "n": 6324,
+   "pred": "RGC",
+   "ok": true,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "RGC",
+     3
+    ],
+    [
+     "Schwann",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_c_GSE247157",
+   "ct": "Rod",
+   "want": "Rod",
+   "n": 73382,
+   "pred": "Rod",
+   "ok": true,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "Rod",
+     5
+    ],
+    [
+     "Mac_DAM_LAM",
+     1
+    ],
+    [
+     "cDC1",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_rgc",
+   "ct": "AC",
+   "want": "AC",
+   "n": 77470,
+   "pred": "AC",
+   "ok": true,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "AC",
+     13
+    ],
+    [
+     "HC",
+     1
+    ],
+    [
+     "Schwann",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_rgc",
+   "ct": "BC",
+   "want": "BC",
+   "n": 1259,
+   "pred": "BC",
+   "ok": true,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "BC",
+     25
+    ],
+    [
+     "Melanocyte",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_rgc",
+   "ct": "Cone",
+   "want": "Cone",
+   "n": 2005,
+   "pred": "Cone",
+   "ok": true,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "Cone",
+     2
+    ],
+    [
+     "microglial cell",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_rgc",
+   "ct": "MG",
+   "want": "MG",
+   "n": 358,
+   "pred": "MG",
+   "ok": true,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "MG",
+     2
+    ],
+    [
+     "Endo",
+     2
+    ],
+    [
+     "Mac_DAM_LAM",
+     2
+    ]
+   ]
+  },
+  {
+   "study": "Chen_rgc",
+   "ct": "RGC",
+   "want": "RGC",
+   "n": 75164,
+   "pred": "RGC",
+   "ok": true,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "RGC",
+     3
+    ],
+    [
+     "Schwann",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen_rgc",
+   "ct": "Rod",
+   "want": "Rod",
+   "n": 5992,
+   "pred": "Rod",
+   "ok": true,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "Rod",
+     2
+    ],
+    [
+     "Fibroblast",
+     1
+    ],
+    [
+     "cDC1",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Shekhar_GSE237204",
+   "ct": "AC",
+   "want": "AC",
+   "n": 49077,
+   "pred": "AC",
+   "ok": true,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "AC",
+     14
+    ],
+    [
+     "HC",
+     1
+    ],
+    [
+     "Schwann",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Shekhar_GSE237204",
+   "ct": "Astrocyte",
+   "want": "Astro",
+   "n": 404,
+   "pred": "Astro",
+   "ok": true,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "Astro",
+     3
+    ],
+    [
+     "MG",
+     2
+    ],
+    [
+     "Fibroblast",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Shekhar_GSE237204",
+   "ct": "BC",
+   "want": "BC",
+   "n": 9834,
+   "pred": "BC",
+   "ok": true,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "BC",
+     26
+    ],
+    [
+     "pDC",
+     1
+    ],
+    [
+     "Melanocyte",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Shekhar_GSE237204",
+   "ct": "Cone",
+   "want": "Cone",
+   "n": 1680,
+   "pred": "Cone",
+   "ok": true,
+   "tissue": "peripheral region of retina",
+   "top3": [
+    [
+     "Cone",
+     2
+    ]
+   ]
+  },
+  {
+   "study": "Shekhar_GSE237204",
+   "ct": "HC",
+   "want": "HC",
+   "n": 1389,
+   "pred": "HC",
+   "ok": true,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "HC",
+     19
+    ],
+    [
+     "AC",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Shekhar_GSE237204",
+   "ct": "MG",
+   "want": "MG",
+   "n": 3419,
+   "pred": "MG",
+   "ok": true,
+   "tissue": "peripheral region of retina",
+   "top3": [
+    [
+     "MG",
+     2
+    ],
+    [
+     "Astro",
+     1
+    ],
+    [
+     "Endo",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Shekhar_GSE237204",
+   "ct": "RGC",
+   "want": "RGC",
+   "n": 77408,
+   "pred": "RGC",
+   "ok": true,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "RGC",
+     3
+    ],
+    [
+     "Schwann",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Shekhar_GSE237204",
+   "ct": "RPE",
+   "want": "RPE",
+   "n": 214,
+   "pred": "RPE",
+   "ok": true,
+   "tissue": "macula lutea",
+   "top3": [
+    [
+     "RPE",
+     6
+    ],
+    [
+     "MG",
+     1
+    ],
+    [
+     "pDC",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Shekhar_GSE237204",
+   "ct": "Rod",
+   "want": "Rod",
+   "n": 33790,
+   "pred": "Rod",
+   "ok": true,
+   "tissue": "peripheral region of retina",
+   "top3": [
+    [
+     "Rod",
+     5
+    ],
+    [
+     "cDC1",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "chen_tm_cb",
+   "ct": "CB_NPCE",
+   "want": "NPCE",
+   "n": 155478,
+   "pred": "non-pigmented ciliary epithelial cell",
+   "ok": true,
+   "tissue": "ciliary body",
+   "top3": [
+    [
+     "non-pigmented ciliary epithelial cell",
+     11
+    ],
+    [
+     "iris pigment epithelial cell",
+     5
+    ],
+    [
+     "Fibroblast",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "chen_tm_cb",
+   "ct": "CB_PCE",
+   "want": "PCE",
+   "n": 245706,
+   "pred": "pigmented ciliary epithelial cell",
+   "ok": true,
+   "tissue": "ciliary body",
+   "top3": [
+    [
+     "pigmented ciliary epithelial cell",
+     14
+    ],
+    [
+     "iris pigment epithelial cell",
+     5
+    ],
+    [
+     "lens fiber cell",
+     3
+    ]
+   ]
+  },
+  {
+   "study": "chen_tm_cb",
+   "ct": "Ciliary_Muscle",
+   "want": "CM",
+   "n": 208541,
+   "pred": "ciliary muscle cell",
+   "ok": true,
+   "tissue": "ciliary body",
+   "top3": [
+    [
+     "ciliary muscle cell",
+     6
+    ],
+    [
+     "SMC",
+     4
+    ],
+    [
+     "Myofibroblast",
+     4
+    ]
+   ]
+  },
+  {
+   "study": "chen_tm_cb",
+   "ct": "Endothelium",
+   "want": "Endothelium",
+   "n": 24762,
+   "pred": "Endo",
+   "ok": true,
+   "tissue": "ciliary body",
+   "top3": [
+    [
+     "Endo",
+     4
+    ],
+    [
+     "pDC",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "chen_tm_cb",
+   "ct": "Fibroblast",
+   "want": "Fibroblasts",
+   "n": 196537,
+   "pred": "Fibroblast",
+   "ok": true,
+   "tissue": "ciliary body",
+   "top3": [
+    [
+     "Fibroblast",
+     4
+    ],
+    [
+     "Pericyte",
+     2
+    ],
+    [
+     "Myofibroblast",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "chen_tm_cb",
+   "ct": "Immune Cell",
+   "want": "Immune Cells",
+   "n": 54916,
+   "pred": "Mac_Tissue",
+   "ok": true,
+   "tissue": "ciliary body",
+   "top3": [
+    [
+     "Mac_Tissue",
+     4
+    ],
+    [
+     "Astro",
+     1
+    ],
+    [
+     "Endo_Patho",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "chen_tm_cb",
+   "ct": "Melanocyte",
+   "want": "Melanocytes",
+   "n": 67435,
+   "pred": "Melanocyte",
+   "ok": true,
+   "tissue": "ciliary body",
+   "top3": [
+    [
+     "Melanocyte",
+     7
+    ]
+   ]
+  },
+  {
+   "study": "chen_tm_cb",
+   "ct": "Pericyte",
+   "want": "Pericytes",
+   "n": 6270,
+   "pred": "Pericyte",
+   "ok": true,
+   "tissue": "ciliary body",
+   "top3": [
+    [
+     "Pericyte",
+     5
+    ],
+    [
+     "SMC",
+     1
+    ],
+    [
+     "pDC",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "chen_tm_cb",
+   "ct": "Schwann Cell",
+   "want": "Schwann Cells",
+   "n": 84896,
+   "pred": "Schwann",
+   "ok": true,
+   "tissue": "ciliary body",
+   "top3": [
+    [
+     "Schwann",
+     3
+    ],
+    [
+     "Pericyte",
+     1
+    ],
+    [
+     "Mac_DAM_LAM",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "sanes_GSE199013",
+   "ct": "CB_NPCE",
+   "want": "NPCE",
+   "n": 4918,
+   "pred": "non-pigmented ciliary epithelial cell",
+   "ok": true,
+   "tissue": "ciliary body",
+   "top3": [
+    [
+     "non-pigmented ciliary epithelial cell",
+     9
+    ],
+    [
+     "lens epithelial cell",
+     4
+    ],
+    [
+     "iris pigment epithelial cell",
+     4
+    ]
+   ]
+  },
+  {
+   "study": "sanes_GSE199013",
+   "ct": "CB_PCE",
+   "want": "PCE",
+   "n": 11498,
+   "pred": "pigmented ciliary epithelial cell",
+   "ok": true,
+   "tissue": "ciliary body",
+   "top3": [
+    [
+     "pigmented ciliary epithelial cell",
+     14
+    ],
+    [
+     "iris pigment epithelial cell",
+     5
+    ],
+    [
+     "lens fiber cell",
+     4
+    ]
+   ]
+  },
+  {
+   "study": "sanes_GSE199013",
+   "ct": "Ciliary_Muscle",
+   "want": "CM",
+   "n": 16213,
+   "pred": "ciliary muscle cell",
+   "ok": true,
+   "tissue": "eye trabecular meshwork",
+   "top3": [
+    [
+     "ciliary muscle cell",
+     8
+    ],
+    [
+     "trabecular meshwork cell",
+     6
+    ],
+    [
+     "SMC",
+     4
+    ]
+   ]
+  },
+  {
+   "study": "sanes_GSE199013",
+   "ct": "Endothelium",
+   "want": "Endothelium",
+   "n": 909,
+   "pred": "Endo",
+   "ok": true,
+   "tissue": "eye trabecular meshwork",
+   "top3": [
+    [
+     "Endo",
+     3
+    ],
+    [
+     "Fibroblast",
+     1
+    ],
+    [
+     "Myofibroblast",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "sanes_GSE199013",
+   "ct": "Fibroblast",
+   "want": "Fibroblasts",
+   "n": 11590,
+   "pred": "trabecular meshwork cell",
+   "ok": false,
+   "tissue": "eye trabecular meshwork",
+   "top3": [
+    [
+     "trabecular meshwork cell",
+     5
+    ],
+    [
+     "Fibroblast",
+     3
+    ],
+    [
+     "Pericyte",
+     2
+    ]
+   ]
+  },
+  {
+   "study": "sanes_GSE199013",
+   "ct": "Immune Cell",
+   "want": "Immune Cells",
+   "n": 3690,
+   "pred": "APC_MHCII_high",
+   "ok": true,
+   "tissue": "ciliary body",
+   "top3": [
+    [
+     "APC_MHCII_high",
+     3
+    ],
+    [
+     "Mac_Tissue",
+     2
+    ],
+    [
+     "Astro",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "sanes_GSE199013",
+   "ct": "Melanocyte",
+   "want": "Melanocytes",
+   "n": 2386,
+   "pred": "Melanocyte",
+   "ok": true,
+   "tissue": "ciliary body",
+   "top3": [
+    [
+     "Melanocyte",
+     6
+    ],
+    [
+     "Schwann",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "sanes_GSE199013",
+   "ct": "Pericyte",
+   "want": "Pericytes",
+   "n": 315,
+   "pred": "Pericyte",
+   "ok": true,
+   "tissue": "eye trabecular meshwork",
+   "top3": [
+    [
+     "Pericyte",
+     4
+    ],
+    [
+     "SMC",
+     2
+    ],
+    [
+     "Endo",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "sanes_GSE199013",
+   "ct": "Schwann Cell",
+   "want": "Schwann Cells",
+   "n": 6190,
+   "pred": "Schwann",
+   "ok": true,
+   "tissue": "eye trabecular meshwork",
+   "top3": [
+    [
+     "Schwann",
+     3
+    ],
+    [
+     "Pericyte",
+     1
+    ],
+    [
+     "Mac_DAM_LAM",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen",
+   "ct": "AC",
+   "want": "AC",
+   "n": 6999,
+   "pred": "AC",
+   "ok": true,
+   "tissue": "optic disc",
+   "top3": [
+    [
+     "AC",
+     4
+    ],
+    [
+     "Schwann",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen",
+   "ct": "Astrocyte",
+   "want": "Astro",
+   "n": 236640,
+   "pred": "Astro",
+   "ok": true,
+   "tissue": "cranial nerve II",
+   "top3": [
+    [
+     "Astro",
+     2
+    ],
+    [
+     "oligodendrocyte precursor cell",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen",
+   "ct": "BC",
+   "want": "BC",
+   "n": 21652,
+   "pred": "BC",
+   "ok": true,
+   "tissue": "optic disc",
+   "top3": [
+    [
+     "BC",
+     16
+    ],
+    [
+     "cDC1",
+     1
+    ],
+    [
+     "Melanocyte",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen",
+   "ct": "Cone",
+   "want": "Cone",
+   "n": 2970,
+   "pred": "Cone",
+   "ok": true,
+   "tissue": "optic disc",
+   "top3": [
+    [
+     "Cone",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen",
+   "ct": "Endothelial_cell",
+   "want": "Endothelium",
+   "n": 33795,
+   "pred": "Endo",
+   "ok": true,
+   "tissue": "cranial nerve II",
+   "top3": [
+    [
+     "Endo",
+     5
+    ],
+    [
+     "pDC",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen",
+   "ct": "Fibroblast",
+   "want": "Fibroblasts",
+   "n": 115960,
+   "pred": "Fibroblast",
+   "ok": true,
+   "tissue": "cranial nerve II",
+   "top3": [
+    [
+     "Fibroblast",
+     6
+    ],
+    [
+     "Myofibroblast",
+     3
+    ],
+    [
+     "RGC",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen",
+   "ct": "HC",
+   "want": "HC",
+   "n": 3142,
+   "pred": "HC",
+   "ok": true,
+   "tissue": "optic disc",
+   "top3": [
+    [
+     "HC",
+     14
+    ],
+    [
+     "AC",
+     2
+    ],
+    [
+     "oligodendrocyte precursor cell",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen",
+   "ct": "MG",
+   "want": "MG",
+   "n": 11421,
+   "pred": "MG",
+   "ok": true,
+   "tissue": "optic disc",
+   "top3": [
+    [
+     "MG",
+     2
+    ],
+    [
+     "Endo",
+     2
+    ],
+    [
+     "Astro",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen",
+   "ct": "Macrophage",
+   "want": "Immune Cells",
+   "n": 9445,
+   "pred": "Mac_Tissue",
+   "ok": true,
+   "tissue": "cranial nerve II",
+   "top3": [
+    [
+     "Mac_Tissue",
+     5
+    ],
+    [
+     "microglial cell",
+     3
+    ],
+    [
+     "AC",
+     2
+    ]
+   ]
+  },
+  {
+   "study": "Chen",
+   "ct": "Melanocyte",
+   "want": "Melanocytes",
+   "n": 7946,
+   "pred": "Melanocyte",
+   "ok": true,
+   "tissue": "optic disc",
+   "top3": [
+    [
+     "Melanocyte",
+     6
+    ],
+    [
+     "AC",
+     1
+    ],
+    [
+     "RPE",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen",
+   "ct": "Microglia",
+   "want": "Microglia",
+   "n": 44027,
+   "pred": "microglial cell",
+   "ok": true,
+   "tissue": "cranial nerve II",
+   "top3": [
+    [
+     "microglial cell",
+     5
+    ],
+    [
+     "AC",
+     2
+    ],
+    [
+     "Astro",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen",
+   "ct": "Mural_cell",
+   "want": "Mural_cell",
+   "n": 16670,
+   "pred": "Myofibroblast",
+   "ok": false,
+   "tissue": "cranial nerve II",
+   "top3": [
+    [
+     "Myofibroblast",
+     5
+    ],
+    [
+     "RGC",
+     1
+    ],
+    [
+     "HC",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen",
+   "ct": "Oligodendrocyte",
+   "want": "Oligodendrocyte",
+   "n": 233022,
+   "pred": "oligodendrocyte",
+   "ok": true,
+   "tissue": "cranial nerve II",
+   "top3": [
+    [
+     "oligodendrocyte",
+     4
+    ],
+    [
+     "HC",
+     3
+    ],
+    [
+     "BC",
+     2
+    ]
+   ]
+  },
+  {
+   "study": "Chen",
+   "ct": "Oligodendrocyte_precursor_cell",
+   "want": "OPC",
+   "n": 16695,
+   "pred": "BC",
+   "ok": false,
+   "tissue": "cranial nerve II",
+   "top3": [
+    [
+     "BC",
+     8
+    ],
+    [
+     "AC",
+     5
+    ],
+    [
+     "oligodendrocyte precursor cell",
+     4
+    ]
+   ]
+  },
+  {
+   "study": "Chen",
+   "ct": "RGC",
+   "want": "RGC",
+   "n": 2693,
+   "pred": "RGC",
+   "ok": true,
+   "tissue": "optic disc",
+   "top3": [
+    [
+     "RGC",
+     2
+    ],
+    [
+     "Schwann",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen",
+   "ct": "RPE",
+   "want": "RPE",
+   "n": 7775,
+   "pred": "RPE",
+   "ok": true,
+   "tissue": "optic disc",
+   "top3": [
+    [
+     "RPE",
+     6
+    ],
+    [
+     "BC",
+     2
+    ],
+    [
+     "MG",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Chen",
+   "ct": "Rod",
+   "want": "Rod",
+   "n": 33856,
+   "pred": "Rod",
+   "ok": true,
+   "tissue": "optic disc",
+   "top3": [
+    [
+     "Rod",
+     4
+    ],
+    [
+     "cDC1",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Sanes",
+   "ct": "AC",
+   "want": "AC",
+   "n": 4002,
+   "pred": "AC",
+   "ok": true,
+   "tissue": "optic disc",
+   "top3": [
+    [
+     "AC",
+     3
+    ],
+    [
+     "HC",
+     1
+    ],
+    [
+     "Schwann",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Sanes",
+   "ct": "Astrocyte",
+   "want": "Astro",
+   "n": 37071,
+   "pred": "Astro",
+   "ok": true,
+   "tissue": "optic disc",
+   "top3": [
+    [
+     "Astro",
+     2
+    ],
+    [
+     "oligodendrocyte precursor cell",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Sanes",
+   "ct": "BC",
+   "want": "BC",
+   "n": 11766,
+   "pred": "BC",
+   "ok": true,
+   "tissue": "optic disc",
+   "top3": [
+    [
+     "BC",
+     12
+    ],
+    [
+     "cDC1",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Sanes",
+   "ct": "Cone",
+   "want": "Cone",
+   "n": 1357,
+   "pred": "Cone",
+   "ok": true,
+   "tissue": "optic disc",
+   "top3": [
+    [
+     "Cone",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Sanes",
+   "ct": "Endothelial_cell",
+   "want": "Endothelium",
+   "n": 1139,
+   "pred": "Endo",
+   "ok": true,
+   "tissue": "optic disc",
+   "top3": [
+    [
+     "Endo",
+     5
+    ],
+    [
+     "pDC",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Sanes",
+   "ct": "Fibroblast",
+   "want": "Fibroblasts",
+   "n": 2965,
+   "pred": "Fibroblast",
+   "ok": true,
+   "tissue": "optic disc",
+   "top3": [
+    [
+     "Fibroblast",
+     4
+    ],
+    [
+     "RGC",
+     1
+    ],
+    [
+     "Myofibroblast",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Sanes",
+   "ct": "HC",
+   "want": "HC",
+   "n": 1655,
+   "pred": "HC",
+   "ok": true,
+   "tissue": "optic disc",
+   "top3": [
+    [
+     "HC",
+     16
+    ],
+    [
+     "AC",
+     2
+    ],
+    [
+     "oligodendrocyte precursor cell",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Sanes",
+   "ct": "MG",
+   "want": "MG",
+   "n": 4670,
+   "pred": "MG",
+   "ok": true,
+   "tissue": "optic disc",
+   "top3": [
+    [
+     "MG",
+     2
+    ],
+    [
+     "Endo",
+     2
+    ],
+    [
+     "Astro",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Sanes",
+   "ct": "Macrophage",
+   "want": "Immune Cells",
+   "n": 356,
+   "pred": "Mac_Tissue",
+   "ok": true,
+   "tissue": "optic disc",
+   "top3": [
+    [
+     "Mac_Tissue",
+     5
+    ],
+    [
+     "AC",
+     3
+    ],
+    [
+     "microglial cell",
+     3
+    ]
+   ]
+  },
+  {
+   "study": "Sanes",
+   "ct": "Melanocyte",
+   "want": "Melanocytes",
+   "n": 340,
+   "pred": "Melanocyte",
+   "ok": true,
+   "tissue": "optic disc",
+   "top3": [
+    [
+     "Melanocyte",
+     7
+    ],
+    [
+     "AC",
+     1
+    ],
+    [
+     "RPE",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Sanes",
+   "ct": "Microglia",
+   "want": "Microglia",
+   "n": 4035,
+   "pred": "microglial cell",
+   "ok": true,
+   "tissue": "cranial nerve II",
+   "top3": [
+    [
+     "microglial cell",
+     3
+    ],
+    [
+     "APC_MHCII_high",
+     2
+    ],
+    [
+     "AC",
+     2
+    ]
+   ]
+  },
+  {
+   "study": "Sanes",
+   "ct": "Mural_cell",
+   "want": "Mural_cell",
+   "n": 571,
+   "pred": "Myofibroblast",
+   "ok": false,
+   "tissue": "optic disc",
+   "top3": [
+    [
+     "Myofibroblast",
+     3
+    ],
+    [
+     "RGC",
+     1
+    ],
+    [
+     "HC",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Sanes",
+   "ct": "Oligodendrocyte",
+   "want": "Oligodendrocyte",
+   "n": 45018,
+   "pred": "oligodendrocyte",
+   "ok": true,
+   "tissue": "cranial nerve II",
+   "top3": [
+    [
+     "oligodendrocyte",
+     4
+    ],
+    [
+     "HC",
+     3
+    ],
+    [
+     "BC",
+     2
+    ]
+   ]
+  },
+  {
+   "study": "Sanes",
+   "ct": "Oligodendrocyte_precursor_cell",
+   "want": "OPC",
+   "n": 2237,
+   "pred": "BC",
+   "ok": false,
+   "tissue": "cranial nerve II",
+   "top3": [
+    [
+     "BC",
+     7
+    ],
+    [
+     "AC",
+     5
+    ],
+    [
+     "oligodendrocyte precursor cell",
+     4
+    ]
+   ]
+  },
+  {
+   "study": "Sanes",
+   "ct": "RGC",
+   "want": "RGC",
+   "n": 835,
+   "pred": "RGC",
+   "ok": true,
+   "tissue": "optic disc",
+   "top3": [
+    [
+     "RGC",
+     1
+    ],
+    [
+     "Schwann",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Sanes",
+   "ct": "RPE",
+   "want": "RPE",
+   "n": 775,
+   "pred": "RPE",
+   "ok": true,
+   "tissue": "optic disc",
+   "top3": [
+    [
+     "RPE",
+     6
+    ],
+    [
+     "HC",
+     3
+    ],
+    [
+     "MG",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "Sanes",
+   "ct": "Rod",
+   "want": "Rod",
+   "n": 26799,
+   "pred": "Rod",
+   "ok": true,
+   "tissue": "optic disc",
+   "top3": [
+    [
+     "Rod",
+     4
+    ],
+    [
+     "cDC1",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "chakravarti_GSE218123",
+   "ct": "Epithelium",
+   "want": "Epithelium",
+   "n": 7778,
+   "pred": "basal cell",
+   "ok": true,
+   "tissue": "cornea",
+   "top3": [
+    [
+     "basal cell",
+     8
+    ],
+    [
+     "Conj_epithelium_suprabasal",
+     6
+    ],
+    [
+     "Endo",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "chakravarti_GSE218123",
+   "ct": "Fibroblasts",
+   "want": "Fibroblasts",
+   "n": 16521,
+   "pred": "Fibroblast",
+   "ok": true,
+   "tissue": "cornea",
+   "top3": [
+    [
+     "Fibroblast",
+     4
+    ],
+    [
+     "Keratocytes",
+     3
+    ],
+    [
+     "Mac_DAM_LAM",
+     2
+    ]
+   ]
+  },
+  {
+   "study": "chakravarti_GSE218123",
+   "ct": "Immune Cells",
+   "want": "Immune Cells",
+   "n": 306,
+   "pred": "APC_MHCII_high",
+   "ok": true,
+   "tissue": "cornea",
+   "top3": [
+    [
+     "APC_MHCII_high",
+     7
+    ],
+    [
+     "Mac_DAM_LAM",
+     3
+    ],
+    [
+     "Microglia",
+     2
+    ]
+   ]
+  },
+  {
+   "study": "chakravarti_GSE218123",
+   "ct": "Melanocytes",
+   "want": "Melanocytes",
+   "n": 231,
+   "pred": "Melanocyte",
+   "ok": true,
+   "tissue": "cornea",
+   "top3": [
+    [
+     "Melanocyte",
+     7
+    ],
+    [
+     "Mac_DAM_LAM",
+     3
+    ],
+    [
+     "Proliferating",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "chakravarti_GSE218123",
+   "ct": "Schwann Cells",
+   "want": "Schwann Cells",
+   "n": 308,
+   "pred": "Schwann",
+   "ok": true,
+   "tissue": "cornea",
+   "top3": [
+    [
+     "Schwann",
+     6
+    ],
+    [
+     "Mac_DAM_LAM",
+     2
+    ],
+    [
+     "Pericyte",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "chen_cornea",
+   "ct": "Endothelium",
+   "want": "Endothelium",
+   "n": 2192,
+   "pred": "Endo",
+   "ok": true,
+   "tissue": "cornea",
+   "top3": [
+    [
+     "Endo",
+     10
+    ],
+    [
+     "APC_MHCII_high",
+     5
+    ],
+    [
+     "Endo_Patho",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "chen_cornea",
+   "ct": "Epithelium",
+   "want": "Epithelium",
+   "n": 92497,
+   "pred": "corneal epithelial cell",
+   "ok": true,
+   "tissue": "cornea",
+   "top3": [
+    [
+     "corneal epithelial cell",
+     15
+    ],
+    [
+     "basal cell",
+     10
+    ],
+    [
+     "conjunctival epithelial cell",
+     7
+    ]
+   ]
+  },
+  {
+   "study": "chen_cornea",
+   "ct": "Fibroblasts",
+   "want": "Fibroblasts",
+   "n": 67492,
+   "pred": "Fibroblast",
+   "ok": true,
+   "tissue": "cornea",
+   "top3": [
+    [
+     "Fibroblast",
+     5
+    ],
+    [
+     "Pericyte",
+     3
+    ],
+    [
+     "Myofibroblast",
+     3
+    ]
+   ]
+  },
+  {
+   "study": "chen_cornea",
+   "ct": "Immune Cells",
+   "want": "Immune Cells",
+   "n": 2044,
+   "pred": "APC_MHCII_high",
+   "ok": true,
+   "tissue": "cornea",
+   "top3": [
+    [
+     "APC_MHCII_high",
+     8
+    ],
+    [
+     "Mac_DAM_LAM",
+     4
+    ],
+    [
+     "Microglia",
+     3
+    ]
+   ]
+  },
+  {
+   "study": "chen_cornea",
+   "ct": "Melanocytes",
+   "want": "Melanocytes",
+   "n": 706,
+   "pred": "Melanocyte",
+   "ok": true,
+   "tissue": "cornea",
+   "top3": [
+    [
+     "Melanocyte",
+     8
+    ],
+    [
+     "Mac_DAM_LAM",
+     2
+    ],
+    [
+     "Schwann",
+     2
+    ]
+   ]
+  },
+  {
+   "study": "chen_cornea",
+   "ct": "Pericytes",
+   "want": "Pericytes",
+   "n": 1104,
+   "pred": "Pericyte",
+   "ok": true,
+   "tissue": "cornea",
+   "top3": [
+    [
+     "Pericyte",
+     6
+    ],
+    [
+     "SMC",
+     6
+    ],
+    [
+     "Myofibroblast",
+     5
+    ]
+   ]
+  },
+  {
+   "study": "chen_cornea",
+   "ct": "Schwann Cells",
+   "want": "Schwann Cells",
+   "n": 246,
+   "pred": "Schwann",
+   "ok": true,
+   "tissue": "cornea",
+   "top3": [
+    [
+     "Schwann",
+     8
+    ],
+    [
+     "Mac_DAM_LAM",
+     3
+    ],
+    [
+     "cDC1",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "chen_limbus",
+   "ct": "Endothelium",
+   "want": "Endothelium",
+   "n": 16239,
+   "pred": "Endo",
+   "ok": true,
+   "tissue": "corneo-scleral junction",
+   "top3": [
+    [
+     "Endo",
+     9
+    ],
+    [
+     "APC_MHCII_high",
+     5
+    ],
+    [
+     "Endo_Patho",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "chen_limbus",
+   "ct": "Epithelium",
+   "want": "Epithelium",
+   "n": 94325,
+   "pred": "Conj_epithelium_suprabasal",
+   "ok": true,
+   "tissue": "corneo-scleral junction",
+   "top3": [
+    [
+     "Conj_epithelium_suprabasal",
+     8
+    ],
+    [
+     "Mac_DAM_LAM",
+     1
+    ],
+    [
+     "Granulocyte",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "chen_limbus",
+   "ct": "Fibroblasts",
+   "want": "Fibroblasts",
+   "n": 72703,
+   "pred": "Fibroblast",
+   "ok": true,
+   "tissue": "corneo-scleral junction",
+   "top3": [
+    [
+     "Fibroblast",
+     6
+    ],
+    [
+     "Pericyte",
+     4
+    ],
+    [
+     "Myofibroblast",
+     3
+    ]
+   ]
+  },
+  {
+   "study": "chen_limbus",
+   "ct": "Immune Cells",
+   "want": "Immune Cells",
+   "n": 4065,
+   "pred": "APC_MHCII_high",
+   "ok": true,
+   "tissue": "corneo-scleral junction",
+   "top3": [
+    [
+     "APC_MHCII_high",
+     8
+    ],
+    [
+     "Mac_DAM_LAM",
+     2
+    ],
+    [
+     "Microglia",
+     2
+    ]
+   ]
+  },
+  {
+   "study": "chen_limbus",
+   "ct": "Melanocytes",
+   "want": "Melanocytes",
+   "n": 3536,
+   "pred": "Melanocyte",
+   "ok": true,
+   "tissue": "corneo-scleral junction",
+   "top3": [
+    [
+     "Melanocyte",
+     8
+    ],
+    [
+     "Mac_DAM_LAM",
+     3
+    ],
+    [
+     "Schwann",
+     2
+    ]
+   ]
+  },
+  {
+   "study": "chen_limbus",
+   "ct": "Pericytes",
+   "want": "Pericytes",
+   "n": 12260,
+   "pred": "Pericyte",
+   "ok": true,
+   "tissue": "corneo-scleral junction",
+   "top3": [
+    [
+     "Pericyte",
+     6
+    ],
+    [
+     "Myofibroblast",
+     6
+    ],
+    [
+     "SMC",
+     4
+    ]
+   ]
+  },
+  {
+   "study": "chen_limbus",
+   "ct": "Schwann Cells",
+   "want": "Schwann Cells",
+   "n": 2617,
+   "pred": "Schwann",
+   "ok": true,
+   "tissue": "corneo-scleral junction",
+   "top3": [
+    [
+     "Schwann",
+     8
+    ],
+    [
+     "cDC1",
+     1
+    ],
+    [
+     "Proliferating",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "chen_limbus",
+   "ct": "Smooth Muscle Cells",
+   "want": "Smooth Muscle Cells",
+   "n": 265,
+   "pred": "SMC",
+   "ok": true,
+   "tissue": "corneo-scleral junction",
+   "top3": [
+    [
+     "SMC",
+     6
+    ],
+    [
+     "Myofibroblast",
+     5
+    ],
+    [
+     "Pericyte",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "chen_pub_GSE153515",
+   "ct": "Epithelium",
+   "want": "Epithelium",
+   "n": 10155,
+   "pred": "Conj_epithelium_suprabasal",
+   "ok": true,
+   "tissue": "tunica fibrosa of eyeball",
+   "top3": [
+    [
+     "Conj_epithelium_suprabasal",
+     4
+    ],
+    [
+     "Mac_DAM_LAM",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "chen_pub_GSE153515",
+   "ct": "Melanocytes",
+   "want": "Melanocytes",
+   "n": 254,
+   "pred": "Melanocyte",
+   "ok": true,
+   "tissue": "tunica fibrosa of eyeball",
+   "top3": [
+    [
+     "Melanocyte",
+     8
+    ],
+    [
+     "Mac_DAM_LAM",
+     2
+    ],
+    [
+     "MG",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "chen_sclera",
+   "ct": "Endothelium",
+   "want": "Endothelium",
+   "n": 11023,
+   "pred": "Endo",
+   "ok": true,
+   "tissue": "sclera",
+   "top3": [
+    [
+     "Endo",
+     8
+    ],
+    [
+     "APC_MHCII_high",
+     4
+    ],
+    [
+     "Endo_Patho",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "chen_sclera",
+   "ct": "Epithelium",
+   "want": "Epithelium",
+   "n": 1591,
+   "pred": "Conj_epithelium_basal",
+   "ok": true,
+   "tissue": "sclera",
+   "top3": [
+    [
+     "Conj_epithelium_basal",
+     5
+    ],
+    [
+     "Conj_epithelium_suprabasal",
+     4
+    ],
+    [
+     "Mono_Classical",
+     2
+    ]
+   ]
+  },
+  {
+   "study": "chen_sclera",
+   "ct": "Fibroblasts",
+   "want": "Fibroblasts",
+   "n": 46427,
+   "pred": "Fibroblast",
+   "ok": true,
+   "tissue": "sclera",
+   "top3": [
+    [
+     "Fibroblast",
+     4
+    ],
+    [
+     "Myofibroblast",
+     4
+    ],
+    [
+     "Pericyte",
+     3
+    ]
+   ]
+  },
+  {
+   "study": "chen_sclera",
+   "ct": "Immune Cells",
+   "want": "Immune Cells",
+   "n": 1531,
+   "pred": "Mac_DAM_LAM",
+   "ok": true,
+   "tissue": "sclera",
+   "top3": [
+    [
+     "Mac_DAM_LAM",
+     2
+    ],
+    [
+     "APC_MHCII_high",
+     2
+    ],
+    [
+     "T",
+     2
+    ]
+   ]
+  },
+  {
+   "study": "chen_sclera",
+   "ct": "Melanocytes",
+   "want": "Melanocytes",
+   "n": 898,
+   "pred": "Melanocyte",
+   "ok": true,
+   "tissue": "sclera",
+   "top3": [
+    [
+     "Melanocyte",
+     6
+    ],
+    [
+     "Mac_DAM_LAM",
+     5
+    ],
+    [
+     "MG",
+     2
+    ]
+   ]
+  },
+  {
+   "study": "chen_sclera",
+   "ct": "Pericytes",
+   "want": "Pericytes",
+   "n": 22279,
+   "pred": "SMC",
+   "ok": false,
+   "tissue": "sclera",
+   "top3": [
+    [
+     "SMC",
+     7
+    ],
+    [
+     "Pericyte",
+     5
+    ],
+    [
+     "Myofibroblast",
+     5
+    ]
+   ]
+  },
+  {
+   "study": "chen_sclera",
+   "ct": "Schwann Cells",
+   "want": "Schwann Cells",
+   "n": 2466,
+   "pred": "Schwann",
+   "ok": true,
+   "tissue": "sclera",
+   "top3": [
+    [
+     "Schwann",
+     7
+    ],
+    [
+     "BC",
+     4
+    ],
+    [
+     "oligodendrocyte",
+     3
+    ]
+   ]
+  },
+  {
+   "study": "chen_sclera",
+   "ct": "Smooth Muscle Cells",
+   "want": "Smooth Muscle Cells",
+   "n": 2316,
+   "pred": "SMC",
+   "ok": true,
+   "tissue": "sclera",
+   "top3": [
+    [
+     "SMC",
+     7
+    ],
+    [
+     "Myofibroblast",
+     5
+    ],
+    [
+     "RGC",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "dickman_GSE186433",
+   "ct": "Corneal Endothelium",
+   "want": "Corneal Endothelium",
+   "n": 417,
+   "pred": "corneal endothelial cell",
+   "ok": true,
+   "tissue": "corneal endothelium",
+   "top3": [
+    [
+     "corneal endothelial cell",
+     4
+    ],
+    [
+     "Corneal Endothelium",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "dickman_GSE186433",
+   "ct": "Epithelium",
+   "want": "Epithelium",
+   "n": 3694,
+   "pred": "corneal epithelial cell",
+   "ok": true,
+   "tissue": "corneal epithelium",
+   "top3": [
+    [
+     "corneal epithelial cell",
+     15
+    ],
+    [
+     "basal cell",
+     10
+    ],
+    [
+     "conjunctival epithelial cell",
+     8
+    ]
+   ]
+  },
+  {
+   "study": "dickman_GSE186433",
+   "ct": "Fibroblasts",
+   "want": "Fibroblasts",
+   "n": 7936,
+   "pred": "Fibroblast",
+   "ok": true,
+   "tissue": "substantia propria of cornea",
+   "top3": [
+    [
+     "Fibroblast",
+     4
+    ],
+    [
+     "Keratocytes",
+     3
+    ],
+    [
+     "Myofibroblast",
+     2
+    ]
+   ]
+  },
+  {
+   "study": "lako_adult_GSE155683",
+   "ct": "Endothelium",
+   "want": "Endothelium",
+   "n": 703,
+   "pred": "Endo",
+   "ok": true,
+   "tissue": "ocular surface region",
+   "top3": [
+    [
+     "Endo",
+     6
+    ],
+    [
+     "APC_MHCII_high",
+     4
+    ],
+    [
+     "Pericyte",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "lako_adult_GSE155683",
+   "ct": "Epithelium",
+   "want": "Epithelium",
+   "n": 9368,
+   "pred": "conjunctival epithelial cell",
+   "ok": true,
+   "tissue": "ocular surface region",
+   "top3": [
+    [
+     "conjunctival epithelial cell",
+     10
+    ],
+    [
+     "corneal epithelial cell",
+     9
+    ],
+    [
+     "Conj_epithelium_suprabasal",
+     6
+    ]
+   ]
+  },
+  {
+   "study": "lako_adult_GSE155683",
+   "ct": "Fibroblasts",
+   "want": "Fibroblasts",
+   "n": 3484,
+   "pred": "Fibroblast",
+   "ok": true,
+   "tissue": "ocular surface region",
+   "top3": [
+    [
+     "Fibroblast",
+     5
+    ],
+    [
+     "Pericyte",
+     3
+    ],
+    [
+     "Myofibroblast",
+     3
+    ]
+   ]
+  },
+  {
+   "study": "lako_adult_GSE155683",
+   "ct": "Immune Cells",
+   "want": "Immune Cells",
+   "n": 582,
+   "pred": "APC_MHCII_high",
+   "ok": true,
+   "tissue": "ocular surface region",
+   "top3": [
+    [
+     "APC_MHCII_high",
+     8
+    ],
+    [
+     "Microglia",
+     3
+    ],
+    [
+     "T",
+     3
+    ]
+   ]
+  },
+  {
+   "study": "lako_adult_GSE155683",
+   "ct": "Melanocytes",
+   "want": "Melanocytes",
+   "n": 311,
+   "pred": "Melanocyte",
+   "ok": true,
+   "tissue": "ocular surface region",
+   "top3": [
+    [
+     "Melanocyte",
+     9
+    ],
+    [
+     "Mac_DAM_LAM",
+     4
+    ],
+    [
+     "Schwann",
+     2
+    ]
+   ]
+  },
+  {
+   "study": "lako_adult_GSE155683",
+   "ct": "Pericytes",
+   "want": "Pericytes",
+   "n": 319,
+   "pred": "Pericyte",
+   "ok": true,
+   "tissue": "ocular surface region",
+   "top3": [
+    [
+     "Pericyte",
+     7
+    ],
+    [
+     "Myofibroblast",
+     6
+    ],
+    [
+     "SMC",
+     5
+    ]
+   ]
+  },
+  {
+   "study": "li_GSE147979",
+   "ct": "Epithelium",
+   "want": "Epithelium",
+   "n": 5826,
+   "pred": "corneal epithelial cell",
+   "ok": true,
+   "tissue": "cornea",
+   "top3": [
+    [
+     "corneal epithelial cell",
+     9
+    ],
+    [
+     "conjunctival epithelial cell",
+     7
+    ],
+    [
+     "basal cell",
+     7
+    ]
+   ]
+  },
+  {
+   "study": "li_GSE147979",
+   "ct": "Immune Cells",
+   "want": "Immune Cells",
+   "n": 246,
+   "pred": "Mac_Tissue",
+   "ok": true,
+   "tissue": "sclera",
+   "top3": [
+    [
+     "Mac_Tissue",
+     4
+    ],
+    [
+     "APC_MHCII_high",
+     4
+    ],
+    [
+     "microglial cell",
+     3
+    ]
+   ]
+  },
+  {
+   "study": "li_GSE147979",
+   "ct": "Melanocytes",
+   "want": "Melanocytes",
+   "n": 472,
+   "pred": "Melanocyte",
+   "ok": true,
+   "tissue": "sclera",
+   "top3": [
+    [
+     "Melanocyte",
+     8
+    ],
+    [
+     "RPE",
+     1
+    ],
+    [
+     "Mac_DAM_LAM",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "shi_GSE157474",
+   "ct": "Endothelium",
+   "want": "Endothelium",
+   "n": 2743,
+   "pred": "Endo",
+   "ok": true,
+   "tissue": "corneo-scleral junction",
+   "top3": [
+    [
+     "Endo",
+     7
+    ],
+    [
+     "Pericyte",
+     1
+    ],
+    [
+     "pDC",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "shi_GSE157474",
+   "ct": "Epithelium",
+   "want": "Epithelium",
+   "n": 25089,
+   "pred": "Conj_epithelium_suprabasal",
+   "ok": true,
+   "tissue": "corneo-scleral junction",
+   "top3": [
+    [
+     "Conj_epithelium_suprabasal",
+     6
+    ],
+    [
+     "cDC2",
+     1
+    ],
+    [
+     "Granulocyte",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "shi_GSE157474",
+   "ct": "Fibroblasts",
+   "want": "Fibroblasts",
+   "n": 15501,
+   "pred": "Mac_DAM_LAM",
+   "ok": false,
+   "tissue": "corneo-scleral junction",
+   "top3": [
+    [
+     "Mac_DAM_LAM",
+     2
+    ],
+    [
+     "Fibroblast",
+     2
+    ],
+    [
+     "Plasma",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "shi_GSE157474",
+   "ct": "Immune Cells",
+   "want": "Immune Cells",
+   "n": 1105,
+   "pred": "Mono_Nonclassical",
+   "ok": true,
+   "tissue": "corneo-scleral junction",
+   "top3": [
+    [
+     "Mono_Nonclassical",
+     2
+    ],
+    [
+     "Mac_DAM_LAM",
+     2
+    ],
+    [
+     "Microglia",
+     2
+    ]
+   ]
+  },
+  {
+   "study": "shi_GSE157474",
+   "ct": "Melanocytes",
+   "want": "Melanocytes",
+   "n": 723,
+   "pred": "Melanocyte",
+   "ok": true,
+   "tissue": "corneo-scleral junction",
+   "top3": [
+    [
+     "Melanocyte",
+     6
+    ],
+    [
+     "Mac_DAM_LAM",
+     2
+    ],
+    [
+     "Schwann",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "shi_GSE157474",
+   "ct": "Pericytes",
+   "want": "Pericytes",
+   "n": 1440,
+   "pred": "Pericyte",
+   "ok": true,
+   "tissue": "corneo-scleral junction",
+   "top3": [
+    [
+     "Pericyte",
+     4
+    ],
+    [
+     "SMC",
+     1
+    ],
+    [
+     "Myofibroblast",
+     1
+    ]
+   ]
+  },
+  {
+   "study": "shi_GSE157474",
+   "ct": "Schwann Cells",
+   "want": "Schwann Cells",
+   "n": 291,
+   "pred": "Schwann",
+   "ok": true,
+   "tissue": "corneo-scleral junction",
+   "top3": [
+    [
+     "Schwann",
+     5
+    ],
+    [
+     "Mac_DAM_LAM",
+     1
+    ],
+    [
+     "cDC1",
+     1
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3221 @@
+{
+ "mode": "B0",
+ "collapse": false,
+ "sets": {
+  "cn": {
+   "clusters": 23,
+   "ok": 21
+  },
+  "tm": {
+   "clusters": 17,
+   "ok": 10
+  },
+  "as": {
+   "clusters": 18,
+   "ok": 10
+  },
+  "ret": {
+   "clusters": 24,
+   "ok": 18
+  }
+ },
+ "total": 59,
+ "n": 82,
+ "acc": 0.719512,
+ "rows": [
+  {
+   "probe": "cn",
+   "cluster": "1",
+   "n": 331,
+   "purity": 0.8248,
+   "truth": "epithelial cell",
+   "tg": "Epithelium",
+   "tissue": "cornea",
+   "pred": "corneal epithelial cell",
+   "ok": 1,
+   "top3": [
+    [
+     "corneal epithelial cell",
+     25
+    ],
+    [
+     "basal cell",
+     19
+    ],
+    [
+     "progenitor cell",
+     15
+    ]
+   ],
+   "genes": [
+    "AURKAIP1",
+    "MRPL20",
+    "SSU72",
+    "MIB2",
+    "GNB1",
+    "RER1",
+    "RPL22",
+    "CAMTA1",
+    "PER3",
+    "PARK7",
+    "ERRFI1",
+    "RERE"
+   ]
+  },
+  {
+   "probe": "cn",
+   "cluster": "2",
+   "n": 323,
+   "purity": 0.9938,
+   "truth": "endothelial cell of lymphatic vessel",
+   "tg": "Endothelium",
+   "tissue": "cornea",
+   "pred": "Endo",
+   "ok": 1,
+   "top3": [
+    [
+     "Endo",
+     6
+    ],
+    [
+     "Pericyte",
+     3
+    ],
+    [
+     "Mac_Tissue",
+     3
+    ]
+   ],
+   "genes": [
+    "GNB1",
+    "RPL22",
+    "CAMTA1",
+    "PARK7",
+    "RERE",
+    "ENO1",
+    "PDPN",
+    "PRDM2",
+    "CAPZB",
+    "HP1BP3",
+    "EIF4G3",
+    "CDC42"
+   ]
+  },
+  {
+   "probe": "cn",
+   "cluster": "4",
+   "n": 292,
+   "purity": 0.9932,
+   "truth": "melanocyte",
+   "tg": "Melanocytes",
+   "tissue": "corneo-scleral junction",
+   "pred": "Melanocyte",
+   "ok": 1,
+   "top3": [
+    [
+     "Melanocyte",
+     8
+    ],
+    [
+     "Mac_DAM_LAM",
+     7
+    ],
+    [
+     "Schwann",
+     3
+    ]
+   ],
+   "genes": [
+    "HES4",
+    "AURKAIP1",
+    "SSU72",
+    "GNB1",
+    "KCNAB2",
+    "RPL22",
+    "CAMTA1",
+    "PARK7",
+    "ENO1",
+    "KAZN",
+    "CAPZB",
+    "MICOS10"
+   ]
+  },
+  {
+   "probe": "cn",
+   "cluster": "5",
+   "n": 288,
+   "purity": 0.9583,
+   "truth": "conjunctival epithelial cell",
+   "tg": "Epithelium",
+   "tissue": "cornea",
+   "pred": "conjunctival epithelial cell",
+   "ok": 1,
+   "top3": [
+    [
+     "conjunctival epithelial cell",
+     31
+    ],
+    [
+     "corneal epithelial cell",
+     25
+    ],
+    [
+     "basal cell",
+     17
+    ]
+   ],
+   "genes": [
+    "HES4",
+    "AURKAIP1",
+    "MRPL20",
+    "SSU72",
+    "MIB2",
+    "GNB1",
+    "RER1",
+    "RPL22",
+    "CAMTA1",
+    "VAMP3",
+    "PARK7",
+    "ERRFI1"
+   ]
+  },
+  {
+   "probe": "cn",
+   "cluster": "6",
+   "n": 274,
+   "purity": 0.9927,
+   "truth": "lymphocyte",
+   "tg": "Immune Cells",
+   "tissue": "corneo-scleral junction",
+   "pred": "T",
+   "ok": 1,
+   "top3": [
+    [
+     "T",
+     7
+    ],
+    [
+     "Mac_DAM_LAM",
+     2
+    ],
+    [
+     "Mac_Tissue",
+     1
+    ]
+   ],
+   "genes": [
+    "RPL22",
+    "ENO1",
+    "PRDM2",
+    "CDC42",
+    "RPL11",
+    "SRRM1",
+    "RUNX3",
+    "RSRP1",
+    "SH3BGRL3",
+    "SMAP2",
+    "YBX1",
+    "RPS8"
+   ]
+  },
+  {
+   "probe": "cn",
+   "cluster": "8",
+   "n": 228,
+   "purity": 0.9956,
+   "truth": "macrophage",
+   "tg": "Immune Cells",
+   "tissue": "cornea",
+   "pred": "Mac_DAM_LAM",
+   "ok": 1,
+   "top3": [
+    [
+     "Mac_DAM_LAM",
+     7
+    ],
+    [
+     "APC_MHCII_high",
+     7
+    ],
+    [
+     "Granulocyte",
+     4
+    ]
+   ],
+   "genes": [
+    "GNB1",
+    "RPL22",
+    "ENO1",
+    "PGD",
+    "TNFRSF1B",
+    "PRDM2",
+    "PLEKHM2",
+    "CAPZB",
+    "CDC42",
+    "RPL11",
+    "PNRC2",
+    "SRRM1"
+   ]
+  },
+  {
+   "probe": "cn",
+   "cluster": "9",
+   "n": 219,
+   "purity": 0.9269,
+   "truth": "pericyte",
+   "tg": "Pericytes",
+   "tissue": "cornea",
+   "pred": "Pericyte",
+   "ok": 1,
+   "top3": [
+    [
+     "Pericyte",
+     8
+    ],
+    [
+     "Myofibroblast",
+     8
+    ],
+    [
+     "SMC",
+     4
+    ]
+   ],
+   "genes": [
+    "HES4",
+    "RPL22",
+    "CAMTA1",
+    "PARK7",
+    "ENO1",
+    "SPEN",
+    "CAPZB",
+    "MICOS10",
+    "CDC42",
+    "ID3",
+    "RPL11",
+    "SRSF10"
+   ]
+  },
+  {
+   "probe": "cn",
+   "cluster": "11",
+   "n": 213,
+   "purity": 0.9953,
+   "truth": "Schwann cell",
+   "tg": "Schwann Cells",
+   "tissue": "cornea",
+   "pred": "Schwann",
+   "ok": 1,
+   "top3": [
+    [
+     "Schwann",
+     7
+    ],
+    [
+     "Mac_DAM_LAM",
+     3
+    ],
+    [
+     "Pericyte",
+     2
+    ]
+   ],
+   "genes": [
+    "VWA1",
+    "RPL22",
+    "KIF1B",
+    "ID3",
+    "RPL11",
+    "SRRM1",
+    "CLIC4",
+    "RSRP1",
+    "STMN1",
+    "PHACTR4",
+    "SFPQ",
+    "YBX1"
+   ]
+  },
+  {
+   "probe": "cn",
+   "cluster": "12",
+   "n": 204,
+   "purity": 0.9853,
+   "truth": "fibroblast",
+   "tg": "Fibroblasts",
+   "tissue": "ocular surface region",
+   "pred": "Fibroblast",
+   "ok": 1,
+   "top3": [
+    [
+     "Fibroblast",
+     10
+    ],
+    [
+     "Fibroblast",
+     10
+    ],
+    [
+     "Pericyte",
+     5
+    ]
+   ],
+   "genes": [
+    "GNB1",
+    "RPL22",
+    "CAMTA1",
+    "PARK7",
+    "ERRFI1",
+    "RERE",
+    "ENO1",
+    "KIF1B",
+    "SRM",
+    "ANGPTL7",
+    "PDPN",
+    "PRDM2"
+   ]
+  },
+  {
+   "probe": "cn",
+   "cluster": "13",
+   "n": 186,
+   "purity": 1.0,
+   "truth": "macrophage",
+   "tg": "Immune Cells",
+   "tissue": "ocular surface region",
+   "pred": "APC_MHCII_high",
+   "ok": 1,
+   "top3": [
+    [
+     "APC_MHCII_high",
+     8
+    ],
+    [
+     "Mac_DAM_LAM",
+     6
+    ],
+    [
+     "Mac_Tissue",
+     5
+    ]
+   ],
+   "genes": [
+    "GNB1",
+    "RPL22",
+    "ENO1",
+    "TNFRSF1B",
+    "CAPZB",
+    "CDC42",
+    "C1QA",
+    "C1QC",
+    "C1QB",
+    "RPL11",
+    "CLIC4",
+    "RSRP1"
+   ]
+  },
+  {
+   "probe": "cn",
+   "cluster": "14",
+   "n": 174,
+   "purity": 1.0,
+   "truth": "melanocyte",
+   "tg": "Melanocytes",
+   "tissue": "ocular surface region",
+   "pred": "Melanocyte",
+   "ok": 1,
+   "top3": [
+    [
+     "Melanocyte",
+     6
+    ],
+    [
+     "Mac_DAM_LAM",
+     5
+    ],
+    [
+     "Pericyte",
+     1
+    ]
+   ],
+   "genes": [
+    "RPL22",
+    "RPL11",
+    "CLIC4",
+    "RPS8",
+    "PRDX1",
+    "JUN",
+    "RPL5",
+    "ATP1A1",
+    "RPS27",
+    "LMNA",
+    "GAS5",
+    "ATF3"
+   ]
+  },
+  {
+   "probe": "cn",
+   "cluster": "15",
+   "n": 160,
+   "purity": 0.85,
+   "truth": "epithelial cell",
+   "tg": "Epithelium",
+   "tissue": "cornea",
+   "pred": "basal cell",
+   "ok": 1,
+   "top3": [
+    [
+     "basal cell",
+     21
+    ],
+    [
+     "progenitor cell",
+     19
+    ],
+    [
+     "corneal epithelial cell",
+     18
+    ]
+   ],
+   "genes": [
+    "AURKAIP1",
+    "MRPL20",
+    "SSU72",
+    "GNB1",
+    "RER1",
+    "RPL22",
+    "CAMTA1",
+    "PARK7",
+    "ERRFI1",
+    "RERE",
+    "ENO1",
+    "SLC25A33"
+   ]
+  },
+  {
+   "probe": "cn",
+   "cluster": "17",
+   "n": 122,
+   "purity": 0.8852,
+   "truth": "monocyte",
+   "tg": "Immune Cells",
+   "tissue": "corneo-scleral junction",
+   "pred": "Mac_DAM_LAM",
+   "ok": 1,
+   "top3": [
+    [
+     "Mac_DAM_LAM",
+     4
+    ],
+    [
+     "Endo_Patho",
+     1
+    ],
+    [
+     "Microglia",
+     1
+    ]
+   ],
+   "genes": [
+    "TNFRSF1B",
+    "LAPTM5",
+    "ATP6V0B",
+    "S100A11",
+    "S100A6",
+    "RPS27",
+    "FCER1G",
+    "IVNS1ABP",
+    "G0S2",
+    "H3-3A",
+    "RTN4",
+    "RAB1A"
+   ]
+  },
+  {
+   "probe": "cn",
+   "cluster": "18",
+   "n": 118,
+   "purity": 0.9661,
+   "truth": "corneal endothelial cell",
+   "tg": "Corneal Endothelium",
+   "tissue": "corneal endothelium",
+   "pred": "corneal endothelial cell",
+   "ok": 0,
+   "top3": [
+    [
+     "corneal endothelial cell",
+     9
+    ],
+    [
+     "Pericyte",
+     3
+    ],
+    [
+     "Endo_Patho",
+     2
+    ]
+   ],
+   "genes": [
+    "GNB1",
+    "SKI",
+    "AJAP1",
+    "CAMTA1",
+    "PER3",
+    "ERRFI1",
+    "RERE",
+    "ENO1",
+    "SPSB1",
+    "SLC25A33",
+    "KIF1B",
+    "PRDM2"
+   ]
+  },
+  {
+   "probe": "cn",
+   "cluster": "19",
+   "n": 114,
+   "purity": 1.0,
+   "truth": "mast cell",
+   "tg": "Immune Cells",
+   "tissue": "corneo-scleral junction",
+   "pred": "Mac_DAM_LAM",
+   "ok": 1,
+   "top3": [
+    [
+     "Mac_DAM_LAM",
+     2
+    ],
+    [
+     "Mac_Tissue",
+     1
+    ],
+    [
+     "Microglia",
+     1
+    ]
+   ],
+   "genes": [
+    "RPL22",
+    "RPL11",
+    "SH3BGRL3",
+    "RPS8",
+    "RPL5",
+    "S100A10",
+    "S100A11",
+    "S100A6",
+    "S100A4",
+    "RPS27",
+    "FCER1G",
+    "PRDX6"
+   ]
+  },
+  {
+   "probe": "cn",
+   "cluster": "20",
+   "n": 103,
+   "purity": 0.9903,
+   "truth": "Schwann cell",
+   "tg": "Schwann Cells",
+   "tissue": "corneo-scleral junction",
+   "pred": "Schwann",
+   "ok": 1,
+   "top3": [
+    [
+     "Schwann",
+     6
+    ],
+    [
+     "Mac_DAM_LAM",
+     3
+    ],
+    [
+     "cDC1",
+     3
+    ]
+   ],
+   "genes": [
+    "AURKAIP1",
+    "MRPL20",
+    "SSU72",
+    "GNB1",
+    "RPL22",
+    "CAMTA1",
+    "PARK7",
+    "RERE",
+    "ENO1",
+    "KIF1B",
+    "SRM",
+    "VPS13D"
+   ]
+  },
+  {
+   "probe": "cn",
+   "cluster": "21",
+   "n": 87,
+   "purity": 1.0,
+   "truth": "fibroblast",
+   "tg": "Fibroblasts",
+   "tissue": "sclera",
+   "pred": "Fibroblast",
+   "ok": 1,
+   "top3": [
+    [
+     "Fibroblast",
+     7
+    ],
+    [
+     "Fibroblast",
+     6
+    ],
+    [
+     "Pericyte",
+     4
+    ]
+   ],
+   "genes": [
+    "GNB1",
+    "RPL22",
+    "RERE",
+    "ENO1",
+    "VPS13D",
+    "DHRS3",
+    "PDPN",
+    "KAZN",
+    "CAPZB",
+    "NBL1",
+    "PLA2G2A",
+    "HP1BP3"
+   ]
+  },
+  {
+   "probe": "cn",
+   "cluster": "22",
+   "n": 77,
+   "purity": 0.987,
+   "truth": "pericyte",
+   "tg": "Pericytes",
+   "tissue": "corneo-scleral junction",
+   "pred": "Pericyte",
+   "ok": 1,
+   "top3": [
+    [
+     "Pericyte",
+     6
+    ],
+    [
+     "Mac_DAM_LAM",
+     5
+    ],
+    [
+     "Myofibroblast",
+     3
+    ]
+   ],
+   "genes": [
+    "AURKAIP1",
+    "MRPL20",
+    "SSU72",
+    "GNB1",
+    "RER1",
+    "RPL22",
+    "CAMTA1",
+    "PARK7",
+    "RERE",
+    "ENO1",
+    "KIF1B",
+    "PLEKHM2"
+   ]
+  },
+  {
+   "probe": "cn",
+   "cluster": "23",
+   "n": 66,
+   "purity": 1.0,
+   "truth": "conjunctival epithelial cell",
+   "tg": "Epithelium",
+   "tissue": "cornea",
+   "pred": "conjunctival epithelial cell",
+   "ok": 1,
+   "top3": [
+    [
+     "conjunctival epithelial cell",
+     32
+    ],
+    [
+     "corneal epithelial cell",
+     23
+    ],
+    [
+     "progenitor cell",
+     21
+    ]
+   ],
+   "genes": [
+    "NOC2L",
+    "HES4",
+    "ISG15",
+    "AGRN",
+    "C1orf159",
+    "ENSG00000272141",
+    "SDF4",
+    "UBE2J2",
+    "ACAP3",
+    "PUSL1",
+    "INTS11",
+    "DVL1"
+   ]
+  },
+  {
+   "probe": "cn",
+   "cluster": "24",
+   "n": 64,
+   "purity": 0.9219,
+   "truth": "smooth muscle cell",
+   "tg": "Smooth Muscle Cells",
+   "tissue": "ocular surface region",
+   "pred": "Mac_DAM_LAM",
+   "ok": 0,
+   "top3": [
+    [
+     "Mac_DAM_LAM",
+     4
+    ],
+    [
+     "Fibroblast",
+     1
+    ],
+    [
+     "Mac_Tissue",
+     1
+    ]
+   ],
+   "genes": [
+    "ENO1",
+    "RPL11",
+    "RPS8",
+    "JUN",
+    "RPS27",
+    "GLUL",
+    "H3-3A",
+    "RPS7",
+    "CALM2",
+    "RTN4",
+    "RPS27A",
+    "CTNNA2"
+   ]
+  },
+  {
+   "probe": "cn",
+   "cluster": "25",
+   "n": 62,
+   "purity": 0.9839,
+   "truth": "myelinating Schwann cell",
+   "tg": "Schwann Cells",
+   "tissue": "corneo-scleral junction",
+   "pred": "Schwann",
+   "ok": 1,
+   "top3": [
+    [
+     "Schwann",
+     5
+    ],
+    [
+     "Mac_DAM_LAM",
+     4
+    ],
+    [
+     "Myofibroblast",
+     1
+    ]
+   ],
+   "genes": [
+    "HES4",
+    "AURKAIP1",
+    "MRPL20",
+    "RPL22",
+    "CAMTA1",
+    "PARK7",
+    "RERE",
+    "ENO1",
+    "SLC25A33",
+    "KIF1B",
+    "MICOS10",
+    "CDC42"
+   ]
+  },
+  {
+   "probe": "cn",
+   "cluster": "26",
+   "n": 17,
+   "purity": 1.0,
+   "truth": "B cell",
+   "tg": "Immune Cells",
+   "tissue": "ocular surface region",
+   "pred": "Plasma",
+   "ok": 1,
+   "top3": [
+    [
+     "Plasma",
+     6
+    ],
+    [
+     "Mac_DAM_LAM",
+     3
+    ],
+    [
+     "Granulocyte",
+     2
+    ]
+   ],
+   "genes": [
+    "RPL22",
+    "PARK7",
+    "RERE",
+    "CDC42",
+    "RPL11",
+    "ATP5IF1",
+    "SRSF4",
+    "PTP4A2",
+    "ZBTB8OS",
+    "SMAP2",
+    "YBX1",
+    "RPS8"
+   ]
+  },
+  {
+   "probe": "cn",
+   "cluster": "27",
+   "n": 14,
+   "purity": 1.0,
+   "truth": "macrophage",
+   "tg": "Immune Cells",
+   "tissue": "corneo-scleral junction",
+   "pred": "APC_MHCII_high",
+   "ok": 1,
+   "top3": [
+    [
+     "APC_MHCII_high",
+     8
+    ],
+    [
+     "Mono_Classical",
+     3
+    ],
+    [
+     "Mac_DAM_LAM",
+     3
+    ]
+   ],
+   "genes": [
+    "TNFRSF18",
+    "AURKAIP1",
+    "MRPL20",
+    "GNB1",
+    "FAAP20",
+    "RPL22",
+    "CAMTA1",
+    "TNFRSF9",
+    "PARK7",
+    "ENO1",
+    "GPR157",
+    "PGD"
+   ]
+  },
+  {
+   "probe": "tm",
+   "cluster": "1",
+   "n": 226,
+   "purity": 0.885,
+   "truth": "ciliary muscle cell",
+   "tg": "CM",
+   "tissue": "eye trabecular meshwork",
+   "pred": "trabecular meshwork cell",
+   "ok": 0,
+   "top3": [
+    [
+     "trabecular meshwork cell",
+     13
+    ],
+    [
+     "ciliary muscle cell",
+     10
+    ],
+    [
+     "SMC",
+     6
+    ]
+   ],
+   "genes": [
+    "CAMTA1",
+    "RERE",
+    "KIF1B",
+    "VPS13D",
+    "FBXO42",
+    "ARHGEF10L",
+    "CAPZB",
+    "EIF4G3",
+    "HSPG2",
+    "CLIC4",
+    "PUM1",
+    "SFPQ"
+   ]
+  },
+  {
+   "probe": "tm",
+   "cluster": "2",
+   "n": 221,
+   "purity": 0.8959,
+   "truth": "fibroblast",
+   "tg": "Fibroblasts",
+   "tissue": "eye trabecular meshwork",
+   "pred": "trabecular meshwork cell",
+   "ok": 0,
+   "top3": [
+    [
+     "trabecular meshwork cell",
+     15
+    ],
+    [
+     "Fibroblast",
+     6
+    ],
+    [
+     "Fibroblast",
+     6
+    ]
+   ],
+   "genes": [
+    "RERE",
+    "VPS13D",
+    "DHRS3",
+    "KAZN",
+    "ENSG00000231606",
+    "FBXO42",
+    "EIF4G3",
+    "ECE1",
+    "RSRP1",
+    "MAN1C1",
+    "PUM1",
+    "PHC2"
+   ]
+  },
+  {
+   "probe": "tm",
+   "cluster": "3",
+   "n": 201,
+   "purity": 0.9751,
+   "truth": "pericyte",
+   "tg": "Pericytes",
+   "tissue": "eye trabecular meshwork",
+   "pred": "trabecular meshwork cell",
+   "ok": 0,
+   "top3": [
+    [
+     "trabecular meshwork cell",
+     7
+    ],
+    [
+     "Pericyte",
+     4
+    ],
+    [
+     "SMC",
+     3
+    ]
+   ],
+   "genes": [
+    "HES4",
+    "RERE",
+    "VPS13D",
+    "CAPZB",
+    "EIF4G3",
+    "ECE1",
+    "PUM1",
+    "SFPQ",
+    "MACF1",
+    "SCMH1",
+    "FAF1",
+    "NFIA"
+   ]
+  },
+  {
+   "probe": "tm",
+   "cluster": "4",
+   "n": 200,
+   "purity": 0.99,
+   "truth": "pigmented ciliary epithelial cell",
+   "tg": "PCE",
+   "tissue": "ciliary body",
+   "pred": "pigmented ciliary epithelial cell",
+   "ok": 1,
+   "top3": [
+    [
+     "pigmented ciliary epithelial cell",
+     18
+    ],
+    [
+     "lens epithelial cell",
+     9
+    ],
+    [
+     "iris pigment epithelial cell",
+     9
+    ]
+   ],
+   "genes": [
+    "PRDM16",
+    "CAMTA1",
+    "RERE",
+    "KIF1B",
+    "VPS13D",
+    "DHRS3",
+    "KAZN",
+    "ARHGEF10L",
+    "UBR4",
+    "EIF4G3",
+    "RSRP1",
+    "EPB41"
+   ]
+  },
+  {
+   "probe": "tm",
+   "cluster": "5",
+   "n": 199,
+   "purity": 1.0,
+   "truth": "Schwann cell",
+   "tg": "Schwann Cells",
+   "tissue": "eye trabecular meshwork",
+   "pred": "trabecular meshwork cell",
+   "ok": 0,
+   "top3": [
+    [
+     "trabecular meshwork cell",
+     7
+    ],
+    [
+     "Schwann",
+     4
+    ],
+    [
+     "Pericyte",
+     2
+    ]
+   ],
+   "genes": [
+    "RERE",
+    "KIF1B",
+    "CLIC4",
+    "GRIK3",
+    "SPATA6",
+    "FAF1",
+    "OSBPL9",
+    "NFIA",
+    "DOCK7",
+    "ROR1",
+    "JAK1",
+    "PDE4B"
+   ]
+  },
+  {
+   "probe": "tm",
+   "cluster": "6",
+   "n": 198,
+   "purity": 1.0,
+   "truth": "macrophage",
+   "tg": "Immune Cells",
+   "tissue": "ciliary body",
+   "pred": "Mac_Tissue",
+   "ok": 1,
+   "top3": [
+    [
+     "Mac_Tissue",
+     6
+    ],
+    [
+     "APC_MHCII_high",
+     6
+    ],
+    [
+     "Mac_DAM_LAM",
+     3
+    ]
+   ],
+   "genes": [
+    "GNB1",
+    "RERE",
+    "SLC2A5",
+    "TNFRSF1B",
+    "VPS13D",
+    "IGSF21",
+    "CAPZB",
+    "EIF4G3",
+    "RSRP1",
+    "LAPTM5",
+    "PUM1",
+    "PHC2"
+   ]
+  },
+  {
+   "probe": "tm",
+   "cluster": "7",
+   "n": 198,
+   "purity": 0.9949,
+   "truth": "melanocyte",
+   "tg": "Melanocytes",
+   "tissue": "ciliary body",
+   "pred": "Melanocyte",
+   "ok": 1,
+   "top3": [
+    [
+     "Melanocyte",
+     8
+    ],
+    [
+     "MG",
+     2
+    ],
+    [
+     "Pericyte",
+     2
+    ]
+   ],
+   "genes": [
+    "TNFRSF14",
+    "RERE",
+    "VPS13D",
+    "KAZN",
+    "HP1BP3",
+    "EIF4G3",
+    "RSRP1",
+    "PUM1",
+    "MACF1",
+    "SCMH1",
+    "FAF1",
+    "EPS15"
+   ]
+  },
+  {
+   "probe": "tm",
+   "cluster": "8",
+   "n": 168,
+   "purity": 0.9702,
+   "truth": "trabecular meshwork cell",
+   "tg": "TM",
+   "tissue": "eye trabecular meshwork",
+   "pred": "trabecular meshwork cell",
+   "ok": 1,
+   "top3": [
+    [
+     "trabecular meshwork cell",
+     24
+    ],
+    [
+     "corneal endothelial cell",
+     8
+    ],
+    [
+     "lens epithelial cell",
+     6
+    ]
+   ],
+   "genes": [
+    "RERE",
+    "ANGPTL7",
+    "VPS13D",
+    "DHRS3",
+    "KAZN",
+    "CAPZB",
+    "EIF4G3",
+    "PUM1",
+    "PHC2",
+    "SFPQ",
+    "AGO3",
+    "MACF1"
+   ]
+  },
+  {
+   "probe": "tm",
+   "cluster": "9",
+   "n": 160,
+   "purity": 1.0,
+   "truth": "non-pigmented ciliary epithelial cell",
+   "tg": "NPCE",
+   "tissue": "ciliary body",
+   "pred": "non-pigmented ciliary epithelial cell",
+   "ok": 1,
+   "top3": [
+    [
+     "non-pigmented ciliary epithelial cell",
+     14
+    ],
+    [
+     "trabecular meshwork cell",
+     9
+    ],
+    [
+     "lens epithelial cell",
+     7
+    ]
+   ],
+   "genes": [
+    "CAMTA1",
+    "PER3",
+    "RERE",
+    "ENO1",
+    "CLSTN1",
+    "CTNNBIP1",
+    "KIF1B",
+    "VPS13D",
+    "KAZN",
+    "CAPZB",
+    "HP1BP3",
+    "EIF4G3"
+   ]
+  },
+  {
+   "probe": "tm",
+   "cluster": "10",
+   "n": 136,
+   "purity": 1.0,
+   "truth": "lymphocyte",
+   "tg": "Immune Cells",
+   "tissue": "eye trabecular meshwork",
+   "pred": "T",
+   "ok": 1,
+   "top3": [
+    [
+     "T",
+     4
+    ],
+    [
+     "Schwann",
+     1
+    ]
+   ],
+   "genes": [
+    "RERE",
+    "CAPZB",
+    "RUNX3",
+    "EPB41",
+    "MACF1",
+    "SMAP2",
+    "FAF1",
+    "EPS15",
+    "JAK1",
+    "PDE4B",
+    "DPYD",
+    "CDC14A"
+   ]
+  },
+  {
+   "probe": "tm",
+   "cluster": "11",
+   "n": 86,
+   "purity": 1.0,
+   "truth": "mast cell",
+   "tg": "Immune Cells",
+   "tissue": "eye trabecular meshwork",
+   "pred": "trabecular meshwork cell",
+   "ok": 0,
+   "top3": [
+    [
+     "trabecular meshwork cell",
+     4
+    ],
+    [
+     "mast cell",
+     4
+    ],
+    [
+     "Mac_DAM_LAM",
+     2
+    ]
+   ],
+   "genes": [
+    "RERE",
+    "MACF1",
+    "ST3GAL3",
+    "NFIA",
+    "SGIP1",
+    "ST6GALNAC3",
+    "DPYD",
+    "PBX1",
+    "ENSG00000285280",
+    "RGS1",
+    "RGS13",
+    "RGS2"
+   ]
+  },
+  {
+   "probe": "tm",
+   "cluster": "12",
+   "n": 69,
+   "purity": 0.971,
+   "truth": "blood vessel endothelial cell",
+   "tg": "Endothelium",
+   "tissue": "ciliary body",
+   "pred": "trabecular meshwork cell",
+   "ok": 0,
+   "top3": [
+    [
+     "trabecular meshwork cell",
+     9
+    ],
+    [
+     "Endo",
+     4
+    ],
+    [
+     "Pericyte",
+     2
+    ]
+   ],
+   "genes": [
+    "RERE",
+    "EIF4G3",
+    "CLIC4",
+    "PUM1",
+    "MACF1",
+    "PIK3R3",
+    "NFIA",
+    "JAK1",
+    "SRSF11",
+    "ST6GALNAC3",
+    "ADGRL4",
+    "ARHGAP29"
+   ]
+  },
+  {
+   "probe": "tm",
+   "cluster": "13",
+   "n": 60,
+   "purity": 1.0,
+   "truth": "lymphocyte",
+   "tg": "Immune Cells",
+   "tissue": "ciliary body",
+   "pred": "T",
+   "ok": 1,
+   "top3": [
+    [
+     "T",
+     2
+    ],
+    [
+     "NK",
+     1
+    ],
+    [
+     "Schwann",
+     1
+    ]
+   ],
+   "genes": [
+    "RERE",
+    "RUNX3",
+    "EPB41",
+    "PUM1",
+    "MACF1",
+    "FAF1",
+    "EPS15",
+    "TUT4",
+    "JAK1",
+    "PRKACB",
+    "DPYD",
+    "VAV3"
+   ]
+  },
+  {
+   "probe": "tm",
+   "cluster": "14",
+   "n": 39,
+   "purity": 1.0,
+   "truth": "non-pigmented ciliary epithelial cell",
+   "tg": "NPCE",
+   "tissue": "ciliary body",
+   "pred": "non-pigmented ciliary epithelial cell",
+   "ok": 1,
+   "top3": [
+    [
+     "non-pigmented ciliary epithelial cell",
+     13
+    ],
+    [
+     "lens epithelial cell",
+     12
+    ],
+    [
+     "trabecular meshwork cell",
+     11
+    ]
+   ],
+   "genes": [
+    "CCNL2",
+    "CAMTA1",
+    "PER3",
+    "RERE",
+    "CLSTN1",
+    "KIF1B",
+    "VPS13D",
+    "KAZN",
+    "SPEN",
+    "UBR4",
+    "CAPZB",
+    "HP1BP3"
+   ]
+  },
+  {
+   "probe": "tm",
+   "cluster": "15",
+   "n": 26,
+   "purity": 1.0,
+   "truth": "B cell",
+   "tg": "Immune Cells",
+   "tissue": "ciliary body",
+   "pred": "trabecular meshwork cell",
+   "ok": 0,
+   "top3": [
+    [
+     "trabecular meshwork cell",
+     5
+    ],
+    [
+     "pDC",
+     1
+    ],
+    [
+     "Plasma",
+     1
+    ]
+   ],
+   "genes": [
+    "RERE",
+    "PRDM2",
+    "HP1BP3",
+    "EIF4G3",
+    "USP48",
+    "CLIC4",
+    "RSRP1",
+    "WASF2",
+    "SRSF4",
+    "PUM1",
+    "SFPQ",
+    "AGO3"
+   ]
+  },
+  {
+   "probe": "tm",
+   "cluster": "16",
+   "n": 22,
+   "purity": 1.0,
+   "truth": "myelinating Schwann cell",
+   "tg": "Schwann Cells",
+   "tissue": "ciliary body",
+   "pred": "Schwann",
+   "ok": 1,
+   "top3": [
+    [
+     "Schwann",
+     4
+    ],
+    [
+     "Fibroblast",
+     2
+    ],
+    [
+     "Mac_DAM_LAM",
+     2
+    ]
+   ],
+   "genes": [
+    "RERE",
+    "TARDBP",
+    "KAZN",
+    "SRRM1",
+    "CLIC4",
+    "POU3F1",
+    "FAF1",
+    "EPS15",
+    "NFIA",
+    "KANK4",
+    "JAK1",
+    "LRRC7"
+   ]
+  },
+  {
+   "probe": "tm",
+   "cluster": "17",
+   "n": 14,
+   "purity": 0.8571,
+   "truth": "B cell",
+   "tg": "Immune Cells",
+   "tissue": "ciliary body",
+   "pred": "B",
+   "ok": 1,
+   "top3": [
+    [
+     "B",
+     2
+    ],
+    [
+     "Endo_Patho",
+     1
+    ],
+    [
+     "pDC",
+     1
+    ]
+   ],
+   "genes": [
+    "RERE",
+    "PRDM2",
+    "SPEN",
+    "EIF4G3",
+    "SMAP2",
+    "JAK1",
+    "MIER1",
+    "FUBP1",
+    "ZNF644",
+    "DIPK1A",
+    "CCDC18-AS1",
+    "CD53"
+   ]
+  },
+  {
+   "probe": "as",
+   "cluster": "1",
+   "n": 288,
+   "purity": 0.9826,
+   "truth": "ciliary muscle cell",
+   "tg": "CM",
+   "tissue": "ciliary_body",
+   "pred": "trabecular meshwork cell",
+   "ok": 0,
+   "top3": [
+    [
+     "trabecular meshwork cell",
+     13
+    ],
+    [
+     "ciliary muscle cell",
+     9
+    ],
+    [
+     "SMC",
+     5
+    ]
+   ],
+   "genes": [
+    "CAMTA1",
+    "PER3",
+    "RERE",
+    "UBE4B",
+    "KIF1B",
+    "VPS13D",
+    "KAZN",
+    "ARHGEF10L",
+    "UBR4",
+    "CAPZB",
+    "EIF4G3",
+    "HSPG2"
+   ]
+  },
+  {
+   "probe": "as",
+   "cluster": "2",
+   "n": 286,
+   "purity": 0.965,
+   "truth": "trabecular meshwork cell",
+   "tg": "TM",
+   "tissue": "trabecular_meshwork",
+   "pred": "trabecular meshwork cell",
+   "ok": 1,
+   "top3": [
+    [
+     "trabecular meshwork cell",
+     23
+    ],
+    [
+     "lens epithelial cell",
+     8
+    ],
+    [
+     "corneal endothelial cell",
+     7
+    ]
+   ],
+   "genes": [
+    "PER3",
+    "RERE",
+    "UBE4B",
+    "KIF1B",
+    "ANGPTL7",
+    "VPS13D",
+    "DHRS3",
+    "KAZN",
+    "FBXO42",
+    "CAPZB",
+    "EIF4G3",
+    "SRSF4"
+   ]
+  },
+  {
+   "probe": "as",
+   "cluster": "3",
+   "n": 282,
+   "purity": 0.9929,
+   "truth": "Schwann cell",
+   "tg": "Schwann Cells",
+   "tissue": "ciliary_body",
+   "pred": "trabecular meshwork cell",
+   "ok": 0,
+   "top3": [
+    [
+     "trabecular meshwork cell",
+     6
+    ],
+    [
+     "Schwann",
+     4
+    ],
+    [
+     "MG",
+     1
+    ]
+   ],
+   "genes": [
+    "RERE",
+    "KIF1B",
+    "CLIC4",
+    "GRIK3",
+    "FAF1",
+    "NFIA",
+    "DOCK7",
+    "ROR1",
+    "JAK1",
+    "SRSF11",
+    "ZRANB2",
+    "NEGR1"
+   ]
+  },
+  {
+   "probe": "as",
+   "cluster": "4",
+   "n": 270,
+   "purity": 1.0,
+   "truth": "melanocyte",
+   "tg": "Melanocytes",
+   "tissue": "ciliary_body",
+   "pred": "Melanocyte",
+   "ok": 1,
+   "top3": [
+    [
+     "Melanocyte",
+     7
+    ],
+    [
+     "MG",
+     2
+    ],
+    [
+     "Pericyte",
+     2
+    ]
+   ],
+   "genes": [
+    "RERE",
+    "KAZN",
+    "EIF4G3",
+    "CLIC4",
+    "SH3D21",
+    "MACF1",
+    "SCMH1",
+    "HIVEP3",
+    "FAF1",
+    "EPS15",
+    "OSBPL9",
+    "NFIA"
+   ]
+  },
+  {
+   "probe": "as",
+   "cluster": "5",
+   "n": 255,
+   "purity": 0.9765,
+   "truth": "macrophage",
+   "tg": "Immune Cells",
+   "tissue": "ciliary_body",
+   "pred": "Mac_Tissue",
+   "ok": 1,
+   "top3": [
+    [
+     "Mac_Tissue",
+     5
+    ],
+    [
+     "Mac_DAM_LAM",
+     2
+    ],
+    [
+     "APC_MHCII_high",
+     2
+    ]
+   ],
+   "genes": [
+    "GNB1",
+    "RERE",
+    "TNFRSF1B",
+    "IGSF21",
+    "CAPZB",
+    "EIF4G3",
+    "PUM1",
+    "MACF1",
+    "SMAP2",
+    "FAF1",
+    "EPS15",
+    "USP24"
+   ]
+  },
+  {
+   "probe": "as",
+   "cluster": "6",
+   "n": 251,
+   "purity": 0.996,
+   "truth": "pericyte",
+   "tg": "Pericytes",
+   "tissue": "ciliary_body",
+   "pred": "Pericyte",
+   "ok": 1,
+   "top3": [
+    [
+     "Pericyte",
+     5
+    ],
+    [
+     "SMC",
+     2
+    ],
+    [
+     "Endo_Patho",
+     1
+    ]
+   ],
+   "genes": [
+    "RERE",
+    "VPS13D",
+    "EIF4G3",
+    "PUM1",
+    "SFPQ",
+    "MACF1",
+    "FAF1",
+    "NFIA",
+    "JAK1",
+    "SGIP1",
+    "SRSF11",
+    "ZRANB2"
+   ]
+  },
+  {
+   "probe": "as",
+   "cluster": "7",
+   "n": 242,
+   "purity": 0.9876,
+   "truth": "lymphocyte",
+   "tg": "Immune Cells",
+   "tissue": "ciliary_body",
+   "pred": "T",
+   "ok": 1,
+   "top3": [
+    [
+     "T",
+     2
+    ],
+    [
+     "Fibroblast",
+     1
+    ],
+    [
+     "Fibroblast",
+     1
+    ]
+   ],
+   "genes": [
+    "RERE",
+    "EIF4G3",
+    "MACF1",
+    "SMAP2",
+    "FAF1",
+    "EPS15",
+    "JAK1",
+    "DPYD",
+    "IFI16",
+    "CD247",
+    "RABGAP1L",
+    "NIBAN1"
+   ]
+  },
+  {
+   "probe": "as",
+   "cluster": "8",
+   "n": 240,
+   "purity": 0.9875,
+   "truth": "trabecular meshwork cell",
+   "tg": "TM",
+   "tissue": "trabecular_meshwork",
+   "pred": "trabecular meshwork cell",
+   "ok": 1,
+   "top3": [
+    [
+     "trabecular meshwork cell",
+     22
+    ],
+    [
+     "lens epithelial cell",
+     8
+    ],
+    [
+     "basal cell",
+     5
+    ]
+   ],
+   "genes": [
+    "RERE",
+    "KIF1B",
+    "VPS13D",
+    "DHRS3",
+    "KAZN",
+    "FBXO42",
+    "UBR4",
+    "CAPZB",
+    "EIF4G3",
+    "SRRM1",
+    "CLIC4",
+    "PUM1"
+   ]
+  },
+  {
+   "probe": "as",
+   "cluster": "9",
+   "n": 239,
+   "purity": 0.9623,
+   "truth": "blood vessel endothelial cell",
+   "tg": "Endothelium",
+   "tissue": "ciliary_body",
+   "pred": "trabecular meshwork cell",
+   "ok": 0,
+   "top3": [
+    [
+     "trabecular meshwork cell",
+     9
+    ],
+    [
+     "Endo",
+     5
+    ],
+    [
+     "Pericyte",
+     2
+    ]
+   ],
+   "genes": [
+    "GNB1",
+    "CAMTA1",
+    "RERE",
+    "VPS13D",
+    "EIF4G3",
+    "HSPG2",
+    "CLIC4",
+    "PUM1",
+    "MACF1",
+    "PIK3R3",
+    "FAF1",
+    "EPS15"
+   ]
+  },
+  {
+   "probe": "as",
+   "cluster": "10",
+   "n": 231,
+   "purity": 0.9913,
+   "truth": "pigmented ciliary epithelial cell",
+   "tg": "PCE",
+   "tissue": "ciliary_body",
+   "pred": "pigmented ciliary epithelial cell",
+   "ok": 1,
+   "top3": [
+    [
+     "pigmented ciliary epithelial cell",
+     18
+    ],
+    [
+     "lens epithelial cell",
+     8
+    ],
+    [
+     "iris pigment epithelial cell",
+     8
+    ]
+   ],
+   "genes": [
+    "CAMTA1",
+    "RERE",
+    "VPS13D",
+    "KAZN",
+    "UBR4",
+    "EIF4G3",
+    "PUM1",
+    "CSMD2",
+    "SFPQ",
+    "ZMYM4",
+    "MACF1",
+    "SCMH1"
+   ]
+  },
+  {
+   "probe": "as",
+   "cluster": "11",
+   "n": 231,
+   "purity": 0.9957,
+   "truth": "non-pigmented ciliary epithelial cell",
+   "tg": "NPCE",
+   "tissue": "ciliary_body",
+   "pred": "non-pigmented ciliary epithelial cell",
+   "ok": 1,
+   "top3": [
+    [
+     "non-pigmented ciliary epithelial cell",
+     13
+    ],
+    [
+     "lens epithelial cell",
+     8
+    ],
+    [
+     "trabecular meshwork cell",
+     7
+    ]
+   ],
+   "genes": [
+    "CAMTA1",
+    "PER3",
+    "RERE",
+    "KIF1B",
+    "VPS13D",
+    "KAZN",
+    "CAPZB",
+    "EIF4G3",
+    "ID3",
+    "RSRP1",
+    "PUM1",
+    "SFPQ"
+   ]
+  },
+  {
+   "probe": "as",
+   "cluster": "12",
+   "n": 103,
+   "purity": 0.9612,
+   "truth": "trabecular meshwork cell",
+   "tg": "TM",
+   "tissue": "trabecular_meshwork",
+   "pred": "trabecular meshwork cell",
+   "ok": 1,
+   "top3": [
+    [
+     "trabecular meshwork cell",
+     17
+    ],
+    [
+     "Fibroblast",
+     4
+    ],
+    [
+     "Fibroblast",
+     4
+    ]
+   ],
+   "genes": [
+    "RERE",
+    "VPS13D",
+    "DHRS3",
+    "KAZN",
+    "ENSG00000231606",
+    "KAZN-AS1",
+    "EIF4G3",
+    "ECE1",
+    "RSRP1",
+    "PUM1",
+    "ENSG00000225313",
+    "PHC2"
+   ]
+  },
+  {
+   "probe": "as",
+   "cluster": "14",
+   "n": 74,
+   "purity": 1.0,
+   "truth": "myelinating Schwann cell",
+   "tg": "Schwann Cells",
+   "tissue": "ciliary_body",
+   "pred": "trabecular meshwork cell",
+   "ok": 0,
+   "top3": [
+    [
+     "trabecular meshwork cell",
+     7
+    ],
+    [
+     "Schwann",
+     4
+    ],
+    [
+     "Fibroblast",
+     3
+    ]
+   ],
+   "genes": [
+    "RERE",
+    "KAZN",
+    "CLIC4",
+    "SFPQ",
+    "NFIA",
+    "KANK4",
+    "LRRC7",
+    "SRSF11",
+    "LRRC8B",
+    "PTBP2",
+    "SORT1",
+    "OTUD7B"
+   ]
+  },
+  {
+   "probe": "as",
+   "cluster": "15",
+   "n": 51,
+   "purity": 0.9804,
+   "truth": "fibroblast",
+   "tg": "Fibroblasts",
+   "tissue": "ciliary_body",
+   "pred": "trabecular meshwork cell",
+   "ok": 0,
+   "top3": [
+    [
+     "trabecular meshwork cell",
+     16
+    ],
+    [
+     "lens epithelial cell",
+     9
+    ],
+    [
+     "Fibroblast",
+     7
+    ]
+   ],
+   "genes": [
+    "CCNL2",
+    "GNB1",
+    "SKI",
+    "PER3",
+    "RERE",
+    "UBE4B",
+    "KIF1B",
+    "VPS13D",
+    "DHRS3",
+    "KAZN",
+    "SPEN",
+    "FBXO42"
+   ]
+  },
+  {
+   "probe": "as",
+   "cluster": "16",
+   "n": 39,
+   "purity": 0.9231,
+   "truth": "mast cell",
+   "tg": "Immune Cells",
+   "tissue": "ciliary_body",
+   "pred": "trabecular meshwork cell",
+   "ok": 0,
+   "top3": [
+    [
+     "trabecular meshwork cell",
+     4
+    ],
+    [
+     "Mac_DAM_LAM",
+     2
+    ],
+    [
+     "MG",
+     1
+    ]
+   ],
+   "genes": [
+    "RERE",
+    "PUM1",
+    "MACF1",
+    "FAF1",
+    "NFIA",
+    "DPYD",
+    "COP1",
+    "GLUL",
+    "ENSG00000285280",
+    "RGS1",
+    "RGS13",
+    "DENND1B"
+   ]
+  },
+  {
+   "probe": "as",
+   "cluster": "17",
+   "n": 30,
+   "purity": 1.0,
+   "truth": "pigmented ciliary epithelial cell",
+   "tg": "PCE",
+   "tissue": "ciliary_body",
+   "pred": "pigmented ciliary epithelial cell",
+   "ok": 1,
+   "top3": [
+    [
+     "pigmented ciliary epithelial cell",
+     16
+    ],
+    [
+     "lens epithelial cell",
+     10
+    ],
+    [
+     "trabecular meshwork cell",
+     10
+    ]
+   ],
+   "genes": [
+    "CCNL2",
+    "PRDM16",
+    "CAMTA1",
+    "RERE",
+    "H6PD",
+    "SPSB1",
+    "KIF1B",
+    "VPS13D",
+    "DHRS3",
+    "KAZN",
+    "PLEKHM2",
+    "SPEN"
+   ]
+  },
+  {
+   "probe": "as",
+   "cluster": "18",
+   "n": 25,
+   "purity": 0.96,
+   "truth": "B cell",
+   "tg": "Immune Cells",
+   "tissue": "ciliary_body",
+   "pred": "trabecular meshwork cell",
+   "ok": 0,
+   "top3": [
+    [
+     "trabecular meshwork cell",
+     4
+    ],
+    [
+     "B",
+     2
+    ],
+    [
+     "Fibroblast",
+     1
+    ]
+   ],
+   "genes": [
+    "RERE",
+    "USP48",
+    "SMAP2",
+    "SCMH1",
+    "TUT4",
+    "SRSF11",
+    "EVI5",
+    "TENT5C",
+    "TXNIP",
+    "FCRL5",
+    "RABGAP1L",
+    "COP1"
+   ]
+  },
+  {
+   "probe": "as",
+   "cluster": "19",
+   "n": 17,
+   "purity": 1.0,
+   "truth": "non-pigmented ciliary epithelial cell",
+   "tg": "NPCE",
+   "tissue": "ciliary_body",
+   "pred": "pigmented ciliary epithelial cell",
+   "ok": 0,
+   "top3": [
+    [
+     "pigmented ciliary epithelial cell",
+     14
+    ],
+    [
+     "lens epithelial cell",
+     12
+    ],
+    [
+     "iris pigment epithelial cell",
+     12
+    ]
+   ],
+   "genes": [
+    "GNB1",
+    "TNFRSF14",
+    "CAMTA1",
+    "PER3",
+    "RERE",
+    "CLSTN1",
+    "CTNNBIP1",
+    "UBE4B",
+    "KIF1B",
+    "VPS13D",
+    "DHRS3",
+    "KAZN"
+   ]
+  },
+  {
+   "probe": "ret",
+   "cluster": "0",
+   "n": 596,
+   "purity": 0.9866,
+   "truth": "Rod",
+   "tg": "Rod",
+   "tissue": "periphery",
+   "pred": "Rod",
+   "ok": 1,
+   "top3": [
+    [
+     "Rod",
+     5
+    ],
+    [
+     "Rod",
+     5
+    ],
+    [
+     "Rod",
+     5
+    ]
+   ],
+   "genes": [
+    "GNB1",
+    "CAMTA1",
+    "PER3",
+    "RERE",
+    "KIF1B",
+    "PEX14",
+    "CASZ1",
+    "EIF4G3",
+    "EPB41",
+    "MACF1",
+    "ST3GAL3",
+    "AL451062.1"
+   ]
+  },
+  {
+   "probe": "ret",
+   "cluster": "1",
+   "n": 549,
+   "purity": 0.9982,
+   "truth": "RGC",
+   "tg": "RGC",
+   "tissue": "macular",
+   "pred": "BC",
+   "ok": 0,
+   "top3": [
+    [
+     "BC",
+     8
+    ],
+    [
+     "HC",
+     8
+    ],
+    [
+     "AC",
+     7
+    ]
+   ],
+   "genes": [
+    "CCNL2",
+    "GNB1",
+    "KCNAB2",
+    "ACOT7",
+    "DNAJC11",
+    "CAMTA1",
+    "PER3",
+    "RERE",
+    "ENO1",
+    "MIR34AHG",
+    "CLSTN1",
+    "UBE4B"
+   ]
+  },
+  {
+   "probe": "ret",
+   "cluster": "2",
+   "n": 493,
+   "purity": 1.0,
+   "truth": "HC",
+   "tg": "HC",
+   "tissue": "macular",
+   "pred": "HC",
+   "ok": 1,
+   "top3": [
+    [
+     "HC",
+     26
+    ],
+    [
+     "HC",
+     25
+    ],
+    [
+     "HC",
+     2
+    ]
+   ],
+   "genes": [
+    "GNB1",
+    "CHD5",
+    "CAMTA1",
+    "PER3",
+    "RERE",
+    "ENO1",
+    "CLSTN1",
+    "KIF1B",
+    "CASZ1",
+    "VPS13D",
+    "PRDM2",
+    "SPEN"
+   ]
+  },
+  {
+   "probe": "ret",
+   "cluster": "3",
+   "n": 344,
+   "purity": 1.0,
+   "truth": "Astrocyte",
+   "tg": "Astro",
+   "tissue": "macular",
+   "pred": "Astro",
+   "ok": 1,
+   "top3": [
+    [
+     "Astro",
+     3
+    ],
+    [
+     "Mac_DAM_LAM",
+     3
+    ],
+    [
+     "Astro",
+     3
+    ]
+   ],
+   "genes": [
+    "CAMTA1",
+    "RERE",
+    "KIF1B",
+    "VPS13D",
+    "KAZN",
+    "EIF4G3",
+    "ECE1",
+    "MACF1",
+    "SCMH1",
+    "HIVEP3",
+    "AGBL4",
+    "FAF1"
+   ]
+  },
+  {
+   "probe": "ret",
+   "cluster": "4",
+   "n": 304,
+   "purity": 1.0,
+   "truth": "Cone",
+   "tg": "Cone",
+   "tissue": "fovea",
+   "pred": "Cone",
+   "ok": 1,
+   "top3": [
+    [
+     "Cone",
+     2
+    ],
+    [
+     "Cone",
+     2
+    ],
+    [
+     "BC",
+     2
+    ]
+   ],
+   "genes": [
+    "CEP104",
+    "ESPN",
+    "CAMTA1",
+    "PER3",
+    "RERE",
+    "CLSTN1",
+    "UBE4B",
+    "KIF1B",
+    "PEX14",
+    "CASZ1",
+    "VPS13D",
+    "KAZN"
+   ]
+  },
+  {
+   "probe": "ret",
+   "cluster": "5",
+   "n": 269,
+   "purity": 1.0,
+   "truth": "MG",
+   "tg": "MG",
+   "tissue": "periphery",
+   "pred": "Mac_DAM_LAM",
+   "ok": 0,
+   "top3": [
+    [
+     "Mac_DAM_LAM",
+     4
+    ],
+    [
+     "MG",
+     3
+    ],
+    [
+     "BC",
+     3
+    ]
+   ],
+   "genes": [
+    "HES4",
+    "CAMTA1",
+    "PER3",
+    "RERE",
+    "ENO1",
+    "KIF1B",
+    "VPS13D",
+    "KAZN",
+    "EIF4G3",
+    "ECE1",
+    "MACF1",
+    "COL9A2"
+   ]
+  },
+  {
+   "probe": "ret",
+   "cluster": "6",
+   "n": 243,
+   "purity": 0.9918,
+   "truth": "AC",
+   "tg": "AC",
+   "tissue": "macular",
+   "pred": "AC",
+   "ok": 1,
+   "top3": [
+    [
+     "AC",
+     15
+    ],
+    [
+     "AC",
+     10
+    ],
+    [
+     "HC",
+     4
+    ]
+   ],
+   "genes": [
+    "GNB1",
+    "CHD5",
+    "CAMTA1",
+    "PER3",
+    "RERE",
+    "CLSTN1",
+    "KIF1B",
+    "VPS13D",
+    "PRDM2",
+    "KAZN",
+    "EIF4G3",
+    "RAP1GAP"
+   ]
+  },
+  {
+   "probe": "ret",
+   "cluster": "7",
+   "n": 236,
+   "purity": 1.0,
+   "truth": "MG",
+   "tg": "MG",
+   "tissue": "fovea",
+   "pred": "MG",
+   "ok": 1,
+   "top3": [
+    [
+     "MG",
+     3
+    ],
+    [
+     "Mac_DAM_LAM",
+     3
+    ],
+    [
+     "BC",
+     3
+    ]
+   ],
+   "genes": [
+    "PER3",
+    "RERE",
+    "KIF1B",
+    "VPS13D",
+    "KAZN",
+    "MACF1",
+    "HIVEP3",
+    "FAF1",
+    "OSBPL9",
+    "AC099792.1",
+    "NFIA",
+    "DOCK7"
+   ]
+  },
+  {
+   "probe": "ret",
+   "cluster": "8",
+   "n": 231,
+   "purity": 1.0,
+   "truth": "Cone",
+   "tg": "Cone",
+   "tissue": "periphery",
+   "pred": "BC",
+   "ok": 0,
+   "top3": [
+    [
+     "BC",
+     3
+    ],
+    [
+     "Cone",
+     2
+    ],
+    [
+     "Cone",
+     2
+    ]
+   ],
+   "genes": [
+    "CEP104",
+    "DFFB",
+    "RPL22",
+    "CAMTA1",
+    "PER3",
+    "RERE",
+    "CLSTN1",
+    "UBE4B",
+    "KIF1B",
+    "PEX14",
+    "CASZ1",
+    "VPS13D"
+   ]
+  },
+  {
+   "probe": "ret",
+   "cluster": "9",
+   "n": 199,
+   "purity": 1.0,
+   "truth": "Microglia",
+   "tg": "Microglia",
+   "tissue": "periphery",
+   "pred": "APC_MHCII_high",
+   "ok": 0,
+   "top3": [
+    [
+     "APC_MHCII_high",
+     7
+    ],
+    [
+     "Mac_DAM_LAM",
+     6
+    ],
+    [
+     "microglial cell",
+     5
+    ]
+   ],
+   "genes": [
+    "RERE",
+    "SLC2A5",
+    "TNFRSF1B",
+    "PADI2",
+    "MACF1",
+    "RLF",
+    "SMAP2",
+    "PKN2",
+    "DPYD",
+    "RAP1A",
+    "SRGAP2B",
+    "COP1"
+   ]
+  },
+  {
+   "probe": "ret",
+   "cluster": "10",
+   "n": 165,
+   "purity": 0.9939,
+   "truth": "BC",
+   "tg": "BC",
+   "tissue": "periphery",
+   "pred": "BC",
+   "ok": 1,
+   "top3": [
+    [
+     "BC",
+     22
+    ],
+    [
+     "BC",
+     19
+    ],
+    [
+     "BC",
+     2
+    ]
+   ],
+   "genes": [
+    "CAMTA1",
+    "PER3",
+    "RERE",
+    "CLSTN1",
+    "KIF1B",
+    "IGSF21",
+    "EIF4G3",
+    "EPB41",
+    "MACF1",
+    "SCMH1",
+    "FAF1",
+    "OSBPL9"
+   ]
+  },
+  {
+   "probe": "ret",
+   "cluster": "11",
+   "n": 128,
+   "purity": 1.0,
+   "truth": "BC",
+   "tg": "BC",
+   "tissue": "macular",
+   "pred": "BC",
+   "ok": 1,
+   "top3": [
+    [
+     "BC",
+     28
+    ],
+    [
+     "BC",
+     25
+    ],
+    [
+     "BC",
+     3
+    ]
+   ],
+   "genes": [
+    "CAMTA1",
+    "PER3",
+    "RERE",
+    "CLSTN1",
+    "KIF1B",
+    "IGSF21",
+    "EIF4G3",
+    "HNRNPR",
+    "EPB41",
+    "PUM1",
+    "ZMYM4",
+    "MACF1"
+   ]
+  },
+  {
+   "probe": "ret",
+   "cluster": "12",
+   "n": 111,
+   "purity": 1.0,
+   "truth": "AC",
+   "tg": "AC",
+   "tissue": "macular",
+   "pred": "AC",
+   "ok": 1,
+   "top3": [
+    [
+     "AC",
+     19
+    ],
+    [
+     "AC",
+     12
+    ],
+    [
+     "HC",
+     4
+    ]
+   ],
+   "genes": [
+    "GNB1",
+    "CEP104",
+    "CHD5",
+    "CAMTA1",
+    "PER3",
+    "RERE",
+    "CLSTN1",
+    "KIF1B",
+    "VPS13D",
+    "FBXO42",
+    "CAPZB",
+    "HP1BP3"
+   ]
+  },
+  {
+   "probe": "ret",
+   "cluster": "13",
+   "n": 104,
+   "purity": 1.0,
+   "truth": "BC",
+   "tg": "BC",
+   "tissue": "fovea",
+   "pred": "BC",
+   "ok": 1,
+   "top3": [
+    [
+     "BC",
+     29
+    ],
+    [
+     "BC",
+     25
+    ],
+    [
+     "AC",
+     3
+    ]
+   ],
+   "genes": [
+    "CAMTA1",
+    "PER3",
+    "RERE",
+    "CLSTN1",
+    "KIF1B",
+    "KAZN",
+    "IGSF21",
+    "EIF4G3",
+    "HNRNPR",
+    "EPB41",
+    "ZMYM4",
+    "MACF1"
+   ]
+  },
+  {
+   "probe": "ret",
+   "cluster": "14",
+   "n": 95,
+   "purity": 1.0,
+   "truth": "BC",
+   "tg": "BC",
+   "tissue": "periphery",
+   "pred": "BC",
+   "ok": 1,
+   "top3": [
+    [
+     "BC",
+     31
+    ],
+    [
+     "BC",
+     28
+    ],
+    [
+     "BC",
+     4
+    ]
+   ],
+   "genes": [
+    "CAMTA1",
+    "PER3",
+    "RERE",
+    "CLSTN1",
+    "KIF1B",
+    "IGSF21",
+    "EIF4G3",
+    "USP48",
+    "RPL11",
+    "TRNP1",
+    "EPB41",
+    "ZMYM4"
+   ]
+  },
+  {
+   "probe": "ret",
+   "cluster": "15",
+   "n": 87,
+   "purity": 0.9885,
+   "truth": "AC",
+   "tg": "AC",
+   "tissue": "fovea",
+   "pred": "AC",
+   "ok": 1,
+   "top3": [
+    [
+     "AC",
+     10
+    ],
+    [
+     "AC",
+     7
+    ],
+    [
+     "AC",
+     1
+    ]
+   ],
+   "genes": [
+    "CAMTA1",
+    "PER3",
+    "RERE",
+    "KIF1B",
+    "VPS13D",
+    "EIF4G3",
+    "EPB41",
+    "SFPQ",
+    "MACF1",
+    "SCMH1",
+    "HIVEP3",
+    "SLC6A9"
+   ]
+  },
+  {
+   "probe": "ret",
+   "cluster": "16",
+   "n": 74,
+   "purity": 1.0,
+   "truth": "AC",
+   "tg": "AC",
+   "tissue": "periphery",
+   "pred": "AC",
+   "ok": 1,
+   "top3": [
+    [
+     "AC",
+     10
+    ],
+    [
+     "HC",
+     5
+    ],
+    [
+     "AC",
+     5
+    ]
+   ],
+   "genes": [
+    "GNB1",
+    "CAMTA1",
+    "PER3",
+    "RERE",
+    "KIF1B",
+    "VPS13D",
+    "CAPZB",
+    "HP1BP3",
+    "EIF4G3",
+    "USP48",
+    "HNRNPR",
+    "MAN1C1"
+   ]
+  },
+  {
+   "probe": "ret",
+   "cluster": "17",
+   "n": 67,
+   "purity": 1.0,
+   "truth": "AC",
+   "tg": "AC",
+   "tissue": "macular",
+   "pred": "AC",
+   "ok": 1,
+   "top3": [
+    [
+     "AC",
+     27
+    ],
+    [
+     "AC",
+     18
+    ],
+    [
+     "HC",
+     7
+    ]
+   ],
+   "genes": [
+    "GNB1",
+    "KCNAB2",
+    "CHD5",
+    "CAMTA1",
+    "PER3",
+    "RERE",
+    "CLSTN1",
+    "UBE4B",
+    "KIF1B",
+    "CASZ1",
+    "VPS13D",
+    "PRDM2"
+   ]
+  },
+  {
+   "probe": "ret",
+   "cluster": "18",
+   "n": 50,
+   "purity": 1.0,
+   "truth": "RGC",
+   "tg": "RGC",
+   "tissue": "fovea",
+   "pred": "BC",
+   "ok": 0,
+   "top3": [
+    [
+     "BC",
+     13
+    ],
+    [
+     "AC",
+     9
+    ],
+    [
+     "HC",
+     9
+    ]
+   ],
+   "genes": [
+    "HES4",
+    "GNB1",
+    "PRKCZ",
+    "ACOT7",
+    "DNAJC11",
+    "CAMTA1",
+    "PER3",
+    "RERE",
+    "ENO1",
+    "CLSTN1",
+    "UBE4B",
+    "KIF1B"
+   ]
+  },
+  {
+   "probe": "ret",
+   "cluster": "19",
+   "n": 47,
+   "purity": 1.0,
+   "truth": "BC",
+   "tg": "BC",
+   "tissue": "macular",
+   "pred": "BC",
+   "ok": 1,
+   "top3": [
+    [
+     "BC",
+     25
+    ],
+    [
+     "BC",
+     22
+    ],
+    [
+     "AC",
+     5
+    ]
+   ],
+   "genes": [
+    "CAMTA1",
+    "PER3",
+    "RERE",
+    "CLSTN1",
+    "KIF1B",
+    "IGSF21",
+    "EIF4G3",
+    "EPB41",
+    "ZMYM4",
+    "MACF1",
+    "SCMH1",
+    "HIVEP3"
+   ]
+  },
+  {
+   "probe": "ret",
+   "cluster": "20",
+   "n": 40,
+   "purity": 1.0,
+   "truth": "RPE",
+   "tg": "RPE",
+   "tissue": "macular",
+   "pred": "RPE",
+   "ok": 1,
+   "top3": [
+    [
+     "RPE",
+     6
+    ],
+    [
+     "RPE",
+     6
+    ],
+    [
+     "RPE",
+     6
+    ]
+   ],
+   "genes": [
+    "TNFRSF14",
+    "PRDM16-DT",
+    "PRDM16",
+    "CAMTA1",
+    "PER3",
+    "RERE",
+    "VPS13D",
+    "DHRS3",
+    "KAZN",
+    "EIF4G3",
+    "USP48",
+    "MAN1C1"
+   ]
+  },
+  {
+   "probe": "ret",
+   "cluster": "21",
+   "n": 32,
+   "purity": 1.0,
+   "truth": "BC",
+   "tg": "BC",
+   "tissue": "periphery",
+   "pred": "BC",
+   "ok": 1,
+   "top3": [
+    [
+     "BC",
+     29
+    ],
+    [
+     "BC",
+     24
+    ],
+    [
+     "BC",
+     4
+    ]
+   ],
+   "genes": [
+    "CAMTA1",
+    "PER3",
+    "RERE",
+    "CLSTN1",
+    "KIF1B",
+    "CAMK2N1",
+    "HP1BP3",
+    "EIF4G3",
+    "USP48",
+    "EPB41",
+    "SFPQ",
+    "MACF1"
+   ]
+  },
+  {
+   "probe": "ret",
+   "cluster": "22",
+   "n": 19,
+   "purity": 1.0,
+   "truth": "AC",
+   "tg": "AC",
+   "tissue": "periphery",
+   "pred": "AC",
+   "ok": 1,
+   "top3": [
+    [
+     "AC",
+     21
+    ],
+    [
+     "AC",
+     13
+    ],
+    [
+     "BC",
+     4
+    ]
+   ],
+   "genes": [
+    "ACAP3",
+    "CHD5",
+    "CAMTA1",
+    "PER3",
+    "RERE",
+    "CLSTN1",
+    "KIF1B",
+    "MTOR",
+    "KAZN",
+    "CAMK2N1",
+    "EIF4G3",
+    "USP48"
+   ]
+  },
+  {
+   "probe": "ret",
+   "cluster": "23",
+   "n": 13,
+   "purity": 1.0,
+   "truth": "Microglia",
+   "tg": "Microglia",
+   "tissue": "fovea",
+   "pred": "AC",
+   "ok": 0,
+   "top3": [
+    [
+     "AC",
+     1
+    ],
+    [
+     "HC",
+     1
+    ],
+    [
+     "HC",
+     1
+    ]
+   ],
+   "genes": [
+    "EPB41",
+    "MACF1",
+    "DPYD",
+    "ASH1L",
+    "PRRC2C",
+    "COP1",
+    "PTPRC",
+    "AKT3",
+    "SMYD3",
+    "BIRC6",
+    "EML4",
+    "RTN4"
+   ]
+  }
+ ]
+}

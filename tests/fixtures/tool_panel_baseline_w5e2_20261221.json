@@ -1,0 +1,38 @@
+{
+ "calls": {
+  "explain_annotation:{\"cell_type\": \"Mueller cell\"}": "919fac6e91a67153a214870127407e13",
+  "explain_annotation:{\"cell_type\": \"Rod\"}": "bc10d68da5a502f2ca005c77e076875e",
+  "get_disease_prior:{\"disease\": \"PDR\"}": "7c724d1c4bac6031e55842214b50ca89",
+  "get_kb_page:{\"name\": \"vascular\", \"scope\": \"topic\"}": "04c339ab83d613d74b9d90770eb44f3b",
+  "get_kb_page:{\"scope\": \"index\"}": "4bf59d3ada1b7ecded477f39caa801bf",
+  "get_tissue_composition:{\"detail\": \"full\", \"species\": \"human\", \"tissue\": \"retina\"}": "53a3565cc92b8eca6462f24d6b77b10d",
+  "get_tissue_composition:{\"species\": \"mouse\", \"tissue\": \"retina\"}": "5d420f767e2d2807338c98bbcf29c028",
+  "query_marker:{\"cell_type\": \"MG\"}": "441b4ae0db6071b86849923389ac9ee3",
+  "query_marker:{\"cell_type\": \"RPE\", \"library\": \"retina\"}": "46ff880c2551ce49241f24f9f1123a3d",
+  "query_marker:{\"genes\": [\"TMEM119\", \"CX3CR1\", \"P2RY12\", \"C1QA\", \"SALL1\", \"CSF1R\", \"AIF1\"]}": "613cd26cda92e97a3749a9141706bc14",
+  "search_literature:{\"cell_type\": \"Muller glia\", \"query\": \"Mueller cell gliosis\", \"top_k\": 3}": "bee967f0178dcaa7dd62dfb135c74f32",
+  "search_literature:{\"cell_type\": \"Rod\", \"top_k\": 3}": "38b6412b6a0ebeb9e6414323e2dc63c7"
+ },
+ "full_panel": "21b339af408c26faae4137e7312e3116",
+ "legacy_panel": "3aaae218d6c2e42398ad88435bd7ae5c",
+ "n_calls": 12,
+ "n_legacy_calls": 10,
+ "provenance": {
+  "executable": "/home/ubuntu/.conda/envs/pipeline_env/bin/python",
+  "pydantic": "2.13.5",
+  "python": "3.10.20"
+ },
+ "refused_calls": [],
+ "tools": [
+  "annotate_disease_state",
+  "explain_annotation",
+  "get_disease_prior",
+  "get_kb_page",
+  "get_release_identity",
+  "get_tissue_composition",
+  "query_cell_state",
+  "query_disease_state",
+  "query_marker",
+  "search_literature"
+ ]
+}
