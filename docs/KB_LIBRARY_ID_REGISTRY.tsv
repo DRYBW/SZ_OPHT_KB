@@ -1,0 +1,20 @@
+# KB library_id registry (card t_fa9e461c, branch q2-libid-20261221) — issued stable identities.
+# One row per registered MARKER_LIBS library. `library_id` is declared INSIDE the library JSON
+# (top-level key, first line after the opening brace) and is the only library identity key;
+# the file basename is a display/path label only. IDs are immutable: rename/move/migrate and legal
+# content edits keep the id; only a new lineage (semantically different library) gets a new id.
+# sha256 = the Q2-1 landed bytes (same value as KB_DIFF_VS_FROZEN.tsv candidate_sha256).
+# Rules + resolution order + deprecation window: docs/KB_LIBRARY_ID_RULES.md
+library_id	config_key	file_basename	version	in_default_all	scope_tissues_declared	n_markers	sha256
+eyekb.markers.retina_core	retina	markers_v4.1_clean.json	v4.1-clean-P0.4	yes		10	4bf9d2db0ffd53b4842ee3127fd3163f2b0133ba24fb6aa6ea90d4b2ca4bdfd3
+eyekb.markers.membrane	membrane	markers_membrane_v1.json	v1-membrane-20260924	yes		23	380ac96e0560f170f0226bbdb628401ae2f62911a996831aab9160e359faebbc
+eyekb.markers.retina_interneuron	retina_interneuron	markers_v5_retina_interneuron.json	v5.0-retina-interneuron-20260924	yes		10	5c385d09a7d0ca095473cc55cbf0728aebd6d223eaab699b04391c896758590d
+eyekb.markers.retina_repair	retina_v6	markers_v6_retina_repair.json	v6.0-retina-repair-20260925	yes		10	eae9bfbd889f85ac38178d66e943c3cb430e248607732a8898debefbdae67b97
+eyekb.markers.face_increment	face_v6	markers_v6_face_increment.json	v6.0-face-20260925	yes		0	909991d79971b7c7138085d7aecec248b0a886be5211b891ebeab89a46cd04e8
+eyekb.markers.lacrimal_increment	lacrimal_v6	markers_v6_lacrimal_increment.json	v6.0-lacrimal-20260925	no		0	0b5035c6ee6d5afac6df4a847626d34084a1fdd3dbe303ea2bb1b7b1e244c60d
+eyekb.markers.k9_ocs_increment	k9_ocs	markers_k9_ocs_increment.json	k9.0-ocs-registered-v1	yes		4	5ab3dceac971dcaeb7a3a7d48dbc2702c62a8f28d2ddb3863f6ba373723a2287
+eyekb.markers.retina_vascular	retina_v7	markers_v7_panel_increment.json	v7.0-retina-vascular-increment-20261001	no		10	1448ae69e7dd543e3ae33a44630124a91d891894344d493a529181cf60469f14
+eyekb.markers.dev_retina	retina_dev	markers_v9_dev_retina.json	v9.1-dev-panel-20261002	no		14	0d42aa8bdb13f4c077a31bebb9161175ed7e11bdf751e2e08c8289401e50ca24
+eyekb.markers.antseg_increment	antseg_v10	markers_v10_antseg_increment.json	v10.1-antseg-scope-20261020	yes	cornea,conjunctiv,ocular_surface,lens,iris,ciliary,trabecular	16	47fa566e18ef361780169faeb813160547a55ede2eb7257e5eb1bdd17e5efe89
+eyekb.markers.optic_nerve_increment	optic_nerve_v12	markers_v12_optic_nerve_increment.json	v12.0-optic-nerve-glia-20261202	yes	optic_nerve,optic_disc	3	8f22c2efe665fce9f7eccbefbfbeec9add2dd64ed7f60a676e4462bea1469c93
+eyekb.markers.choroid_increment	choroid_v16	markers_v16_choroid_increment.json	v16-choroid-increment-20261203	yes	choroid,vascular_layer_of_eyeball,uvea,choriocapillaris	7	142165689dff1301b4776b8facc26dec4c9ef2ea3f98e3d5847b65309f06655a
