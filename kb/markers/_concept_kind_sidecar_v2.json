@@ -1,0 +1,503 @@
+{
+ "schema": "eyekb-concept-kind/2.0",
+ "version": "concept-kind-x4bfix-v2-libid",
+ "created": "2026-12-20",
+ "card": "t_06b0d175",
+ "supersedes": "_concept_kind_sidecar_v1.json",
+ "match_key": "library_id (in-file stable identity) -> entry name (original case); conflict alias uses '::' suffix",
+ "note": "v1 keyed libs by file basename; that is the Q2 defect (a rename silently erased the state_program layer). v2 keys by library_id. v1 retained read-only during the compat window; removed at the cutoff wave.",
+ "libs": {
+  "eyekb.markers.retina_core": {
+   "AC": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Astro": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "BC": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Cone": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "HC": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "MG": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Micro": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "RGC": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "RPE": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Rod": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   }
+  },
+  "eyekb.markers.membrane": {
+   "APC_MHCII_high": {
+    "concept_kind": "cell_type",
+    "reason": "分级表面标志限定词、口径两可——按默认规则保留 cell_type；如收紧由 sidecar 新版本承载（PREREG §1.1）"
+   },
+   "B": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Corneal Endothelium": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Endo": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Endo_Patho": {
+    "concept_kind": "state_program",
+    "reason": "病理状态程序——KB10 v7 自注'状态轴(不挂 identity CL)'原文点名"
+   },
+   "Fibroblast": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Granulocyte": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Keratocytes": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Mac_DAM_LAM": {
+    "concept_kind": "state_program",
+    "reason": "疾病状态程序（DAM/LAM 巨噬细胞状态），非独立细胞身份——KB10 v7 自注'状态轴(不挂 identity CL)'；任务书前提实证点名"
+   },
+   "Mac_Tissue": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Microglia": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Mono_Classical": {
+    "concept_kind": "cell_type",
+    "reason": "经典分型/分区身份亚类（canonical subtype）——默认规则保留 cell_type"
+   },
+   "Mono_Nonclassical": {
+    "concept_kind": "cell_type",
+    "reason": "经典分型/分区身份亚类（canonical subtype）——默认规则保留 cell_type"
+   },
+   "Myofibroblast": {
+    "concept_kind": "cell_type",
+    "reason": "激活来源身份但图谱/文献公认独立类别名——按默认规则保留 cell_type（PREREG §1.1）"
+   },
+   "NK": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Pericyte": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Plasma": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Proliferating": {
+    "concept_kind": "state_program",
+    "reason": "增殖态（细胞周期程序），非独立细胞身份——任务书前提实证点名"
+   },
+   "SMC": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "T": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "cDC1": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "cDC2": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "pDC": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   }
+  },
+  "eyekb.markers.retina_interneuron": {
+   "AC": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Astro": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "BC": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Cone": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "HC": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "MG": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Micro": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "RGC": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "RPE": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Rod": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   }
+  },
+  "eyekb.markers.retina_repair": {
+   "AC": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Astro": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "BC": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Cone": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "HC": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "MG": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Micro": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "RGC": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "RPE": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Rod": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   }
+  },
+  "eyekb.markers.face_increment": {
+   "Conj_epithelium_basal": {
+    "concept_kind": "cell_type",
+    "reason": "经典分型/分区身份亚类（canonical subtype）——默认规则保留 cell_type"
+   },
+   "Conj_epithelium_superficial": {
+    "concept_kind": "cell_type",
+    "reason": "经典分型/分区身份亚类（canonical subtype）——默认规则保留 cell_type"
+   },
+   "Fibroblast": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Keratocytes": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Myofibroblast": {
+    "concept_kind": "cell_type",
+    "reason": "激活来源身份但图谱/文献公认独立类别名——按默认规则保留 cell_type（PREREG §1.1）"
+   },
+   "Pericyte": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "SMC": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   }
+  },
+  "eyekb.markers.lacrimal_increment": {
+   "Lacrimal_duct_epithelial": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Lacrimal_myoepithelial": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Lacrimal_secretory_tearcell": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   }
+  },
+  "eyekb.markers.k9_ocs_increment": {
+   "Conj_epithelium_suprabasal": {
+    "concept_kind": "cell_type",
+    "reason": "经典分型/分区身份亚类（canonical subtype）——默认规则保留 cell_type"
+   },
+   "Limbus_Sclera_fibroblast_C1": {
+    "concept_kind": "cell_type",
+    "reason": "经典分型/分区身份亚类（canonical subtype）——默认规则保留 cell_type"
+   },
+   "Melanocyte": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Schwann": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   }
+  },
+  "eyekb.markers.retina_vascular": {
+   "Endo": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Endo_Arterial": {
+    "concept_kind": "cell_type",
+    "reason": "经典分型/分区身份亚类（canonical subtype）——默认规则保留 cell_type"
+   },
+   "Endo_Capillary": {
+    "concept_kind": "cell_type",
+    "reason": "经典分型/分区身份亚类（canonical subtype）——默认规则保留 cell_type"
+   },
+   "Endo_Patho": {
+    "concept_kind": "state_program",
+    "reason": "病理状态程序——KB10 v7 自注'状态轴(不挂 identity CL)'原文点名"
+   },
+   "Endo_Venous": {
+    "concept_kind": "cell_type",
+    "reason": "经典分型/分区身份亚类（canonical subtype）——默认规则保留 cell_type"
+   },
+   "Mac_DAM_LAM": {
+    "concept_kind": "state_program",
+    "reason": "疾病状态程序（DAM/LAM 巨噬细胞状态），非独立细胞身份——KB10 v7 自注'状态轴(不挂 identity CL)'；任务书前提实证点名"
+   },
+   "Macrophage": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Microglia": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Pericyte": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "SMC": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   }
+  },
+  "eyekb.markers.dev_retina": {
+   "AC_precursor": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "BC_precursor": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Cone_precursor": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "HC_precursor": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "NRPC_early": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "NRPC_late": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "RGC_precursor": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "RPC_early": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "RPC_late": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "RPE_fetal": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "Retinal_Proliferating": {
+    "concept_kind": "state_program",
+    "reason": "视网膜增殖态——任务书前提实证点名"
+   },
+   "Rod_precursor": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   },
+   "TAC_proliferating": {
+    "concept_kind": "state_program",
+    "reason": "TAC 增殖态（v9 件内其增殖程序条）——任务书前提实证点名"
+   },
+   "glia_precursor": {
+    "concept_kind": "cell_type",
+    "reason": "身份类细胞类型词条——sidecar 默认规则 concept_kind=cell_type"
+   }
+  },
+  "eyekb.markers.antseg_increment": {
+   "lens epithelial cell": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   },
+   "lens fiber cell": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   },
+   "corneal epithelial cell": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   },
+   "corneal endothelial cell": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   },
+   "conjunctival epithelial cell": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   },
+   "goblet cell": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   },
+   "trabecular meshwork cell": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   },
+   "pigmented ciliary epithelial cell": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   },
+   "non-pigmented ciliary epithelial cell": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   },
+   "ciliary muscle cell": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   },
+   "iris pigment epithelial cell": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   },
+   "basal cell": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   },
+   "transit amplifying cell": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   },
+   "progenitor cell": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   },
+   "mast cell": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   },
+   "oligodendrocyte": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   }
+  },
+  "eyekb.markers.optic_nerve_increment": {
+   "oligodendrocyte": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   },
+   "oligodendrocyte precursor cell": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   },
+   "microglial cell": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   }
+  },
+  "eyekb.markers.choroid_increment": {
+   "fibroblast_choroid": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   },
+   "pericyte_choroid": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   },
+   "SMC_choroid": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   },
+   "choriocapillaris": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   },
+   "artery_choroid": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   },
+   "vein_choroid": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   },
+   "melanocyte_choroid": {
+    "concept_kind": "cell_type",
+    "reason": "Q2 LIBID v2 补齐：v1 未收录该库（默认规则 concept_kind=cell_type）"
+   }
+  }
+ }
+}

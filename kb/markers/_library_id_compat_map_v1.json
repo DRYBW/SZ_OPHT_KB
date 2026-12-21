@@ -1,0 +1,21 @@
+{
+ "schema": "eyekb.library_id_compat_map/1.0",
+ "created": "2026-12-20",
+ "card": "t_06b0d175",
+ "cutoff_wave": "W5f (remove map at the wave; missing library_id then becomes fail-loud)",
+ "note": "only used when a library file declares no library_id; emits [LIBID-DEPRECATED] once per basename",
+ "basename_to_id": {
+  "markers_v4.1_clean.json": "eyekb.markers.retina_core",
+  "markers_membrane_v1.json": "eyekb.markers.membrane",
+  "markers_v5_retina_interneuron.json": "eyekb.markers.retina_interneuron",
+  "markers_v6_retina_repair.json": "eyekb.markers.retina_repair",
+  "markers_v6_face_increment.json": "eyekb.markers.face_increment",
+  "markers_v6_lacrimal_increment.json": "eyekb.markers.lacrimal_increment",
+  "markers_k9_ocs_increment.json": "eyekb.markers.k9_ocs_increment",
+  "markers_v7_panel_increment.json": "eyekb.markers.retina_vascular",
+  "markers_v9_dev_retina.json": "eyekb.markers.dev_retina",
+  "markers_v10_antseg_increment.json": "eyekb.markers.antseg_increment",
+  "markers_v12_optic_nerve_increment.json": "eyekb.markers.optic_nerve_increment",
+  "markers_v16_choroid_increment.json": "eyekb.markers.choroid_increment"
+ }
+}

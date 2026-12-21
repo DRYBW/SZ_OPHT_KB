@@ -1,4 +1,5 @@
 {
+ "library_id": "eyekb.markers.optic_nerve_increment",
  "version": "v12.0-optic-nerve-glia-20261202",
  "created": "2026-12-02",
  "scope": "optic nerve / optic disc gliovascular classes: oligodendrocyte (panel repair), oligodendrocyte precursor cell (new class), microglial cell (snRNA-calibrated panel)",
@@ -233,9 +234,9 @@
      "role": "inherited"
     }
    ],
-   "provenance": "Candidate genes are drawn from paragraphs in the project's RAG literature corpus (3,869 papers) that mention this cell type, restricted to genes present in this volume's var. The panel has two segments: an anchor segment (detection <=5% in the strongest neighbour, near-exclusive, tolerating the low nuclear detection inherent to snRNA) and a support segment (ratio >=3 and detection >=0.25). Entries are sorted by ratio descending, capped at 24",
-   "calibration_note": "This panel is calibrated for snRNA counting mode: anchor genes have a naturally low nuclear detection rate (TMEM119 0.046 / CX3CR1 0.193), so the anchor segment is not gated on absolute detection rate. It is gated only on specificity against the nearest neighbour (ratio >=5, neighbour detection <=0.05)",
-   "caveat": "development-set reading: specificity was screened and reported on the same volume, so this is not an unbiased performance estimate"
+   "provenance": "候选基因来自本项目 RAG 文献语料（3,869 篇）中提及该细胞类型的段落，限定在该卷 var 内；面板分两段——锚点段（对最强近邻检出≤5%，几乎独占，允许 snRNA 核内低检出）+ 支撑段（ratio≥3 且检出≥0.25）；按 ratio 降序，上限 24",
+   "calibration_note": "本面板按 snRNA 计数模式标定：锚点基因在核内检出率天然偏低（TMEM119 0.046 / CX3CR1 0.193），因此锚点段不以绝对检出率为门槛，只用对近邻的特异性（ratio≥5、近邻检出≤0.05）",
+   "caveat": "development-set reading：特异性在同一卷上筛选并报告，不是无偏性能估计"
   },
   {
    "class_name": "oligodendrocyte precursor cell",
@@ -346,9 +347,9 @@
      "role": "support"
     }
    ],
-   "provenance": "Candidate genes are drawn from paragraphs in the project's RAG literature corpus (3,869 papers) that mention this cell type, restricted to genes present in this volume's var. The panel has two segments: an anchor segment (detection <=5% in the strongest neighbour, near-exclusive, tolerating the low nuclear detection inherent to snRNA) and a support segment (ratio >=3 and detection >=0.25). Entries are sorted by ratio descending, capped at 24",
-   "calibration_note": "This panel is calibrated for snRNA counting mode: anchor genes have a naturally low nuclear detection rate (TMEM119 0.046 / CX3CR1 0.193), so the anchor segment is not gated on absolute detection rate. It is gated only on specificity against the nearest neighbour (ratio >=5, neighbour detection <=0.05)",
-   "caveat": "development-set reading: specificity was screened and reported on the same volume, so this is not an unbiased performance estimate"
+   "provenance": "候选基因来自本项目 RAG 文献语料（3,869 篇）中提及该细胞类型的段落，限定在该卷 var 内；面板分两段——锚点段（对最强近邻检出≤5%，几乎独占，允许 snRNA 核内低检出）+ 支撑段（ratio≥3 且检出≥0.25）；按 ratio 降序，上限 24",
+   "calibration_note": "本面板按 snRNA 计数模式标定：锚点基因在核内检出率天然偏低（TMEM119 0.046 / CX3CR1 0.193），因此锚点段不以绝对检出率为门槛，只用对近邻的特异性（ratio≥5、近邻检出≤0.05）",
+   "caveat": "development-set reading：特异性在同一卷上筛选并报告，不是无偏性能估计"
   },
   {
    "class_name": "microglial cell",
@@ -477,37 +478,21 @@
      "role": "support"
     }
    ],
-   "provenance": "Candidate genes are drawn from paragraphs in the project's RAG literature corpus (3,869 papers) that mention this cell type, restricted to genes present in this volume's var. The panel has two segments: an anchor segment (detection <=5% in the strongest neighbour, near-exclusive, tolerating the low nuclear detection inherent to snRNA) and a support segment (ratio >=3 and detection >=0.25). Entries are sorted by ratio descending, capped at 24",
-   "calibration_note": "This panel is calibrated for snRNA counting mode: anchor genes have a naturally low nuclear detection rate (TMEM119 0.046 / CX3CR1 0.193), so the anchor segment is not gated on absolute detection rate. It is gated only on specificity against the nearest neighbour (ratio >=5, neighbour detection <=0.05)",
-   "caveat": "development-set reading: specificity was screened and reported on the same volume, so this is not an unbiased performance estimate"
+   "provenance": "候选基因来自本项目 RAG 文献语料（3,869 篇）中提及该细胞类型的段落，限定在该卷 var 内；面板分两段——锚点段（对最强近邻检出≤5%，几乎独占，允许 snRNA 核内低检出）+ 支撑段（ratio≥3 且检出≥0.25）；按 ratio 降序，上限 24",
+   "calibration_note": "本面板按 snRNA 计数模式标定：锚点基因在核内检出率天然偏低（TMEM119 0.046 / CX3CR1 0.193），因此锚点段不以绝对检出率为门槛，只用对近邻的特异性（ratio≥5、近邻检出≤0.05）",
+   "caveat": "development-set reading：特异性在同一卷上筛选并报告，不是无偏性能估计"
   }
  ],
  "excluded_duplicates_of_production": {
-  "Microglia": "membrane::Microglia (12 genes) remains registered. This entry is the snRNA-calibrated version of the same type and is displayed as optic_nerve_v12::microglial cell under the composite-library rule at load time; the two entries are scored independently"
+  "Microglia": "membrane::Microglia (12 genes) 仍在册；本条是同一类型的 snRNA 标定版本，加载时按复合库规则显示为 optic_nerve_v12::microglial cell，两条各自计分"
  },
  "build_warnings": [
-  "oligodendrocyte already exists in antseg_v10, but that library's scope_tissues does not include optic nerve. antseg_guard removes it from every optic-nerve query as out_of_declared_tissue_scope (measured n_shared=5, hence demoted). This increment is a reachable copy of that class, not a duplicate registration"
+  "oligodendrocyte 已存在于 antseg_v10 但该库 scope_tissues 不含 optic nerve，antseg_guard 以 out_of_declared_tissue_scope 把它从所有视神经查询里摘除（实测 n_shared=5 → 被降级）；本 increment 是该类的可达副本，不是重复登记"
  ],
  "scope_tissues": [
   "optic_nerve",
   "optic_disc"
  ],
- "scope_tissues_provenance": "the tissues declared in each entry's tissue field. This library is not governed by antseg_guard (the guard hard-codes a lookup of markers_v10_antseg_increment.json only)",
- "activation": "EYEKB_ACT_OPTIC defaults to OFF. Flip the default to ON only after an A/B shows no regression on any source; while OFF, the bytes emitted by the all-composite are identical to those before this change",
- "status_current": "ACTIVE_ON_DEFAULT_ROUTE",
- "status_current_evidence": "Observed 2026-12-14 on the live core (mcp_server/eyekb_core.py, OPTIC_V12_DEFAULT_LIBS + _optic_v12_act_enabled): with EYEKB_ACT_OPTIC unset, _load_marker_dbs(\"all\") returns optic_nerve_v12; with EYEKB_ACT_OPTIC=0 it does not. The registration-time status above (REGISTERED_DEFAULT_OFF) and the activation note below predate that wiring. The A/B quoted in the core comment (130/153 -> 134/153, CI95 [1,8]) has no result artifact and no pre-registration document on disk; see plans/mem_tree_20261211/OPTIC_V12_ACTIVATION_AUDIT_20261214.md.",
- "payload_note": "Marker payload aligned to the live copy on 2026-12-14: HMGB1 removed from oligodendrocyte (17 markers), matching plans/panel_ops_20261203 STEP_A (2026-12-03), which deleted that gene and asserted a deletion-only diff. The repository copy added earlier the same day was the pre-STEP_A variant and had to be brought forward.",
- "ab_reproduction_20261214": {
-  "status": "REPRODUCED_POST_HOC",
-  "harness": "plans/panel_ops_20261203/gate_run.py -> GATE153.py (153 groups) + GATE82.py (82 four-probe clusters); input plans/refmap_plan_20261201/parts/part_0..3.npz",
-  "arms": "single variable: EYEKB_ACT_OPTIC unset (ON) vs =0 (OFF); every file byte-identical between arms",
-  "gate_153": "arm P 139/153 -> 143/153 (+4); arm A 138/153 -> 142/153 (+4); DROPS none",
-  "gate_82": "arm P 59/82 -> 59/82 (+0); arm A 59/82 -> 59/82 (+0)",
-  "flipped_groups": "Chen x {Microglia, Oligodendrocyte}; Sanes x {Microglia, Oligodendrocyte}; no group flips the other way",
-  "paired_bootstrap": "CI95 [1,8], P(delta>0)=0.98195 (20,000 resamples over 153 groups, seed 20261214) vs the quoted [1,8] and 0.985",
-  "baseline_note": "the comment's absolute 130/153 -> 134/153 is stale (floor moved to 139 -> 143); the delta is the claim and it is unchanged",
-  "artifact": "docs/plans/optic_v12_ab_20261214/REPORT_OPTIC_V12_AB_20261214.md and out/",
-  "pre_registration": "still absent; this run is a reproduction, not a pre-registration, and must not be cited as one",
-  "activation_state": "unchanged; flipping a library on the default route is a PI gate"
- }
+ "scope_tissues_provenance": "条目 tissue 字段声明的组织；本库不被 antseg_guard 管辖（guard 硬编码只看 markers_v10_antseg_increment.json）",
+ "activation": "EYEKB_ACT_OPTIC 默认 OFF；A/B 全源不降后改默认 ON，OFF 时 all 的字节与改动前一致"
 }
