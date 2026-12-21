@@ -926,6 +926,44 @@ def _tissue_scope_enabled():
     return v not in {"0", "false", "off", "no"}
 
 
+def _abstain_reason_enabled():
+    """env EYEKB_ABSTAIN_REASON = 1/on/true/yes enables the diagnostic abstention record.
+
+    Default OFF (unset = OFF, the inverse polarity of _tissue_scope_enabled): this key exists only
+    so callers and reports can tell a coverage gap from a deliberate withhold. Writing it changes
+    response bytes, so it must stay opt-in to keep the frozen default-face anchor intact.
+    """
+    v = (os.environ.get("EYEKB_ABSTAIN_REASON") or "").strip().casefold()
+    return v in {"1", "on", "true", "yes"}
+
+
+def _fallback_widen_enabled(tissue=None):
+    """env EYEKB_FALLBACK_WIDEN turns on the fallback widening for empty rankings.
+
+    Default OFF: unset means the whole mechanism is skipped, so the response is byte-identical to
+    the pre-wiring baseline. EYEKB_FALLBACK_WIDEN_DENY_TISSUES holds a comma-separated tissue list
+    the mechanism must not run on (an empty entry list means "all tissues allowed").
+
+    Criteria source: plans/retina_deep_20261020/PREREG_FALLBACK_WIDEN_V3_20261021.md. This is a
+    caller-visible behaviour switch, not a scoring change: the scorer, the panels, the admission
+    floor and the tie-break rules are untouched.
+    """
+    v = (os.environ.get("EYEKB_FALLBACK_WIDEN") or "").strip().casefold()
+    if v not in {"1", "on", "true", "yes"}:
+        return False
+    deny = [t.strip().casefold() for t in
+            (os.environ.get("EYEKB_FALLBACK_WIDEN_DENY_TISSUES") or "").split(",") if t.strip()]
+    return not (tissue and tissue.strip().casefold() in deny)
+
+
+def _fallback_widen_floor():
+    """Acceptance floor for a widened answer: shared genes between query and winning class."""
+    try:
+        return int((os.environ.get("EYEKB_FALLBACK_WIDEN_MIN_SHARED") or "5").strip())
+    except ValueError:
+        return 5
+
+
 def _tissue_inventory(tissue):
     """Crosswalk record for a tissue, or None when this tissue has no usable prior.
 
@@ -1347,7 +1385,8 @@ def _org_demote_enabled():
 
 
 def query_marker(genes=None, cell_type=None, library="all",
-                 species=None, volume_id=None, volume_species=None, tissue=None):
+                 species=None, volume_id=None, volume_species=None, tissue=None,
+                 fallback_genes=None, _widen_depth=0):
     """Local authoritative marker library query (multi-library; see MARKER_LIBS).
     - cell_type mode: return that class's markers (retina library attaches micro/rpe detail)
     - genes mode: which classes each gene reverse-hits
@@ -1570,6 +1609,68 @@ def query_marker(genes=None, cell_type=None, library="all",
             resp["antseg_guard"] = antseg_guard
         if antseg_demoted:
             resp["antseg_guard_demoted"] = antseg_demoted
+        # [ABSTAINREASON 2026-10-21] Why did this query get no answer? Additive key, opt-in only.
+        # Default OFF (EYEKB_ABSTAIN_REASON unset) -> key never written -> default bytes unchanged.
+        # Motivation: abstention is 17.79pp of the evaluation corpus and callers had no way to tell
+        # "we have no evidence" (a coverage gap) from "we deliberately withheld a candidate" (the
+        # guards doing their job). Those two need opposite responses from a user.
+        if _abstain_reason_enabled() and not rank_kept:
+            causes = []
+            if not score:
+                causes.append("no_marker_overlap")
+            if composite_demoted:
+                causes.append("composite_superset")
+            if tissue_excluded:
+                causes.append("tissue_out_of_scope")
+            if antseg_demoted:
+                causes.append("increment_guard")
+            if state_ann:
+                causes.append("state_program_only")
+            if cl_demoted:
+                causes.append("cl_duplicate_collapse")
+            resp["abstain_reason"] = {
+                "cause": causes[0] if len(causes) == 1 else ("multiple" if causes else "unknown"),
+                "causes": causes,
+                "n_query_genes": len(gl),
+                "n_genes_with_hit": sum(1 for g in gl if hits.get(g)),
+                "n_scored_classes": len(score),
+                "demoted": {"composite_superset": len(composite_demoted),
+                            "tissue_out_of_scope": len(tissue_excluded),
+                            "increment_guard": len(antseg_demoted),
+                            "state_program_only": len(state_ann or []),
+                            "cl_duplicate_collapse": len(cl_demoted)},
+            }
+            # [ABSTAINNEAR 2026-10-22 · PI approved in chat · card = plans/abstain_grade_20261022/CARD.md]
+            # An abstention currently reads as one blank bit. This additive key answers the next
+            # question a caller has: what came close, and by how much did it miss.
+            #
+            # Whitelist is deliberately narrow — ONLY the two demotion causes whose meaning is
+            # "the class is right, the release bar was not met":
+            #   * state_program_only          the entry is a state/program, not a named cell type
+            #   * below_increment_eligibility  right class, too few shared genes vs the incumbent
+            # The other two antseg sub-reasons (out_of_declared_tissue_scope, no_declared_scope)
+            # and composite/tissue exclusions mean "this class is wrong here" and are NEVER
+            # surfaced — a tissue filter that leaks its own exclusions is not a filter (PI red
+            # line, amendment 1). Numbers are copied verbatim from the guard; nothing is scored.
+            # Key is written only when non-empty, so an all-empty abstention keeps its old bytes.
+            _nm = []
+            for _s in (state_ann or []):
+                if _s.get("cell_type"):
+                    _nm.append({"cell_type": _s.get("cell_type"),
+                                "n_shared": _s.get("n_shared"),
+                                "shared_genes": _s.get("shared_genes"),
+                                "why": "state_program_only"})
+            for _d in (antseg_demoted or []):
+                if _d.get("reason") == "below_increment_eligibility" and _d.get("cell_type"):
+                    _nm.append({"cell_type": _d.get("cell_type"),
+                                "n_shared": _d.get("n_shared"),
+                                "shared_genes": _d.get("shared_genes"),
+                                "why": "increment_guard",
+                                "needs_n_shared": _d.get("needs_n_shared"),
+                                "best_incumbent_n_shared": _d.get("best_incumbent_n_shared")})
+            if _nm:
+                _nm.sort(key=lambda x: -(x.get("n_shared") or 0))
+                resp["abstain_reason"]["near_miss"] = _nm[:3]
         # [X4B-FIX F3] off-domain low-confidence advisory (additive key only; criterion frozen in
         # PREREG §3.1 — the dev-panel file being absent on this surface makes the probe inert, zero
         # drift). Attached on the default all-route only — the "adult vocabulary on fetal material"
@@ -1583,6 +1684,27 @@ def query_marker(genes=None, cell_type=None, library="all",
         if _kbgov_b5_enabled():
             _kbgov_govern_genes_resp(resp, raw_gl, species=species, volume_id=volume_id,
                                      volume_species=volume_species)
+        # [FALLBACKWIDEN 2026-10-21] Empty ranking + a wider gene list offered by the caller ->
+        # re-ask once on that wider list and accept the answer only if the winner shares at least
+        # _fallback_widen_floor() genes. Caller-visible behaviour switch, default OFF: in the OFF
+        # state this block never runs, so default bytes are unchanged. Nothing here re-scores,
+        # re-ranks or relaxes a guard - the second call is the same query on more genes, and the
+        # answer is only adopted when the evidence meets the floor.
+        if (fallback_genes and _widen_depth == 0 and not resp["celltype_ranking"]
+                and _fallback_widen_enabled(tissue)):
+            fb_resp = query_marker(genes=fallback_genes, library=library, species=species,
+                                  volume_id=volume_id, volume_species=volume_species,
+                                  tissue=tissue, _widen_depth=1)
+            fb_rank = fb_resp.get("celltype_ranking") or []
+            if fb_rank and fb_rank[0].get("n_shared", 0) >= _fallback_widen_floor():
+                fb_resp["fallback_widen"] = {
+                    "from_genes": len(gl),
+                    "to_genes": len(fb_resp.get("query") or []),
+                    "n_shared": fb_rank[0].get("n_shared"),
+                    "floor": _fallback_widen_floor(),
+                    "reason": "empty_ranking_at_narrow_query",
+                }
+                return fb_resp
         return _sf.wrap_resp(resp, markers, "genes", query_genes=gl,
                              ranking=resp["celltype_ranking"], provenance=prov)
 
