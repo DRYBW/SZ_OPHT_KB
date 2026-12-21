@@ -436,6 +436,70 @@ CHOROID_LIB_BASENAME = "markers_v16_choroid_increment.json"
 SCOPED_INC_LIBS = (ANTSEG_LIB_BASENAME, CHOROID_LIB_BASENAME)
 
 
+# ------------------------------------------------------------------ [Q2 LIBID 2026-12-20 t_06b0d175]
+# Stable library identity. Identity = the `library_id` string DECLARED INSIDE the library JSON file
+# (travels with the content; independent of filename / directory / path). The file basename is no
+# longer an identity key anywhere; the legacy *_LIB_BASENAME constants survive ONLY as response
+# display labels (byte-compat). sha256 is provenance/integrity only and is NEVER an identity:
+# any legal marker edit changes a file sha (it would churn identity on every data edit and
+# institutionalise the G5 drift problem). Design: plans/coord_20261220/Q2_DESIGN.md
+SCOPED_INC_LIB_IDS = ("eyekb.markers.antseg_increment", "eyekb.markers.choroid_increment")
+SCOPED_INC_LIB_LABELS = {SCOPED_INC_LIB_IDS[0]: ANTSEG_LIB_BASENAME,
+                         SCOPED_INC_LIB_IDS[1]: CHOROID_LIB_BASENAME}
+ANTSEG_LIB_ID = SCOPED_INC_LIB_IDS[0]
+LIB_ID_COMPAT_MAP = MARKER_DIR / "_library_id_compat_map_v1.json"
+_lib_id_cache = {"by_path": {}, "compat": None, "warned": set()}
+
+
+class LibraryIdentityError(RuntimeError):
+    """A loaded marker library has no resolvable stable identity, or its sidecar block is missing.
+    Fail-loud by design: silent degradation is how a rename erased a whole state_program layer."""
+
+
+def _lib_id_compat():
+    """Legacy basename -> library_id compat map (deprecation window only; removed at the cutoff wave)."""
+    st = _lib_id_cache
+    if st["compat"] is not None:
+        return st["compat"]
+    try:
+        with open(LIB_ID_COMPAT_MAP, encoding="utf-8") as f:
+            d = json.load(f)
+        st["compat"] = {str(k): str(v) for k, v in (d.get("basename_to_id") or {}).items()}
+    except Exception:  # noqa: BLE001
+        st["compat"] = {}
+    return st["compat"]
+
+
+def _lib_id_of(path, db=None):
+    """Resolve one library's stable identity: in-file `library_id` -> legacy basename compat
+    (one-time deprecation note) -> LibraryIdentityError (fail-loud, never silent)."""
+    st = _lib_id_cache
+    key = str(path)
+    if db is not None:
+        v = db.get("library_id") if isinstance(db, dict) else None
+        if isinstance(v, str) and v.strip():
+            st["by_path"][key] = v.strip()
+            return v.strip()
+    if key in st["by_path"]:
+        return st["by_path"][key]
+    if not key:
+        raise LibraryIdentityError("library identity requested for an empty path (fail-loud, Q2 LIBID)")
+    base = Path(key).name
+    lid = _lib_id_compat().get(base)
+    if lid:
+        if base not in st["warned"]:
+            sys.stderr.write("[LIBID-DEPRECATED] library %r declares no library_id; using legacy "
+                             "basename compat -> %s (compat map removed at the cutoff wave)\n"
+                             % (base, lid))
+            st["warned"].add(base)
+        st["by_path"][key] = lid
+        return lid
+    raise LibraryIdentityError(
+        "library identity unresolved for %r: no in-file 'library_id' and no legacy compat entry "
+        "in %s (fail-loud, Q2 LIBID)" % (base, LIB_ID_COMPAT_MAP.name))
+
+
+
 def _declared_scope(db):
     """Normalize one library's `scope_tissues` declaration into a tuple of casefolded tokens.
 
@@ -461,7 +525,7 @@ def _scoped_inc_registry(dbs):
     for _n, path, db in dbs:
         s = _declared_scope(db)
         if s:
-            out[Path(path).name] = s
+            out[_lib_id_of(path, db)] = s
     return out
 
 
@@ -495,7 +559,7 @@ def _antseg_scope_tissues(dbs):
     that the tissue metadata is itself correct — that remains the caller's responsibility.
     """
     for _n, path, db in dbs:
-        if Path(path).name == ANTSEG_LIB_BASENAME:
+        if _lib_id_of(path, db) == ANTSEG_LIB_ID:
             return _declared_scope(db)
     return ()
 
@@ -505,8 +569,8 @@ def _inc_scope_map(dbs):
     reg = _scoped_inc_registry(dbs)
     out = {}
     for _n, path, db in dbs:
-        b = Path(path).name
-        if b not in SCOPED_INC_LIBS:
+        b = _lib_id_of(path, db)
+        if b not in SCOPED_INC_LIB_IDS:
             continue
         out[b] = reg.get(b, _declared_scope(db))
     return out
@@ -527,13 +591,14 @@ def _gene_evidence_scope_enabled():
     return v not in {"0", "false", "off", "no"}
 
 
-def _antseg_is_increment(r, owner_map, libs=(ANTSEG_LIB_BASENAME,)):
-    """True iff this candidate's owning library is one of the increment files (ownership = file basename)."""
-    return Path(owner_map.get(r["cell_type"], "")).name in libs
+def _antseg_is_increment(r, owner_map, libs=(ANTSEG_LIB_ID,)):
+    """True iff this candidate's owning library is one of the increment libraries (ownership = stable library_id)."""
+    _p = owner_map.get(r["cell_type"], "")
+    return bool(_p) and _lib_id_of(_p) in libs
 
 
 def _antseg_guard_split(rank_full, owner_map, tissue, scope_tissues, is_state_entry,
-                        libs=(ANTSEG_LIB_BASENAME,), scope_map=None):
+                        libs=(ANTSEG_LIB_ID,), scope_map=None):
     """Return (kept, demoted, status). A hard set filter — it never touches any score.
 
     `is_state_entry(e)` lets the caller exclude non-competing state_program entries from the
@@ -548,13 +613,14 @@ def _antseg_guard_split(rank_full, owner_map, tissue, scope_tissues, is_state_en
     def _scopes_of(r):
         """Declared scope of the candidate's own library (falls back to the legacy single-library arg)."""
         if scope_map is not None:
-            return scope_map.get(Path(owner_map.get(r["cell_type"], "")).name, ())
+            _p = owner_map.get(r["cell_type"], "")
+            return scope_map.get(_lib_id_of(_p), ()) if _p else ()
         return scope_tissues
 
     inc = [r for r in rank_full if _inc_of(r)]
     if not inc:
         return rank_full, [], None
-    _lib_label = libs[0] if len(libs) == 1 else ",".join(libs)
+    _lib_label = ",".join(SCOPED_INC_LIB_LABELS.get(x, x) for x in libs)
     status = {"library": _lib_label, "min_shared": ANTSEG_MIN_SHARED,
               "margin": ANTSEG_MARGIN, "applies_to": "increment_classes_only"}
     _unscoped = [r for r in inc if not _scopes_of(r)]
@@ -1090,6 +1156,7 @@ def _load_marker_dbs(library="all"):
                                         if isinstance(x, dict) and x.get("gene")]
                 db = dict(db)
                 db["markers"] = derived
+            _lib_id_of(p, db)  # [Q2 LIBID] fail-loud: every loaded library carries a resolvable identity
             dbs.append((n, p, db))
     return dbs
 
@@ -1105,10 +1172,11 @@ def _load_marker_dbs(library="all"):
 # Global rollback: env EYEKB_STATE_GUARD ∈ {0,false,off,no} (strip+casefold) = OFF = pre-wiring
 # behavior (zero new keys on both surfaces; explicit-route error strings byte-untouched, proved by T3);
 # unset/any other value = ON (following the ACT-v6 discipline).
-# Sidecar fail-soft: missing/corrupt file = no filtering (identical to pre-wiring) + one-time stderr note.
-CONCEPT_KIND_SIDECAR = MARKER_DIR / "_concept_kind_sidecar_v1.json"
+# [Q2 LIBID 2026-12-20] Sidecar is FAIL-LOUD when the state guard is ON: a missing/corrupt sidecar
+# file or a missing per-library block raises LibraryIdentityError (no silent no-filtering fallback).
+CONCEPT_KIND_SIDECAR = MARKER_DIR / "_concept_kind_sidecar_v2.json"  # [Q2 LIBID] keyed by library_id
 DEV_PANEL_FILE = MARKER_DIR / "markers_v9_dev_retina.json"  # F3 probe data source (== MARKER_LIBS["retina_dev"] path on the D production face)
-_ck_cache = {"sig": None, "kindmap": None, "devsets": None, "warned": False}
+_ck_cache = {"sig": None, "kindmap": None, "libs": None, "devsets": None, "warned": False}
 
 
 def _state_guard_enabled():
@@ -1118,31 +1186,32 @@ def _state_guard_enabled():
 
 
 def _concept_kind_map():
-    """Lazily load the sidecar -> {(library basename, entry): concept_kind} or None (degraded = no filtering)."""
+    """Lazily load the sidecar -> {(library_id, entry): concept_kind}.
+    [Q2 LIBID 2026-12-20] the sidecar `libs` map is keyed by the stable in-file `library_id`
+    (never by the file basename). Missing / unreadable sidecar while the state guard is ON is
+    fail-loud: silent degradation to "no filtering" is what let a rename erase a state layer."""
     st = _ck_cache
     try:
         p_st = CONCEPT_KIND_SIDECAR.stat()
         sig = (p_st.st_mtime_ns, p_st.st_size)
     except OSError:
-        return None
+        raise LibraryIdentityError("concept-kind sidecar %s is missing (fail-loud, Q2 LIBID)"
+                                   % CONCEPT_KIND_SIDECAR)
     if st["sig"] == sig and st["kindmap"] is not None:
         return st["kindmap"]
     try:
         with open(CONCEPT_KIND_SIDECAR, encoding="utf-8") as f:
             d = json.load(f)
-        km = {}
-        for fname, ann in (d.get("libs") or {}).items():
-            for entry, a in (ann or {}).items():
-                if isinstance(a, dict) and a.get("concept_kind"):
-                    km[(fname, entry)] = a["concept_kind"]
-        st.update(sig=sig, kindmap=km)
-        return km
     except Exception as e:  # noqa: BLE001
-        if not st["warned"]:
-            sys.stderr.write(f"[x4bfix-f1] sidecar load failed ({type(e).__name__}: {e}) "
-                             f"-> concept-kind filter disabled\n")
-            st["warned"] = True
-        return None
+        raise LibraryIdentityError("concept-kind sidecar %s unreadable (%s: %s)"
+                                   % (CONCEPT_KIND_SIDECAR.name, type(e).__name__, e))
+    km = {}
+    for lib_id, ann in (d.get("libs") or {}).items():
+        for entry, a in (ann or {}).items():
+            if isinstance(a, dict) and a.get("concept_kind"):
+                km[(str(lib_id), entry)] = a["concept_kind"]
+    st.update(sig=sig, kindmap=km, libs=set((d.get("libs") or {}).keys()))
+    return km
 
 
 def _dev_panel_gene_sets():
@@ -1166,7 +1235,7 @@ def _dev_panel_gene_sets():
 
 
 def _x4b_state_map():
-    """The (library basename, entry name) -> concept_kind map when the state split is active,
+    """The (library_id, entry name) -> concept_kind map when the state split is active,
     else None. Single source of truth for "is this entry a non-competing state program?" — shared
     by the split itself and by callers that must not count state entries as incumbents."""
     if not _state_guard_enabled():
@@ -1174,14 +1243,31 @@ def _x4b_state_map():
     return _concept_kind_map()
 
 
+def _require_sidecar_covers(dbs):
+    """[Q2 LIBID] fail-loud pre-flight: every loaded library must have a concept-kind sidecar
+    block (keyed by its library_id). Missing block -> LibraryIdentityError, never silent skip."""
+    if not _state_guard_enabled():
+        return
+    _concept_kind_map()
+    have = _ck_cache.get("libs") or set()
+    missing = sorted({_lib_id_of(p, d) for _n, p, d in dbs} - have)
+    if missing:
+        raise LibraryIdentityError(
+            "concept-kind sidecar %s has no block for loaded library id(s): %s; refusing to "
+            "degrade silently (fail-loud, Q2 LIBID)" % (CONCEPT_KIND_SIDECAR.name, ", ".join(missing)))
+
+
 def _x4b_state_kind(e, km):
     """concept_kind of one ranking entry, or None. Never mutates the entry."""
     if km is None:
         return None
     name = str(e.get("cell_type", ""))
-    base = Path(str(e.get("library", ""))).name
+    _path = str(e.get("library", ""))
+    if not _path:
+        return None
+    lid = _lib_id_of(_path)
     ent = name.split("::")[-1]
-    return km.get((base, ent)) or km.get((base, name))
+    return km.get((lid, ent)) or km.get((lid, name))
 
 
 def _x4b_split_state_ranking(rank_full, km=None):
@@ -1249,8 +1335,8 @@ def _x4b_off_domain_flag(gl, kept_ranking):
 #   OFF（默认：unset 或非 {1,true,on,yes}）= 与改动前逐字节相同
 #         （自证：14 条固定查询，BYTES_PRE_EDIT.json vs BYTES_OFF_STEPB.json 逐条相同）。
 ORG_GENE_DEMOTE = {
-    "DCN": ("markers_v10_antseg_increment.json",),
-    "APOD": ("markers_v10_antseg_increment.json",),
+    "DCN": (ANTSEG_LIB_ID,),
+    "APOD": (ANTSEG_LIB_ID,),
 }
 
 
@@ -1372,9 +1458,10 @@ def query_marker(genes=None, cell_type=None, library="all",
                     _keep, _moved = [], []
                     for _ct in hits.get(_g, []):
                         _lb = os.path.basename(str(owner.get(_ct, "")))
-                        if _ev_excl.get(_lb):
+                        _lb_id = _lib_id_of(str(owner.get(_ct, "")))
+                        if _ev_excl.get(_lb_id):
                             _moved.append({"cell_type": _ct, "library": _lb,
-                                           "declared_scope": list(_ev_reg[_lb])})
+                                           "declared_scope": list(_ev_reg[_lb_id])})
                         else:
                             _keep.append(_ct)
                     if _moved:
@@ -1385,7 +1472,8 @@ def query_marker(genes=None, cell_type=None, library="all",
             _gs = markers[ct]
             _deny = ()
             if _org_on:
-                _own = os.path.basename(str(owner.get(ct, "")))
+                _p = str(owner.get(ct, ""))
+                _own = _lib_id_of(_p) if _p else ""
                 _deny = tuple(g for g in gl if g in _gs and _own in ORG_GENE_DEMOTE.get(g, ()))
                 if _deny:
                     org_demoted.extend(_deny)
@@ -1427,9 +1515,10 @@ def query_marker(genes=None, cell_type=None, library="all",
         #     leave the ranking entirely, so they must not raise the bar for a real cell type.
         antseg_demoted = []
         antseg_guard = None
+        _require_sidecar_covers(dbs)   # [Q2 LIBID] fail-loud before any state split
         _state_km = _x4b_state_map()   # one snapshot shared by the guard and the split below
-        _inc_present = tuple(b for b in SCOPED_INC_LIBS
-                             if any(Path(owner[c]).name == b for c in owner))
+        _inc_present = tuple(b for b in SCOPED_INC_LIB_IDS
+                             if any(_lib_id_of(owner[c]) == b for c in owner))
         if str(library or "all").strip().lower() == "all" and _inc_present:
             rank_full, antseg_demoted, antseg_guard = _antseg_guard_split(
                 rank_full, owner, tissue, _antseg_scope_tissues(dbs),
