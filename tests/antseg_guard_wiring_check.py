@@ -238,7 +238,14 @@ def d():
           f"status={st} lens_visible={lens_visible}")
 
     real_scope = core._antseg_scope_tissues
+    # [W5e-1 card t_706d8f99] seam update: the multi-library guard (live side, W1 S5) reads each
+    # candidate's declared scope from `_inc_scope_map(dbs)` (passed as `scope_map=`), so a
+    # missing-declaration state has to neutralise BOTH readers; patching only the legacy
+    # single-library accessor left scope_map intact (measured on the pre-W5e-1 parent core:
+    # status=in_scope demoted=10). The assertion itself is unchanged.
+    real_inc_scope_map = core._inc_scope_map
     core._antseg_scope_tissues = lambda dbs: ()
+    core._inc_scope_map = lambda dbs: {}
     try:
         r = core.query_marker(genes=lens_genes, library="all", species="human", tissue="lens")
         st = r["antseg_guard"]["status"]
@@ -251,6 +258,7 @@ def d():
               f"status={st} demoted={len(demoted)}")
     finally:
         core._antseg_scope_tissues = real_scope
+        core._inc_scope_map = real_inc_scope_map
 
     for label, tis in [("case", "LENS"), ("spaces", "Ciliary Body"),
                        ("underscore", "trabecular_meshwork"), ("partial", "ocular surface")]:

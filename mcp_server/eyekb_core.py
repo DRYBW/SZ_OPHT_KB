@@ -323,7 +323,78 @@ MARKER_LIBS = {"retina": MARKER_JSON,
     #   52 donors / author_cell_type; donor-group-equal CPM log2FC; exclusive-first ranking; top 20;
     #   housekeeping genes excluded). Registered on the default `all` route; rollback = delete this
     #   line + the whitelist row below.
-    "choroid_v16": MARKER_DIR / "markers_v16_choroid_increment.json"}
+    "choroid_v16": MARKER_DIR / "markers_v16_choroid_increment.json",
+
+    # lensiris_v11 = the lens/iris declared-gap increment (2026-10-21): 3 entries carrying the
+    #   author-side class names that `docs/TISSUE_COVERAGE_DECLARATION.md` records as absent from
+    #   the vocabulary (anterior lens cell CL:0002223, secondary lens fiber CL:0002225, pigmented
+    #   epithelial cell CL:0000529). Candidate genes were harvested from the project literature
+    #   corpus; identity segment ranked by paper support, discrimination segment by
+    #   target-vs-neighbour detection ratio. REGISTERED_DEFAULT_OFF and NOT in any whitelist, so
+    #   the default `all` route is byte-identical in every state; reachable only by naming
+    #   library="lensiris_v11". Merging it into `all` needs its own admission guard and separate
+    #   PI approval. Rollback = delete this line.
+    "lensiris_v11": MARKER_DIR / "markers_v11_lensiris_increment.json",
+    # holefill_v12 = the measured-coverage-hole increment (2026-10-21): 17 entries carrying the
+    #   Cell Ontology labels of the classes an external 28-volume / 721-cluster run measured as
+    #   unanswered -- vascular endothelium in retina/choroid (CL:0000115 and the arterial, venous,
+    #   arteriolar, capillary, fenestrated, vein and lymphatic partitions), macrophage and monocyte
+    #   separated from microglia (CL:0000235 / CL:0000576 / the two monocyte children), a deepened
+    #   retinal rod cell panel (CL:0000604, was 5 genes) and a deepened retinal pigment epithelial
+    #   cell panel (CL:0002586). Candidate genes were harvested from the project literature corpus;
+    #   identity segment ranked by paper support, discrimination segment by target-vs-neighbour
+    #   detection ratio; genes of the shipped entry for the same ontology term are retained so the
+    #   deepening does not lose identity genes. Two entries (classical / non-classical monocyte) do
+    #   not clear the pre-registered coverage bar and are recorded as FAIL, not claimed.
+    #   REGISTERED_DEFAULT_OFF and NOT in any whitelist, so the default `all` route is byte-identical
+    #   in every state; reachable only by naming library="holefill_v12". Merging it into `all` needs
+    #   its own admission guard and separate PI approval. Rollback = delete this line.
+    # [RESTORED t_be11fd4a 2026-10-22] The registration line below was DROPPED by commit
+    #   0312016 (card t_0c40c7b1) as a side effect of appending the next entry: the new block
+    #   replaced the dictionary closing line, which was this entry. Restored here, with the
+    #   default route proven byte-identical -- see
+    #   docs/plans/activate_holefill_20261022/PREREG_ACTIVATION_HOLEFILL_20261022.md section 1b.
+    "holefill_v12": MARKER_DIR / "markers_v12_holefill_increment.json",
+    # onfibro_v13 = the optic-nerve fibroblast carrier (2026-10-22, card t_0c40c7b1): ONE entry,
+    #   named by the Cell Ontology label of the generic family term it carries (CL:0000057
+    #   `fibroblast`, resolved against the in-repo ontology release), holding the 10 genes of the
+    #   shipped generic `Fibroblast` panel plus 2 genes of the motivating cluster's recorded window
+    #   (BICC1, EYA2) so the family's coarse carrier can clear the >=2 shared-gene bar.
+    #   Why it exists: kb/baselines/_tissue_class_crosswalk_v1.json excludes
+    #   `Limbus_Sclera_fibroblast_C1` for optic_nerve, and with EYEKB_TISSUE_SCOPE on (default) that
+    #   removal left the family with no reachable carrier at all, so a coarse-but-family-correct
+    #   answer degraded to an abstention (measured: CX15_optic_nerve_all cluster 31, 1,822 cells,
+    #   -2.53pp cell-weighted on that volume).
+    #   REGISTERED_DEFAULT_OFF with an EMPTY whitelist: nothing is merged into `all` in any state,
+    #   so the shipped default route is byte-identical; merging it needs its own measured harm line
+    #   and separate PI approval. Rollback = delete this line and the file.
+    "onfibro_v13": MARKER_DIR / "markers_v13_onfibro_increment.json",
+    # subtype_v14 = the second-marker increment for the 26 one-gene-thick subtype panels
+    #   (2026-10-22, card t_7509a1a2): 16 entries, one per literature-consensus retinal subtype the
+    #   frozen consensus wave measured as having exactly one marker clearing its pre-registered gate,
+    #   each named by the Cell Ontology label of the term it carries and holding the frozen panel plus
+    #   at most 2 literature-sourced candidates (segment-level attribution against the in-repo
+    #   literature corpus; every candidate carries its paper ids and its per-volume measurability in
+    #   the file itself).
+    #   Why the anchor line above is REPEATED in this replacement: the previous wave's append dropped
+    #   that very line from the dictionary (measured: the default route raised KeyError onfibro_v13),
+    #   so an append that does not echo its anchor is a known way to break the shipped surface.
+    #   REGISTERED_DEFAULT_OFF with an EMPTY whitelist: nothing is merged into `all` in any state, so
+    #   the shipped default route is byte-identical; merging it needs its own measured harm line and
+    #   separate PI approval. Rollback = delete the subtype_v14 lines and the file.
+    "subtype_v14": MARKER_DIR / "markers_v14_subtype_second_increment.json",
+    # cl56_v15 = the corpus-supported Cell-Ontology child-term adoption (2026-10-24, card
+    #   t_fabddb85): one entry per adopted (our class -> finer author-side CL term) pair, named by
+    #   the frozen snapshot's own preferred name for the child term and carrying only that term's
+    #   discriminating positive genes (parent-shared genes removed), so the finer name can be
+    #   produced without re-stating the parent's identity genes. Scope, floor and acceptance rule:
+    #   plans/cl56_adopt_20261022/PREREG_ADOPT_CL56_20261022.md.
+    #   REGISTERED_DEFAULT_OFF with an EMPTY whitelist: nothing is merged into `all` in any state,
+    #   so the shipped default route is byte-identical; merging it needs the pre-registered
+    #   acceptance rule to pass and a separate PI decision. Rollback = delete this line and the file.
+    #   The anchor line below is ECHOED because appending to this dictionary without echoing it is
+    #   how `holefill_v12` was lost once (see the note above).
+    "cl56_v15": MARKER_DIR / "markers_v15_cl56_increment.json"}
 
 # [ACT t_5d5853c9] v6-merge whitelist for the default all — hard-coded; env values can only toggle the
 # whole feature, never inject any library
@@ -371,6 +442,68 @@ def _optic_v12_act_enabled():
 def _choroid_v16_act_enabled():
     """env EYEKB_ACT_CHOROID — {0,false,off,no} = OFF; unset/empty/anything else = ON."""
     v = (os.environ.get("EYEKB_ACT_CHOROID") or "").strip().casefold()
+    return v not in {"0", "false", "off", "no"}
+
+
+# [ONFIBRO t_42df17c2 · W5e-1 registration] whitelist for the optic-nerve fibroblast carrier.
+# W5e-1 (card t_706d8f99) registers the library and keeps the whitelist EMPTY: the 2026-10-22
+# PI-signed activation (repo main: ONFIBRO_DEFAULT_LIBS = ("onfibro_v13",)) is NOT replayed here --
+# it changes the shipped default route (MIGRATION_PLAN_v1 §3 D8 / conflict C1) and is allocated to
+# W5e-2, which needs a new-baseline approval. Semantics follow the ACT-v6 discipline:
+# {0,false,off,no} = OFF; unset/empty/anything else = ON, which with an empty whitelist still
+# merges nothing. Rollback = delete this block.
+ONFIBRO_DEFAULT_LIBS = ()
+
+
+def _onfibro_act_enabled():
+    """env EYEKB_ACT_ONFIBRO in {0,false,off,no} = OFF; unset/anything else = ON.
+
+    W5e-1 (card t_706d8f99): the predicate is kept -- ON stays auditable rather than implicit --
+    while ONFIBRO_DEFAULT_LIBS is empty by design, so ON injects nothing and the shipped default
+    route is byte-identical in every state. The PI-signed activation is W5e-2.
+    """
+    v = (os.environ.get("EYEKB_ACT_ONFIBRO") or "").strip().casefold()
+    return v not in {"0", "false", "off", "no"}
+
+
+# [SUBTYPE2 t_7509a1a2] whitelist for the second-marker subtype increment.  EMPTY BY DESIGN: the
+# registration is deliberately unreachable from the default `all` set, so this predicate exists to
+# make the OFF state explicit and machine-readable rather than to open a route.  Semantics follow the
+# ACT-v6 discipline so a future activation wave inherits an obvious shape:
+# {0,false,off,no} = OFF; unset/empty/anything else = the value of this switch, which -- with an
+# empty whitelist -- still merges nothing.
+SUBTYPE_DEFAULT_LIBS = ()
+
+
+def _subtype_act_enabled():
+    """env EYEKB_ACT_SUBTYPE in {0,false,off,no} = OFF; unset/anything else = ON.
+
+    ON still injects nothing: SUBTYPE_DEFAULT_LIBS is empty by design (card t_7509a1a2 red line --
+    this registration may not change the default response bytes). The library is reachable by name
+    only, and the panel it carries is a measurement artefact, not a shipped route.
+    """
+    v = (os.environ.get("EYEKB_ACT_SUBTYPE") or "").strip().casefold()
+    return v not in {"0", "false", "off", "no"}
+
+
+# [CL56 t_fabddb85] whitelist for the corpus-supported child-term naming increment.  EMPTY BY
+# DESIGN while the registration is measured: the increment is deliberately unreachable from the
+# default `all` set, so this predicate exists to make the OFF state explicit and machine-readable.
+# Semantics follow the ACT-v6 discipline so a future adoption step inherits the same shape:
+# {0,false,off,no} = OFF; unset/anything else = ON, which with an empty whitelist still merges
+# nothing.
+CL56_DEFAULT_LIBS = ()
+
+
+def _cl56_act_enabled():
+    """env EYEKB_ACT_CL56 in {0,false,off,no} = OFF; unset/anything else = ON.
+
+    ON still injects nothing while CL56_DEFAULT_LIBS is empty by design (card t_fabddb85: the
+    registration may not change the default response bytes). The library is reachable by name only
+    until the pre-registered acceptance rule passes on the recorded set and the whitelist is
+    flipped in one recorded step, with EYEKB_ACT_CL56=0 remaining the documented kill switch.
+    """
+    v = (os.environ.get("EYEKB_ACT_CL56") or "").strip().casefold()
     return v not in {"0", "false", "off", "no"}
 
 
@@ -550,6 +683,53 @@ def _inc_scope_excludes(declared_scope, tissue_key):
     return not any(t in tissue_key for t in scope)
 
 
+def _production_lib_keys():
+    """Config keys of the libraries the SHIPPED default `all` route loads — the incumbents.
+
+    [W5e-1 card t_706d8f99] repo-side semantics (defect fix 2026-10-28, prereg =
+    eyekb_indep_validation_20261022/PREREG_ANTSEG_GUARD_FIX_20261028.md):
+    the incumbent margin used to be computed as "every candidate that is not owned by this
+    increment file", which made **any other increment library's entries count as incumbents**.
+    Loading two increments on the same route therefore lifted the admission bar for this one:
+    measured on 2026-10-28, adding lensiris_v11 (n_shared=1 entries) to `all` raised the bar from
+    2 to 3 shared genes and demoted legitimately-eligible antseg candidates (n_shared=2) on the
+    cornea.
+
+    The set is DERIVED from the activation whitelists, never restated: activating a new increment
+    only edits its own whitelist and this set follows, so there is no second list to drift. Empty
+    whitelists (onfibro_v13 / subtype_v14 / cl56_v15 at W5e-1) contribute nothing. Staging
+    libraries — registered default-OFF and reachable by name only — are deliberately absent, so
+    they cannot raise the bar here. `retina`/`membrane`/`retina_interneuron` are the three base
+    libraries of the default route and are appended explicitly.
+    """
+    names = ["retina", "membrane", "retina_interneuron"]
+    for wl in (V6_DEFAULT_LIBS, K9_DEFAULT_LIBS, ANTSEG_DEFAULT_LIBS,
+               OPTIC_V12_DEFAULT_LIBS, CHOROID_V16_DEFAULT_LIBS,
+               ONFIBRO_DEFAULT_LIBS, SUBTYPE_DEFAULT_LIBS, CL56_DEFAULT_LIBS):
+        names.extend(wl)
+    return [n for n in names if n in MARKER_LIBS]
+
+
+def _production_lib_ids():
+    """library_id set of the libraries the SHIPPED default `all` route loads — the incumbents.
+
+    [W5e-1 card t_706d8f99] identity, not path: membership is decided on the in-file
+    `library_id` (Q2 identity layer), so a rename/relocation cannot move a library in or out of
+    the incumbent set.
+    """
+    return frozenset(_lib_id_of(MARKER_LIBS[n]) for n in _production_lib_keys())
+
+
+def _production_lib_basenames():
+    """Display/compat view of the same set (file basenames); NOT used for identity decisions.
+
+    Kept because the repo-side regression test `tests/antseg_guard_wiring_check.py` (E1/E2) and
+    the W5e-1 C2 probe report the incumbent set as basenames. Identity decisions use
+    `_production_lib_ids()`.
+    """
+    return frozenset(Path(MARKER_LIBS[n]).name for n in _production_lib_keys())
+
+
 def _antseg_scope_tissues(dbs):
     """Declared anterior-segment scope, read from the increment file itself (never hard-coded).
 
@@ -644,9 +824,19 @@ def _antseg_guard_split(rank_full, owner_map, tissue, scope_tissues, is_state_en
         status["status"] = "out_of_scope"
         status["tissue"] = tissue
         return kept0, demoted, status
-    # 2) 剩下的在范围候选再走准入线（min_shared / incumbent+margin），与 antseg 原语义一致
-    best_inc = max([r["n_shared"] for r in kept0
-                    if not _inc_of(r) and not is_state_entry(r)] or [0])
+    # 2) 剩下的在范围候选再走准入线（min_shared / incumbent+margin）。
+    #    [W5e-1 card t_706d8f99 · C2 合并] incumbent 判据取**仓库侧语义**（生产库集合派生、
+    #    按 library_id 判定；修 2026-10-28 的「staging 库抬杆」缺陷），守卫的**多库结构**
+    #    （libs= / scope_map= / 逐候选按其自身库 scope 判定）取**线上侧**。
+    #    合并后：_is_incumbent(x) = 生产库集合 & ≠本次被守卫的增量库 & 非 state 条目。
+    prod = _production_lib_ids()
+
+    def _is_incumbent(x):
+        _p = owner_map.get(x["cell_type"], "")
+        return (bool(_p) and _lib_id_of(_p) in prod
+                and not _inc_of(x) and not is_state_entry(x))
+
+    best_inc = max([r["n_shared"] for r in kept0 if _is_incumbent(r)] or [0])
     kept = []
     for r in kept0:
         if _inc_of(r) and (
@@ -1159,12 +1349,22 @@ def _load_marker_dbs(library="all"):
             names = names + list(OPTIC_V12_DEFAULT_LIBS)  # [OPTICV12] optic-nerve glia increment
         if _choroid_v16_act_enabled():
             names = names + list(CHOROID_V16_DEFAULT_LIBS)  # [CHOROIDV16] choroid increment (STEP-C)
+        if _onfibro_act_enabled():
+            names = names + list(ONFIBRO_DEFAULT_LIBS)  # [ONFIBRO] empty whitelist: appends nothing,
+            # and the branch is kept so the OFF state is auditable rather than implicit
+        if _subtype_act_enabled():
+            names = names + list(SUBTYPE_DEFAULT_LIBS)  # [SUBTYPE2] empty whitelist: appends nothing,
+            # and the branch is kept so the OFF state is auditable rather than implicit
+        if _cl56_act_enabled():
+            names = names + list(CL56_DEFAULT_LIBS)  # [CL56] empty whitelist: appends nothing,
+            # and the branch is kept so the OFF state is auditable rather than implicit
     elif lib in MARKER_LIBS:
         names = [lib]
     else:
         raise ValueError("library must be one of retina|membrane|retina_interneuron|retina_v6|"
                          "face_v6|lacrimal_v6|k9_ocs|retina_v7|retina_dev|antseg_v10|optic_nerve_v12|"
-                         "choroid_v16|all, got: "
+                         "choroid_v16|lensiris_v11|holefill_v12|onfibro_v13|subtype_v14|cl56_v15|"
+                         "all, got: "
                          + repr(library))
     dbs = []
     for n in names:
