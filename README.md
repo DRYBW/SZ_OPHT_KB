@@ -3,7 +3,7 @@
 **EyeKB assists cell-type annotation of single-cell RNA-sequencing (scRNA-seq) data from eye tissues.** It consists of two parts:
 
 1. **A cell-type knowledge base** — marker-gene dictionaries, tissue composition baselines, and disease-context priors for the human eye and mouse retina; every knowledge entry carries its literature source (PMID).
-2. **A local literature retrieval engine** — ~243,000 indexed chunks from 3,800+ ophthalmology publications, queryable by cell type, tissue, or gene.
+2. **A local literature retrieval engine** — 256,495 indexed chunks from 3,931 paper records (literature index v3.1_2026-12, as of 2026-12-21), queryable by cell type, tissue, or gene.
 
 When you are analyzing ocular single-cell data and face an unlabeled cell cluster, EyeKB helps answer three questions: what cell type is this cluster most likely to be, which marker genes support that call, and which publications back the evidence.
 
@@ -511,7 +511,7 @@ artifacts are unchanged.
 
 ## Data and knowledge scale
 
-- **Literature layer**: default corpus = the v2.4.2 frozen build (~243,000 chunks / 3,869 papers, with a preprint-flag column). As of 2026-10-01 the default switched from v2.0 (~175,000 chunks / 2,713 papers, kept as read-only legacy) after coverage, regression, and golden-set gates all passed and the corpus was confirmed identical to the G2/G3 reproduction assets; internal and external default states now match. Everything comes from public ophthalmology and single-cell literature; every item traces to a PMID.
+- **Literature layer**: default corpus = the v3.1_2026-12 frozen build (256,495 chunks / 3,931 paper records; as of 2026-12-21). Default-corpus history: v2.0 (~175,000 chunks / 2,713 papers, kept as read-only legacy) until 2026-10-01; v2.4.2_2026-09 (~242,900 chunks / 3,869 papers) from 2026-10-01; v3.0_2026-10 (255,996 chunks / 3,921 paper records) from 2026-10-27; v3.1_2026-12 (current) from 2026-12-11. With no stage argument, the default adult face excludes papers classified `fetal_only` or `developing_only` by the developmental-axis gate (`kb/literature_db/dev_stage_scope_fulltext_2026-10.jsonl`): 807 papers / 50,411 chunks = 19.65% of the v3.1 chunk count (50,411 / 256,495); the gate table itself was built against 255,996 chunks, where the same exclusion reads 19.69% (50,411 / 255,996). An explicit stage value stands the gate down. Same-study preprint/published de-duplication and the preprint-flag disclosure fields are on by default. Everything comes from public ophthalmology and single-cell literature; every item traces to a PMID.
 - **Known-issues catalog** (`pipeline/pitfalls/`): 59 citation-backed atomic entries + the 90-cell evidence-state matrix; the comparison entry for external annotations is `audit_annotations.py` (see above).
 - **Dictionary layer** (`kb/`, 100+ files): cell-type marker dictionaries for the human eye and mouse retina, tissue composition baselines (v0 mixed-design build + v1 stratified build), disease-prior matrices. Entries are written in English; Chinese search terms can be routed into the English vocabulary by the query-rewrite layer (**on by default since 2026-10-05**; set `EYEKB_CN_REWRITE=0` to switch it off, which restores the earlier behaviour exactly).
 - **Protocols and validation records** (`docs/`): standard operating procedures for cell annotation and the complete evidence of successive blinded validations (task definitions, decision tables, ballots, scripts) — about 2,300 files, all recomputable.
