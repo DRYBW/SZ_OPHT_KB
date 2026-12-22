@@ -52,6 +52,12 @@ import calllog  # call-tracing layer: logging only, no change in behaviour (see 
 import corpus_stats  # bundled-corpus numbers for the description below (see mcp_server/corpus_stats.py;
                      # machine gate G11 tests/gate_mcpdesc_corpus.py pins it to the bundled build_stats.json
                      # and to the pointer's registered v2.4.2 identity; frozen fallback for fresh clones)
+# [TREE-WIRE 2026-12-06] second-judge channel: matrix-in, tree-out. Separate surface by design —
+# it never reads or writes query_marker's response, so the two channels cannot contaminate each
+# other. Rollback = set EYEKB_ANNOTATE_MATRIX=off (or remove this import + the annotate_matrix
+# tool + mcp_server/eyekb_tree_matrix.py + mcp_server/tree_matrix_helper.py).
+import eyekb_tree_matrix as treematrix
+
 
 from mcp.server import MCPServer  # noqa: E402
 from mcp.types import ToolAnnotations  # noqa: E402
@@ -899,6 +905,74 @@ def annotate_disease_state(genes: str = "", disease: str = "", identity: str = "
 
 annotate_disease_state.__doc__ = _two_layer_description()
 app.tool()(annotate_disease_state)
+
+
+_ANNOTATE_MATRIX_DOC = """annotate_matrix — independent second judge for cell-type identity, driven by a reference mapping tree.
+
+WHY THIS IS A SEPARATE TOOL (not a field on query_marker)
+    A mapping tree must be run on the expression matrix itself. query_marker only receives a gene
+    list, so it cannot produce this channel's answer at all. Keeping the two on separate tools is
+    deliberate: the tree's call is a second opinion, never evidence that feeds the marker ranking.
+
+WHAT YOU GIVE IT
+    matrix_path   absolute path to a .h5ad matrix on this machine (the tree needs cells, not genes)
+    tree_id       optional; if omitted, the tree is resolved from tissue/species/stage with an exact
+                  match only. An ambiguous tissue returns "tree_not_covered" instead of guessing.
+                  If tree_id is given TOGETHER WITH tissue or species, the combination must agree
+                  with the registry (same folding table as the resolver); a disagreement returns
+                  "tree_mismatch" with per-field reasons instead of silently running the wrong
+                  tree. Measured cost of not checking: a mouse matrix sent through the human
+                  retina tree returned status=ok with 35 cluster rows, p_top1 ~0.98, and 0%
+                  agreement against the correct mouse tree.
+    tissue / species / stage / scope   select the tree when tree_id is empty; when tree_id is
+                  given they act as a consistency check on it (see above). tissue is folded onto the
+                  registry's tissue keys with a fixed table (iris/lens -> anterior segment,
+                  ciliary body/trabecular meshwork -> ciliary body, cornea/ocular surface/sclera ->
+                  cornea, RPE/choroid -> RPE+choroid). Anything not in that table returns
+                  tree_not_covered rather than guessing. scope accepts the registry's scope_key
+                  directly (retina, optic_nerve, ciliary_tm_uvea, cornea_ocularsurface,
+                  chorioretinal, mouse_MRCA).
+    min_cells     clusters below this size are returned under dropped_clusters and never counted
+                  (default 50, matching the pre-registered probe convention)
+    with_top_genes  also return per-cluster top markers (slower; they are what you would feed to
+                  query_marker if you want the two channels side by side)
+
+WHAT YOU GET BACK
+    clusters[]    one row per cluster: tree_top1, tree_cl (Cell Ontology), leaf_layer, p_top1,
+                  vote_frac, off_tree_p, leaf_to_cl_confidence, verdict
+    verdict       judged | tree_not_covered | unmappable_leaf | below_min_cells
+    timings       read / cluster / tree / engine seconds, all measured on this call
+
+CALIBER (do not shortcut these)
+  * off_tree_p is a confidence number only. It is NOT a criterion for "outside the tree" — a tree
+    can be confident and wrong, and on single-layer trees the value is degenerate.
+  * verdict=tree_not_covered and unmappable_leaf mean "cannot be judged", never "the tree was wrong".
+  * leaf_layer=absent(single-layer) marks a single-layer tree; do not compare its depth with a
+    two-layer tree.
+  * Every tree shipped here is trained on internal / mixed hold-outs. None is an external,
+    study-level validation. Readings are agreement-with-author-annotation, not clinical accuracy.
+"""
+
+
+def annotate_matrix(matrix_path: str = "", tree_id: str = "", tissue: str = "",
+                    species: str = "", stage: str = "", scope: str = "",
+                    n_processors: int = 4, min_cells: int = 50,
+                    with_top_genes: bool = False) -> dict:
+    resp = treematrix.annotate_matrix(
+        matrix_path=matrix_path, tree_id=tree_id or "", tissue=tissue or "",
+        species=species or "", stage=stage or "", scope=scope or "",
+        n_processors=n_processors, min_cells=min_cells,
+        with_top_genes=bool(with_top_genes))
+    calllog.trace("annotate_matrix",
+                  {"matrix_path": matrix_path, "tree_id": tree_id, "tissue": tissue,
+                   "species": species, "stage": stage, "scope": scope,
+                   "min_cells": min_cells,
+                   "with_top_genes": bool(with_top_genes)}, resp)
+    return resp
+
+
+annotate_matrix.__doc__ = _ANNOTATE_MATRIX_DOC
+app.tool()(annotate_matrix)
 
 if __name__ == "__main__":
     app.run(transport="stdio")
