@@ -2,7 +2,7 @@
 """Generate the annotation-evidence appendix: for every knowledge entry, the basis of the
 annotation plus the literature it cites.
 
-Input  : out/LINK_REGISTRY_v1.jsonl  (built by build_link_registry.py)
+Input  : LINK_REGISTRY_v2.jsonl  (built by build_link_registry.py; v1 stays frozen for comparison)
 Output : out/ANNOTATION_EVIDENCE_APPENDIX_v1.md   (report-ready, English)
          out/ANNOTATION_EVIDENCE_APPENDIX_v1.tsv  (machine-readable)
 
@@ -16,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "out"
-REG = HERE.parent / "LINK_REGISTRY_v1.jsonl"
+REG = HERE.parent / "LINK_REGISTRY_v2.jsonl"
 
 # Which libraries feed the default answer surface vs which are reachable only by explicit routing.
 # Re-taken 2026-10-25: `onfibro_v13` was activated on the default route on 2026-10-22 (after this

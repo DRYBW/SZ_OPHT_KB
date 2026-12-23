@@ -1,0 +1,10 @@
+{
+  "scope": ["all", "retina_dev"],
+  "note": "Declared libraries whose registry rows are ALLOWED although the library is not part of the coverage scope (all ∪ retina_dev). Every entry must name a registered marker library and carry a reason; validate_linkage.py fails (C02 ORPHAN_ROW) on a row whose library appears in neither the scope nor this list. Created by card t_05e9bfb0 (KB-EVIDCH-FIX, P-3).",
+  "exceptions": [
+    {
+      "library": "cl56_v15",
+      "reason": "registered default-off library that build_link_registry.py wires into the disclosure surface through REGISTRY_EXTRA_LIBS (3 rows). Carried over from registry v1 (where it was added by card t_2fed9122); it is not part of all ∪ retina_dev, so its rows are tolerated rather than required."
+    }
+  ]
+}

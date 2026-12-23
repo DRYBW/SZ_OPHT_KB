@@ -2,15 +2,22 @@
   "corpus": "/mnt/D/OcularKB/ocularkb/rag/literature_db/v2.4.2_2026-09/chunks.parquet",
   "corpus_bytes": 1076389207,
   "corpus_mtime": 1790576846,
-  "panel_genes_scanned": 330,
-  "panel_genes_with_hits": 329,
+  "corpus_sha256": "2e1fa2df4659981097b018978b20a36e886ef34618a64e1163a9b963b3ac08b5",
+  "panel_genes_scanned": 436,
+  "panel_genes_with_hits": 431,
   "genes_without_hits": [
-    "MOBP"
+    "FRMD3",
+    "FRY",
+    "LINC03051",
+    "MOBP",
+    "PLEKHG1"
   ],
-  "papers_with_any_hit": 2667,
-  "index_rows": 10550,
-  "rows_seen_in_abstract_only": 853,
+  "papers_with_any_hit": 2743,
+  "index_rows": 11963,
+  "rows_seen_in_abstract_only": 1015,
+  "example_chunk_note": "text of the chunk named by `locator` (first chunk of that paper where the symbol occurs); corpus text verbatim except whitespace runs collapsed to one space",
+  "rows_without_example_chunk": 0,
   "chunks_scanned": 242928,
   "match_rule": "standalone uppercase token, non-alphanumeric delimited, dashed and undashed spellings both accepted, no case folding, no substring match",
-  "seconds": 5.2
+  "seconds": 6.7
 }

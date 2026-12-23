@@ -22,8 +22,19 @@ substring accident such as `AC` inside `RAC1` or `TTR` inside `ATTR`.
 
 Outputs
 -------
-  out/GENE_PAPER_INDEX_v1.tsv    gene, paper_id, n_chunks, sections, example_chunk
+  out/GENE_PAPER_INDEX_v1.tsv    gene, paper_id, journal, year, species, is_preprint,
+                                 n_chunks, n_body_chunks, sections, locator,
+                                 example_chunk, example_section
   out/GENE_PAPER_INDEX_v1.json   provenance + headline counts
+
+`example_chunk` (card t_05e9bfb0, P-1) is the first 200 characters of the text of the chunk the
+`locator` column names — the first chunk of that paper in which the symbol occurs. It exists because
+the link registry's gene-index route used to write an empty `chunk` field on every citation, so a
+reader was given a PMID and a locator but no words to read. The 200-character cut is the same one
+the retrieval route uses for its snippets, and keeps this table small. The text is the corpus chunk
+verbatim except that runs of whitespace are collapsed to one space (a chunk may contain
+newlines/tabs, which a TSV row cannot carry); `example_section` is that chunk's own section. The
+json provenance records the parquet sha256 so the chunk a row quotes can be traced to one build.
 
 No network access. The index is rebuilt from the local corpus, so the same corpus reproduces the
 same table on any machine.
@@ -93,15 +104,44 @@ def _variants(sym):
     return {up, up.replace("-", "")}
 
 
+def _one_line(text):
+    """Collapse runs of whitespace to a single space (a TSV row cannot carry newlines/tabs).
+
+    The chunk text is otherwise untouched — no truncation, no case change, no stripping of
+    punctuation — so the sentence a registry citation quotes is the corpus' own sentence.
+    """
+    return re.sub(r"\s+", " ", text or "").strip()
+
+
+def sha256_file(path):
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for blk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(blk)
+    return h.hexdigest()
+
+
 def panel_genes():
+    """Every panel gene the link registry can cite, across the shipped registry files.
+
+    The gene index and the registry consume each other (the index's gene list is the union of the
+    registry's panels; the registry cites the index), so both registry generations that can be on
+    disk are read: the frozen `v1` and, once built, `v2` (card t_05e9bfb0, P-3). Reading both is
+    what lets the pair be rebuilt to a fixed point without the new entries' genes being missed on
+    the first pass.
+    """
     genes = set()
-    for line in REG.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
+    for reg in (REG, HERE.parent / "LINK_REGISTRY_v2.jsonl"):
+        if not reg.is_file():
             continue
-        r = json.loads(line)
-        for g in r.get("genes_top") or []:
-            if isinstance(g, str) and len(g) >= 2:
-                genes.add(g.upper())
+        for line in reg.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            for g in r.get("genes_top") or []:
+                if isinstance(g, str) and len(g) >= 2:
+                    genes.add(g.upper())
     return genes
 
 
@@ -146,7 +186,10 @@ def main():
                 per_gene = hits.setdefault(g, {})
                 rec = per_gene.get(pid)
                 if rec is None:
-                    per_gene[pid] = [1, {sec or ""}, f"{ct}:{k}", int(ct == "paragraph")]
+                    # [card t_05e9bfb0 P-1] keep the text and section of the chunk this locator
+                    # names, so the registry can quote it instead of writing an empty `chunk`.
+                    per_gene[pid] = [1, {sec or ""}, f"{ct}:{k}", int(ct == "paragraph"),
+                                     _one_line(txt)[:200], sec or ""]
                 else:
                     rec[0] += 1
                     rec[3] += int(ct == "paragraph")
@@ -163,18 +206,24 @@ def main():
         meta[str(p["paper_id"])] = p
 
     OUT.mkdir(parents=True, exist_ok=True)
-    lines = ["gene\tpaper_id\tjournal\tyear\tspecies\tis_preprint\tn_chunks\tn_body_chunks\tsections\tlocator"]
+    lines = ["gene\tpaper_id\tjournal\tyear\tspecies\tis_preprint\tn_chunks\tn_body_chunks\tsections"
+             "\tlocator\texample_chunk\texample_section"]
     n_rows = 0
     papers_hit = set()
     genes_hit = set()
     body_only = 0
+    example_missing = 0
     for g in sorted(hits):
-        for pid, (n, secs, loc, body) in sorted(hits[g].items(), key=lambda kv: -kv[1][0]):
+        for pid, (n, secs, loc, body, ex_chunk, ex_sec) in sorted(hits[g].items(),
+                                                                  key=lambda kv: -kv[1][0]):
             m = meta.get(pid, {})
+            if not ex_chunk:
+                example_missing += 1
             lines.append("\t".join([
                 g, pid, str(m.get("journal", "")), str(m.get("year", "")),
                 str(m.get("species", "")), str(m.get("is_preprint", "")),
-                str(n), str(body), "|".join(sorted(s for s in secs if s)), loc]))
+                str(n), str(body), "|".join(sorted(s for s in secs if s)), loc,
+                ex_chunk.replace("\t", " "), str(ex_sec).replace("\t", " ")]))
             n_rows += 1
             papers_hit.add(pid)
             genes_hit.add(g)
@@ -185,12 +234,17 @@ def main():
         "corpus": str(CORPUS),
         "corpus_bytes": CORPUS.stat().st_size,
         "corpus_mtime": int(CORPUS.stat().st_mtime),
+        "corpus_sha256": sha256_file(CORPUS),
         "panel_genes_scanned": len(genes),
         "panel_genes_with_hits": len(genes_hit),
         "genes_without_hits": sorted(genes - genes_hit),
         "papers_with_any_hit": len(papers_hit),
         "index_rows": n_rows,
         "rows_seen_in_abstract_only": body_only,
+        "example_chunk_note": ("text of the chunk named by `locator` (first chunk of that paper "
+                               "where the symbol occurs); corpus text verbatim except whitespace "
+                               "runs collapsed to one space"),
+        "rows_without_example_chunk": example_missing,
         "chunks_scanned": n_chunks,
         "match_rule": ("standalone uppercase token, non-alphanumeric delimited, dashed and "
                        "undashed spellings both accepted, no case folding, no substring match"),

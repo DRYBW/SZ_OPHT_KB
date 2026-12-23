@@ -207,7 +207,7 @@ def _ont_call(fn, **kw):
 @app.tool(title="Search ophthalmic literature", annotations=_read_only("Search ophthalmic literature"))
 def search_literature(cell_type: str, top_k: int = 5, species: str = "",
                       tissue: str = "", query: str = "", db: str = "",
-                      dev_stage: str = "") -> dict:
+                      dev_stage: str = "", gene: str = "") -> dict:
     """Retrieve literature passages for a cell type / tissue from the bundled ophthalmic corpus.
     Returns passage text, PMID, journal, year, the marker genes that co-occur, and a relevance
     score. top_k controls how many passages come back (default 5).
@@ -222,6 +222,11 @@ def search_literature(cell_type: str, top_k: int = 5, species: str = "",
                papers. "fetal_developing" | "adult" | "unknown" = ask for that stage explicitly; the
                gate stands down and that stage's own papers are returned. Fetal / developing work is
                kept in the corpus and reachable this way — it is put on its own shelf, not deleted.
+    gene:      optional marker symbol to steer the query with, e.g. "RHO". Empty (default) = the
+               shipped query, unchanged. When given, the query used is returned in the response
+               (`query`) and echoed in `gene`; retrieval_mode is unchanged (dense_bge). This is a
+               retrieval-side hint only — a passage that mentions the gene is not thereby evidence
+               supporting an annotation claim.
 
     Chinese questions are accepted. A deterministic term-level bridge inserts English anchor
     terms in place without deleting any of your characters; it is not a translator. The bridge
@@ -234,10 +239,11 @@ def search_literature(cell_type: str, top_k: int = 5, species: str = "",
     resp = core.search_literature(
         cell_type, species=species or None, tissue=tissue or None,
         top_k=top_k, query=query or None, db=db or None,
-        dev_stage=dev_stage or None)
+        dev_stage=dev_stage or None, gene=gene or None)
     calllog.trace("search_literature",
                   {"cell_type": cell_type, "species": species, "tissue": tissue,
-                   "top_k": top_k, "query": query, "db": db, "dev_stage": dev_stage}, resp)
+                   "top_k": top_k, "query": query, "db": db, "dev_stage": dev_stage,
+                   "gene": gene}, resp)
     return resp
 
 

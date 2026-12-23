@@ -69,6 +69,19 @@ STRONG_MIN_GENES = 2    # panel genes that must occur in a paper's BODY text for
 # that against the shipped code rather than trusting this line.
 REGISTRY_EXTRA_LIBS = ("cl56_v15",)
 
+# [card t_05e9bfb0, P-3] Libraries whose entries belong to the registry's coverage scope even though
+# the default answer route does not load them. `retina_dev` (the human fetal/developing retina
+# panel, 14 entries) is reachable only by explicit routing (`library="retina_dev"`), so
+# `_load_marker_dbs("all")` never returns it and the registry used to skip it: a name that answered
+# `query_marker` had no page, no citation trail and no row. Scope = `all` ∪ `retina_dev` (105
+# entries) + the `REGISTRY_EXTRA_LIBS` rows kept from v1. A library that IS on the default route is
+# picked up from `_load_marker_dbs("all")` and must not be listed here.
+REGISTRY_SCOPE_LIBS = ("retina_dev",)
+
+# The registry this builder writes. v1 (LINK_REGISTRY_v1.jsonl) is left on disk untouched so the
+# previous generation stays comparable; the disclosure surface (`eyekb_core._link_rows`) reads v2.
+REG_OUT = HERE.parent / "LINK_REGISTRY_v2.jsonl"
+
 
 def load_paper_tissues():
     """paper_id -> "tissue,tissue" from the shipped corpus metadata.
@@ -230,8 +243,66 @@ def gene_index():
                 "sections": r["sections"], "locator": r["locator"],
                 "journal": r["journal"], "year": r["year"],
                 "species": r["species"], "is_preprint": r["is_preprint"],
+                # [card t_05e9bfb0, P-1] the text (and section) of the chunk `locator` names, so
+                # a citation from this route quotes the corpus instead of writing an empty `chunk`
+                "example_chunk": r.get("example_chunk", ""),
+                "example_section": r.get("example_section", ""),
             }
     return out
+
+
+def split_locator(locator):
+    """`"<chunk_type>:<ordinal>"` -> (chunk_type, ordinal) — card t_05e9bfb0, P-1b.
+
+    The legacy `evidence_locator` string stays as it was (one release of compatibility); these two
+    fields are the machine-readable form, because `:k` is the chunk's ordinal in the paper's own
+    chunk sequence (all chunk types), NOT a paragraph number — reading it as "the k-th paragraph"
+    resolved only 38.2% of the time (measured 2026-12-21).
+    """
+    if not locator or ":" not in str(locator):
+        return "", None
+    ctype, _, num = str(locator).rpartition(":")
+    try:
+        return ctype, int(num)
+    except ValueError:
+        return ctype, None
+
+
+def corpus_provenance():
+    """{db, chunks, chunk_file_sha256} of the corpus this build's citations were drawn from.
+
+    Written on every registry row as `built_against_corpus` (card t_05e9bfb0, P-1c). The registry
+    used to carry no pointer at all, so nobody could tell that its locators came from a corpus build
+    that the service had already moved past (built on v2.4.2, pointer moved to v3.0 on 2026-10-27
+    and to v3.1 on 2026-12-11). Absent corpus -> the fields are null rather than guessed.
+    """
+    import hashlib
+    try:
+        db = Path(core._default_db_dir())
+    except Exception:                                                  # noqa: BLE001
+        return {"db": "", "chunks": None, "chunk_file_sha256": ""}
+    parquet = db / "chunks.parquet"
+    if not parquet.is_file():
+        return {"db": str(db), "chunks": None, "chunk_file_sha256": ""}
+    h = hashlib.sha256()
+    with parquet.open("rb") as fh:
+        for blk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(blk)
+    chunks = None
+    try:
+        import pyarrow.parquet as pq
+        chunks = pq.ParquetFile(parquet).metadata.num_rows
+    except Exception:                                                  # noqa: BLE001
+        pass
+    return {"db": str(db), "chunks": chunks, "chunk_file_sha256": h.hexdigest(),
+            # [card t_05e9bfb0] the retrieval switches in force during this build. The regression
+            # gate freezes the v1 field set, and two defaults moved after v1 was built
+            # (2026-10-27: developmental-axis scope gate, same-study preprint collapse). The rebuild
+            # runs with both set back to the v1-era behaviour and says so here, instead of
+            # pretending the answer face never moved.
+            "retrieval_flags": {
+                "EYEKB_SCOPE_EXCLUDE": os.environ.get("EYEKB_SCOPE_EXCLUDE"),
+                "EYEKB_PREPRINT_DEDUP": os.environ.get("EYEKB_PREPRINT_DEDUP")}}
 
 
 def book_index():
@@ -266,6 +337,14 @@ def main():
     for extra in REGISTRY_EXTRA_LIBS:
         if extra not in have:
             libs = libs + core._load_marker_dbs(extra)
+            have.add(extra)
+    # [card t_05e9bfb0, P-3] the explicit-route libraries that belong to the coverage scope
+    # (`all` ∪ `retina_dev` = 105 entries); appended after the route's own libraries so the row
+    # order of everything already in the registry is unchanged.
+    for extra in REGISTRY_SCOPE_LIBS:
+        if extra not in have:
+            libs = libs + core._load_marker_dbs(extra)
+            have.add(extra)
     wiki, wiki_spans = wiki_index()
     books = book_index()
     gidx = gene_index()
@@ -359,11 +438,18 @@ def main():
                     c["gene_match"] = True
                     c["matched_panel_genes"] = sorted(present)
                     c["evidence_locator"] = f"{top_meta['locator']} @ {first_sec[0]}"
+                    # [card t_05e9bfb0, P-1b] structured locator (the string above stays for one
+                    # release of compatibility; `:k` is the chunk ordinal, not a paragraph number).
+                    c["evidence_chunk_type"], c["evidence_chunk_ordinal"] = \
+                        split_locator(top_meta["locator"])
+                    c["evidence_section"] = top_meta.get("example_section") or ""
                     c["n_chunks_with_gene"] = sum(v["n_chunks"] for v in present.values())
                 else:
                     c["gene_match"] = False
                     c["matched_panel_genes"] = []
                     c["evidence_locator"] = ""
+                    c["evidence_chunk_type"], c["evidence_chunk_ordinal"] = "", None
+                    c["evidence_section"] = ""
                     c["n_chunks_with_gene"] = 0
             cand = {}
             for pid, genes_here in gidx.items():
@@ -384,6 +470,7 @@ def main():
                 ordered = sorted(genes_here, key=lambda g: -genes_here[g]["n_chunks"])
                 top_meta = genes_here[ordered[0]]
                 first_sec = [s for s in top_meta["sections"].split("|") if s] or [""]
+                ctype, ordinal = split_locator(top_meta["locator"])
                 return {
                     "pmid": pid,
                     # Was "" — the gene-index route wrote no title at all, so 2,429 of the registry's
@@ -402,11 +489,24 @@ def main():
                     "matched_panel_genes": ordered,
                     "n_chunks_with_gene": sum(m["n_chunks"] for m in genes_here.values()),
                     "evidence_locator": f"{top_meta['locator']} @ {first_sec[0]}",
+                    # [card t_05e9bfb0, P-1b] structured locator: chunk type, the chunk's ordinal in
+                    # the paper's own chunk sequence, and that chunk's real section (the legacy
+                    # string's "@ <section>" is the alphabetically-first section of the gene's
+                    # chunks, kept only for compatibility).
+                    "evidence_chunk_type": ctype,
+                    "evidence_chunk_ordinal": ordinal,
+                    "evidence_section": top_meta.get("example_section") or "",
                     "evidence_source": "gene index (full text)",
                     "evidence_tier": tier,
                     "species": top_meta["species"],
                     "relevance": None,
-                    "chunk": "",
+                    # [card t_05e9bfb0, P-1] was "" — every citation from this route returned no
+                    # text at all (617 of 2,106 records). The chunk the locator names is quoted
+                    # here from the gene index, cut to the same 200 characters as the retrieval
+                    # route's snippet (`:183`), so both routes return a paragraph a reader can
+                    # check. Filling the text does NOT make it support the claim: the verdict layer
+                    # (`PARA_EVIDENCE_AUDIT`, R4) must be re-scored separately.
+                    "chunk": (top_meta.get("example_chunk") or "")[:200],
                 }
 
             for pid, genes_here in ranked[:TOP_RANKED]:
@@ -554,9 +654,16 @@ def main():
             })
             n_book += 1
 
-    with (HERE.parent / "LINK_REGISTRY_v1.jsonl").open("w", encoding="utf-8") as fh:
+    # [card t_05e9bfb0, P-1c] every row is stamped with the corpus its locators were drawn from.
+    cprov = corpus_provenance()
+    for r in rows:
+        r["built_against_corpus"] = cprov
+    print(f"built_against_corpus: {cprov}")
+
+    with REG_OUT.open("w", encoding="utf-8") as fh:
         for r in rows:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    print(f"wrote {REG_OUT}")
 
     # CITTITLE re-measurement (card t_d8e7f2d4): a title-keyed audit is only answerable if every
     # citation record carries a non-empty, untruncated title. Both numbers are printed on every build

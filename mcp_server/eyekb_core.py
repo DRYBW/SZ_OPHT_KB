@@ -86,7 +86,7 @@ def _default_db_dir():
 
 
 def search_literature(cell_type, species=None, tissue=None, top_k=5,
-                      query=None, db=None, dev_stage=None):
+                      query=None, db=None, dev_stage=None, gene=None):
     """Literature-snippet retrieval: passes through to stage3_retrieve.retrieve().
 
     db: None → resolve the library via the _default_db_dir() chain; or an explicit directory path.
@@ -103,8 +103,25 @@ def search_literature(cell_type, species=None, tissue=None, top_k=5,
     uses one slot. Display-only -- the library keeps both records and nothing is re-ranked beyond the
     freed slot. High-confidence pairs only (map built from the library by build_preprint_pairs.py);
     switch EYEKB_PREPRINT_DEDUP=0 restores the pre-feature answer exactly.
+
+    gene: optional marker symbol to steer the query with (card t_05e9bfb0, P-2). None / "" → the
+    query is exactly what it was before: byte-identical default, no key added to the response. A
+    non-empty symbol is written into the query sentence — the shipped template becomes
+    "{cell_type} marker genes {gene} {tissue or 'retina'} single cell RNA sequencing", and an
+    explicit `query` gets the symbol appended — so retrieval can reach the passages that actually
+    name that gene. It is a retrieval-side hint ONLY: it changes which passages come back, never a
+    score, a threshold or a verdict, and the response echoes the query it used under `query` (plus
+    `gene`) so the call is auditable. Filling a passage with a gene mention does not make it
+    support an annotation claim.
     """
     db_dir = str(db) if db else _default_db_dir()
+    gene_hint = (gene or "").strip()
+    if gene_hint:
+        if query:
+            query = f"{query} {gene_hint}"
+        else:
+            query = (f"{cell_type} marker genes {gene_hint} {tissue or 'retina'} "
+                     f"single cell RNA sequencing")
     # Query-rewrite layer wiring point: rewrite only when an explicit query exists and the switch is
     # on; off/empty query → zero touching.
     query_used, rw_meta = (query, None)
@@ -126,6 +143,9 @@ def search_literature(cell_type, species=None, tissue=None, top_k=5,
     if rw_meta is not None and isinstance(res, dict):
         # auditable disclosure key that exists only when the switch is on (off-state responses gain no keys)
         res["rewrite_meta"] = rw_meta
+    if gene_hint and isinstance(res, dict):
+        # auditable: only present when the caller asked for a gene (gene=None adds no key at all)
+        res["gene"] = gene_hint
     return res
 
 
@@ -2445,7 +2465,10 @@ def _reason_map():
 # surface: it reports what identifies an entry, where the knowledge came from, which pages describe
 # it and which papers in the shipped corpus back it. Like the retrieval service, it must not be
 # consumed as input to any score, weighting, ranking or confidence measure.
-LINK_REGISTRY = KB / "link_registry" / "LINK_REGISTRY_v1.jsonl"
+# [card t_05e9bfb0, P-3] the disclosure surface reads registry v2 (scope all ∪ retina_dev,
+# chunk backfilled, structured locator, corpus provenance). v1 stays on disk untouched so the
+# previous generation can still be compared row by row.
+LINK_REGISTRY = KB / "link_registry" / "LINK_REGISTRY_v2.jsonl"
 _link_cache = {"mtime": None, "rows": []}
 
 
