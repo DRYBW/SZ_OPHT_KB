@@ -1,0 +1,17 @@
+KB-REPOSYNC-20261224 · push acknowledgement (card t_4de09a8b, 2026-12-24)
+
+$ git ls-remote origin HEAD
+2f1fdeae0c8f447ebfffeeef3abf199ae348efc6	HEAD
+
+$ git push origin HEAD:main
+To https://github.com/DRYBW/SZ_OPHT_KB.git
+   edd9582..2f1fdea  HEAD -> main
+
+$ git log --oneline -4 (at the time of this ack)
+2f1fdea KB-REPOSYNC-20261224/3 — card report + ledgers + MANIFEST (card t_4de09a8b)
+bdd86c8 KB-REPOSYNC-20261224/2 — three-way recon: kb + mcp_server per-file sha table (386 rows) + intake sha ledger (906 rows) (card t_4de09a8b)
+8fddc3a KB-REPOSYNC-20261224/1 — docs/plans mirror: coord_20261222 / coord_20261223 / coord_20261224 + p0_4_external_run (text-only) + kb9_act delta ledgers (card t_4de09a8b)
+edd9582 KB-EVIDCH-FIX/1 — evidence-channel three fixes P-3→P-1→P-2 (card t_05e9bfb0)
+
+Note: this ack file is added by the follow-up commit; a file cannot contain its own commit sha.
+The terminal remote sha after that follow-up push is quoted in the kanban completion summary.

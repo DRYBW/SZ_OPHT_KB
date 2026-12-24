@@ -167,7 +167,16 @@
 
 ### 4.1 终态回显
 
-见 `/mnt/D/EyeKB/plans/coord_20261224/KB_REPOSYNC/PUSH_ACK_20261224.txt`（`git ls-remote origin HEAD` 原文 + `git log --oneline -4`）与 `MANIFEST.sha256`。
+| 项 | 值 |
+|---|---|
+| commit 1（docs/plans 镜像） | `8fddc3a` |
+| commit 2（recon + intake 台账） | `bdd86c8` |
+| commit 3（本卡报告 + MANIFEST） | `2f1fdea` |
+| `git push origin HEAD:main` | `edd9582..2f1fdea  HEAD -> main`（非 force，线性快进） |
+| 推送后 `git ls-remote origin HEAD` | `2f1fdeae0c8f447ebfffeeef3abf199ae348efc6` |
+| 后续 ack commit（push ack + MANIFEST 刷新） | 见 `PUSH_ACK_20261224.txt` 与看板 t_4de09a8b 完成摘要（终态远端 sha 以看板 summary + `git ls-remote` 为准） |
+
+台账：`MANIFEST.sha256`（本目录，仓根相对路径，`sha256sum -c` 可复跑）；`PUSH_ACK_20261224.txt`（ls-remote 原文）。
 
 ---
 
