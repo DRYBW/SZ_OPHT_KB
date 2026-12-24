@@ -1,0 +1,733 @@
+{
+ "CS-01": {
+  "unit_id": "PEC-0014@r2",
+  "pmid": "37156914",
+  "gene": "ISL1",
+  "n_chunks_total": 62,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-02": {
+  "unit_id": "PEC-0022@r4",
+  "pmid": "37388908",
+  "gene": "ONECUT3",
+  "n_chunks_total": 189,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-03": {
+  "unit_id": "PEC-0039@r5",
+  "pmid": "36277849",
+  "gene": "VIM",
+  "n_chunks_total": 150,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-04": {
+  "unit_id": "PEC-0040@r1",
+  "pmid": "41960965",
+  "gene": "SLC1A3",
+  "n_chunks_total": 63,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-05": {
+  "unit_id": "PEC-0042@r3",
+  "pmid": "35882847",
+  "gene": "BEST1",
+  "n_chunks_total": 116,
+  "n_gene_chunks": 1,
+  "passages": [
+   {
+    "label": "C1",
+    "section": "Results > Identification of seven RPE subpopulations using supervised classification",
+    "chunk_type": "paragraph",
+    "text": "We previously used scRNA-seq to analyze the transcriptomic signature of a pure human embryonic stem cell-derived culture of RPE cells over 12 months in culture and identified 17 RPE subpopulations of varying levels of maturity 42 . This resource was used to build a prediction model for  scPred , a supervised classification method 47 . While all 17 reference subpopulations were detected in this dataset, five subpopulations had fewer than 20 cells and were excluded from further analysis (Supplementary Table  3 ). Cells from donors with fewer than 20 cells in a subpopulation were also excluded. This left 127,659 cells (54,498 control, 73,161 geographic atrophy cells) distributed among the remaining 7 subpopulations, with cells being classified as “RPE progenitors” (Progenitor RPE) and RPE cells (RPE1-6) (Supplementary Table  1 , Fig. 1 , and Supplementary Data  1 ). A Chi-Squared Test of Independence observed statistically significant differences in the proportions of subpopulations between cases and controls ( X 2  (6,  N  = 127,659) = 3672.4,  P  < 2.2 × 10 −16 , Table  1 ). Post hoc pairwise comparisons revealed that the proportion of all subpopulations except RPE1 differed between cases and controls (Supplementary Table  4 ), and there was also variation in the proportions of subpopulations between individual cell lines (Supplementary Table  5  and Supplementary Fig. 4 ). The transcriptomic variations observed within the RPE subpopulations were reflective of changes in maturity, rather than in cell identity, which is consistent with our previous work 42 . The gene expression pattern of the subpopulations indicates a continuum of differentiation, starting with progenitor cells (Progenitor RPE, expression of genes associated with cell proliferation 42 ), cells that reached an RPE phenotype (RPE1 and RPE2, expression of canonical RPE genes, and genes involved in maturation) and RPE cells with expression of more advanced characteristics (RPE3 to RPE6, the highest expression of canonical RPE genes) (Fig. 1c  and Supplementary Data  1 ), as observed in other studies 48 . The expression of the retinal development marker  PAX6 , known to contribute to RPE melanogenesis 49 , in the RPE subpopulations also suggests a continuing maturation and pigmentation of RPE cells 48  (Fig. 1c ). Various RPE markers were observed in all RPE subpopulations, albeit with different levels of expression, confirming the RPE identity of the cells as well as a continuum of maturation within the culture. These include genes associated with extracellular structure organization ( CST3 ,  EFEMP1 ,  ITGAV ,  CRISPLD1 ,  ITGB8 ), phagocytosis ( GULP1 ), secretion ( SERPINF1 ,  VEGFA ,  ENPP2 ), melanin biosynthesis ( PMEL ,  TTR ,  TYR ,  TYRP1 ,  DCT ), visual cycle ( RPE65 ,  BEST1 ,  RBP1 ,  RLBP1 ,  RGR, LRAT ), and lipid biosynthesis ( PTGDS ) (Fig. 1c  and Supplementary Data  1 ). For instance, the canonical RPE markers  EFEMP1 ,  ITGAV ,  CRISPLD1 ,  ITGB8 ,  GULP1 ,  SERPINF1 ,  VEGFA ,  ENPP2 ,  PMEL ,  TYRP1 ,  DCT,  and  RBP1  were already expressed by RPE1 and RPE2;  TYR ,  BEST1 ,  RLBP1  in RPE1; and  CST3  by RPE2 (Fig."
+   }
+  ]
+ },
+ "CS-06": {
+  "unit_id": "PEC-0066@r1",
+  "pmid": "39952952",
+  "gene": "MYL9",
+  "n_chunks_total": 156,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-07": {
+  "unit_id": "PEC-0081@r1",
+  "pmid": "42059276",
+  "gene": "S100A12",
+  "n_chunks_total": 89,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-08": {
+  "unit_id": "PEC-0112@r1",
+  "pmid": "38716077",
+  "gene": "CD1C",
+  "n_chunks_total": 84,
+  "n_gene_chunks": 12,
+  "passages": [
+   {
+    "label": "C1",
+    "section": "Introduction > Dendritic cell subtypes",
+    "chunk_type": "paragraph",
+    "text": "In humans, DCs are commonly categorized into four subgroups: conventional dendritic cells 1 and 2 (cDC1 and cDC2), monocyte-derived dendritic cells (moDCs), and plasmacytoid dendritic cells (pDCs) (identified by CD123+ cells). More recently, a subset of DC has been discovered, identifying a population of cells that exhibit morphological similarities under exposure to various stimuli. These cells also express several key cytokines and transcription factors responsible for controlling DC development and diversification. Confirmation of the cDC subsets and further subclassification has been achieved using single-cell RNA sequencing (scRNA-seq). CD141/BDCA-3+ cDC1 and CD1C/BDCA-1+ cDC2 have been subdivided into DC2 and DC3, while DC4 represents CD1C−CD141−CD11C+ DCs resembling monocytes ( 7 – 9 ). Two transcriptional clusters of cDC2s in human blood that differently express B and T lymphocyte attenuator (BTLA) receptor can be best distinguished phenotypically as CD5+CD163–CD14– cDC2s and CD5–CD163+CD14+ cDC2s. DC3s in the blood, on the other hand, were confirmed to be the immediate precursors of tissue inflammatory DCs that develop via a specific pathway activated by granulocyte-macrophage colony-stimulating factor (GM-CSF), independently of common DC precursors (CDPs), and give rise to DCs with a unique ability to prime naive CD8+ T cells into tissue-homing CD103+ T cells ( 10 ). Human genetic studies further showed that cDC1s and cDC2s differentiate along a common trajectory distinct from DC3s ( 11 ). Additionally, DC6 comprises interferon-producing pDCs ( 7 ). In mice, two major subsets of DCs known as conventional cDC1 and cDC2 can be distinguished by cell surface markers: cDC1 is characterized by MHC-II+, CD11c+, CD8+, CD103+, and CD11b-, while cDC2 expresses MHC-II+, CD11c+, CD8-, and CD11b+ ( 12 ). These subsets rely on distinct transcription factors for their development. While both cDC1 and cDC2 depend on GM-CSF for differentiation, cDC1 relies on IFN regulatory factor (IRF) 8 and Basic Leucine Zipper ATF-Like Transcription Factor 3 (BATF3). In contrast, cDC2 additionally relies on IRF4 and Zinc finger E box binding homeobox 2 (ZEB2) ( 13 )  Table 1 . The cDC1 population remains a pivotal contributor to the initiation of CD8+ T cell-mediated tumor immunity. This ability is attributed, at least in part, to their capacity for processing and cross-presenting antigens on MHC-I molecules. Upon antigen presentation, the activation of DC1 is triggered, resulting in the production of interleukin (IL)-12 and their capability to traffic from the tumor bed to draining lymph nodes (dLNs). Additionally, it is plausible that these migrating cells may transfer tumor antigens to dLN-resident DCs, offering another pathway for antigen cross-presentation to T cells via both MHC class I and class II molecules ( 14 ,  15 ). On the other hand, cDC2s are commonly associated with antigen presentation on MHC class II molecules and the subsequent stimulation of CD4+ T cell responses. During migration, DCs undergo a phenotypic transformation, maturing with increased expression of MHC-II and costimulatory markers such as CD80/86, CD40, and OX40L ( 16 ,  17 )."
+   },
+   {
+    "label": "C2",
+    "section": "Introduction > The DC3 and mregDC states",
+    "chunk_type": "paragraph",
+    "text": "Recent studies have highlighted the distinctive developmental, transcriptomic, phenotypical, and functional features of DC3s, delineating them as a unique subset of cells ( 9 ,  10 ). However, there remains extensive work to precisely define the discrete differentiation pathways and molecular states emerging under diverse inflammatory conditions. It is plausible that different cues and various maturation or activation states may give rise to distinct DC3 developmental profiles, expanding the spectrum of DC states within the DC3 subset, especially in inflamed settings. The term ‘DC3’ is increasingly employed in various studies to denote inflammatory DCs, identifying a cellular cluster expressing a gene program linked to immune cell activation, observed in both murine and human tissues. Additionally, DC3s are found in both intratumorally and in dLNs, marked by the expression of CCR7 and LAMP-3 proteins ( 33 ), and reduced conventional cDC transcripts such as CD1c, FCER1A, CLEC10A, CLEC9A, and CADM1 ( 34 ). This ‘DC3’ cluster shares several transcripts with ‘mature’ DCs, enriched in immunoregulatory molecules (mregDCs) recently described ( 22 ). The mregDC cluster characterizes a molecular state acquired by both cDC1s and cDC2s upon encountering or internalizing cell-associated antigens, exhibiting specialized antigen presentation programs and associated with regulatory, immunogenic, and migratory gene programs ( Figure 1a ). Previously, this specific molecular state was identified through bulk transcriptomic analysis of cDC1s and cDC2s migrating to the dLNs, characterized as migratory cDCs ( 35 ,  36 ). Intriguingly, scRNA-seq demonstrated the induction of both the mregDC and the ‘migratory’ DC state in genetically modified DCs capable of migration to the dLNs ( 22 ). The down regulation of canonical cDC1 and cDC2 gene transcripts correlates with the downregulation of these genes during DC maturation, as previously reported ( 35 ,  36 ). Notably, despite the reduced mRNA expression of canonical cDC1 and cDC2 markers upon antigen uptake and Toll-like receptor activation, corresponding surface proteins such as XCR1 or CD172a remain detectable on mregDCs even after their migration to the dLNs, underscoring the importance of using CITE-seq, or similar techniques, to distinguish DC subsets based on surface protein expression. Taken together, these findings suggest that mregDCs, also known as CCR7+LAMP3+ DCs, represent a distinct molecular state induced in cDC1s, cDC2s, and potentially inflammatory DC3s, exhibiting unique differentiation pathways upon exposure to stimuli and demonstrating a unique capacity. However, the distinction between mregDCs and DC3s in T cell activation remains unclear, and the specific details are not yet understood, highlighting the need for further research to gain a better understanding of the molecular system that dynamically regulates their development and maintenance. In this review, we refer to migratory DCs or CCR7+ LAMP3+ cells as the mregDC population."
+   },
+   {
+    "label": "C3",
+    "section": "Table: Markers and genes profile of peripheral DC subpopulations in the steady state humans, and mice.",
+    "chunk_type": "table_row",
+    "text": "cDC2 | CD1c CD11, CD40, CD123, CD172a, CD303, ZEB2, FLT3 Irf4 | ( 20 ,  21 ,  23 ) | Human"
+   },
+   {
+    "label": "C4",
+    "section": "Table: ",
+    "chunk_type": "table_row",
+    "text": "cDC2 | CD1c CD11, CD40, CD123, CD172a, CD303, ZEB2, FLT3 Irf4 | ( 20 ,  21 ,  23 ) | Human"
+   },
+   {
+    "label": "C5",
+    "section": "Table: Markers and genes profile of DC subpopulations in CNS steady state and tumors.",
+    "chunk_type": "table_row",
+    "text": "cDC2 | CD1c, CD11, CD40, CD123, CD172a, CD303, ZEB2, FLT3, CD24, CD206, CD135 | ( 21 ,  24 ) | Steady state CNS"
+   },
+   {
+    "label": "C6",
+    "section": "Table: ",
+    "chunk_type": "table_row",
+    "text": "cDC2 | CD1c, CD11, CD40, CD123, CD172a, CD303, ZEB2, FLT3, CD24, CD206, CD135 | ( 21 ,  24 ) | Steady state CNS"
+   },
+   {
+    "label": "C7",
+    "section": "Table: Markers and genes profile of DC subpopulations in CNS steady state and tumors.",
+    "chunk_type": "table_row",
+    "text": "HLA-DPB1, HLA-DQB1, CD1E, CD1C, CLEC10A, HLA-DQA2, CD1A, CD207, CEACAM3, CD196, CD267, CD117, IL1B, ZEB2, CD14, CD9, CD64, CD354, CD41, CD209a, CD11b, CD172a, CD301a, CD326, CD301b, CD117, CD300LG, CD43, CD62L, Ly6C | ( 27 – 29 ) | Melanoma brain and leptomeningeal metastases, Glioblastoma"
+   },
+   {
+    "label": "C8",
+    "section": "Table: ",
+    "chunk_type": "table_row",
+    "text": "HLA-DPB1, HLA-DQB1, CD1E, CD1C, CLEC10A, HLA-DQA2, CD1A, CD207, CEACAM3, CD196, CD267, CD117, IL1B, ZEB2, CD14, CD9, CD64, CD354, CD41, CD209a, CD11b, CD172a, CD301a, CD326, CD301b, CD117, CD300LG, CD43, CD62L, Ly6C | ( 27 – 29 ) | Melanoma brain and leptomeningeal metastases, Glioblastoma"
+   },
+   {
+    "label": "C9",
+    "section": "Table: Markers and genes profile of DC subpopulations in CNS steady state and tumors.",
+    "chunk_type": "table_row",
+    "text": "CD14, CD1c, C1QA, CD141, IL1B, CLEC10A CD34, CD303, CD304, CCR7 | ( 21 ,  28 ) | Glioblastoma"
+   },
+   {
+    "label": "C10",
+    "section": "Table: ",
+    "chunk_type": "table_row",
+    "text": "CD14, CD1c, C1QA, CD141, IL1B, CLEC10A CD34, CD303, CD304, CCR7 | ( 21 ,  28 ) | Glioblastoma"
+   },
+   {
+    "label": "C11",
+    "section": "Table: Markers and genes profile of DC subpopulations in CNS steady state and tumors.",
+    "chunk_type": "table_row",
+    "text": "Plasmacytoid DC | CD1c, CD123, CD135, CD303, CD304, CD172 | ( 21 ,  24 ) | Steady state CNS"
+   },
+   {
+    "label": "C12",
+    "section": "Table: ",
+    "chunk_type": "table_row",
+    "text": "Plasmacytoid DC | CD1c, CD123, CD135, CD303, CD304, CD172 | ( 21 ,  24 ) | Steady state CNS"
+   }
+  ]
+ },
+ "CS-09": {
+  "unit_id": "PEC-0159@r5",
+  "pmid": "37686457",
+  "gene": "NRL",
+  "n_chunks_total": 87,
+  "n_gene_chunks": 16,
+  "passages": [
+   {
+    "label": "C1",
+    "section": "3. Detection of Molecular Markers to Confirm Retinal Cell Identity > 3.3. Molecular Markers for Evaluating Photoreceptor Cell Differentiation",
+    "chunk_type": "paragraph",
+    "text": "OTX2 and recoverin (RCVRN) are used to demonstrate functional photoreceptors after differentiation. OTX2 is a transcription factor that promotes RHO generation and inhibits the Wnt signaling pathway, which is critical for the renewal of RPCs and the maintenance of stem cell status [ 159 , 160 ]. Photoreceptor cells expressing OTX2 concentrate in the developing outer nuclear layer and subsequently mature. RCVRN serves as a pan-photoreceptor marker and is a calcium-binding photo-transduction protein that is highly expressed in fetal retina [ 95 , 161 ]. It plays a critical role in maintaining the calcium concentration gradient across the retina layer. CRX is a neuroretinal marker for early-expressed post-mitotic photoreceptors, and NRL is a post-mitotic rod precursor marker that is expressed at later stages [ 19 ]. The Rax gene regulates CRX and NRL levels, enhancing the expression of photoreceptor genes (RHO, OPN1SW, and OPN1L/MW), leading to photoreceptor differentiation [ 162 ]. CRX is crucial for photoreceptor differentiation, and NRL is required for rod specification [ 163 ]. Another study showed that recoverin and opsin are expressed only in CRX+ cells [ 13 ]. Loss of NRL results in the absence of rod-specific gene expression and the upregulation of cone-specific genes, leading to cone cell development [ 164 ]. The expression of RHO confirms the presence of functional rod cells, which amplify light signals to excite rod cells for twilight vision [ 165 ]. S-opsin, M-opsin, and L-opsin indicate the ability of cone cells to transmit light signals for colored vision [ 166 ]. They are responsible for perceiving different wavelengths of visible light, specifically blue, green, and red, respectively. Cyclic nucleotide-gated (CNG) channels guide phototransduction pathways of rod and cone photoreceptors [ 167 ]. These channels translate light stimuli into electrical signals, spreading the signal through photoreceptor cells [ 168 ]. Mutations in CNGA1 and CNGB1 genes can cause autosomal recessive RP [ 167 ]. Additionally, RETGC, ODE6B, and ARR3 are mediators that are critical for light adaptation and photoreceptor desensitization related to G-protein signaling cascades [ 169 , 170 ]. ARR3 is a cone-specific marker, and its expression can be altered by RA to regulate cone cell differentiation [ 37 ]. Measuring phototransduction markers indicates the ability of cultured photoreceptor cells to convert light signals into nerve impulses and form images [ 171 ]. Furthermore, NR2E3 is a transcription factor that is critical for photoreceptor fate specification and differentiation [ 95 ]. In addition to CRX and NRL, NR2E3 is expressed in late retinal progenitors and early precursors. NR2E3 inhibits S-cone expression in human retina, and NRL, a rod-specific transcription factor, regulates RHO expression. Co-expression of NR2E3 and NRL promotes rod development [ 172 ]. PDE6α and PDE6β are markers used to measure rod photoreceptors, forming the phosphodiesterase (PDE) protein complex crucial in the phototransduction cascade [ 173 ]. PDE6α is concentrated in the rod’s outer segment membrane, and it is activated by transducin during phototransduction [ 174 ]."
+   },
+   {
+    "label": "C2",
+    "section": "3. Detection of Molecular Markers to Confirm Retinal Cell Identity > 3.4. Other Techniques and Functional Assays for Evaluating Retinal Neuron Differentiation",
+    "chunk_type": "paragraph",
+    "text": "In addition to immunofluorescence staining, researchers commonly use real-time quantitative PCR (qPCR) and flow cytometry analyses to provide supportive information on gene expression during retinal differentiation [ 37 , 56 , 57 ]. qPCR is a fast and convenient molecular assay that measures gene expression at the transcriptional level. Sanjurjo-Soriano et al. performed qPCR to analyze the expression of transcription factors involved in retinal specification (OTX2, SIX3, RAX, and VSX2) as well as photoreceptor markers (CRX, NR2E3, NRL, RCVRN, GRK1, RHO, ARR3, and OPN1MW) to compare the effects of differentiation protocols with or without RA [ 37 ]. On the other hand, flow cytometry can identify and quantify specific cell types based on the expression of cell surface markers. Gudiseva et al. and Vrathasha et al. utilized flow cytometry to characterize their iPSC-derived RGCs based on the highly positive expression of BRN3, SNCG, CD90 (THY1), and RBPMS [ 56 , 57 ]. Single-cell RNA sequencing (scRNA-seq) has emerged as a powerful technique for the comprehensive profiling of individual cells in culture with high resolution. Sridhar et al. applied scRNA-seq to compare single-cell transcriptomes of human fetal retina, hPSC-derived retinal organoids, and retinospheres [ 187 ]. Their findings revealed that retinal organoids and retinospheres closely resembled the fetal retina in terms of cellular composition and gene expression patterns. However, some differences were observed in the developmental trajectories of specific cell types, such as photoreceptors, between the organoids and the fetal retina. The authors’ dataset provides a reference to assess the development stages of retinal organoids and their similarity to the fetal retina [ 187 ]. Luo et al. compared their iPSC-derived RGCs to the fetal retina and retinal organoids using scRNA-seq [ 58 ]. They visualized the similarity of their RGCs to the RGC populations from the fetal retina or retinal organoids using UMAP reduction [ 188 ]. Their analyses demonstrated shared marker genes between their RGCs and the datasets, with greater similarity to fetal RGCs than organoid RGCs. For example, their RGCs and fetal RGCs predominantly expressed BRN3A, whereas most organoid RGCs express BRN3B. NEFL and NEFM, axon skeleton markers, were highly expressed in their RGCs and fetal RGCs, consistent with another human fetal retina scRNA-seq study [ 189 ]. This highlights the utility of scRNA-seq data for assessing differentiated retinal cells based on gene expression at the global population and specific cluster levels. Though molecular features provide preliminary characterization of cell type identity, further confirmation of cellular structures and functional assays can provide more solid evidence. Transmission electron microscopy (TEM) is commonly used to study the ultrastructure of retinal cell types, especially photoreceptors, which have organized outer segments packed with photopigments responsible for capturing light and initiating visual signals [ 190 ]."
+   },
+   {
+    "label": "C3",
+    "section": "Table: Experimental features of retinal organoid differentiation.",
+    "chunk_type": "table_row",
+    "text": "Reichman et al. [ 16 ] | 2017 | hiPSC | NR, RO | Essential 6 medium, ProB27 medium | N2 supplement, FGF2 | RPC: VSX2, Ki67   Photoreceptor: CRX, NRL, NEUROD1, RCVRN, CAR, RHO, OPN1SW, OPN1L/MW, CD73, OTX2   RGC: BRN3A, PAX6   AC: AP2, PAX6   HC: LIM1, PAX6   BC: PKCα, VSX2   MC: GLUTAMIN SYNTHASE, SOX9 | 28–280 days | qPCR:   Eye field specification: SIX3, MITF, VSX2, PAX6, RAX, LHX2   Photoreceptor lineage: NRL, CRX, NEUROD1, RCVRN, CAR   Mature photoreceptor: RHO, OPN1SW, OPN1L/MW   RGC: BRN3A, BRN3B   AC: GAD2   HC: LIM1   BC: PKCα   MC: GLAST1, RLBP1"
+   },
+   {
+    "label": "C4",
+    "section": "Table: ",
+    "chunk_type": "table_row",
+    "text": "Reichman et al. [ 16 ] | 2017 | hiPSC | NR, RO | Essential 6 medium, ProB27 medium | N2 supplement, FGF2 | RPC: VSX2, Ki67   Photoreceptor: CRX, NRL, NEUROD1, RCVRN, CAR, RHO, OPN1SW, OPN1L/MW, CD73, OTX2   RGC: BRN3A, PAX6   AC: AP2, PAX6   HC: LIM1, PAX6   BC: PKCα, VSX2   MC: GLUTAMIN SYNTHASE, SOX9 | 28–280 days | qPCR:   Eye field specification: SIX3, MITF, VSX2, PAX6, RAX, LHX2   Photoreceptor lineage: NRL, CRX, NEUROD1, RCVRN, CAR   Mature photoreceptor: RHO, OPN1SW, OPN1L/MW   RGC: BRN3A, BRN3B   AC: GAD2   HC: LIM1   BC: PKCα   MC: GLAST1, RLBP1"
+   },
+   {
+    "label": "C5",
+    "section": "Table: Experimental features of photoreceptor differentiation.",
+    "chunk_type": "table_row",
+    "text": "Meyer et al. [ 19 ] | 2011 | hiPSC | Neural cluster, OV, photoreceptors | EB medium, NIM, RDM | Noggin, DKK1, N2, B27 | OTX2, RCVRN, CRX, NRL | 120 days | RT-qPCR,   electro-physiological responses, calcium imaging | 55.9 ± 6.6% (CRX+) | ICC"
+   },
+   {
+    "label": "C6",
+    "section": "Table: ",
+    "chunk_type": "table_row",
+    "text": "Meyer et al. [ 19 ] | 2011 | hiPSC | Neural cluster, OV, photoreceptors | EB medium, NIM, RDM | Noggin, DKK1, N2, B27 | OTX2, RCVRN, CRX, NRL | 120 days | RT-qPCR,   electro-physiological responses, calcium imaging | 55.9 ± 6.6% (CRX+) | ICC"
+   },
+   {
+    "label": "C7",
+    "section": "Table: Experimental features of photoreceptor differentiation.",
+    "chunk_type": "table_row",
+    "text": "Barnea-Cramer et al. [ 95 ] | 2016 | hiPSC | EFP, RNP, eyecup, PhRP, photoreceptors | RIM, NDM | Noggin, N2, B27, insulin, BDNF, CNTF, RA, DAPT | Progenitor: CRX, NRL, NR2E3   Rod: RHO, RCVRN, PDE6α | 100 days | NA | NA | NA"
+   },
+   {
+    "label": "C8",
+    "section": "Table: ",
+    "chunk_type": "table_row",
+    "text": "Barnea-Cramer et al. [ 95 ] | 2016 | hiPSC | EFP, RNP, eyecup, PhRP, photoreceptors | RIM, NDM | Noggin, N2, B27, insulin, BDNF, CNTF, RA, DAPT | Progenitor: CRX, NRL, NR2E3   Rod: RHO, RCVRN, PDE6α | 100 days | NA | NA | NA"
+   },
+   {
+    "label": "C9",
+    "section": "Table: Experimental features of retinal organoid differentiation.",
+    "chunk_type": "table_row",
+    "text": "Capowski et al. [ 34 ] | 2019 | hiPSC | EB, OV, RO | NIM, RDM | BMP4, FBS, taurine, chemically defined lipid supplement, ATRA | Early retinogenesis: VSX2, Ki67   RGC: BRN3B, SNCG   Photoreceptor precursors: OTX2   Photoreceptor: CRX, RCVRN   Cone: ARR3, OPN1L/MW, OPN1SW   Rod: NRL, NR2E3, RHO   Photoreceptor pre-synaptic marker: VGLUT1, CTBP2   HC: OC1   AC: CaR   BC: PKCα, GNAO1 | 175 days | Optical coherence tomography (OCT)"
+   },
+   {
+    "label": "C10",
+    "section": "Table: ",
+    "chunk_type": "table_row",
+    "text": "Capowski et al. [ 34 ] | 2019 | hiPSC | EB, OV, RO | NIM, RDM | BMP4, FBS, taurine, chemically defined lipid supplement, ATRA | Early retinogenesis: VSX2, Ki67   RGC: BRN3B, SNCG   Photoreceptor precursors: OTX2   Photoreceptor: CRX, RCVRN   Cone: ARR3, OPN1L/MW, OPN1SW   Rod: NRL, NR2E3, RHO   Photoreceptor pre-synaptic marker: VGLUT1, CTBP2   HC: OC1   AC: CaR   BC: PKCα, GNAO1 | 175 days | Optical coherence tomography (OCT)"
+   },
+   {
+    "label": "C11",
+    "section": "Table: Experimental features of photoreceptor differentiation.",
+    "chunk_type": "table_row",
+    "text": "Zhu et al. [ 96 ] | 2018 | hiPSC | NR, RO, photoreceptors | MEM, NSC medium | Noggin, DKK1, N1, IGF-1, IWR-1, SB431542, LDN193189 | Precursor: OTX2, CRX, BLIMP1, AIPL1, RCVRN   Rod: NRL   Cone: THRB, ARR3, RXRγ | 70 days | RT-qPCR | 12 weeks:   52 ± 6% (OTX2+)   43 ± 3%   (RCVRN+) | ICC"
+   },
+   {
+    "label": "C12",
+    "section": "Table: ",
+    "chunk_type": "table_row",
+    "text": "Zhu et al. [ 96 ] | 2018 | hiPSC | NR, RO, photoreceptors | MEM, NSC medium | Noggin, DKK1, N1, IGF-1, IWR-1, SB431542, LDN193189 | Precursor: OTX2, CRX, BLIMP1, AIPL1, RCVRN   Rod: NRL   Cone: THRB, ARR3, RXRγ | 70 days | RT-qPCR | 12 weeks:   52 ± 6% (OTX2+)   43 ± 3%   (RCVRN+) | ICC"
+   },
+   {
+    "label": "C13",
+    "section": "Table: Experimental features of retinal organoid differentiation.",
+    "chunk_type": "table_row",
+    "text": "Sanjurjo-Soriano et al. [ 37 ] | 2022 | hiPSC | NR, RO | E6 medium, RDM | Method (1) N-2 supplement, FGF2   Method (2) N-2 supplement, FGF2, FBS, B27 supplement without vitamin A   Method (3) N-2 supplement, FGF2, FBS, B27 supplement without vitamin A, taurine, RA | Photoreceptor: CRX, RCVRN, NR2E3   Rod: RHO   Cone: ARR3, OPN1SW | 85 days | qPCR: ARR3, BRN3A, CRX, GAD2, GLAST1, LIM1, NRL, NR2E3, OPN1MW, OTX2, PKCα, RAX, RCVRN, RHO, GRK1, SIX3, VSX2 Western blot: anti-PDE6B, anti-β-tubulin"
+   },
+   {
+    "label": "C14",
+    "section": "Table: ",
+    "chunk_type": "table_row",
+    "text": "Sanjurjo-Soriano et al. [ 37 ] | 2022 | hiPSC | NR, RO | E6 medium, RDM | Method (1) N-2 supplement, FGF2   Method (2) N-2 supplement, FGF2, FBS, B27 supplement without vitamin A   Method (3) N-2 supplement, FGF2, FBS, B27 supplement without vitamin A, taurine, RA | Photoreceptor: CRX, RCVRN, NR2E3   Rod: RHO   Cone: ARR3, OPN1SW | 85 days | qPCR: ARR3, BRN3A, CRX, GAD2, GLAST1, LIM1, NRL, NR2E3, OPN1MW, OTX2, PKCα, RAX, RCVRN, RHO, GRK1, SIX3, VSX2 Western blot: anti-PDE6B, anti-β-tubulin"
+   },
+   {
+    "label": "C15",
+    "section": "Table: Experimental features of photoreceptor differentiation.",
+    "chunk_type": "table_row",
+    "text": "Sanjurjo-Soriano et al. [ 37 ] | 2022 | hiPSC | NR, RO, photoreceptors | Essential 6 medium, RDM | N2, B27, FGF2, taurine, RA | Precursor: CRX, RCVRN   Rod: RHO, NRL, NR2E3   Cone: OPN1SW, OPN1L/MW, ARR3 | 225 days | Western blot   (PDE6B expression) | 23.8–50.3%   (ARR3+)   49.7–76.2%   (RHO+) | IHC"
+   },
+   {
+    "label": "C16",
+    "section": "Table: ",
+    "chunk_type": "table_row",
+    "text": "Sanjurjo-Soriano et al. [ 37 ] | 2022 | hiPSC | NR, RO, photoreceptors | Essential 6 medium, RDM | N2, B27, FGF2, taurine, RA | Precursor: CRX, RCVRN   Rod: RHO, NRL, NR2E3   Cone: OPN1SW, OPN1L/MW, ARR3 | 225 days | Western blot   (PDE6B expression) | 23.8–50.3%   (ARR3+)   49.7–76.2%   (RHO+) | IHC"
+   }
+  ]
+ },
+ "CS-10": {
+  "unit_id": "PEC-0161@r2",
+  "pmid": "41595581",
+  "gene": "PDE6B",
+  "n_chunks_total": 34,
+  "n_gene_chunks": 1,
+  "passages": [
+   {
+    "label": "C1",
+    "section": "3. Results > 3.6. Cell-Type-Specific Molecular Responses to the PRPF31 Mutation in ROs Drive Early Müller Glial Activation and Progressive Retinal Degeneration",
+    "chunk_type": "paragraph",
+    "text": "For instance, control cones expressed robust levels of cone opsins ( OPN1MW/LW  for medium/long-wavelength opsins), cone transducin ( GNAT2 ) [ 76 ], cone arrestin ( ARR3 ), phosphodiesterase subunits ( PDE6C ,  PDE6H ) [ 77 , 78 ], cyclic nucleotide-gated channel subunits ( CNGA3 ,  CNGB3 ) [ 79 , 80 , 81 ], other cone-specific proteins like  GUCA1B/1C  [ 82 ],  GNGT2  [ 83 ],  GRK7 , and the cone nuclear receptor  RORA  [ 84 ] ( Figure 6 G). In contrast, DEG analysis on  PRPF31 -ROs cones at D285 showed downregulation of nearly all cone opsin and phototransduction markers ( Figure 6 G). Intriguingly, at an earlier stage (D85) the mutant cones transiently upregulated certain cone developmental regulators—notably the nuclear hormone receptors  RXRγ  [ 85 ] (retinoid X receptor gamma) and  TRβ2  [ 86 , 87 , 88 ] (thyroid hormone receptor beta-2) ( Figure 6 G). Rod photoreceptors were even more severely affected by the  PRPF31  mutation. In healthy ROs at D285, rods exhibited robust expression of canonical rod phototransduction markers—including  RHO  [ 89 ], rod transducin  GNAT1  [ 90 ], rod arrestin  SAG  [ 90 ], the α and β subunits of the rod cGMP-gated channel ( CNGA1 ,  CNGB1 ) [ 79 ], the rod phosphodiesterase subunits  PDE6A ,  PDE6B ,  PDE6G , [ 77 , 91 ], and the rod-specific G-protein  GNGT1  [ 90 ] ( Figure 6 H). Additionally, control rods showed strong expression of rod differentiation transcription factors  NRL  and  NR2E3 , as well as calcium-binding protein  RCVRN  [ 34 , 35 ]—a coordinated gene expression profile indicating normal rod maturation and phototransduction capacity. In  PRPF31 -RO derived rods, however, these photoreceptor transcripts failed to be maintained. By day 285, all of the aforementioned rod-specific genes were dramatically downregulated in mutant organoids relative to controls, consistent with widespread rod photoreceptor degeneration ( Figure 6 H). In fact, the scRNAseq data are consistent with our previous molecular assays: for example,  RHO  qRT-PCR mRNA expression was undetectable by ~D250 in  PRPF31 -ROs, and immunostaining revealed a stark loss of RHO +  and ARR3 +  cells in the  PRPF31 -ROs ( Figure 3 )."
+   }
+  ]
+ },
+ "CS-11": {
+  "unit_id": "PEC-0161@r5",
+  "pmid": "37686457",
+  "gene": "PDE6B",
+  "n_chunks_total": 87,
+  "n_gene_chunks": 4,
+  "passages": [
+   {
+    "label": "C1",
+    "section": "Table: Experimental features of retinal organoid differentiation.",
+    "chunk_type": "table_row",
+    "text": "Sanjurjo-Soriano et al. [ 37 ] | 2022 | hiPSC | NR, RO | E6 medium, RDM | Method (1) N-2 supplement, FGF2   Method (2) N-2 supplement, FGF2, FBS, B27 supplement without vitamin A   Method (3) N-2 supplement, FGF2, FBS, B27 supplement without vitamin A, taurine, RA | Photoreceptor: CRX, RCVRN, NR2E3   Rod: RHO   Cone: ARR3, OPN1SW | 85 days | qPCR: ARR3, BRN3A, CRX, GAD2, GLAST1, LIM1, NRL, NR2E3, OPN1MW, OTX2, PKCα, RAX, RCVRN, RHO, GRK1, SIX3, VSX2 Western blot: anti-PDE6B, anti-β-tubulin"
+   },
+   {
+    "label": "C2",
+    "section": "Table: ",
+    "chunk_type": "table_row",
+    "text": "Sanjurjo-Soriano et al. [ 37 ] | 2022 | hiPSC | NR, RO | E6 medium, RDM | Method (1) N-2 supplement, FGF2   Method (2) N-2 supplement, FGF2, FBS, B27 supplement without vitamin A   Method (3) N-2 supplement, FGF2, FBS, B27 supplement without vitamin A, taurine, RA | Photoreceptor: CRX, RCVRN, NR2E3   Rod: RHO   Cone: ARR3, OPN1SW | 85 days | qPCR: ARR3, BRN3A, CRX, GAD2, GLAST1, LIM1, NRL, NR2E3, OPN1MW, OTX2, PKCα, RAX, RCVRN, RHO, GRK1, SIX3, VSX2 Western blot: anti-PDE6B, anti-β-tubulin"
+   },
+   {
+    "label": "C3",
+    "section": "Table: Experimental features of photoreceptor differentiation.",
+    "chunk_type": "table_row",
+    "text": "Sanjurjo-Soriano et al. [ 37 ] | 2022 | hiPSC | NR, RO, photoreceptors | Essential 6 medium, RDM | N2, B27, FGF2, taurine, RA | Precursor: CRX, RCVRN   Rod: RHO, NRL, NR2E3   Cone: OPN1SW, OPN1L/MW, ARR3 | 225 days | Western blot   (PDE6B expression) | 23.8–50.3%   (ARR3+)   49.7–76.2%   (RHO+) | IHC"
+   },
+   {
+    "label": "C4",
+    "section": "Table: ",
+    "chunk_type": "table_row",
+    "text": "Sanjurjo-Soriano et al. [ 37 ] | 2022 | hiPSC | NR, RO, photoreceptors | Essential 6 medium, RDM | N2, B27, FGF2, taurine, RA | Precursor: CRX, RCVRN   Rod: RHO, NRL, NR2E3   Cone: OPN1SW, OPN1L/MW, ARR3 | 225 days | Western blot   (PDE6B expression) | 23.8–50.3%   (ARR3+)   49.7–76.2%   (RHO+) | IHC"
+   }
+  ]
+ },
+ "CS-12": {
+  "unit_id": "PEC-0164@r4",
+  "pmid": "41595581",
+  "gene": "OPN1MW",
+  "n_chunks_total": 34,
+  "n_gene_chunks": 1,
+  "passages": [
+   {
+    "label": "C1",
+    "section": "3. Results > 3.6. Cell-Type-Specific Molecular Responses to the PRPF31 Mutation in ROs Drive Early Müller Glial Activation and Progressive Retinal Degeneration",
+    "chunk_type": "paragraph",
+    "text": "For instance, control cones expressed robust levels of cone opsins ( OPN1MW/LW  for medium/long-wavelength opsins), cone transducin ( GNAT2 ) [ 76 ], cone arrestin ( ARR3 ), phosphodiesterase subunits ( PDE6C ,  PDE6H ) [ 77 , 78 ], cyclic nucleotide-gated channel subunits ( CNGA3 ,  CNGB3 ) [ 79 , 80 , 81 ], other cone-specific proteins like  GUCA1B/1C  [ 82 ],  GNGT2  [ 83 ],  GRK7 , and the cone nuclear receptor  RORA  [ 84 ] ( Figure 6 G). In contrast, DEG analysis on  PRPF31 -ROs cones at D285 showed downregulation of nearly all cone opsin and phototransduction markers ( Figure 6 G). Intriguingly, at an earlier stage (D85) the mutant cones transiently upregulated certain cone developmental regulators—notably the nuclear hormone receptors  RXRγ  [ 85 ] (retinoid X receptor gamma) and  TRβ2  [ 86 , 87 , 88 ] (thyroid hormone receptor beta-2) ( Figure 6 G). Rod photoreceptors were even more severely affected by the  PRPF31  mutation. In healthy ROs at D285, rods exhibited robust expression of canonical rod phototransduction markers—including  RHO  [ 89 ], rod transducin  GNAT1  [ 90 ], rod arrestin  SAG  [ 90 ], the α and β subunits of the rod cGMP-gated channel ( CNGA1 ,  CNGB1 ) [ 79 ], the rod phosphodiesterase subunits  PDE6A ,  PDE6B ,  PDE6G , [ 77 , 91 ], and the rod-specific G-protein  GNGT1  [ 90 ] ( Figure 6 H). Additionally, control rods showed strong expression of rod differentiation transcription factors  NRL  and  NR2E3 , as well as calcium-binding protein  RCVRN  [ 34 , 35 ]—a coordinated gene expression profile indicating normal rod maturation and phototransduction capacity. In  PRPF31 -RO derived rods, however, these photoreceptor transcripts failed to be maintained. By day 285, all of the aforementioned rod-specific genes were dramatically downregulated in mutant organoids relative to controls, consistent with widespread rod photoreceptor degeneration ( Figure 6 H). In fact, the scRNAseq data are consistent with our previous molecular assays: for example,  RHO  qRT-PCR mRNA expression was undetectable by ~D250 in  PRPF31 -ROs, and immunostaining revealed a stark loss of RHO +  and ARR3 +  cells in the  PRPF31 -ROs ( Figure 3 )."
+   }
+  ]
+ },
+ "CS-13": {
+  "unit_id": "PEC-0169@r2",
+  "pmid": "39574940",
+  "gene": "SAMSN1",
+  "n_chunks_total": 44,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-14": {
+  "unit_id": "PEC-0169@r5",
+  "pmid": "32937137",
+  "gene": "SAMSN1",
+  "n_chunks_total": 162,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-15": {
+  "unit_id": "PEC-0175@r2",
+  "pmid": "32555229",
+  "gene": "GAD1",
+  "n_chunks_total": 39,
+  "n_gene_chunks": 1,
+  "passages": [
+   {
+    "label": "C1",
+    "section": "Results > Classification and identification of retinal cell types > Amacrine cells",
+    "chunk_type": "paragraph",
+    "text": "Most amacrine cells are inhibitory neurons utilizing GABA or glycine as neurotransmitters. By assessing the expression of marker genes for GABAergic (glutamate carboxylase,  GAD1  and  GAD2 ) and glycinergic ( SLC6A9 , encoding the high affinity glycine transporter GLYT1) amacrines 20 , we identified 16 putative GABAergic and 8 putative glycinergic amacrine cell types among a total of 25 types (Fig.  3a,b ). One type (C14) expressed none of these three genes at high levels, and might correspond to a non-GABAergic non-Glycinergic (nGnG) type identified in mouse 21 , 22  . One of the glycinergic types (C17) also expressed  GAD2 , raising the possibility that it uses both transmitters. Several known amacrine types were detected based on key marker genes (Fig.  3d ), including  SLC17A8  for VG3 amacrine (an excitatory type that co-releases glycine and glutamate),  SLC18A3  for cholinergic starburst amacrines, TH for catecholaminergic CAI/CAII amacrines, and  GJD2  for AII amacrines, which mediate transmission of rod signals to RGCs. Those and many other AC types mapped faithfully to macaque types (Fig.  3c ). Many AC types also expressed neuropeptides (bold in Fig.  3d ), with some predominantly in single types (e.g.  NPW  in C7 and  VIP  in C24, and others expressed by multiple types (e.g.  CARTPT  and  PENK ). In several instances, more than one neuropeptide was detected in the same AC type – for example, thyrotropin-releasing hormone ( TRH ) and Natriuretic Peptide B ( NPPB ) in C9, and Proenkephalin ( PENK ) and Cholecystokinin ( CCK ) in C15. Thus, human amacrines appear to use a variety of neurotransmitters and neuromodulators, as has been demonstrated for amacrines in other mammalian and non-mammalian retinas 22  ."
+   }
+  ]
+ },
+ "CS-16": {
+  "unit_id": "PEC-0179@r3",
+  "pmid": "39117640",
+  "gene": "TNR",
+  "n_chunks_total": 124,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-17": {
+  "unit_id": "PEC-0182@r3",
+  "pmid": "39117640",
+  "gene": "ONECUT2",
+  "n_chunks_total": 124,
+  "n_gene_chunks": 2,
+  "passages": [
+   {
+    "label": "C1",
+    "section": "Table: Summary of TFs in the NRPC GRN",
+    "chunk_type": "table_row",
+    "text": "HC | ONECUT1, ONECUT2, PROX1, TFAP2A, TFAP2B |  | EBF1, ESRRB, ESRRG, HIVEP3, MYT1L, ONECUT3, PRDM6, TSHZ2, TSHZ3, ZFHX3, ZFPM2"
+   },
+   {
+    "label": "C2",
+    "section": "Table: ",
+    "chunk_type": "table_row",
+    "text": "HC | ONECUT1, ONECUT2, PROX1, TFAP2A, TFAP2B |  | EBF1, ESRRB, ESRRG, HIVEP3, MYT1L, ONECUT3, PRDM6, TSHZ2, TSHZ3, ZFHX3, ZFPM2"
+   }
+  ]
+ },
+ "CS-18": {
+  "unit_id": "PEC-0191@r1",
+  "pmid": "34946963",
+  "gene": "VIM",
+  "n_chunks_total": 27,
+  "n_gene_chunks": 2,
+  "passages": [
+   {
+    "label": "C1",
+    "section": "3. Results > 3.2. iPSC Differentiation Generates Several RGC Subtypes",
+    "chunk_type": "paragraph",
+    "text": "Differentiated iPSC-RGCs show extensive morphological features including healthy cell bodies and elongated axons forming bundles as early as day 32 of differentiation and cells form elongated clusters in vitro on Matrigel coated plates as they mature [ 5 ]. Treatment with Accutase for dissociation into single cells did not affect their viability when replated on Matrigel coated plates. To characterize RGC transcriptional profiles and distinct RGC subtypes, we performed single cell sequencing (10X Genomics sequencing platform) on iPSC-RGCs at Day 40. Our isolation procedures generated single cell iPSC-RGCs suspension of over 9000 cells for sequencing on an Illumina platform with over 95% viability. Processing of data for single cell sequencing resulted in sequences generated from 8008 cells with over 22,000 genes detected per cell ( Table S1 ). Cells with mitochondrial reads above 20% and with ribosomal reads above 50% were removed from our data analysis pipeline. A total of 4556 cells with 1X MAD that passed quality controls were analyzed for study from Day 40. The medium sequence reads were 28,667 per cell. The medium number of genes captured were 22,866 with >97% of reads mapped to the genome. UMAP clustering was performed with the Seurat 3.1.1. Marker gene analysis was used to identify the clusters. The cells that passed QC were segregated into 12 clusters based on gene expression normalization via PCA and TSNE analysis in Seurat. We also used Bioturing BB browser2 to visualize the clusters and find marker genes and DE analysis downstream [ 12 ]. Nine clusters totaling to 98% of the cells were used by BB browser, three clusters with less than 1% of the cells were not included. The largest cluster, Cluster 1 consists of 1715 cells and the smaller cluster in our analysis consists of 105 cells. The clusters are color coded for easy recognition ( Figure 2 B). Heatmap showing 10 marker genes for each cluster, highlighted the gene clusters that are highly expressed and segregated based on gene expression profiles among the nine clusters. BB browser1 analysis was used to identify cluster specific marker genes. A set of genes with higher expression in RGCs like  TUBB3 ,  BASP1 ,  SOX4 ,  STMN2, TUBA1A ,  TUBB2B ,  EIF4A1 ,  VIM ,  MARCKSL1 ,  HMGB1  and  CKB  are predominantly expressed among all clusters ( Figure 3 ). Majority of these genes are established RGC markers like  TUBB3 ,  STMN2 , and few are known for their role in regulating actin cytoskeleton like  BASP1 . Apart from the above genes, expression of markers in Cluster 2 (732 cells) and Cluster 5 (348 cells) appear to be similar for  PTN ,  TTYH1 ,  GPM6B ,  FGFBP3  and  HMGB2  genes. PTN  is known to play an important role in cell proliferation, adhesion, and migration of neuronal cells during ocular development [ 13 ]. GPM6B  has a role in stabilizing axonal membrane. Clusters 3 (606 cells) and 7 share a set of three genes with similar expression profiles to those from Cluster 7 (221 cells) in expressing  MLLT11 ,  KLF5C  and  GAP43  genes. Cluster 3 also has an extremely high expression of SST gene when compared to the remaining clusters."
+   },
+   {
+    "label": "C2",
+    "section": "3. Results > 3.3. Enrichment of Marker Genes between iPSC-RGC Clusters",
+    "chunk_type": "paragraph",
+    "text": "To further examine the features of the individual clusters, we looked at the marker gene expression of each cluster and compared with all the other clusters to identify genes that are differentially expressed in individual clusters ( Table S2 ). Differential expression analysis (average log fold change > ±0.5 and  p -val-adj < 0.05) between the separate clusters identified DEGs. We examined the expression of the top ten enriched marker genes as organized by  p -values from each cluster and represented the data by a heatmap ( Figure 3 ). This analysis did not only confirm their enrichment of marker genes in the corresponding clusters but also revealed genes expressing across other neighboring clusters, suggesting the association and continuity among these clusters. The top 10 enriched genes in Cluster 1 are also upregulated in Clusters 4 and 6, indicating that the clusters are likely linked. Genes like  RTN1  and  PEG10  are overexpressed in Clusters 1 and 6. The function or role of these two genes in RGCs or glaucoma is not established to date.  RTN1  transcript is significantly downregulated in Clusters 0, 5, 7, 8 and 11.  STMN2  is only upregulated in Clusters 4 and 6 but it is found to be the most downregulated gene in Clusters 0, 3, 7, 8, 10 and 11. For Clusters 1, 2, 4 and 6 the most downregulated gene when compared to other clusters was  VIM , whereas it was the most overexpressed gene in Cluster 0.  GAP43  was found downregulated in Clusters 5, 7 and 10 but it is upregulated in Cluster 2 and 4.  FABP7  plays a role in fatty acid uptake, transport, and metabolism.  FABP7  was found only among the upregulated genes in 0, 3 and 11 clusters and downregulated in 1, 2 and 6 clusters.  IDI1  and  ID3  are negative regulators of TGFβ pathway.  ID1  is overexpressed in Cluster 0 and downregulated in Cluster 4. ID3 is overexpressed in Cluster 0 and downregulated in Clusters 2, 4 and 6.  DLK1  is overexpressed in Cluster 0 and downregulated in Clusters 2, 6 and 11.  MAP2  is overexpressed in Cluster 1 and downregulated in Clusters 5 and 7.  MAP2  is widely used to identify neuronal cells and facilitates in stabilizing microtubules, organelle transport in axons and dendrites. We also observed higher expression of neuronal marker genes like  TUBB3 ,  MAP2 , and  TUBA1A  in several clusters ( Figure 3 )."
+   }
+  ]
+ },
+ "CS-19": {
+  "unit_id": "PEC-0195@r5",
+  "pmid": "36277849",
+  "gene": "S100B",
+  "n_chunks_total": 150,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-20": {
+  "unit_id": "PEC-0201@r1",
+  "pmid": "38334673",
+  "gene": "TTR",
+  "n_chunks_total": 166,
+  "n_gene_chunks": 1,
+  "passages": [
+   {
+    "label": "C1",
+    "section": "4. Molecular and Functional Heterogeneity of the Retinal Pigment Epithelium > 4.2. Molecular Heterogeneity of Mammalian Retinal Pigment Epithelium Cells",
+    "chunk_type": "paragraph",
+    "text": "Numerous new data on the heterogeneity of RPE cells were obtained from laboratory mammalian specimens, in particular from the scRNA-Seq of the retina of adult male mice [ 26 , 67 ]. Consequently, the entire RPE was divided into six clusters, the cells of which expressed common transcripts characteristic of the RPE but had differences in the expression of genes associated with known pathways reflecting the development of the RPE. These include WNT signaling pathway genes, as well as genes of the visual cycle and the accumulation of copper and other metal ions, which contribute to melanogenesis and ultimately accumulate in melanosomes. The authors explain these results by different levels of RPE cell differentiation, which is associated with cell position and mosaicism in the RPE monolayer [ 67 ]. Not only functional intercellular heterogeneity was shown, but also a heterogeneous distribution of cells in the mouse RPE layer [ 26 ]. Five cell clusters were identified in the native mouse RPE, which differed from each other in their functional specialization. Cluster 1 mouse RPE cells were enriched for genes of metabolic processes, including ATP synthesis, most likely due to the high phagocytic load of these cells. In the RPE cells of cluster 2, genes regulating processes associated with cell motility and differentiation, apparently involved in the response to environmental changes, predominated. In the RPE cells of cluster 3, processes associated with mRNA processing and splicing and melanin biosynthesis predominated, while in the RPE cells of cluster 4, catalytic processes, as well as peptidase and hydrolase activity, were most prominent. Cluster 5 is the smallest cluster of mice RPE cells, and cell functionality in this cluster has been linked with muscle-related processes that are most likely associated with the epithelial–mesenchymal transition (EMT) and cyclic guanosine monophosphate- (cGMP-) mediated signaling [ 26 ]. Functional similarities have been found between human RPE cell subpopulations and mouse RPE clusters ( Table 3 ). In addition, similarities in gene expression changes during the development of human and mouse RPE were revealed. Specific genes showing an increased expression in the early developmental stages of human fetal RPE and mouse RPE cluster C1 (mouse RPE stem cells) include the following:  DCT/Dct ,  PAX6/Pax6 ,  ID3/Id3 , and  MDK/Mdk ; the genes with a decreased expression include the following:  TTR/Ttr ,  RPE65/RPE65 , and  LRAT/Lrat  [ 53 , 67 ]. Based on the analysis of  Id3  expression in mouse RPE stem cells (C1) and developing human RPE cells, a hypothesis has been proposed about the existence of stem cells in the macular region of the adult human eye [ 67 ]. The results of studies obtained from the RPE and retina of mice cannot be directly transferred to humans. In the central part of the retina in mice, in contrast to humans and other primates, there is no clearly defined macular region that is enriched with cone photoreceptors and that has increased visual acuity, and there is no peripheral ring of cones [ 54 , 68 , 69 ]. Mice do not have a macular RPE cell subpopulation, as we understand it in humans."
+   }
+  ]
+ },
+ "CS-21": {
+  "unit_id": "PEC-0208@r2",
+  "pmid": "41595581",
+  "gene": "GNAT1",
+  "n_chunks_total": 34,
+  "n_gene_chunks": 1,
+  "passages": [
+   {
+    "label": "C1",
+    "section": "3. Results > 3.6. Cell-Type-Specific Molecular Responses to the PRPF31 Mutation in ROs Drive Early Müller Glial Activation and Progressive Retinal Degeneration",
+    "chunk_type": "paragraph",
+    "text": "For instance, control cones expressed robust levels of cone opsins ( OPN1MW/LW  for medium/long-wavelength opsins), cone transducin ( GNAT2 ) [ 76 ], cone arrestin ( ARR3 ), phosphodiesterase subunits ( PDE6C ,  PDE6H ) [ 77 , 78 ], cyclic nucleotide-gated channel subunits ( CNGA3 ,  CNGB3 ) [ 79 , 80 , 81 ], other cone-specific proteins like  GUCA1B/1C  [ 82 ],  GNGT2  [ 83 ],  GRK7 , and the cone nuclear receptor  RORA  [ 84 ] ( Figure 6 G). In contrast, DEG analysis on  PRPF31 -ROs cones at D285 showed downregulation of nearly all cone opsin and phototransduction markers ( Figure 6 G). Intriguingly, at an earlier stage (D85) the mutant cones transiently upregulated certain cone developmental regulators—notably the nuclear hormone receptors  RXRγ  [ 85 ] (retinoid X receptor gamma) and  TRβ2  [ 86 , 87 , 88 ] (thyroid hormone receptor beta-2) ( Figure 6 G). Rod photoreceptors were even more severely affected by the  PRPF31  mutation. In healthy ROs at D285, rods exhibited robust expression of canonical rod phototransduction markers—including  RHO  [ 89 ], rod transducin  GNAT1  [ 90 ], rod arrestin  SAG  [ 90 ], the α and β subunits of the rod cGMP-gated channel ( CNGA1 ,  CNGB1 ) [ 79 ], the rod phosphodiesterase subunits  PDE6A ,  PDE6B ,  PDE6G , [ 77 , 91 ], and the rod-specific G-protein  GNGT1  [ 90 ] ( Figure 6 H). Additionally, control rods showed strong expression of rod differentiation transcription factors  NRL  and  NR2E3 , as well as calcium-binding protein  RCVRN  [ 34 , 35 ]—a coordinated gene expression profile indicating normal rod maturation and phototransduction capacity. In  PRPF31 -RO derived rods, however, these photoreceptor transcripts failed to be maintained. By day 285, all of the aforementioned rod-specific genes were dramatically downregulated in mutant organoids relative to controls, consistent with widespread rod photoreceptor degeneration ( Figure 6 H). In fact, the scRNAseq data are consistent with our previous molecular assays: for example,  RHO  qRT-PCR mRNA expression was undetectable by ~D250 in  PRPF31 -ROs, and immunostaining revealed a stark loss of RHO +  and ARR3 +  cells in the  PRPF31 -ROs ( Figure 3 )."
+   }
+  ]
+ },
+ "CS-22": {
+  "unit_id": "PEC-0214@r3",
+  "pmid": "38705389",
+  "gene": "NETO1",
+  "n_chunks_total": 34,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-23": {
+  "unit_id": "PEC-0221@r2",
+  "pmid": "32555229",
+  "gene": "GAD1",
+  "n_chunks_total": 39,
+  "n_gene_chunks": 1,
+  "passages": [
+   {
+    "label": "C1",
+    "section": "Results > Classification and identification of retinal cell types > Amacrine cells",
+    "chunk_type": "paragraph",
+    "text": "Most amacrine cells are inhibitory neurons utilizing GABA or glycine as neurotransmitters. By assessing the expression of marker genes for GABAergic (glutamate carboxylase,  GAD1  and  GAD2 ) and glycinergic ( SLC6A9 , encoding the high affinity glycine transporter GLYT1) amacrines 20 , we identified 16 putative GABAergic and 8 putative glycinergic amacrine cell types among a total of 25 types (Fig.  3a,b ). One type (C14) expressed none of these three genes at high levels, and might correspond to a non-GABAergic non-Glycinergic (nGnG) type identified in mouse 21 , 22  . One of the glycinergic types (C17) also expressed  GAD2 , raising the possibility that it uses both transmitters. Several known amacrine types were detected based on key marker genes (Fig.  3d ), including  SLC17A8  for VG3 amacrine (an excitatory type that co-releases glycine and glutamate),  SLC18A3  for cholinergic starburst amacrines, TH for catecholaminergic CAI/CAII amacrines, and  GJD2  for AII amacrines, which mediate transmission of rod signals to RGCs. Those and many other AC types mapped faithfully to macaque types (Fig.  3c ). Many AC types also expressed neuropeptides (bold in Fig.  3d ), with some predominantly in single types (e.g.  NPW  in C7 and  VIP  in C24, and others expressed by multiple types (e.g.  CARTPT  and  PENK ). In several instances, more than one neuropeptide was detected in the same AC type – for example, thyrotropin-releasing hormone ( TRH ) and Natriuretic Peptide B ( NPPB ) in C9, and Proenkephalin ( PENK ) and Cholecystokinin ( CCK ) in C15. Thus, human amacrines appear to use a variety of neurotransmitters and neuromodulators, as has been demonstrated for amacrines in other mammalian and non-mammalian retinas 22  ."
+   }
+  ]
+ },
+ "CS-24": {
+  "unit_id": "PEC-0224@r1",
+  "pmid": "34445064",
+  "gene": "FRMPD4",
+  "n_chunks_total": 250,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-25": {
+  "unit_id": "PEC-0225@r1",
+  "pmid": "34445064",
+  "gene": "TNR",
+  "n_chunks_total": 250,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-26": {
+  "unit_id": "PEC-0231@r4",
+  "pmid": "37156914",
+  "gene": "POU4F1",
+  "n_chunks_total": 62,
+  "n_gene_chunks": 4,
+  "passages": [
+   {
+    "label": "C1",
+    "section": "Results > Integrated multimodal map of retinal neurogenesis",
+    "chunk_type": "paragraph",
+    "text": "We next sought to integrate the sequencing and multiplexed imaging data to generate a multimodal spatial map of human retinal organoid development. We subsetted metacells from each sequencing timepoint, performed high-resolution clustering in the transcriptome space and predicted 4i nuclei type based on correlation between transcript and protein expression (Fig. 4a ). In this way, the transcriptome and accessible chromatin modalities could be integrated with spatially localized nuclei in the 4i dataset, such that each nucleus contains chromatin, mRNA, protein and spatial features (multimodal nuclei; Fig. 4b  and Supplementary Fig. 9a ). Focusing on the developed organoid (39 weeks), we highlight  CRX  and  HES1  expression in PRs and MG, respectively (Fig. 4c ), as well as rod and MG-specific gene regulatory regions (Fig. 4d ). Applied to all sections and timepoints, we could map protein abundance, nuclei location, transcriptome and chromatin accessibility in all tissues, facilitating the spatial exploration of diverse data modalities across time (Fig. 4e  and Supplementary Fig. 9 ). For example, we show that  VSX2  is initially highly expressed in progenitor cells localized toward the outer portion of the early organoid (6–12 weeks) and becomes restricted to BCs localized in the INL in developed organoids (39 weeks) (Fig. 4f,g ). We could resolve the temporal emergence of each neuronal class, observing the transition from multipotent progenitor cells that were distributed throughout the lamina into intermediates and differentiated types that began to stratify over time to the INL and ONL (Fig. 4h,i ). This analysis highlighted the emergence and disappearance of RGCs (marked by  POU4F1 ) around weeks 6–18, a known deficiency of current retinal organoid protocols (Fig. 4h–j ) 13 , 14 , 35 . Fig. 4 Multimodal integration provides a digital organoid representation of human retinal neurogenesis. a , Schematic for integrating accessible chromatin, transcriptome and protein modalities into spatially resolved and segmented nuclei. High-resolution clusters were generated from scSeq data (RNA/ATAC metacells) of the closest matching timepoints to the imaging data. Label transfer was predicted based on correlation of RNA and protein features in sequenced cells and imaged nuclei, respectively. Left UMAP shows timecourse metacell embedding based on transcriptome and colored by cell type with 39-week cells highlighted. Right UMAP shows nuclei embedding based on protein features colored according to label transfer from the transcriptome space. b , Overview and laminar zoom of a representative 39-week retinal organoid colored based on nuclei type assignment from the label transfer. c , d , Representative 39-week organoid nuclei colored based on RNA expression ( c ) or chromatin accessibility ( d ) of markers for PRs ( CRX ,  c ; chr17-81655189–81657223,  d ) or MG ( HES1 ,  c ; chr11-126082119–126083088,  d ). e , Multimodal integration across the other timepoints. Left metacell embedding colored based on indicated timepoint. Right nuclei UMAP colored by label transfer from the transcriptome space."
+   },
+   {
+    "label": "C2",
+    "section": "Results > Integrated multimodal map of retinal neurogenesis",
+    "chunk_type": "paragraph",
+    "text": "f , Timecourse retinal organoids colored based on  VSX2  transcript expression. Boxed inset shows zoom with inner (I) to outer (O) orientation. g , Heat map shows  VSX2  expression densities along the inner–outer and pseudotime axes. Dashed lines demarcate stages (vertical) and the INL (horizontal). 1, 2 and 3 refer to the organoid developmental stage as in Fig. 2e . h , Heat map showing expression of RGCs ( POU4F1 ), MG ( HES1 ) and PR ( CRX ) markers along the inner–outer and pseudotime axes. i , Heat map showing nuclei type abundance densities for the major annotated retinal organoid cell types/states along the inner–outer and pseudotime axes. j , Density plots showing proportion of each annotated nuclei type over the trajectory. Inter., intermediate; Pt, pseudotime; wk, weeks. To evaluate our findings with an orthogonal method, we assessed the transcriptomes represented within spatially resolved nuclei using multiplexed detection of RNA transcripts in situ (single-molecule fluorescence in situ hybridization (FISH); Molecular Cartography). We generated a highly resolved expression map probing 100 genes in retina organoids at 13 weeks and 32 weeks of development (total of 20 sections and eight organoids; Fig. 5 , Supplementary Fig. 10  and Supplementary Table  7 ). Gene expression can be explored across the organoid section and within laminar windows (Fig. 5a,b  and Supplementary Fig. 10a ). We developed a pipeline to segment cell bodies, quantify transcripts within each nucleus and assess heterogeneity between nuclei based on gene expression, which resolved the major retinal cell types at each timepoint (Fig. 5c  and Supplementary Fig. 10b–f ). Using Laminator, we identified architectural variation within each organoid similar to what was observed in the protein expression space (Supplementary Fig. 11a–g ). We compared the measured transcript expression within each retinal window to the predicted transcript expression in the integrated spatiotemporal reconstruction and found that most had the highest correspondence to windows within the nearest previously measured timepoint (Fig. 5d ). We analyzed the correlation between measured and predicted transcript expression across laminar windows and found high correlation between most transcripts (Fig. 5e–g  and Supplementary Fig. 11h ). We also performed a power analysis to assess the ability to discern cell types using this integration. From the scRNA-seq data, we generated clusters at different levels of resolution (L1–L6). Notably, cluster level 1 distinguished each of the major retinal cell populations, and each subsequent cluster segmented each major cell type into further biological or technical states (Fig. 5h ). We then compared inferred gene expression patterns in each multimodal integrated nucleus (containing RNA, chromatin access and protein information) with each cluster within the resolution hierarchy. We found that the integration is robust to at least the L3 hierarchy, and the 4i and FISH-based integrations perform similarly well (Fig. 5i )."
+   },
+   {
+    "label": "C3",
+    "section": "Results > Integrated multimodal map of retinal neurogenesis",
+    "chunk_type": "paragraph",
+    "text": "We searched the multimodal nuclei for transcripts that spatially correlated and anti-correlated with  EPHB2  expression. This analysis identified gene sets enriched in nuclei in  EPHB2 -high and  EPHB2 -low domains, and these genes had high expression in MGs and BCs and lower expression in PRs (Supplementary Fig. 12b,c ). We performed Gene Ontology (GO) term enrichment analysis of genes positively or negatively spatially correlated with  EPHB2 . This revealed general sensory or neuronal terms for genes negatively spatially correlated with  EPHB2 . In contrast, terms of genes positively spatially correlated with  EPHB2  related to metabolism and (axon) development, suggesting that cells high in  EPHB2  might be developmentally active and that some aspects of retinal axon pathfinding mechanisms can be detected in retinal organoids (Supplementary Table  4  and Supplementary Fig. 12d,e ). These data support our previous observation that patterning domains can emerge in retinal organoids, which have an impact on longer-term expression patterns that emerge after weeks in culture. We next used the integrated dataset to explore spatiotemporal features of cell type development, focusing on the emergence and loss of RGCs. We previously observed that RGCs emerge at 6 weeks, become abundant at 12 weeks, but are nearly absent at 18 weeks of development (Fig. 4 ). Nuclei in 6-week organoids could be ordered into a retinal precursor cell (RPC) to RGC differentiation trajectory based on either protein or RNA features (Supplementary Fig. 13a–d ). This ordering revealed gene expression changes during differentiation (Supplementary Fig. 13e,f ), and spatial analysis showed that RGCs accumulate at the organoid inner surface (Supplementary Fig. 13g ), consistent with in vivo observations of RGC development 36 . To understand the loss of RGCs, we established a neighborhood analysis to explore microenvironmental variation in RGC locations. We segmented cell neighborhoods through a 6.5-μm radial extension from each RGC nuclei centroid, and then we searched for heterogeneity among neighborhoods based on annotated features (for example, MTUs, protein, RNA and chromatin access) (Supplementary Fig. 14a ). Clustering and visualizing RGC neighborhoods from 12-week organoids based on MTU profiles in a UMAP embedding identified significant heterogeneity among the RGC neighborhoods (Supplementary Fig. 14b,c ). Inspection of RGC neighborhoods on the images revealed differential location patterns between many of the clusters (Supplementary Fig. 14d ). Interestingly, certain RGC neighborhoods were localized within the interior of the organoid, and nuclei within these neighborhood clusters exhibited cell death features, including intense Hoechst staining and nuclei fragmentation 37 , and other protein and MTU characteristics (Supplementary Fig. 14e–g ). We explored heterogeneity in the transcriptome space and identified two major RGC types, distinguished by the presence and absence of  POU4F1  expression (Supplementary Fig. 14h )."
+   },
+   {
+    "label": "C4",
+    "section": "Methods > Differentiation trajectory and cell neighborhood analysis of RGCs",
+    "chunk_type": "paragraph",
+    "text": "We detected variable transcripts of RGCs by using the Seurat function FindVariableFeatures(). Next, we performed PCA for detected variable features that are also present in the retrieved list of apoptosis-related genes and used the calculated PCA to run Harmony integration accounting for sample groupings. Based on the first 30 dimensions of the Harmony embedding, we assigned clusters with the Seurat functions FindNeighbors() and FindClusters(resolution = 1) and calculated a UMAP embedding. Gene markers of each detected RGC cluster were identified by comparing expression of cells of one cluster to cells of other cluster cell types using the presto package in R for all detected variable features. Cluster markers were selected by combining Benjamini–Hochberg-corrected two-sided Wilcoxon test  P  < 0.05 and AUC > 0.5 criteria. We selected the top 50 markers from this ranking and used DAVID to perform GO term enrichment analysis and KEGG pathway analysis for cluster 6, which was defined by a set of marker genes strongly relating to apoptotic processes (Supplementary Table  5 ). We calculated a score for this detected apoptotic signature by using the Seurat Function AddModuleScore(ctrl = 5) for the top 10 markers of cluster 6. For visualization, we created feature plots of the UMAP embedding for the detected clusters as well as  POU4F1 ,  POU4F2 ,  DDIT3 ,  SCG2 ,  ATF3  and apoptotic module scores of cluster 6."
+   }
+  ]
+ },
+ "CS-27": {
+  "unit_id": "PEC-0234@r5",
+  "pmid": "37749651",
+  "gene": "RLBP1",
+  "n_chunks_total": 232,
+  "n_gene_chunks": 3,
+  "passages": [
+   {
+    "label": "C1",
+    "section": "Results > Assessment of pull-off alone and combined pull-off with immunoprecipitation in naïve retinas",
+    "chunk_type": "paragraph",
+    "text": "Purified RNA from pull-off, pull-off plus immunoprecipitation, and WRC samples were assessed for yield and integrity, as above, and cDNA libraries were generated using the Takeda Smart-Seq HT Kit with 500 pg of purified total RNA as template. Relative to RNA from WRC samples, the astrocytic marker GFAP was enriched by a mean of 11.4-fold after pull-off ( n  = 6) (Fig. 3 a), consistent with our visual assessment of microdissected samples via immunofluorescence and brightfield microscopy revealing non-astrocytic GFAP −  cells to be only sparsely adherent (Fig. 2 c–h). The addition of immunoprecipitation improved overall enrichment still further to 116.2-fold ( n  = 6); this roughly tenfold enrichment from pull-off alone to pull-off plus immunoprecipitation comports well with the depletion of approximately 90% of input RNA by immunoprecipitation, indicating that this process is highly selective for HA-tagged ribosomes from GFAP +  astrocytes. Further corroborating this conclusion, co-staining of GFAP and HA on pull-off isolated tissue shows clear localization of HA to GFAP +  astrocytes (Fig. 3 b–e) and confirms the presence of tagged ribosomes in astrocytic processes (Fig. 3 e′). With regards to markers of non-astrocytes, RT-qPCR results (Fig. 3 a) showed NeuroD1—found predominantly in photoreceptors and interneurons in the outer retina—to be depleted by 77% ( n  = 5) by pull-off alone, with a total reduction in signal of 88% ( n  = 5) achieved by pull-off with immunoprecipitation. The inner retinal marker Pax6 also showed depletion in pull-off plus immunoprecipitation samples, with a net reduction of 68% ( n  = 5) vs WRC. Finally, the Müller cell marker Cralbp/Rlbp1 decreased by 75% ( n  = 4) in pull-off samples and was not detected by immunostaining of microdissected samples (F i g. 3 F–I), indicating their selective removal. We also initially sought to use RT-qPCR to verify the depletion of microglia via the marker Iba-1; however, microglia in the retina are roughly as sparse as astrocytes and perhaps as a consequence, our results were inconclusive (data not shown) [ 33 ]. Immunostaining for Iba-1 on pull-off samples did not detect microglia, however, suggesting significant depletion or elimination by the pull-off itself (Figs. 3 j–m). Lastly, we employed immunostaining and quantitative microscopy to further assess the purity of astrocytes isolated by the pull-off. Although RT-qPCR was our preferred assay for the reasons described above, due to its relative nature it provides only limited information about the extent of astrocyte enrichment. We performed additional imaging to quantify enrichment of astrocytes by pull-off, manually counting total cells and GFAP +  astrocytes in regions midway between the optic nerve head and retinal periphery. Our quantitative assessment of these images identified an average of 60 ± 4 (SEM;  n  = 4) astrocytes per field of view, out of 245 ± 42 (SEM;  n  = 4) total cells, indicating that retinal astrocytes comprised approximately 24.5% of isolated cells."
+   },
+   {
+    "label": "C2",
+    "section": "Table: ",
+    "chunk_type": "table_row",
+    "text": "CRALBP/RLBP1 | F 5′-AGGGTCTTTGTTCACGGAGAT-3’"
+   },
+   {
+    "label": "C3",
+    "section": "Table: ",
+    "chunk_type": "table_row",
+    "text": "CRALBP/RLBP1 | F 5′-AGGGTCTTTGTTCACGGAGAT-3’"
+   }
+  ]
+ },
+ "CS-28": {
+  "unit_id": "PEC-0243@r2",
+  "pmid": "35882847",
+  "gene": "LRAT",
+  "n_chunks_total": 116,
+  "n_gene_chunks": 1,
+  "passages": [
+   {
+    "label": "C1",
+    "section": "Results > Identification of seven RPE subpopulations using supervised classification",
+    "chunk_type": "paragraph",
+    "text": "We previously used scRNA-seq to analyze the transcriptomic signature of a pure human embryonic stem cell-derived culture of RPE cells over 12 months in culture and identified 17 RPE subpopulations of varying levels of maturity 42 . This resource was used to build a prediction model for  scPred , a supervised classification method 47 . While all 17 reference subpopulations were detected in this dataset, five subpopulations had fewer than 20 cells and were excluded from further analysis (Supplementary Table  3 ). Cells from donors with fewer than 20 cells in a subpopulation were also excluded. This left 127,659 cells (54,498 control, 73,161 geographic atrophy cells) distributed among the remaining 7 subpopulations, with cells being classified as “RPE progenitors” (Progenitor RPE) and RPE cells (RPE1-6) (Supplementary Table  1 , Fig. 1 , and Supplementary Data  1 ). A Chi-Squared Test of Independence observed statistically significant differences in the proportions of subpopulations between cases and controls ( X 2  (6,  N  = 127,659) = 3672.4,  P  < 2.2 × 10 −16 , Table  1 ). Post hoc pairwise comparisons revealed that the proportion of all subpopulations except RPE1 differed between cases and controls (Supplementary Table  4 ), and there was also variation in the proportions of subpopulations between individual cell lines (Supplementary Table  5  and Supplementary Fig. 4 ). The transcriptomic variations observed within the RPE subpopulations were reflective of changes in maturity, rather than in cell identity, which is consistent with our previous work 42 . The gene expression pattern of the subpopulations indicates a continuum of differentiation, starting with progenitor cells (Progenitor RPE, expression of genes associated with cell proliferation 42 ), cells that reached an RPE phenotype (RPE1 and RPE2, expression of canonical RPE genes, and genes involved in maturation) and RPE cells with expression of more advanced characteristics (RPE3 to RPE6, the highest expression of canonical RPE genes) (Fig. 1c  and Supplementary Data  1 ), as observed in other studies 48 . The expression of the retinal development marker  PAX6 , known to contribute to RPE melanogenesis 49 , in the RPE subpopulations also suggests a continuing maturation and pigmentation of RPE cells 48  (Fig. 1c ). Various RPE markers were observed in all RPE subpopulations, albeit with different levels of expression, confirming the RPE identity of the cells as well as a continuum of maturation within the culture. These include genes associated with extracellular structure organization ( CST3 ,  EFEMP1 ,  ITGAV ,  CRISPLD1 ,  ITGB8 ), phagocytosis ( GULP1 ), secretion ( SERPINF1 ,  VEGFA ,  ENPP2 ), melanin biosynthesis ( PMEL ,  TTR ,  TYR ,  TYRP1 ,  DCT ), visual cycle ( RPE65 ,  BEST1 ,  RBP1 ,  RLBP1 ,  RGR, LRAT ), and lipid biosynthesis ( PTGDS ) (Fig. 1c  and Supplementary Data  1 ). For instance, the canonical RPE markers  EFEMP1 ,  ITGAV ,  CRISPLD1 ,  ITGB8 ,  GULP1 ,  SERPINF1 ,  VEGFA ,  ENPP2 ,  PMEL ,  TYRP1 ,  DCT,  and  RBP1  were already expressed by RPE1 and RPE2;  TYR ,  BEST1 ,  RLBP1  in RPE1; and  CST3  by RPE2 (Fig."
+   }
+  ]
+ },
+ "CS-29": {
+  "unit_id": "PEC-0247@r1",
+  "pmid": "40598599",
+  "gene": "CNN3",
+  "n_chunks_total": 40,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-30": {
+  "unit_id": "PEC-0252@r5",
+  "pmid": "34599192",
+  "gene": "PTEN",
+  "n_chunks_total": 42,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-31": {
+  "unit_id": "PEC-0253@r2",
+  "pmid": "42149027",
+  "gene": "CAP2",
+  "n_chunks_total": 499,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-32": {
+  "unit_id": "PEC-0254@r5",
+  "pmid": "34599192",
+  "gene": "TDRD7",
+  "n_chunks_total": 42,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-33": {
+  "unit_id": "PEC-0256@r5",
+  "pmid": "39532995",
+  "gene": "ALDH3A1",
+  "n_chunks_total": 28,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-34": {
+  "unit_id": "PEC-0268@r2",
+  "pmid": "34769520",
+  "gene": "KRT15",
+  "n_chunks_total": 568,
+  "n_gene_chunks": 6,
+  "passages": [
+   {
+    "label": "C1",
+    "section": "Table: Changes in Expression of Cell Type Signature Genes in Human.",
+    "chunk_type": "table_row",
+    "text": "KRT15 | −1.32 | 1.07 | −1.95 | Epithelial keratin"
+   },
+   {
+    "label": "C2",
+    "section": "Table: ",
+    "chunk_type": "table_row",
+    "text": "KRT15 | −1.32 | 1.07 | −1.95 | Epithelial keratin"
+   },
+   {
+    "label": "C3",
+    "section": "Table: Changes in Expression of Cell Type Signature Genes in Human.",
+    "chunk_type": "table_row",
+    "text": "KRT15 | −1.32 | 1.07 | −1.95 | Epithelial keratin"
+   },
+   {
+    "label": "C4",
+    "section": "Table: ",
+    "chunk_type": "table_row",
+    "text": "KRT15 | −1.32 | 1.07 | −1.95 | Epithelial keratin"
+   },
+   {
+    "label": "C5",
+    "section": "Table: Changes in Expression of Cell Type Signature Genes in Human.",
+    "chunk_type": "table_row",
+    "text": "KRT15 | −1.32 | 1.07 | −1.95 | Epithelial keratin"
+   },
+   {
+    "label": "C6",
+    "section": "Table: ",
+    "chunk_type": "table_row",
+    "text": "KRT15 | −1.32 | 1.07 | −1.95 | Epithelial keratin"
+   }
+  ]
+ },
+ "CS-35": {
+  "unit_id": "PEC-0271@r3",
+  "pmid": "37443842",
+  "gene": "MUC4",
+  "n_chunks_total": 143,
+  "n_gene_chunks": 2,
+  "passages": [
+   {
+    "label": "C1",
+    "section": "3. Classical and Novel Marker Genes Defining Cell States in the Cornea > 3.2. The Central Corneal Epithelium",
+    "chunk_type": "paragraph",
+    "text": "As compared to the less clearly defined limbal cells, most of these single-cell RNA sequencing studies identified the central cornea epithelial cell type ( Table 2 ). For this, a number of well-characterized membrane proteins, such as  MUC4  and  MUC16 , together with keratins [ 28 , 29 , 30 , 31 , 32 , 33 , 34 ] were used as marker genes, which are linked to corneal diseases. For example, the markers  KRT3  and  KRT12  were used in several studies to annotate stratifying central epithelium, and mutations in these two genes are associated with Meesmann corneal dystrophy ( Table 3 ), a disorder in which the corneal epithelial layer is primarily affected, demonstrating the importance of these marker genes in this corneal layer. In contrast to using common markers for the central epithelial cell type, studies showed consistent but also distinct marker genes to define more specific cell states in the central epithelium [ 28 , 29 , 30 , 31 , 32 , 33 , 34 ]. One consistent marker reported by Collin et al. and Català et al. to annotate basal corneal epithelium is  GJB2 , which is associated with Keratitis–Ichthyosis–Deafness Syndrome ( Table 3 ), a disorder in which the corneal epithelium is affected, likely the basal corneal layer. Marker genes identified exclusively by Collin et al. for basal corneal epithelium include  HES1  and  HES5 , which play roles in maintaining the undifferentiated cell state [ 87 , 88 ]. On the other hand,  ITGB4 ,  HOMER3 , and  GJB6  were uniquely chosen by Català et al. to annotate the basal epithelial cells in humans.  GJB6  has been shown to be a marker for basal corneal epithelium in rats [ 89 ]. Another example of the discrepancy in cell state annotation is wing cells. Wing cells were proposed to reside between the innermost basal layer and the outermost superficial layer of the corneal epithelium, and their function is currently unknown. In two studies, by Català et al. and by van Zyl et al., wing cells were identified using  RARRES1 , which is involved in fatty acid metabolism in epithelial cells [ 90 ], and using  CXCL17 , which is involved in maintaining homeostasis at mucosal barriers [ 91 ], respectively. However, both genes have not been previously described in the cornea, which questions whether wing cells are a biologically distinct cell type or a state within central corneal epithelial cells."
+   },
+   {
+    "label": "C2",
+    "section": "4. Single-Cell RNA Sequencing Applied to Human Corneal Organoids",
+    "chunk_type": "paragraph",
+    "text": "In recent years, researchers have been studying human corneal cells through in vitro differentiation of human embryonic stem cells (hESCs) and induced pluripotent stem cells (iPSCs) into corneal lineages, either as a monolayer (2D) [ 84 , 102 , 103 , 104 , 105 ], or more recently, as multilayer (3D) systems [ 33 , 106 , 107 , 108 ]. Single-cell RNA sequencing is an appealing technique for 2D systems as it allows for the discovery of cellular heterogeneity and evaluation of differentiation efficiencies. However, it is particularly attractive to 3D models, such as corneal organoids, which resemble the organization and composition of the cornea, making it possible to identify the molecular profiles of the different corneal cells and to compare them to in vivo tissue. Although promising, only one study so far has published single-cell RNA sequencing analysis of human corneal organoids: Maiti and colleagues have established and analyzed three corneal organoids generated from induced pluripotent stem cells (iPSCs), cultured for 4 months and compared them to three adult human corneas [ 33 ]. In this study, the main corneal cell types were initially identified both in human corneas and corneal organoids using commonly used marker genes, e.g.,  KRT5  and  KRT14  for epithelial cells,  LUM ,  DCN , and  BGN  for stromal cells, and  TAGLN ,  TCF4 ,  AQP1 , and  COL4A1/2  for endothelial cells. In general, similar cell states within these cell types were identified between human corneas and corneal organoid samples. Some  KRT14 - and  KRT15 -expressing organoid cells also expressed  TP63 , suggesting that these epithelial cells might be limbal stem cells. Likewise, conjunctival cells identified from the organoids expressed the conjunctival markers  MUC1 ,  MUC4 ,  MUC16 , and  MUC20  [ 109 ]. Furthermore, cells identified as corneal endothelial cells in the organoids had a similar transcriptome compared to adult corneal endothelial cells, with expression of  TAGLN ,  AQP1 , and  TCF4 . However, there were some significant differences between organoids and in vivo tissues. First, the contribution of cell types between organoids and human corneas were different: overall, organoids presented more epithelial and endothelial cells, whereas in human corneas more stromal cells were identified. Second, the limbal progenitor marker  GPHA2  was not detected in limbal cells from corneal organoids, whereas it was expressed in cells obtained from the human cornea, consistent with the studies by Collin et al. and Ligocki et al. Third, corneal epithelial cells in organoids expressed low levels of  KRT3  and  KRT12 , whereas they were highly expressed in the human cornea. Fourth,  KERA  expression levels in stromal cells were drastically lower compared to human cornea stromal cells. Fifth,  COL8A1  and  COL8A2  were expressed in relatively low proportions in organoid endothelial cells compared to the in vivo cells. Lastly, corneal organoids seemed to have more actively dividing cells compared to in vivo corneal cells, shown by increased expression of  MKI67 ,  TOP2A , and  CCNA2 ."
+   }
+  ]
+ },
+ "CS-36": {
+  "unit_id": "PEC-0273@r4",
+  "pmid": "30673862",
+  "gene": "CREB1",
+  "n_chunks_total": 256,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-37": {
+  "unit_id": "PEC-0279@r4",
+  "pmid": "42256007",
+  "gene": "CDH11",
+  "n_chunks_total": 137,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-38": {
+  "unit_id": "PEC-0280@r5",
+  "pmid": "42630359",
+  "gene": "PAX6",
+  "n_chunks_total": 53,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-39": {
+  "unit_id": "PEC-0282@r5",
+  "pmid": "42630359",
+  "gene": "SLC4A4",
+  "n_chunks_total": 53,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-40": {
+  "unit_id": "PEC-0287@r3",
+  "pmid": "33646289",
+  "gene": "ZIC1",
+  "n_chunks_total": 28,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-41": {
+  "unit_id": "PEC-0287@r4",
+  "pmid": "41309590",
+  "gene": "ZIC1",
+  "n_chunks_total": 37,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-42": {
+  "unit_id": "PEC-0294@r2",
+  "pmid": "36163311",
+  "gene": "MYLK",
+  "n_chunks_total": 29,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-43": {
+  "unit_id": "PEC-0297@r2",
+  "pmid": "36645183",
+  "gene": "LHX2",
+  "n_chunks_total": 25,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-44": {
+  "unit_id": "PEC-0300@r5",
+  "pmid": "37681863",
+  "gene": "MOG",
+  "n_chunks_total": 64,
+  "n_gene_chunks": 0,
+  "passages": []
+ },
+ "CS-45": {
+  "unit_id": "PEC-0304@r5",
+  "pmid": "37681863",
+  "gene": "MAG",
+  "n_chunks_total": 64,
+  "n_gene_chunks": 0,
+  "passages": []
+ }
+}

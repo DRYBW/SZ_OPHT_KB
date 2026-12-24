@@ -1,0 +1,22 @@
+node	printed	value	source_file	source_field	recompute	source_sha256
+S1	4 files	4	/mnt/D/EyeKB/plans/p0_4_external_run/01_download/DOWNLOAD_RECORD.tsv	rows (excluding header)	count rows of DOWNLOAD_RECORD.tsv	41b09a202561fe5f85b437a0ccc3a65d04a08b6fb29096f6e405273dcefaa705
+S1	544 MB	544266810	/mnt/D/EyeKB/plans/p0_4_external_run/01_download/DOWNLOAD_RECORD.tsv	sum(bytes_actual) / 1e6	sum the bytes_actual column in bytes	41b09a202561fe5f85b437a0ccc3a65d04a08b6fb29096f6e405273dcefaa705
+S2	10 cols	10	/mnt/D/EyeKB/plans/p0_4_external_run/02_audit/A4_rds_meta_cols.tsv	rows	count rows of A4_rds_meta_cols.tsv	6b5d437143b9d91124b047c10cf80980be9f5d44a3262070b3526605253822b9
+S2	celltype 10 levels	10	/mnt/D/EyeKB/plans/p0_4_external_run/02_audit/A4_rds_meta_cols.tsv	col=celltype : n_unique	read the n_unique column for celltype	6b5d437143b9d91124b047c10cf80980be9f5d44a3262070b3526605253822b9
+S2	3 donors	3	/mnt/D/EyeKB/plans/p0_4_external_run/02_audit/A4_rds_meta_cols.tsv	col=orig.ident : n_unique	read the n_unique column for orig.ident	6b5d437143b9d91124b047c10cf80980be9f5d44a3262070b3526605253822b9
+S3	26,628 cells	26628	/mnt/D/EyeKB/plans/p0_4_external_run/03_blind/A4/BUILD_SUMMARY.json	n_obs_blind	json key n_obs_blind	7dec14307bd19e0e26f7f791852d762c28b771a086133e2c278dd3d509da9c0b
+S3	36,601 genes	36601	/mnt/D/EyeKB/plans/p0_4_external_run/03_blind/A4/BUILD_SUMMARY.json	n_var_blind	json key n_var_blind	7dec14307bd19e0e26f7f791852d762c28b771a086133e2c278dd3d509da9c0b
+S3	22,042 truth cells	22042	/mnt/D/EyeKB/plans/p0_4_external_run/03_blind/A4/BUILD_SUMMARY.json	n_truth_cells	json key n_truth_cells	7dec14307bd19e0e26f7f791852d762c28b771a086133e2c278dd3d509da9c0b
+S3	align 100%	100	/mnt/D/EyeKB/plans/p0_4_external_run/03_blind/A4/BUILD_SUMMARY.json	barcode_alignment.rate*100	json path barcode_alignment.rate	7dec14307bd19e0e26f7f791852d762c28b771a086133e2c278dd3d509da9c0b
+S4	C1 0.924	0.924	/mnt/D/EyeKB/plans/p0_4_external_run/04_gate/MODE_GATE.json	arms[A4_CN-v2].query.C1	json arms[A4_CN-v2].query.C1	7a1d0755356ad7d052d416140d5dbcb8493b7dba3d9b43efb5d5c031c0928980
+S4	C2 0.038	0.038	/mnt/D/EyeKB/plans/p0_4_external_run/04_gate/MODE_GATE.json	arms[A4_CN-v2].query.C2	json arms[A4_CN-v2].query.C2	7a1d0755356ad7d052d416140d5dbcb8493b7dba3d9b43efb5d5c031c0928980
+S4	C3 0.828	0.828	/mnt/D/EyeKB/plans/p0_4_external_run/04_gate/MODE_GATE.json	arms[A4_CN-v2].ref.ribo_detection_median	json arms[A4_CN-v2].ref.ribo_detection_median	7a1d0755356ad7d052d416140d5dbcb8493b7dba3d9b43efb5d5c031c0928980
+S5	10 author labels	10	/mnt/D/EyeKB/plans/p0_4_external_run/08_score/LABEL_MAP_A4_v1.meta.json	labels	json labels	f195ca35157cfac02e3c5f107a877d70b27c8541f09cc0dc36717930a286b736
+S5	8 mapped	8	/mnt/D/EyeKB/plans/p0_4_external_run/08_score/LABEL_MAP_A4_v1.meta.json	mapped	json mapped	f195ca35157cfac02e3c5f107a877d70b27c8541f09cc0dc36717930a286b736
+S5	2 unmappable	2	/mnt/D/EyeKB/plans/p0_4_external_run/08_score/LABEL_MAP_A4_v1.meta.json	unmappable	json unmappable	f195ca35157cfac02e3c5f107a877d70b27c8541f09cc0dc36717930a286b736
+S6	N = 18 clusters	18	/mnt/D/EyeKB/plans/p0_4_external_run/08_score/N_FROZEN.json	N_clusters	json N_clusters	bf056c611a624d24cf84b6c55d549c4e576e2f6b72f611aba8d12eed10f0fa2c
+S6	22,042 labelled cells	22042	/mnt/D/EyeKB/plans/p0_4_external_run/08_score/FIVE_CATEGORY.tsv	arm=kb, weight=cell, column denom	FIVE_CATEGORY.tsv row kb/cell denom	0254c56a36b5cb17ef6a355c6ff0ba15578a3815951ea85e5d469e7a4d8bfe59
+S7	kb cluster wide_pct	38.89	/mnt/D/EyeKB/plans/p0_4_external_run/08_score/FIVE_CATEGORY.tsv	arm=kb, weight=cluster, column wide_pct	FIVE_CATEGORY.tsv row kb/cluster wide_pct	0254c56a36b5cb17ef6a355c6ff0ba15578a3815951ea85e5d469e7a4d8bfe59
+S7	tree_cnv2 cluster wide_pct	77.78	/mnt/D/EyeKB/plans/p0_4_external_run/08_score/FIVE_CATEGORY.tsv	arm=tree_cnv2, weight=cluster, column wide_pct	FIVE_CATEGORY.tsv row tree_cnv2/cluster wide_pct	0254c56a36b5cb17ef6a355c6ff0ba15578a3815951ea85e5d469e7a4d8bfe59
+S7	baseline cluster wide_pct	27.78	/mnt/D/EyeKB/plans/p0_4_external_run/08_score/FIVE_CATEGORY.tsv	arm=baseline, weight=cluster, column wide_pct	FIVE_CATEGORY.tsv row baseline/cluster wide_pct	0254c56a36b5cb17ef6a355c6ff0ba15578a3815951ea85e5d469e7a4d8bfe59
+S8	MANIFEST entries	96	/mnt/D/EyeKB/plans/p0_4_external_run/MANIFEST.sha256	non-comment lines	count non-comment lines of MANIFEST.sha256	fe25c5e41ce8e8377ed5d3cd2a7602a9d08987ee7d69d260091aff283ce0eb9d

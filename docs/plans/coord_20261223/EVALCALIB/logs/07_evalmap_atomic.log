@@ -1,0 +1,20 @@
+[evalmap] labels 91 non-empty 86
+kb cluster {'exact': 9, 'predicted_ancestor': 0, 'predicted_descendant': 0, 'incompatible_branch': 4, 'abstain': 3, 'unmappable': 2} wide 9 50.0
+kb cell {'exact': 15424, 'predicted_ancestor': 0, 'predicted_descendant': 0, 'incompatible_branch': 3693, 'abstain': 648, 'unmappable': 2277} wide 15424 69.98
+tree_cnv2 cluster {'exact': 11, 'predicted_ancestor': 2, 'predicted_descendant': 1, 'incompatible_branch': 2, 'abstain': 0, 'unmappable': 2} wide 14 77.78
+tree_cnv2 cell {'exact': 15639, 'predicted_ancestor': 3135, 'predicted_descendant': 103, 'incompatible_branch': 873, 'abstain': 0, 'unmappable': 2292} wide 18877 85.64
+baseline cluster {'exact': 10, 'predicted_ancestor': 0, 'predicted_descendant': 0, 'incompatible_branch': 4, 'abstain': 2, 'unmappable': 2} wide 10 55.56
+baseline cell {'exact': 17070, 'predicted_ancestor': 0, 'predicted_descendant': 0, 'incompatible_branch': 2151, 'abstain': 544, 'unmappable': 2277} wide 17070 77.44
+tree_cnv3 cluster {'exact': 12, 'predicted_ancestor': 0, 'predicted_descendant': 1, 'incompatible_branch': 3, 'abstain': 0, 'unmappable': 2} wide 13 72.22
+tree_cnv3 cell {'exact': 18647, 'predicted_ancestor': 482, 'predicted_descendant': 103, 'incompatible_branch': 518, 'abstain': 0, 'unmappable': 2292} wide 19232 87.25
+
+[cross-check vs evalmap_land readings]
+kb cluster match True {'same': 9, 'sub': 0, 'mism': 4, 'abst': 3, 'unmap': 2} {'same': 9, 'sub': 0, 'mism': 4, 'abst': 3, 'unmap': 2}
+kb cell match True {'same': 15424, 'sub': 0, 'mism': 3693, 'abst': 648, 'unmap': 2277} {'same': 15424, 'sub': 0, 'mism': 3693, 'abst': 648, 'unmap': 2277}
+tree_cnv2 cluster match True {'same': 11, 'sub': 3, 'mism': 2, 'abst': 0, 'unmap': 2} {'same': 11, 'sub': 3, 'mism': 2, 'abst': 0, 'unmap': 2}
+tree_cnv2 cell match True {'same': 15639, 'sub': 3238, 'mism': 873, 'abst': 0, 'unmap': 2292} {'same': 15639, 'sub': 3238, 'mism': 873, 'abst': 0, 'unmap': 2292}
+baseline cluster match True {'same': 10, 'sub': 0, 'mism': 4, 'abst': 2, 'unmap': 2} {'same': 10, 'sub': 0, 'mism': 4, 'abst': 2, 'unmap': 2}
+baseline cell match True {'same': 17070, 'sub': 0, 'mism': 2151, 'abst': 544, 'unmap': 2277} {'same': 17070, 'sub': 0, 'mism': 2151, 'abst': 544, 'unmap': 2277}
+tree_cnv3 cluster match True {'same': 12, 'sub': 1, 'mism': 3, 'abst': 0, 'unmap': 2} {'same': 12, 'sub': 1, 'mism': 3, 'abst': 0, 'unmap': 2}
+tree_cnv3 cell match True {'same': 18647, 'sub': 585, 'mism': 518, 'abst': 0, 'unmap': 2292} {'same': 18647, 'sub': 585, 'mism': 518, 'abst': 0, 'unmap': 2292}
+ALL MATCH

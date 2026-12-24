@@ -1,0 +1,16 @@
+vol	compare	direction	net_decline	loss_total	gain_total	loss_subsumed_to_incompatible_branch	loss_exact_to_subsumed	loss_exact_to_incompatible_branch	loss_correct_to_unmappable	loss_from_epithelial_leaf	loss_into_new_corneal_leaves	loss_other_leaf_boundary	top_leaf_transition	main_cause_label
+CX13_central_cornea	CN-v2->CN-v4_R1	wide	-7864	7962	98	1392		16	6554	7893	6554	68	epithelial cell->Corneal_superficial_TDC (5504; truth=corneal epithelial cell)	epithelial_leaf_reorg_into_new_corneal_leaves
+CX16_tabula_sapiens_eye	CN-v2->CN-v4_R1	wide	-4117	4363	246	31		64	4268	4212	4268	85	epithelial cell->Corneal_superficial_TDC (3203; truth=corneal epithelial cell)	epithelial_leaf_reorg_into_new_corneal_leaves
+PRE_OA-D002	CN-v2->CN-v4_R1	wide	-3927	4123	196	57		115	3951	3701	3951	171	epithelial cell->Corneal_superficial_TDC (1847; truth=epithelial cell)	epithelial_leaf_reorg_into_new_corneal_leaves
+CX12_ocular_surface_snRNA	CN-v2->CN-v4_R1	wide	-1854	2825	971	61		546	2218	2129	2218	545	epithelial cell->Corneal_superficial_TDC (1141; truth=epithelial cell)	epithelial_leaf_reorg_into_new_corneal_leaves
+CX13_TM_corneal_scleral	CN-v2->CN-v4_R1	wide	-920	1871	951	293		388	1190	1408	1190	454	epithelial cell->Corneal_superficial_TDC (859; truth=corneal epithelial cell)	epithelial_leaf_reorg_into_new_corneal_leaves
+CX10_hiPSC_RPE	CN-v2->CN-v4_R1	wide	-674	777	103	622		0	155	777	155	0	epithelial cell->smooth muscle cell (415; truth=retinal pigment epithelial cell)	epithelial_leaf_reorg_other_targets
+PRE_OA-D004	CN-v2->CN-v4_R1	wide	-456	955	499	533		231	191	657	191	298	epithelial cell->smooth muscle cell (214; truth=non-pigmented ciliary epithelial cell)	epithelial_leaf_reorg_other_targets
+CX07_iPSC_organoid_POAG	CN-v2->CN-v4_R1	wide	-347	434	87	182		0	252	434	252	0	epithelial cell->Corneal_basal_lTAC (205; truth=retinal pigment epithelial cell)	epithelial_leaf_reorg_into_new_corneal_leaves
+PRE_GSE199013	CN-v2->CN-v4_R1	wide	-216	1382	1166	230		191	961	989	961	387	epithelial cell->Corneal_superficial_TDC (782; truth=corneal epithelial cell)	epithelial_leaf_reorg_into_new_corneal_leaves
+CX17_mouse_retina_all	CN-v2->CN-v4_R1	wide	-55	140	85	139		0	1	1	1	138	capillary endothelial cell->B cell (133; truth=endothelial cell)	other_leaf_boundary_shift_not_new_corneal
+CX08_RPE_choroid_scRNA	CN-v2->CN-v4_R1	wide	-53	525	472	103		409	13	53	13	472	endothelial cell of venule->capillary endothelial cell (151; truth=endothelial cell of venule)	other_leaf_boundary_shift_not_new_corneal
+CX01_retina_snRNA	CN-v2->CN-v4_R1	wide	-45	89	44	89		0	0	1	0	88	macrophage->monocyte (52; truth=microglial cell)	other_leaf_boundary_shift_not_new_corneal
+PRE_OA-D001	CN-v2->CN-v4_R1	wide	-30	82	52	81		0	1	2	1	80	macrophage->B cell (79; truth=microglial cell)	other_leaf_boundary_shift_not_new_corneal
+CX04_cowan_organoid	CN-v2->CN-v4_R1	wide	-2	2	0	1		0	1	2	1	0	epithelial cell->Corneal_basal_lTAC (1; truth=retinal pigment epithelial cell)	epithelial_leaf_reorg_into_new_corneal_leaves
+CX13_lens	CN-v2->CN-v4_R1	wide	-1	1	0	1		0	0	1	0	0	epithelial cell->corneal endothelial cell (1; truth=anterior lens cell)	epithelial_leaf_reorg_other_targets

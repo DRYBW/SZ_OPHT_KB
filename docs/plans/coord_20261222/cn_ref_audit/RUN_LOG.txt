@@ -1,0 +1,35 @@
+# R10 CN-v2 参考标签审计  run_at=2026-12-22T17:23:00
+[ref] /mnt/D/EyeKB/plans/refmap_plan_20261201/cn_ref_v2.h5ad n_obs=22869 n_var=35468 sha256=9bfe746744dcc2c31710d52405207ceb26db6174bd1aab49a0207d91bbd10522
+[ref] 19叶表 -> CN_REF_V2_PER_LEAF.tsv  总=22869  叶数=19
+[ref] 满1500上限的叶数=14
+[ref] study 计数: {'chen_limbus': 11664, 'chen_sclera': 5850, 'chen_cornea': 3697, 'chen_snrna': 1240, 'sanes_cornea_GSE199013': 202, 'chen_pub_GSE153515': 158, 'sanes_csw_GSE199013': 58}
+[ref] majorclass 计数: {'Endothelium': 5309, 'Immune Cells': 3712, 'Epithelium': 3000, 'Fibroblasts': 3000, 'Schwann Cells': 1848, 'Melanocytes': 1500, 'Pericytes': 1500, 'Smooth Muscle Cells': 1500, 'Corneal Endothelium': 1500}
+[ref] donor_id 唯一数=45
+[ref] author_cell_type 保留：nulls=0  各叶 author 层数={"Schwann cell": 1, "capillary endothelial cell": 1, "conjunctival epithelial cell": 3, "corneal endothelial cell": 2, "endothelial cell of lymphatic vessel": 1, "endothelial cell of venule": 2, "epithelial cell": 7, "fibroblast": 4, "keratocyte": 1, "lymphocyte": 1, "macrophage": 1, "melanocyte": 1, "pericyte": 1, "smooth muscle cell": 1, "endothelial cell of artery": 1, "mast cell": 1, "myelinating Schwann cell": 1, "monocyte": 1, "B cell": 1}
+[cap] chen 池 供者=28 dev20=20；18叶理论上限=27000 实测v1=21369 欠量=5631；未满上限叶=5
+[cap] 未满1500的叶: endothelial cell of artery:809; mast cell:433; myelinating Schwann cell:348; monocyte:142; B cell:137
+[cap] 19叶若全部满上限 = 28500；实际 22869 = v1(21369) + CE(1500)
+[cap] 逐叶实测==min(可用,1500) 断言: 比对 18 叶, 不符 0
+[scan] 命中行:               source               study              col  n_cells  n_goblet_contains  n_goblet_exact  n_corneal_epithelial_cell
+0f7d022a_snrna_sanes                 ALL author_cell_type   147484                312               0                          0
+0f7d022a_snrna_sanes sanes_csw_GSE199013 author_cell_type    23324                312               0                          0
+0f7d022a_snrna_sanes                 ALL        cell_type   147484                312               0                          0
+0f7d022a_snrna_sanes sanes_csw_GSE199013        cell_type    23324                312               0                          0
+0f7d022a_snrna_sanes                 ALL       majorclass   147484                312               0                          0
+0f7d022a_snrna_sanes sanes_csw_GSE199013       majorclass    23324                312               0                          0
+0f7d022a_snrna_sanes                 ALL     public_label   147484                289               0                          0
+0f7d022a_snrna_sanes sanes_csw_GSE199013     public_label    23324                289               0                          0
+[src-D002] chen 四研究 cell_type='epithelial cell' = 175253 / 28 供者（角膜+角膜缘上皮被合并到此粗标签）
+[src-D002] 其 author_cell_type 细分: {"Corneal_superficial_TDC": 59364, "Corneal_suprabasal_PMC": 41108, "Limbus_basal_LSC/LPC": 24005, "Limbus_suprabasal_eTAC_ConjFate": 16346, "Limbus_suprabasal_eTAC_CorFate": 15193, "Limbus_superficial_TDC_like": 14499, "Corneal_basal_lTAC": 4738}
+[src-D002] 四研究 cell_type 水平数: 18 含 corneal epithelial cell? False 含 goblet? False
+[src-0f7d] goblet = 312 细胞 / 3 供者 / 研究 Counter({'sanes_csw_GSE199013': 312})
+[src-0f7d] goblet 供者明细: [{'study': 'sanes_csw_GSE199013', 'donor': 'Hu0216', 'n_cells': 50}, {'study': 'sanes_csw_GSE199013', 'donor': 'Hu0220', 'n_cells': 211}, {'study': 'sanes_csw_GSE199013', 'donor': 'Hu0235', 'n_cells': 51}]
+[src-0f7d] cell_type='epithelial cell' = 81904，author 细分: {"Epi-TDC": 50366, "Epi-PMC": 23875, "Epi-TDC/PMC": 4174, "Epi-TAC": 1770, "Limbus_Epi": 1719}
+[src-0f7d] goblet public_label: {"Goblet": 287, "VascEndo": 17, "Conj_Epi-Wing": 4, "Macrophage": 1, "K_Epi-Wing": 1, "Conj_Melanocyte": 1, "K_Epi-Basal": 1}
+[src-0f7d] goblet 供者与 cn_ref_v2 供者交集: ['Hu0216', 'Hu0220', 'Hu0235']（goblet 共 3 供者）
+[src-0f7d] author×cell_type 已落 SOURCE_0F7D_AUTHOR_X_CELLTYPE.tsv；典型错配: Corneal_Superficial_Epi 落在 cell_type={'corneal endothelial cell': 5330}
+[mk] 落点=/mnt/D/EyeKB/plans/refmap_plan_20261201/cn_ref_markers_v2/reference_markers.h5 sha=a4f717ba8e6404229f8b82caba1cbfdc96828b8ef724a2a83e77e658573a89ec n_pairs=171
+[mk] 生成自 precomputed_path=/mnt/D/EyeKB/plans/refmap_plan_20261201/precomp_cn_v2.h5 timestamp=2026-12-01-23-52-27
+[mk] 叶数=19 叶表=['B cell', 'Schwann cell', 'capillary endothelial cell', 'conjunctival epithelial cell', 'corneal endothelial cell', 'endothelial cell of artery', 'endothelial cell of lymphatic vessel', 'endothelial cell of venule', 'epithelial cell', 'fibroblast', 'keratocyte', 'lymphocyte', 'macrophage', 'mast cell', 'melanocyte', 'monocyte', 'myelinating Schwann cell', 'pericyte', 'smooth muscle cell']
+[mk] A4 tree 臂引用：markers=/mnt/D/EyeKB/plans/refmap_plan_20261201/cn_ref_markers_v2/reference_markers.h5 precomp=/mnt/D/EyeKB/plans/refmap_plan_20261201/precomp_cn_v2.h5
+[mk] A4 tree_id=CN-v2 markers_declared_stats=/mnt/D/EyeKB/plans/refmap_plan_20261201/precomp_cn_v2.h5

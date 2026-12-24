@@ -1,0 +1,5 @@
+arm	cluster	truth_cl	pred_cl	atomic_relation	direction	isa_hops	isa_path	path_names	in_weighted_reading	hop_cap_1_effect
+tree_cnv2	0	CL:0000575	CL:0000066	predicted_ancestor	we_coarser (pred = ancestor of truth)	2	CL:0000575 <- CL:0000076 <- CL:0000066	corneal epithelial cell <- squamous epithelial cell <- epithelial cell	yes	would flip to incompatible_branch (wide loss) at cap<=1
+tree_cnv2	16	CL:0000738	CL:0000235	predicted_descendant	we_finer (pred = descendant of truth)	2	CL:0000235 <- CL:0000145 <- CL:0000738	macrophage <- professional antigen presenting cell <- leukocyte	yes	would flip to incompatible_branch (wide loss) at cap<=1
+tree_cnv3	16	CL:0000738	CL:0000235	predicted_descendant	we_finer (pred = descendant of truth)	2	CL:0000235 <- CL:0000145 <- CL:0000738	macrophage <- professional antigen presenting cell <- leukocyte	yes	would flip to incompatible_branch (wide loss) at cap<=1
+tree_cnv2	3	CL:0000575	CL:0000066	predicted_ancestor	we_coarser (pred = ancestor of truth)	2	CL:0000575 <- CL:0000076 <- CL:0000066	corneal epithelial cell <- squamous epithelial cell <- epithelial cell	yes	would flip to incompatible_branch (wide loss) at cap<=1

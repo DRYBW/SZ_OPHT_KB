@@ -1,0 +1,83 @@
+/home/ubuntu/.conda/envs/pipeline_env/lib/python3.10/site-packages/anndata/_core/anndata.py:1758: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+/home/ubuntu/.conda/envs/pipeline_env/lib/python3.10/site-packages/anndata/_core/anndata.py:1758: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+{
+ "status": "ok",
+ "mode": "adata",
+ "tree_id": "CN-v3",
+ "rng_seed": 20261201,
+ "n_cells": 26628,
+ "top1": "conjunctival epithelial cell",
+ "runner_up": "epithelial cell",
+ "raw": {
+  "p_top1": 0.7892797055730809,
+  "p_top1_mean_aggregate": 0.7841770467177407,
+  "p_major": 0.993033273246207,
+  "off_tree_p": 0.006966726753792951,
+  "mean_avg_correlation": 0.4029634903533826,
+  "p_top1_min": 0.29,
+  "p_top1_max": 1.0,
+  "sum_p_top1": 21016.94,
+  "sum_p_major": 26442.49
+ },
+ "cell_top1_counts": {
+  "conjunctival epithelial cell": 16404,
+  "corneal endothelial cell": 5,
+  "corneal epithelial cell": 5479,
+  "endothelial cell": 76,
+  "endothelial cell of lymphatic vessel": 12,
+  "epithelial cell": 4104,
+  "fibroblast": 50,
+  "keratocyte": 41,
+  "lymphocyte": 40,
+  "macrophage": 89,
+  "melanocyte": 138,
+  "pericyte": 2,
+  "smooth muscle cell": 7,
+  "transit amplifying cell": 181
+ },
+ "tree_levels": [
+  "majorclass",
+  "cell_type"
+ ],
+ "input_digest": "348b5e1c975b46693528ee38bd61cc362f5f26c2009de34eabd5396ceeba7717",
+ "p_top1": 0.7893,
+ "p_top1_def": "mean bootstrapping_probability at this level across cells (a single cell gives that cell's probability)",
+ "off_tree_p": 0.007,
+ "off_tree_p_def": "1 - mean majorclass bootstrapping_probability (same definition as the adata channel of the routing layer)",
+ "runner_up_def": "modal runner_up_assignment[0] among cells whose top1 is the call (ties broken alphabetically)",
+ "result_hash": "948495d7bb5365a16d92c5aa59b82e09e2096f77c6fbad5d21f03a94495e4e81",
+ "engine": {
+  "rng_seed": 20261201,
+  "params": {
+   "normalization": "raw",
+   "bootstrap_iteration": 100,
+   "bootstrap_factor": 0.5,
+   "min_markers": 10,
+   "n_runners_up": 5,
+   "algorithm": "hierarchical",
+   "n_per_utility": 30
+  },
+  "n_processors": 8,
+  "precomp": "/mnt/D/EyeKB/plans/cornea_on_gap_20261207/precomp_CN-v3.h5",
+  "markers": "/mnt/D/EyeKB/plans/cornea_on_gap_20261207/cn_v3_refmarkers/reference_markers.h5",
+  "markers_declared_stats": "precomp_CN-v3.h5"
+ },
+ "input": {
+  "n_cells": 26628,
+  "n_genes": 36601,
+  "input_max": 15492.0,
+  "input_norm": "input_max>30 -> converted from counts to log2CPM",
+  "input_digest": "348b5e1c975b46693528ee38bd61cc362f5f26c2009de34eabd5396ceeba7717"
+ },
+ "timings": {
+  "query_markers_s": 3.2201,
+  "from_specified_markers_s": 19.2195,
+  "engine_s": 22.4396,
+  "total_s": 48.1194
+ },
+ "workdir": "/mnt/D/EyeKB/plans/p0_4_external_run/06_tree/A4_CN-v3/work",
+ "map_json": "/mnt/D/EyeKB/plans/p0_4_external_run/06_tree/A4_CN-v3/work/map.json",
+ "id_match": "exact"
+}

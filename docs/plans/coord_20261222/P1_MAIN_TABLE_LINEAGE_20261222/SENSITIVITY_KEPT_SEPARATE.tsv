@@ -1,0 +1,13 @@
+arm	arm_role	reading_id	reading_label	weight	denom	n_same_cl	n_subsumed	n_mismatch	n_abstain	n_unmappable	wide_n	wide_pct	strict_n	strict_pct	coverage_pct	changed_clusters	delta_same_cl	delta_wide_n	subsumed_direction	is_main_track	note
+kb	primary_sensitivity_arm	R0	main_frozen_track (as scored, for reference)	cluster	18	7	0	4	3	4	7	38.89	7	38.89	61.11		0	0		YES	main track (preregistered; not changed by this file)
+kb	primary_sensitivity_arm	R0	main_frozen_track (as scored, for reference)	cell	22042	7615	0	3673	8532	2222	7615	34.55	7615	34.55	51.21		0	0		YES	main track (preregistered; not changed by this file)
+kb	primary_sensitivity_arm	R1	parent identity treated as same_cl	cluster	18	9	0	4	3	2	9	50.0	9	50.0	72.22	4,9	2	2		NO	non-preregistered parallel reading; main track unchanged
+kb	primary_sensitivity_arm	R1	parent identity treated as same_cl	cell	22042	15424	0	3693	648	2277	15424	69.98	15424	69.98	86.73	4,9	7809	7809		NO	non-preregistered parallel reading; main track unchanged
+kb	primary_sensitivity_arm	R2	single column: subsumed=we_coarser (strict unchanged)	cluster	18	7	2	4	3	2	9	50.0	7	38.89	72.22	4,9	0	2	we_coarser	NO	non-preregistered parallel reading; main track unchanged
+kb	primary_sensitivity_arm	R2	single column: subsumed=we_coarser (strict unchanged)	cell	22042	7615	7809	3693	648	2277	15424	69.98	7615	34.55	86.73	4,9	0	7809	we_coarser	NO	non-preregistered parallel reading; main track unchanged
+baseline	auxiliary_same_artifact	R0	main_frozen_track (as scored, for reference)	cluster	18	5	0	4	2	7	5	27.78	5	27.78	50.0		0	0		YES	main track of the auxiliary arm
+baseline	auxiliary_same_artifact	R0	main_frozen_track (as scored, for reference)	cell	22042	3102	0	2106	14641	2193	3102	14.07	3102	14.07	23.63		0	0		YES	main track of the auxiliary arm
+baseline	auxiliary_same_artifact	R1	parent identity treated as same_cl	cluster	18	10	0	4	2	2	10	55.56	10	55.56	77.78	4,6,7,8,9	5	5		NO	non-preregistered parallel reading, auxiliary arm; main track unchanged
+baseline	auxiliary_same_artifact	R1	parent identity treated as same_cl	cell	22042	17070	0	2151	544	2277	17070	77.44	17070	77.44	87.2	4,6,7,8,9	13968	13968		NO	non-preregistered parallel reading, auxiliary arm; main track unchanged
+baseline	auxiliary_same_artifact	R2	single column: subsumed=we_coarser (strict unchanged)	cluster	18	5	5	4	2	2	10	55.56	5	27.78	77.78	4,6,7,8,9	0	5	we_coarser	NO	non-preregistered parallel reading, auxiliary arm; main track unchanged
+baseline	auxiliary_same_artifact	R2	single column: subsumed=we_coarser (strict unchanged)	cell	22042	3102	13968	2151	544	2277	17070	77.44	3102	14.07	87.2	4,6,7,8,9	0	13968	we_coarser	NO	non-preregistered parallel reading, auxiliary arm; main track unchanged

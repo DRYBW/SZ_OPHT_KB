@@ -1,0 +1,264 @@
+{
+  "file": "/mnt/D/EyeKB/plans/p0_4_external_run/01_download/B1/97fc8fab-39b6-4a99-b1e2-2c9bf260cc96.h5ad",
+  "bytes": 2472259098,
+  "sha256": "2adadce0a8e8737ff4e53943be9b7cd3628a87380db8357dfa6d036000af512b",
+  "h5_root_keys": [
+    "X",
+    "layers",
+    "obs",
+    "obsm",
+    "obsp",
+    "raw",
+    "uns",
+    "var",
+    "varm",
+    "varp"
+  ],
+  "h5_root_attrs": {
+    "encoding-type": "anndata",
+    "encoding-version": "0.1.0"
+  },
+  "X": {
+    "kind": "group",
+    "subkeys": [
+      "data",
+      "indices",
+      "indptr"
+    ],
+    "attrs": {
+      "encoding-type": "csr_matrix",
+      "encoding-version": "0.1.0",
+      "shape": "[402993  35458]"
+    },
+    "shape": [
+      "402993",
+      "35458"
+    ],
+    "dtype": "float64"
+  },
+  "layers_info": {},
+  "raw_keys": [
+    "X",
+    "var",
+    "varm"
+  ],
+  "raw_X": {
+    "kind": "group",
+    "subkeys": [
+      "data",
+      "indices",
+      "indptr"
+    ],
+    "attrs": {
+      "encoding-type": "csr_matrix",
+      "encoding-version": "0.1.0",
+      "shape": "[402993  35458]"
+    },
+    "shape": [
+      "402993",
+      "35458"
+    ],
+    "dtype": "float32"
+  },
+  "raw_var_keys": [
+    "feature_biotype",
+    "feature_length",
+    "feature_name",
+    "feature_reference",
+    "feature_type",
+    "gene_ids",
+    "gene_symbols"
+  ],
+  "layers": [],
+  "obsm": [
+    "X_umap"
+  ],
+  "varm": [],
+  "uns_keys": [
+    "citation",
+    "cluster_colors",
+    "default_embedding",
+    "is_pre_analysis",
+    "organism",
+    "organism_ontology_term_id",
+    "schema_reference",
+    "schema_version",
+    "title"
+  ],
+  "var_keys": [
+    "feature_biotype",
+    "feature_is_filtered",
+    "feature_length",
+    "feature_name",
+    "feature_reference",
+    "feature_type",
+    "gene_ids",
+    "gene_symbols"
+  ],
+  "obs_keys_h5": [
+    "_index",
+    "assay",
+    "assay_ontology_term_id",
+    "author_cell_type",
+    "cell_type",
+    "cell_type_ontology_term_id",
+    "cluster",
+    "development_stage",
+    "development_stage_ontology_term_id",
+    "disease",
+    "disease_ontology_term_id",
+    "donor_id",
+    "is_primary_data",
+    "observation_joinid",
+    "retina_region",
+    "sample",
+    "self_reported_ethnicity",
+    "self_reported_ethnicity_ontology_term_id",
+    "sex",
+    "sex_ontology_term_id",
+    "suspension_type",
+    "tissue",
+    "tissue_ontology_term_id",
+    "tissue_type"
+  ],
+  "n_obs": 402993,
+  "n_vars": 35458,
+  "var_names_first5": [
+    "ENSG00000243485",
+    "ENSG00000237613",
+    "ENSG00000186092",
+    "ENSG00000239945",
+    "ENSG00000239906"
+  ],
+  "var_names_all_ensembl_like": true,
+  "obs_names_first3": [
+    "EH4251N_TCTGTCGCACCCTGTT-1",
+    "EH4251N_CTGAGGCTCGATAACC-1",
+    "EH4251N_GGTGATTTCTCTCGCA-1"
+  ],
+  "obs_names_joinid_like": true,
+  "label_like_cols": [
+    "cluster",
+    "cell_type_ontology_term_id",
+    "author_cell_type",
+    "cell_type"
+  ],
+  "donor_like_cols": [
+    "donor_id"
+  ],
+  "sample_like_cols": [
+    "sample"
+  ],
+  "donor_ids": [
+    "EH4251",
+    "EH4252",
+    "EH4333",
+    "EH4434",
+    "EH4441",
+    "EH4449",
+    "EH4452",
+    "EH4456",
+    "EH4459",
+    "EH4460",
+    "EH4465",
+    "EH4469",
+    "EH4477",
+    "EH4488",
+    "EH4491",
+    "EH4501",
+    "EH4503",
+    "EH4509",
+    "EH4520",
+    "EH4527",
+    "EH4545",
+    "EH4554",
+    "EH4558",
+    "EH4561",
+    "EH4562",
+    "EH4563",
+    "EH4564",
+    "EH4565",
+    "EH4567",
+    "EH4573"
+  ],
+  "n_donors_with_cells": 30,
+  "n_cell_types_crosstab": 10,
+  "donors_per_cell_type": {
+    "eye photoreceptor cell": 30,
+    "glial cell": 30,
+    "interneuron": 30,
+    "lens epithelial cell": 11,
+    "mesenchymal cell": 30,
+    "retinal bipolar neuron": 28,
+    "retinal blood vessel endothelial cell": 29,
+    "retinal ganglion cell": 30,
+    "retinal pigment epithelial cell": 30,
+    "retinal progenitor cell": 30
+  },
+  "obs_development_stage": {
+    "11th week post-fertilization stage": 159778,
+    "10th week post-fertilization stage": 46259,
+    "9th week post-fertilization stage": 29173,
+    "Carnegie stage 20": 25364,
+    "14th week post-fertilization stage": 24570,
+    "Carnegie stage 18": 21841,
+    "15th week post-fertilization stage": 19601,
+    "12th week post-fertilization stage": 19295,
+    "13th week post-fertilization stage": 17256,
+    "Carnegie stage 21": 17122,
+    "Carnegie stage 19": 16755,
+    "Carnegie stage 22": 5979
+  },
+  "obs_assay": {
+    "10x 3' v3": 402993
+  },
+  "obs_suspension_type": {
+    "nucleus": 402993
+  },
+  "obs_tissue": {
+    "retina": 402993
+  },
+  "obs_tissue_type": {
+    "tissue": 402993
+  },
+  "obs_disease": {
+    "normal": 402993
+  },
+  "obs_sex": {
+    "male": 227110,
+    "female": 175883
+  },
+  "obs_is_primary_data": {
+    "True": 402993
+  },
+  "obs_self_reported_ethnicity": {
+    "unknown": 402993
+  },
+  "obs_has_author_cell_type": true,
+  "obs_has_cell_type_ontology_term_id": true,
+  "obs_all_columns": [
+    "sample",
+    "cluster",
+    "donor_id",
+    "development_stage_ontology_term_id",
+    "sex_ontology_term_id",
+    "self_reported_ethnicity_ontology_term_id",
+    "disease_ontology_term_id",
+    "tissue_type",
+    "tissue_ontology_term_id",
+    "retina_region",
+    "cell_type_ontology_term_id",
+    "assay_ontology_term_id",
+    "suspension_type",
+    "author_cell_type",
+    "is_primary_data",
+    "cell_type",
+    "assay",
+    "disease",
+    "sex",
+    "tissue",
+    "self_reported_ethnicity",
+    "development_stage",
+    "observation_joinid"
+  ]
+}

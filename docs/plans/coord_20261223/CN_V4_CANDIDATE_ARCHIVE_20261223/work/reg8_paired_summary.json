@@ -1,0 +1,139 @@
+{
+ "n_clusters": 150,
+ "n_volumes": 7,
+ "cn_v2_baseline_replay": {
+  "wide": 54,
+  "strict": 47,
+  "wide_pct": 36.0,
+  "strict_pct": 31.33
+ },
+ "cn_v4_R2_conceptfallback": {
+  "wide": 55,
+  "strict": 48,
+  "wide_pct": 36.67,
+  "strict_pct": 32.0
+ },
+ "cn_v4_R1_namemap": {
+  "wide": 54,
+  "strict": 47,
+  "wide_pct": 36.0,
+  "strict_pct": 31.33
+ },
+ "paired_R2": {
+  "n_leaf_changed": 8,
+  "correct_to_wrong_strict": 0,
+  "wrong_to_correct_strict": 1,
+  "correct_to_wrong_wide": 0,
+  "wrong_to_correct_wide": 1
+ },
+ "changed_rows": [
+  {
+   "vol": "CX08_RPE_choroid_scRNA",
+   "cluster": "5",
+   "n_cells": "219",
+   "truth_ct": "retinal pigment epithelial cell",
+   "truth_cl": "CL:0002586",
+   "cnv2_leaf": "smooth muscle cell",
+   "cnv4_leaf": "melanocyte",
+   "cnv2_kind": "off_branch",
+   "cnv4_kind_R1": "off_branch",
+   "cnv4_kind_R2": "off_branch"
+  },
+  {
+   "vol": "CX08_RPE_choroid_scRNA",
+   "cluster": "8",
+   "n_cells": "73",
+   "truth_ct": "retinal pigment epithelial cell",
+   "truth_cl": "CL:0002586",
+   "cnv2_leaf": "smooth muscle cell",
+   "cnv4_leaf": "melanocyte",
+   "cnv2_kind": "off_branch",
+   "cnv4_kind_R1": "off_branch",
+   "cnv4_kind_R2": "off_branch"
+  },
+  {
+   "vol": "CX09_voigt_RPE_choroid",
+   "cluster": "16",
+   "n_cells": "70",
+   "truth_ct": "retinal pigment epithelial cell",
+   "truth_cl": "CL:0002586",
+   "cnv2_leaf": "myelinating Schwann cell",
+   "cnv4_leaf": "smooth muscle cell",
+   "cnv2_kind": "off_branch",
+   "cnv4_kind_R1": "off_branch",
+   "cnv4_kind_R2": "off_branch"
+  },
+  {
+   "vol": "CX13_central_cornea",
+   "cluster": "0",
+   "n_cells": "213",
+   "truth_ct": "basal cell",
+   "truth_cl": "CL:0000646",
+   "cnv2_leaf": "corneal endothelial cell",
+   "cnv4_leaf": "Corneal_suprabasal_PMC",
+   "cnv2_kind": "off_branch",
+   "cnv4_kind_R1": "no_answer",
+   "cnv4_kind_R2": "off_branch"
+  },
+  {
+   "vol": "CX13_central_cornea",
+   "cluster": "1",
+   "n_cells": "158",
+   "truth_ct": "transit amplifying cell",
+   "truth_cl": "CL:0009010",
+   "cnv2_leaf": "corneal endothelial cell",
+   "cnv4_leaf": "Corneal_basal_lTAC",
+   "cnv2_kind": "off_branch",
+   "cnv4_kind_R1": "no_answer",
+   "cnv4_kind_R2": "off_branch"
+  },
+  {
+   "vol": "CX13_central_cornea",
+   "cluster": "5",
+   "n_cells": "156",
+   "truth_ct": "basal cell",
+   "truth_cl": "CL:0000646",
+   "cnv2_leaf": "epithelial cell",
+   "cnv4_leaf": "Corneal_suprabasal_PMC",
+   "cnv2_kind": "off_branch",
+   "cnv4_kind_R1": "no_answer",
+   "cnv4_kind_R2": "off_branch"
+  },
+  {
+   "vol": "CX13_central_cornea",
+   "cluster": "6",
+   "n_cells": "74",
+   "truth_ct": "corneal epithelial cell",
+   "truth_cl": "CL:0000575",
+   "cnv2_leaf": "corneal endothelial cell",
+   "cnv4_leaf": "Corneal_superficial_TDC",
+   "cnv2_kind": "off_branch",
+   "cnv4_kind_R1": "no_answer",
+   "cnv4_kind_R2": "same"
+  },
+  {
+   "vol": "CX13_central_cornea",
+   "cluster": "7",
+   "n_cells": "80",
+   "truth_ct": "basal cell",
+   "truth_cl": "CL:0000646",
+   "cnv2_leaf": "epithelial cell",
+   "cnv4_leaf": "Corneal_suprabasal_PMC",
+   "cnv2_kind": "off_branch",
+   "cnv4_kind_R1": "no_answer",
+   "cnv4_kind_R2": "off_branch"
+  }
+ ],
+ "kind_counts_cnv2": {
+  "off_branch": 96,
+  "pred_ancestor": 10,
+  "same": 37,
+  "pred_descendant": 7
+ },
+ "kind_counts_cnv4_R2": {
+  "off_branch": 95,
+  "pred_ancestor": 10,
+  "same": 38,
+  "pred_descendant": 7
+ }
+}

@@ -1,0 +1,137 @@
+{
+  "v1_rows": 165,
+  "v2_rows": 189,
+  "v1_marker": 84,
+  "v2_marker": 108,
+  "v1_textbook": 81,
+  "v2_textbook": 81,
+  "v1_citations": 3993,
+  "v2_citations": 4690,
+  "v1_empty_chunk": 2429,
+  "v2_empty_chunk": 0,
+  "v1_empty_chunk_geneindex": 2429,
+  "v1_citations_geneindex": 2429,
+  "entries_compared": 84,
+  "frozen_field_mismatches": 41,
+  "pmids_changed": [
+    "membrane::Fibroblast",
+    "k9_ocs::Schwann",
+    "k9_ocs::Conj_epithelium_suprabasal",
+    "antseg_v10::lens epithelial cell",
+    "antseg_v10::lens fiber cell",
+    "antseg_v10::corneal endothelial cell",
+    "antseg_v10::pigmented ciliary epithelial cell",
+    "antseg_v10::non-pigmented ciliary epithelial cell",
+    "antseg_v10::iris pigment epithelial cell",
+    "antseg_v10::progenitor cell",
+    "antseg_v10::oligodendrocyte"
+  ],
+  "mismatch_sample": [
+    [
+      "membrane::Fibroblast",
+      "n_citations 82 -> 86"
+    ],
+    [
+      "membrane::Fibroblast",
+      "citation list length 82 -> 86"
+    ],
+    [
+      "k9_ocs::Schwann",
+      "n_citations 23 -> 31"
+    ],
+    [
+      "k9_ocs::Schwann",
+      "citation list length 23 -> 31"
+    ],
+    [
+      "k9_ocs::Conj_epithelium_suprabasal",
+      "n_citations 33 -> 45"
+    ],
+    [
+      "k9_ocs::Conj_epithelium_suprabasal",
+      "citation list length 33 -> 45"
+    ],
+    [
+      "antseg_v10::lens epithelial cell",
+      "n_citations 120 -> 54"
+    ],
+    [
+      "antseg_v10::lens epithelial cell",
+      "citation list length 120 -> 54"
+    ],
+    [
+      "antseg_v10::lens fiber cell",
+      "n_citations 28 -> 41"
+    ],
+    [
+      "antseg_v10::lens fiber cell",
+      "citation list length 28 -> 41"
+    ],
+    [
+      "antseg_v10::corneal endothelial cell",
+      "n_citations 29 -> 34"
+    ],
+    [
+      "antseg_v10::corneal endothelial cell",
+      "citation list length 29 -> 34"
+    ],
+    [
+      "antseg_v10::pigmented ciliary epithelial cell",
+      "n_citations 95 -> 92"
+    ],
+    [
+      "antseg_v10::pigmented ciliary epithelial cell",
+      "citation list length 95 -> 92"
+    ],
+    [
+      "antseg_v10::non-pigmented ciliary epithelial cell",
+      "citation[0] 35858321 genes_in_text: ['FBN1', 'LRP2', 'MECOM', 'PAX6'] -> ['CACNA1E', 'FBN1', 'LRP2', 'MECOM', 'PAX6']"
+    ],
+    [
+      "antseg_v10::non-pigmented ciliary epithelial cell",
+      "citation[0] 35858321 n_genes_in_text: 4 -> 5"
+    ],
+    [
+      "antseg_v10::non-pigmented ciliary epithelial cell",
+      "citation[0] 35858321 n_chunks_with_gene: 9 -> 11"
+    ],
+    [
+      "antseg_v10::non-pigmented ciliary epithelial cell",
+      "citation[3] pmid 42450352 -> 38670973"
+    ],
+    [
+      "antseg_v10::non-pigmented ciliary epithelial cell",
+      "citation[4] pmid 38670973 -> 38510120"
+    ],
+    [
+      "antseg_v10::non-pigmented ciliary epithelial cell",
+      "citation[5] pmid 38510120 -> 39532995"
+    ]
+  ],
+  "textbook_rows_changed": [],
+  "textbook_rows_changed_n": 0,
+  "new_entries": 24,
+  "new_entries_by_library": {
+    "choroid_v16": 7,
+    "optic_nerve_v12": 3,
+    "retina_dev": 14
+  },
+  "new_entries_zero_citations": [],
+  "new_entries_zero_wiki": [],
+  "v2_entries_with_empty_chunk": [],
+  "built_against_corpus_distinct": [
+    {
+      "chunk_file_sha256": "2e1fa2df4659981097b018978b20a36e886ef34618a64e1163a9b963b3ac08b5",
+      "chunks": 242928,
+      "db": "/mnt/D/OcularKB/ocularkb/rag/literature_db/v2.4.2_2026-09",
+      "retrieval_flags": {
+        "EYEKB_PREPRINT_DEDUP": "0",
+        "EYEKB_SCOPE_EXCLUDE": ""
+      }
+    }
+  ],
+  "v2_rows_without_provenance": 0,
+  "v2_citations_with_chunk_type": 3490,
+  "v2_citations_with_section": 3489,
+  "v2_citations_total": 4690
+}

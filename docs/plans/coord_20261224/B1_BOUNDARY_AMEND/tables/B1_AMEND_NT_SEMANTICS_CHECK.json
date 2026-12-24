@@ -1,0 +1,55 @@
+{
+ "n_samples": 36,
+ "n_donors": 30,
+ "n_cells": 402993,
+ "n_samples_with_N_suffix": 6,
+ "n_samples_with_T_suffix": 6,
+ "N_suffix_all_nasal_only": true,
+ "T_suffix_all_temporal_only": true,
+ "N_suffix_cells": 55287,
+ "T_suffix_cells": 79360,
+ "whole_retina_cells": 268346,
+ "donors_with_both_N_and_T": [
+  "EH4251",
+  "EH4252",
+  "EH4333",
+  "EH4452",
+  "EH4469",
+  "EH4477"
+ ],
+ "disease_values": {
+  "normal": 402993
+ },
+ "disease_onto_values": {
+  "PATO:0000461": 402993
+ },
+ "retina_region_values": {
+  "whole retina": 268346,
+  "temporal retina": 79360,
+  "nasal retina": 55287
+ },
+ "suspension_type_values": {
+  "nucleus": 402993
+ },
+ "assay_values": {
+  "10x 3' v3": 402993
+ },
+ "dev_stage_n": 12,
+ "dev_stage_values": {
+  "11th week post-fertilization stage": 159778,
+  "10th week post-fertilization stage": 46259,
+  "9th week post-fertilization stage": 29173,
+  "Carnegie stage 20": 25364,
+  "14th week post-fertilization stage": 24570,
+  "Carnegie stage 18": 21841,
+  "15th week post-fertilization stage": 19601,
+  "12th week post-fertilization stage": 19295,
+  "13th week post-fertilization stage": 17256,
+  "Carnegie stage 21": 17122,
+  "Carnegie stage 19": 16755,
+  "Carnegie stage 22": 5979
+ },
+ "verdict_nt_semantics": "N/T = nasal/temporal (NAMED_SIDES) — confirmed by sample x retina_region crosstab",
+ "disease_gate_affected": false,
+ "output_tsv": "/mnt/D/EyeKB/plans/coord_20261224/B1_BOUNDARY_AMEND/tables/B1_AMEND_NT_SEMANTICS_SAMPLE_X_REGION.tsv"
+}

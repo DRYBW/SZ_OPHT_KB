@@ -1,0 +1,54 @@
+{
+ "cn_ref_v2_sha256": "9bfe746744dcc2c31710d52405207ceb26db6174bd1aab49a0207d91bbd10522",
+ "cn_ref_v4_sha256": "5545ae1c9660cb7ccd10e41fbf78ee32bbc971e6c5c980fd13916f0e299faea3",
+ "n_cells": 27040,
+ "n_leaves": 22,
+ "n_major": 9,
+ "n_donors": 45,
+ "dev20_donors": [
+  "Atlanta_A230245",
+  "BCM_21_0933",
+  "BCM_21_0999",
+  "BCM_21_3104",
+  "BCM_22_0389",
+  "BCM_22_0485",
+  "BCM_22_0500",
+  "BCM_22_0528",
+  "BCM_22_0698",
+  "BCM_22_0769",
+  "BCM_22_0784",
+  "BCM_22_0890",
+  "BCM_22_0952",
+  "BCM_23_0131",
+  "BCM_23_0222",
+  "BCM_23_0224",
+  "BCM_23_0229",
+  "BCM_23_0358",
+  "BCM_23_0362",
+  "chen_donor1"
+ ],
+ "available": {
+  "Corneal_superficial_TDC": 34927,
+  "Corneal_suprabasal_PMC": 29325,
+  "Corneal_basal_lTAC": 1171,
+  "epithelial cell": 31872
+ },
+ "sampled": {
+  "Corneal_superficial_TDC": 1500,
+  "Corneal_suprabasal_PMC": 1500,
+  "Corneal_basal_lTAC": 1171,
+  "epithelial cell": 1500
+ },
+ "inherited_cells": 21369,
+ "goblet": {
+  "leaf_built": false,
+  "n_cells_in_source": 312,
+  "n_donors": 3,
+  "donors": [
+   "Hu0216",
+   "Hu0220",
+   "Hu0235"
+  ],
+  "reason": "312 cells / 3 donors, all 3 donors already in cn_ref_v2 -> donor-confounded; not built (plan amendment §1)"
+ }
+}

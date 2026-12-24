@@ -1,0 +1,42 @@
+{
+  "schema": "eyekb-eval-version-matrix/1.0",
+  "created": "2026-12-23",
+  "card": "t_711dffd2 (AGENT_ROLE)",
+  "rule": "every reported number must carry the full 8-tuple (or an eval_id from the registry)",
+  "fields": {
+    "predictor_version": "which annotator produced the call (KB default annotator / CN-v2 / CN-v4 / fair marker-overlap baseline / CN-v3 diagnostic)",
+    "reference_tree_version": "which reference tree the predictor used (none for KB/baseline)",
+    "predicted_label_mapping_version": "how predicted labels are turned into CL ids (leaf->CL map for trees; label->CL alignment / EVAL_MAPPING_v1 for label-name predictors)",
+    "truth_label_mapping_version": "how truth labels are turned into CL ids (per-corpus truth map)",
+    "cl_version": "frozen Cell Ontology release + sha256",
+    "relation_criterion": "atomic relation taxonomy + metric definition (and any guard / hop cap)",
+    "evaluation_unit": "cluster / cell / (volume/stratum descriptive only)",
+    "denominator_policy": "what N is and whether abstain/unmappable stay in N"
+  },
+  "non_comparable_examples": [
+    "A4/EVALMAPv1/KB/cluster vs A4/FROZEN/KB/cluster (truth same, evaluation label mapping differs)",
+    "A4/CNv4/CN-v4_R1/cluster vs A4/CNv4/CN-v4_R2/cluster (predicted leaf->CL mapping differs)"
+  ],
+  "two_distinct_interventions": {
+    "EVAL_MAPPING_v1": {
+      "side": "evaluation side (label -> CL alignment used when scoring a label-name predictor)",
+      "affects": "KB arm and fair marker-overlap baseline (their predictions are label names)",
+      "does_not_affect": "tree arms (they predict CL ids via leaf->CL map)",
+      "scope": "91-label candidate universe; 1 production kept_separate label resolved (conjunctival epithelial cell -> CL:1000432); truth map unchanged",
+      "sha256": "e73b1ec681febafd43e722d6ab7243ef5ad68d2d1f7dc88127a148dbda00bf8f"
+    },
+    "CNv4_R1_R2": {
+      "side": "predicted side (reference leaf -> CL id)",
+      "affects": "CN-v4 tree arm only",
+      "scope": "3 new corneal epithelial leaves (Corneal_superficial_TDC / Corneal_suprabasal_PMC / Corneal_basal_lTAC)",
+      "R1": "name-resolution program, same build as CN-v2 leaf map -> the 3 new leaves unresolved (no CL)",
+      "R2": "dev concept fallback: 3 new leaves -> CL:0000575 (declared post-hoc, not a frozen eval mapping)",
+      "truth_map_changed": false
+    }
+  },
+  "forbidden_phrasings": [
+    "unqualified 'strict accuracy' for any of the three historical definitions",
+    "treating EVAL_MAPPING_v1 and CN-v4 R1/R2 as one intervention or adding their effects",
+    "comparing numbers whose 8-tuples differ without saying so"
+  ]
+}

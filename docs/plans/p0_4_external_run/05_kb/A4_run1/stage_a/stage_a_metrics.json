@@ -1,0 +1,63 @@
+{
+ "input": "/mnt/D/EyeKB/plans/p0_4_external_run/03_blind/A4/input_blind.h5ad",
+ "species": "human",
+ "gene_id": {
+  "gene_id_mode": "symbols",
+  "symbol_source": "var_names",
+  "degraded": false,
+  "dedup_dropped_genes": 10,
+  "n_mt_genes": 13
+ },
+ "group_present": false,
+ "qc_pre": {
+  "n_cells": 26628,
+  "n_genes": 36591,
+  "median_genes": 2692.0,
+  "median_pct_mt": 1.5571300983428955
+ },
+ "qc_post": {
+  "n_cells": 26329,
+  "n_genes": 27154,
+  "median_genes": 2706.0,
+  "median_pct_mt": 1.5481832027435303,
+  "removed_lowquality": 297,
+  "removed_doublets": 2,
+  "doublet_rate_kept": 0.0
+ },
+ "thresholds": {
+  "min_genes": 200,
+  "max_pct_mt": 20.0,
+  "min_cells": 3,
+  "expected_doublet_rate": 0.06
+ },
+ "n_samples": 3,
+ "samples": [
+  "Donor2046",
+  "Donor2206",
+  "Donor3748"
+ ],
+ "batch_correction": "harmony",
+ "resolution": 1.0,
+ "n_clusters": 18,
+ "cluster_sizes": {
+  "0": 2369,
+  "1": 757,
+  "2": 139,
+  "3": 1198,
+  "4": 3600,
+  "5": 914,
+  "6": 1247,
+  "7": 3385,
+  "8": 2453,
+  "9": 4826,
+  "10": 1587,
+  "11": 1007,
+  "12": 815,
+  "13": 387,
+  "14": 1220,
+  "15": 200,
+  "16": 125,
+  "17": 100
+ },
+ "seed": 20260929
+}

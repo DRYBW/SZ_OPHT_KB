@@ -1,0 +1,117 @@
+{
+ "_schema": "eyekb-semantic-projection-contract/1.0",
+ "_status": "DESIGN_DRAFT_v1.0 (设计稿，未生效；非 release 件)",
+ "_card": "t_10e03e68",
+ "created": "2026-12-23",
+ "_authority": "gpt-6.3-REVIEWER_LLM 2026-12-23 回执 §2.4（九字段 + 六条规则）与 §2.5（叶名裁决）",
+ "applies_to": {
+  "tree_versions": ["CN-v4（当前开发候选）；契约按 tree_version 绑定，不跨树隐式复用"],
+  "arms": ["KB 默认注释器", "参考树臂（CN-v2 / CN-v4）", "简单 marker 重叠基线", "真值标签（外部卷）"],
+  "policy": "同一份映射件、同一 sha 应用于全部臂与真值侧（R3-5 一致政策），不得逐叶特许"
+ },
+ "row_granularity": "per local leaf (local_leaf_id); 一个 tree_version 的映射文件 = 该树全部叶的行集，缺一行即视为未完成",
+ "fields": {
+  "local_leaf_id": {
+   "type": "string", "required": true, "stable": true,
+   "rule": "稳定、与显示名无关的局部标识；改名不改 id。建议格式 CNV4:L01..（本契约 v1.0 的 22 叶分配见 CL_SEMANTICS_R3/tables/T01_BLIND_LEAF_DOSSIER_22LEAVES.tsv）",
+   "example": "CNV4:L12"
+  },
+  "display_name": {
+   "type": "string", "required": true, "stable": false,
+   "rule": "用户可读名；改名属语义版本变更，必须版本升并留 legacy_display_names 别名",
+   "example": "Limbal epithelial reference group"
+  },
+  "source_author_labels": {
+   "type": "array<object>", "required": true,
+   "items": {"label": "作者标签原文", "n": "整数细胞数", "frac": "占比", "source_layer": "如 D002 obs.author_cell_type"},
+   "rule": "写出作者标签的来源与组成条件；空的叶不得用猜测补（写 [] 并在 leaf_definition 说明）",
+   "example": "[{\"label\":\"Limbus_basal_LSC/LPC\",\"n\":14171,\"frac\":0.445,\"source_layer\":\"D002.obs.author_cell_type\"}]"
+  },
+  "leaf_definition": {
+   "type": "string", "required": true,
+   "rule": "实际包含哪些细胞（判定式/筛选条件 + 细胞数 + n_donors + n_studies）；必须可被独立复算",
+   "example": "cell_type=='epithelial cell' AND author_cell_type NOT IN (Corneal_superficial_TDC, Corneal_suprabasal_PMC, Corneal_basal_lTAC); n=1500 sampled / 31872 in dev-20 pool; 20 donors / 3 studies"
+  },
+  "cl_version": {
+   "type": "object", "required": true,
+   "items": {"release": "releases/2026-06-08", "file": "绝对路径", "sha256": "64 hex", "n_terms": "整数"},
+   "rule": "写明冻结的本体版本与文件 sha（本库内部两套：cl.obo 18914 Term 与 cl-base.obo 3540 Term；必须写清用的是哪一套，并记录另一套的交叉核对结果）",
+   "example": {"release": "releases/2026-06-08", "file": "/mnt/D/EyeKB/plans/all_trees_all_volumes_20261208/bundle/stage/ontology/cl-base.obo", "sha256": "c6274fb65cdf740b983a06b74cb678814249d7f8e580c2ec9de54bf204a2b1c7", "n_terms": 3540}
+  },
+  "cl_anchor": {
+   "type": "string|null (CL:NNNNNNN)", "required": true,
+   "rule": "经审定的规范类型；可为 null（此时 mapping_relation 必为 unresolved）。非空值必须在 cl_version 的冻结文件里可解析、非 obsolete",
+   "example": null
+  },
+  "mapping_relation": {
+   "type": "enum", "required": true,
+   "values": {
+    "exact": "局部叶概念与 cl_anchor 是同一概念（等价）",
+    "local_subtype_projects_to_canonical": "局部叶是 cl_anchor 的更细分类 / 只能支撑到共同父类型者；允许投影但必须保留投影关系，不得写成局部概念等价",
+    "unresolved": "冻结 CL 下没有证据充分的规范类型（fail-closed）；cl_anchor 必须为 null"
+   },
+   "forbidden": ["不得新增取值（如 uncertain_but_probably / 暂定）；确需扩充 ⇒ 契约版本升 vN+1 并全臂重算"],
+   "example": "unresolved"
+  },
+  "qualifiers": {
+   "type": "object", "required": true,
+   "keys": {"layer": "层次（基底层/基底上层/表层 / 状态：干细胞-祖细胞 / 瞬时扩增 / 终末）", "state": "状态（增殖/静息/分化）", "anatomy": "解剖位置（如 corneal limbus / corneo-scleral junction / cornea / conjunctiva）", "other": "其他受控限定"},
+   "rule": "只能写条款内可查证的限定，不写打分相关词；无值写 null 不省略键",
+   "example": {"layer": "mixed (basal + suprabasal + superficial)", "state": "mixed (stem/progenitor + TA + superficial)", "anatomy": "corneal limbus / corneo-scleral junction"}
+  },
+  "mapping_evidence": {
+   "type": "object", "required": true,
+   "items": {"basis": "OBO 版本 + sha + 匹配类型（preferred_name / EXACT_synonym / is_a 链 / 审定记录号）", "is_a_path": "如 cl_anchor → … → 共同祖先（可空）", "adjudication_record_id": "RV-<审定者>-<行号> / TB-<裁定者>-<行号>；未审定时 null", "note": "限制与反证（可空）"},
+   "rule": "非空 cl_anchor 必须有 basis 且可在冻结 OBO 复算；unresolved 也必须写 basis（写明查过什么、为什么不够）",
+   "example": {"basis": "cl.obo 7e19b4ae…(18914 Term) + cl-base.obo c6274fb6…(3540 Term)：4 个作者标签名与叶名均 0 命中；候选 CL:4033093 只覆盖基底 LSC/LPC 44.5%，且其 is_a 链不经 CL:0000066", "is_a_path": null, "adjudication_record_id": "RV-?-12", "note": "不是『类型不存在』的断言"}
+  }
+ },
+ "contract_rules": [
+  {"id": "R3-1", "text": "先按作者标签定义与细胞来源定局部概念，不看预测能否得分", "operational": "每行先填 source_author_labels / leaf_definition，再查 CL；审定者看不到任何卷的得分与簇命中"},
+  {"id": "R3-2", "text": "在冻结 CL 中找最具体、且有充分依据支持的规范类型", "operational": "候选须满足：非 obsolete、命中依据是名称/EXACT 同义/定义的明确说明；不得凭名称相似或数字前缀"},
+  {"id": "R3-3", "text": "只有共同父类型可得支持时允许投影，但保留投影关系，不伪装等价", "operational": "此时 cl_anchor=该共同父类型, mapping_relation=local_subtype_projects_to_canonical；报告用「投影一致」措辞"},
+  {"id": "R3-4", "text": "对全部预测臂、参考树及真值标签应用一致映射政策，不只特许三个新叶", "operational": "一份映射件 + 一个 sha 覆盖全部臂与真值侧；禁 per-arm/per-leaf 例外；变更⇒版本升+全臂重算"},
+  {"id": "R3-5", "text": "映射审定者尽可能不接触各卷得分与正确性变化；无法审定者 fail-closed", "operational": "盲评包按 sha 先锁后开；证据不足⇒unresolved（cl_anchor null），不得挑一个能得分的号"},
+  {"id": "R3-6", "text": "在新外部研究开卷前锁定映射文件与评分代码", "operational": "开卷前把映射件 sha、评分脚本 sha 写进 eval_id / EVAL_VERSION_MATRIX 的 predicted_label_mapping_version；开卷后不得改"}
+ ],
+ "reporting_columns_separate": {
+  "A_canonical_cl_concordance": {
+   "what": "规范 CL 类型一致性",
+   "uses": "cl_anchor 与 truth CL；用 EVALCALIB 原子关系分类（exact / predicted_ancestor / predicted_descendant / incompatible_branch / abstain / unmappable）",
+   "denominator": "双侧均有 cl_anchor 的评价单位；denominator_policy 必须写在 8 元组里",
+   "required_with_relation": "映射为投影（mapping_relation=local_subtype_projects_to_canonical）的单位必须单列，措辞为「投影至规范 CL 类型后一致」"
+  },
+  "B_local_leaf_or_subtype_state_concordance": {
+   "what": "局部叶（细分状态）一致性",
+   "condition": "仅当真值确实提供该粒度（作者标签达到叶级粒度，且粒度预声明）时可评",
+   "if_not_available": "写 not_evaluable (truth lacks leaf granularity)，不得写 0，也不得用规范 CL 一致冒名顶替"
+  },
+  "C_mapping_coverage_projection_unresolved": {
+   "what": "映射覆盖率 / 投影率 / unresolved 率",
+   "leaf_level": {
+    "coverage": "非空 cl_anchor 的叶数 / 22",
+    "projection_rate": "mapping_relation=local_subtype_projects_to_canonical 的叶数 / 22",
+    "unresolved_rate": "mapping_relation=unresolved 的叶数 / 22"
+   },
+   "cell_weighted": "同三项，但权重 = 冻结树参考细胞数（分子=该类叶的参考细胞数之和，分母=参考总会话细胞数）；必须与叶级分开列",
+   "no_threshold": "口径令：不设任何通过线/更低线，只报数"
+  }
+ },
+ "versioning": {
+  "mapping_id_format": "<TREE_ID>__semantic_projection_v<MAJOR>.<MINOR>",
+  "meta_fields": ["mapping_id", "tree_version", "tree_artifact_sha256", "cl_version", "sha256_of_mapping_file", "generation_script_sha256", "adjudication_plan_sha256", "adjudicator_count", "agreement_counts", "unresolved_count", "supersedes", "locked", "locked_at"],
+  "lock_rule": "先锁后开卷：sha256 写入 meta 与 EVAL_VERSION_MATRIX 的 predicted_label_mapping_version；此后任何改动 = 版本升 + 全臂重算 + 旧版本标记 superseded"
+ },
+ "legacy_readings_not_in_this_contract": {
+  "R1": "CN_V4_CANDIDATE_ARCHIVE_20261223/R1_R2_MAPS_20261223/CN-v4__leaf_to_cl.R1_namemap.json —— 名称解析程序读数（程序可比性）",
+  "R2": "…/CN-v4__leaf_to_cl.R2_concept_fallback.json —— 三新叶 → CL:0000575 的 post-hoc 概念投影敏感性读法",
+  "status": "两者都 NOT 是本契约下的 V1.0 审定映射；不得作为 CN-v4 已被独立验证优于 CN-v2 的主证据"
+ },
+ "forbidden_phrasings": [
+  "把投影一致写成局部细分叶被精确验证",
+  "对任一臂单独换映射读法（per-arm exception）",
+  "在算覆盖率/分母时把 unresolved 静默剔除而不在 8 元组 declare",
+  "把 R1 或 R2 称作预注册验证结果",
+  "把本地叶名改叫 CL 已有同名以通过名称解析器"
+ ]
+}

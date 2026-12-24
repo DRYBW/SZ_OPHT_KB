@@ -1,0 +1,16 @@
+# G0-1 批准记录 — P0-4 外部研究完整运行
+
+date: 2026-12-22
+approver: 协调者 AGENT_ROLE（按 PI 常设授权：单件 >1GB 下载才需 PI 逐行批；本批 0.52 GB，未过 1GB 门）
+scope (逐件写):
+  A4 GSE299152（合计 0.52 GB）——
+   1. GSE299152_Donor2046_filtered_feature_bc_matrix.h5
+   2. GSE299152_Donor2206_filtered_feature_bc_matrix.h5
+   3. GSE299152_Donor3748_filtered_feature_bc_matrix.h5
+   4. GSE299152_hCornea.joint.paper.clean.rds
+not approved (PI 逐行批待定):
+  B1 CXG c8cba7d2 主卷 97fc8fab.h5ad（2.47 GB）——未批，不得下载
+notes:
+  - 单流 curl --limit-rate 2M、串行、卷间冷却、断点续传（PI 下载纪律 2026-10-10）
+  - 只下 A4 上述 4 件；不下 Mice*/mCornea*/feature_reference
+  - A4 过不了 OBS 门 → 停手落卡，不得自行改用 B1

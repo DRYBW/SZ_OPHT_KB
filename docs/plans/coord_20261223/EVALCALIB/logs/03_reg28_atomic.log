@@ -1,0 +1,65 @@
+[ok] CX01_retina_snRNA            n=  97319 wide v2=2332 R2=2287 R1=2287
+[ok] CX02_adult_retina            n=  85641 wide v2=2100 R2=2718 R1=2718
+[ok] CX03_retina_multiome         n=  51645 wide v2=95 R2=98 R1=98
+[ok] CX04_cowan_fovea             n=  19768 wide v2=1215 R2=1261 R1=1261
+[ok] CX04_cowan_organoid          n=  43857 wide v2=2 R2=0 R1=0
+[ok] CX04_cowan_periphery         n=  34723 wide v2=2133 R2=2150 R1=2150
+[ok] CX07_iPSC_organoid_POAG      n=  47041 wide v2=482 R2=135 R1=135
+[ok] CX08_RPE_choroid_scRNA       n=  73805 wide v2=45172 R2=45119 R1=45119
+[ok] CX08_RPE_choroid_snRNA       n=  70688 wide v2=37167 R2=37621 R1=37621
+[ok] CX09_voigt_RPE_choroid       n=   4335 wide v2=3748 R2=3754 R1=3754
+[ok] CX10_hiPSC_RPE               n=  56136 wide v2=851 R2=177 R1=177
+[ok] CX11_posterior_eye_atlas     n=  55271 wide v2=25196 R2=26029 R1=26029
+[ok] CX12_ocular_surface_snRNA    n=  37423 wide v2=24789 R2=26893 R1=22935
+[ok] CX13_TM_corneal_scleral      n=  52309 wide v2=35404 R2=35865 R1=34484
+[ok] CX13_central_cornea          n=  37485 wide v2=14137 R2=15653 R1=6273
+[ok] CX13_ciliary_body            n=  34132 wide v2=10099 R2=10253 R1=10253
+[ok] CX13_iris                    n=  57422 wide v2=19756 R2=20086 R1=20086
+[ok] CX13_lens                    n=  13900 wide v2=1 R2=0 R1=0
+[ok] CX14_TM_ciliary_snRNA        n=  78584 wide v2=45935 R2=47343 R1=47343
+[ok] CX15_optic_nerve_all         n=  72266 wide v2=14123 R2=14689 R1=14689
+[ok] CX16_tabula_sapiens_eye      n=  34273 wide v2=25056 R2=24922 R1=20939
+[ok] CX17_mouse_retina_all        n=  72455 wide v2=140 R2=85 R1=85
+[ok] PRE_GSE199013                n=  42901 wide v2=22812 R2=24586 R1=22596
+[ok] PRE_GSE268630                n=  59947 wide v2=0 R2=0 R1=0
+[ok] PRE_OA-D001                  n=  62824 wide v2=2227 R2=2197 R1=2197
+[ok] PRE_OA-D002                  n=  69708 wide v2=63320 R2=62938 R1=59393
+[ok] PRE_OA-D004                  n=  82000 wide v2=60428 R2=59972 R1=59972
+[ok] PRE_OA-D068                  n=  63973 wide v2=162 R2=162 R1=162
+{
+ "CN-v2": {
+  "incompatible_branch": 1052597,
+  "predicted_ancestor": 111215,
+  "n_cells": 1511831,
+  "unmappable_pred": 0,
+  "unmappable_truth": 352,
+  "unmappable_both": 0,
+  "predicted_descendant": 50346,
+  "exact": 297321,
+  "unmappable": 352
+ },
+ "CN-v4_R1": {
+  "incompatible_branch": 1006773,
+  "unmappable": 62302,
+  "predicted_ancestor": 96795,
+  "n_cells": 1511831,
+  "unmappable_pred": 61950,
+  "unmappable_truth": 311,
+  "unmappable_both": 41,
+  "predicted_descendant": 50688,
+  "exact": 295273
+ },
+ "CN-v4_R2": {
+  "incompatible_branch": 1044486,
+  "predicted_ancestor": 96795,
+  "n_cells": 1511831,
+  "unmappable_pred": 0,
+  "unmappable_truth": 352,
+  "unmappable_both": 0,
+  "predicted_descendant": 58191,
+  "exact": 312007,
+  "unmappable": 352
+ }
+}
+hop hist: {"CN-v2": {"-1": 1052949, "3": 29529, "1": 74903, "2": 46785, "0": 297321, "4": 10344}, "CN-v4_R1": {"-1": 1069075, "3": 29005, "1": 75086, "2": 33054, "0": 295273, "4": 10338}, "CN-v4_R2": {"-1": 1044838, "3": 29005, "1": 75086, "2": 40557, "0": 312007, "4": 10338}}
+unmappable side: {"CN-v2": {"truth": 352}, "CN-v4_R1": {"pred": 61950, "truth": 311, "both": 41}, "CN-v4_R2": {"truth": 352}}

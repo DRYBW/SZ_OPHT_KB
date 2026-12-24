@@ -1,0 +1,147 @@
+{
+  "schema": "eyekb-cl-eval-mapping/0.1",
+  "status": "DESIGN_ONLY_NOT_LANDED",
+  "card": "R11 t_c863f298 (KB-CL-EVALMAP, 2026-12-22)",
+  "caliber_line": "口径：与同类/已发表文章相同的统一标准（生信通用），不设更严门槛；严格档只作并列，不得用于承重或判阴性。",
+  "proposed_artifact": {
+    "path_tsv": "/mnt/D/EyeKB/kb/eval_mapping/markers_cl_eval_mapping_v1.0.tsv",
+    "path_meta": "/mnt/D/EyeKB/kb/eval_mapping/markers_cl_eval_mapping_v1.0.meta.json",
+    "path_manifest": "/mnt/D/EyeKB/kb/eval_mapping/markers_cl_eval_mapping_v1.0.MANIFEST.sha256",
+    "immutable": true,
+    "note": "文件名含版本号，不可变；新版本另起文件名并在 meta 里写 supersedes。本卡不创建。"
+  },
+  "frozen_sources": {
+    "production_alignment": {
+      "file": "/mnt/D/EyeKB/kb/markers/markers_cl_alignment_v2_unified.json",
+      "version": "cl-labelmap-unified-v1.3",
+      "generated_at": "2026-10-20",
+      "sha256": "cd05ad71ae779e24e38dfa5074c3517e47baead0ea10c16d6c41eda240d0c93f",
+      "touched_by_this_design": false
+    },
+    "ontology": {
+      "release": "cl/releases/2026-06-08",
+      "file": "/mnt/D/OcularKB/ocularkb/rag/ontology/cl-base.obo",
+      "sha256": "c6274fb65cdf740b983a06b74cb678814249d7f8e580c2ec9de54bf204a2b1c7",
+      "terms_loaded": 3335,
+      "parallel_full_file": "/mnt/D/EyeKB/plans/devline_ont_20261002/downloads/cl.obo",
+      "parallel_full_sha256": "7e19b4aef8e7fe7720b0c4474c6a5b8713c904ea9ab7b7d5d96f2cb28b8fc51f",
+      "parallel_full_terms_loaded": 18703,
+      "parallel_full_usage": "parallel check only; scoring uses cl-base.obo"
+    }
+  },
+  "columns_required": [
+    {
+      "name": "production_label_key",
+      "type": "string",
+      "nullable": false,
+      "unique": true,
+      "description": "生产候选标签键（与 CANDIDATE_SET.tsv 的 class_name 去库前缀后一致；允许同 evaluation_cl_id 多行）"
+    },
+    {
+      "name": "production_cl_id",
+      "type": "string",
+      "nullable": true,
+      "allowed": "empty string or a CL id resolvable in ontology_version",
+      "description": "冻结生产对齐件当前给出的 cl_id（status=mapped 时为该 CL 号；kept_separate / no_match 时为空串）"
+    },
+    {
+      "name": "evaluation_cl_id",
+      "type": "string",
+      "nullable": true,
+      "allowed": "empty string or a CL id resolvable in ontology_version",
+      "description": "评测侧评分用规范 CL 术语；可为 production_cl_id 的继承，也可由独立审定给出（kept_separate 的目标出口）"
+    },
+    {
+      "name": "mapping_status",
+      "type": "enum",
+      "vocab": ["same_as_production", "resolved_by_review", "no_acceptable_cl_mapping", "pending_review", "unresolved_disagreement"],
+      "description": "本行映射的定稿状态（不是评分阶段的预测-真值关系）"
+    },
+    {
+      "name": "mapping_evidence",
+      "type": "string",
+      "nullable": false,
+      "description": "证据串：证据类型 + 来源 + ontology_version + 审定记录号；不得写入任何 A4 结果/得分/簇命中"
+    },
+    {
+      "name": "ontology_version",
+      "type": "string",
+      "description": "冻结 CL 版本标识 + 文件 sha256，如 cl/releases/2026-06-08|cl-base.obo|c6274fb65cdf740b…"
+    },
+    {
+      "name": "reviewer_status",
+      "type": "enum",
+      "vocab": ["pending", "confirmed_2of2", "confirmed_tiebreak", "unresolved"],
+      "description": "独立审定票型/进度；正式冻结版不得有 pending"
+    }
+  ],
+  "columns_optional": [
+    "production_alignment_status",
+    "evaluation_cl_name",
+    "derivation_rule",
+    "isa_path",
+    "source_library",
+    "adjudication_note_id",
+    "supersedes"
+  ],
+  "derivation_rule_vocab": ["identity_carry", "name_exact", "synonym_exact", "parent_term_review", "none"],
+  "final_state_requirements": {
+    "reviewer_status": "no row may be 'pending'",
+    "unresolved_rows": "must be listed individually in the report limitations section; scored as unmappable (fail-closed)",
+    "coverage": {
+      "candidate_rows_total": 91,
+      "breakdown": {"mapped": 79, "no_match": 2, "kept_separate": 1, "not_in_unified_alignment": 9},
+      "source": "04_CANDIDATE_UNIVERSE_WORKLIST.tsv"
+    }
+  },
+  "scoring_relation_rules": {
+    "authoritative_section_in": "02_EVAL_MAPPING_SPEC_v0.1.md §4",
+    "verdict_vocab": ["same_cl", "subsumed_we_coarser", "subsumed_we_finer", "mismatch", "abstain", "unmappable"],
+    "definitions": {
+      "abstain": "no candidate emitted by that arm for the cluster (frozen semantics)",
+      "unmappable": "either side's evaluation_cl_id is empty (incl. no_acceptable_cl_mapping / unresolved_disagreement / pending)",
+      "same_cl": "evaluation_cl_id(truth) == evaluation_cl_id(pred), non-empty",
+      "subsumed_we_coarser": "pred is a strict is_a ancestor of truth (pred -> ... -> truth, >=1 hop) and passes the guard",
+      "subsumed_we_finer": "truth is a strict is_a ancestor of pred (truth -> ... -> pred); direction reported separately; frozen wide definition still counts subsumed",
+      "mismatch": "both sides carry a CL term, not equal, no is_a ancestor-descendant path (incl. guard-blocked coarser cases, flagged separately)"
+    },
+    "edge_basis": "is_a edges only, from the frozen cl-base.obo (read with trailing {qualifier} and ! comment stripped — same as existing load_cl)",
+    "forbidden_basis": [
+      "CL accession numeric prefix",
+      "string/name similarity",
+      "synonym hit alone as a hierarchy basis",
+      "shared ancestor",
+      "part_of / has_part / develops_from / overlaps / adjacent_to or any non-is_a edge",
+      "any use of A4 outcomes/scores/cluster hits as mapping evidence"
+    ],
+    "wide_main_track": "(same_cl + subsumed)/N",
+    "strict_parallel_only": "same_cl/N  (并列，不承重，不判阴性)",
+    "denominator": "unchanged: cluster N=18, cell N=22,042; abstain and unmappable stay in denominator",
+    "layer_convention_note": "frozen score.py uses cluster-level present=bool(raw candidate) and cell-level present=bool(pred_cl) (score.py:226); any re-scoring must replicate this frozen convention to stay row-by-row comparable"
+  },
+  "coarse_ancestor_guard": {
+    "purpose": "prevent credit for a prediction that only lands on an overly broad ancestor",
+    "root_blocklist": ["CL:0000000", "CL:0000255"],
+    "root_blocklist_names": {"CL:0000000": "cell", "CL:0000255": "eukaryotic cell"},
+    "hop_cap": 2,
+    "blocked_vocab": ["subsumed_blocked_root", "subsumed_deep"],
+    "blocked_counted_as": "not counted in wide; reported in a separate column",
+    "parallel_readout_required": "also report the uncapped / unblocked pure-is_a column for audit",
+    "chosen_hop_cap_basis": "all 4 subsumed pairs in A4 are exactly 2 is_a hops (05b_GUARD_HOP_CHECK.tsv); hop_cap=2 changes no A4 number; hop_cap=1 would flip all 4 to mismatch (a tightening, not adopted)"
+  },
+  "arm_symmetry": {
+    "rule": "identical evaluation mapping, relation function, guard and wide/strict definitions apply to kb, tree_cnv2, baseline, and diagnostic tree_cnv3",
+    "must_not": "do not apply the new evaluation mapping to the kb arm only"
+  },
+  "versioning_policy": {
+    "never_edit_frozen_alignment_files": true,
+    "record_map_version_in_every_score_output": true,
+    "a4_reuse_forbidden_for_new_versions": "per review §4.1: revised-version recompute on A4 is exploratory post-hoc, not independent external validation",
+    "cl_release_upgrade_requires_full_readjudication": true
+  },
+  "wording": {
+    "this_is": "evaluation system revision (评测体系修订)",
+    "this_is_not": ["KB capability improvement", "errata", "bug fix"],
+    "see": "06_WORDING_AND_BOUNDARY.md"
+  }
+}

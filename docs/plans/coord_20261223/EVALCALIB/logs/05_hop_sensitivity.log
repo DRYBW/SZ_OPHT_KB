@@ -1,0 +1,41 @@
+A4 kb cap 0 wide 7 38.89 | strict_exact 7 | strict_same+anc 7
+A4 kb cap 1 wide 7 38.89 | strict_exact 7 | strict_same+anc 7
+A4 kb cap 2 wide 7 38.89 | strict_exact 7 | strict_same+anc 7
+A4 tree_cnv2 cap 0 wide 11 61.11 | strict_exact 11 | strict_same+anc 11
+A4 tree_cnv2 cap 1 wide 11 61.11 | strict_exact 11 | strict_same+anc 11
+A4 tree_cnv2 cap 2 wide 14 77.78 | strict_exact 11 | strict_same+anc 13
+A4 baseline cap 0 wide 5 27.78 | strict_exact 5 | strict_same+anc 5
+A4 baseline cap 1 wide 5 27.78 | strict_exact 5 | strict_same+anc 5
+A4 baseline cap 2 wide 5 27.78 | strict_exact 5 | strict_same+anc 5
+A4 tree_cnv3 cap 0 wide 12 66.67 | strict_exact 12 | strict_same+anc 12
+A4 tree_cnv3 cap 1 wide 12 66.67 | strict_exact 12 | strict_same+anc 12
+A4 tree_cnv3 cap 2 wide 13 72.22 | strict_exact 12 | strict_same+anc 12
+reg8 CN-v2 cap 0 wide 37 24.67 | strict_exact 37 | strict_same+anc 37
+reg8 CN-v2 cap 1 wide 41 27.33 | strict_exact 37 | strict_same+anc 41
+reg8 CN-v2 cap 2 wide 47 31.33 | strict_exact 37 | strict_same+anc 42
+reg8 CN-v4_R1 cap 0 wide 37 24.67 | strict_exact 37 | strict_same+anc 37
+reg8 CN-v4_R1 cap 1 wide 41 27.33 | strict_exact 37 | strict_same+anc 41
+reg8 CN-v4_R1 cap 2 wide 47 31.33 | strict_exact 37 | strict_same+anc 42
+reg8 CN-v4_R2 cap 0 wide 38 25.33 | strict_exact 38 | strict_same+anc 38
+reg8 CN-v4_R2 cap 1 wide 42 28.0 | strict_exact 38 | strict_same+anc 42
+reg8 CN-v4_R2 cap 2 wide 48 32.0 | strict_exact 38 | strict_same+anc 43
+reg28 CN-v2 cap 0 wide 297321 19.67 | strict_exact 297321 | strict_same+anc 
+reg28 CN-v2 cap 1 wide 372224 24.62 | strict_exact 297321 | strict_same+anc 
+reg28 CN-v2 cap 2 wide 419009 27.72 | strict_exact 297321 | strict_same+anc 
+reg28 CN-v4_R1 cap 0 wide 295273 19.53 | strict_exact 295273 | strict_same+anc 
+reg28 CN-v4_R1 cap 1 wide 370359 24.5 | strict_exact 295273 | strict_same+anc 
+reg28 CN-v4_R1 cap 2 wide 403413 26.68 | strict_exact 295273 | strict_same+anc 
+reg28 CN-v4_R2 cap 0 wide 312007 20.64 | strict_exact 312007 | strict_same+anc 
+reg28 CN-v4_R2 cap 1 wide 387093 25.6 | strict_exact 312007 | strict_same+anc 
+reg28 CN-v4_R2 cap 2 wide 427650 28.29 | strict_exact 312007 | strict_same+anc 
+
+=== A4 subsumed pairs ===
+{'arm': 'tree_cnv2', 'cluster': '0', 'truth_cl': 'CL:0000575', 'pred_cl': 'CL:0000066', 'atomic_relation': 'predicted_ancestor', 'direction': 'we_coarser (pred = ancestor of truth)', 'isa_hops': '2', 'isa_path': 'CL:0000575 <- CL:0000076 <- CL:0000066', 'path_names': 'corneal epithelial cell <- squamous epithelial cell <- epithelial cell', 'in_weighted_reading': 'yes', 'hop_cap_1_effect': 'would flip to incompatible_branch (wide loss) at cap<=1'}
+{'arm': 'tree_cnv2', 'cluster': '16', 'truth_cl': 'CL:0000738', 'pred_cl': 'CL:0000235', 'atomic_relation': 'predicted_descendant', 'direction': 'we_finer (pred = descendant of truth)', 'isa_hops': '2', 'isa_path': 'CL:0000235 <- CL:0000145 <- CL:0000738', 'path_names': 'macrophage <- professional antigen presenting cell <- leukocyte', 'in_weighted_reading': 'yes', 'hop_cap_1_effect': 'would flip to incompatible_branch (wide loss) at cap<=1'}
+{'arm': 'tree_cnv3', 'cluster': '16', 'truth_cl': 'CL:0000738', 'pred_cl': 'CL:0000235', 'atomic_relation': 'predicted_descendant', 'direction': 'we_finer (pred = descendant of truth)', 'isa_hops': '2', 'isa_path': 'CL:0000235 <- CL:0000145 <- CL:0000738', 'path_names': 'macrophage <- professional antigen presenting cell <- leukocyte', 'in_weighted_reading': 'yes', 'hop_cap_1_effect': 'would flip to incompatible_branch (wide loss) at cap<=1'}
+{'arm': 'tree_cnv2', 'cluster': '3', 'truth_cl': 'CL:0000575', 'pred_cl': 'CL:0000066', 'atomic_relation': 'predicted_ancestor', 'direction': 'we_coarser (pred = ancestor of truth)', 'isa_hops': '2', 'isa_path': 'CL:0000575 <- CL:0000076 <- CL:0000066', 'path_names': 'corneal epithelial cell <- squamous epithelial cell <- epithelial cell', 'in_weighted_reading': 'yes', 'hop_cap_1_effect': 'would flip to incompatible_branch (wide loss) at cap<=1'}
+
+=== 8-vol hop histogram (per arm) ===
+CN-v2 {'0': 37, '1': 4, '2': 6, '3': 6, '4': 1}
+CN-v4_R1 {'0': 37, '1': 4, '2': 6, '3': 6, '4': 1}
+CN-v4_R2 {'0': 38, '1': 4, '2': 6, '3': 6, '4': 1}

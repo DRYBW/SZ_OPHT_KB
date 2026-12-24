@@ -1,0 +1,63 @@
+{
+ "rule": "per cluster: G_c = top-10 (rank<=10) markers; for each candidate class k: n_shared = |G_c ∩ M_k|; argmax; ties -> lexicographically smallest class name; all-zero -> abstain",
+ "candidate_set_n": 91,
+ "candidate_set_sha256": "3fd46cfe4b0d8cf38d5e48f99af22f16b78f41332e7f5942615d9a401dbf5583",
+ "marker_libs": [
+  {
+   "name": "retina",
+   "path": "/mnt/D/EyeKB/kb/markers/markers_v4.1_clean.json",
+   "sha256": "4bf9d2db0ffd53b4842ee3127fd3163f2b0133ba24fb6aa6ea90d4b2ca4bdfd3"
+  },
+  {
+   "name": "membrane",
+   "path": "/mnt/D/EyeKB/kb/markers/markers_membrane_v1.json",
+   "sha256": "380ac96e0560f170f0226bbdb628401ae2f62911a996831aab9160e359faebbc"
+  },
+  {
+   "name": "retina_interneuron",
+   "path": "/mnt/D/EyeKB/kb/markers/markers_v5_retina_interneuron.json",
+   "sha256": "5c385d09a7d0ca095473cc55cbf0728aebd6d223eaab699b04391c896758590d"
+  },
+  {
+   "name": "retina_v6",
+   "path": "/mnt/D/EyeKB/kb/markers/markers_v6_retina_repair.json",
+   "sha256": "eae9bfbd889f85ac38178d66e943c3cb430e248607732a8898debefbdae67b97"
+  },
+  {
+   "name": "face_v6",
+   "path": "/mnt/D/EyeKB/kb/markers/markers_v6_face_increment.json",
+   "sha256": "909991d79971b7c7138085d7aecec248b0a886be5211b891ebeab89a46cd04e8"
+  },
+  {
+   "name": "k9_ocs",
+   "path": "/mnt/D/EyeKB/kb/markers/markers_k9_ocs_increment.json",
+   "sha256": "5ab3dceac971dcaeb7a3a7d48dbc2702c62a8f28d2ddb3863f6ba373723a2287"
+  },
+  {
+   "name": "antseg_v10",
+   "path": "/mnt/D/EyeKB/kb/markers/markers_v10_antseg_increment.json",
+   "sha256": "47fa566e18ef361780169faeb813160547a55ede2eb7257e5eb1bdd17e5efe89"
+  },
+  {
+   "name": "optic_nerve_v12",
+   "path": "/mnt/D/EyeKB/kb/markers/markers_v12_optic_nerve_increment.json",
+   "sha256": "8f22c2efe665fce9f7eccbefbfbeec9add2dd64ed7f60a676e4462bea1469c93"
+  },
+  {
+   "name": "choroid_v16",
+   "path": "/mnt/D/EyeKB/kb/markers/markers_v16_choroid_increment.json",
+   "sha256": "142165689dff1301b4776b8facc26dec4c9ef2ea3f98e3d5847b65309f06655a"
+  },
+  {
+   "name": "onfibro_v13",
+   "path": "/mnt/D/EyeKB/kb/markers/markers_v13_onfibro_increment.json",
+   "sha256": "5acce05ffafc1a100674a876eb77a2d8c45b297adcbf4f5a77e7fa1a23194ab7"
+  }
+ ],
+ "cluster_markers_input": "/mnt/D/EyeKB/plans/p0_4_external_run/05_kb/A4_run1/stage_a/cluster_markers.csv",
+ "cluster_markers_sha256": "99ce08144f8a7e7dc4a9be87c1df200b328ffb72c1a07a5feaf4d594cf3ad67b",
+ "top_n": 10,
+ "n_clusters": 18,
+ "n_abstain": 2,
+ "n_ties": 7
+}

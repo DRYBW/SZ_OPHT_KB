@@ -1,0 +1,127 @@
+cluster	variant	guard_ran	best_incumbent_n_shared	new_top1	new_top1_n_shared	new_top1_verdict	align_status	shipped_top1	shipped_verdict	verdict_changed	n_demoted_below
+0	shipped	yes	1	Granulocyte	1	mismatch	mapped	Granulocyte	mismatch	no	3
+0	S1_scope_covered_incumbent	yes	0	corneal epithelial cell	2	same_cl	mapped	Granulocyte	mismatch	yes	2
+0	S2_incumbent_floor	yes	0	corneal epithelial cell	2	same_cl	mapped	Granulocyte	mismatch	yes	2
+0	S3_crosswalk_row	yes	0	corneal epithelial cell	2	same_cl	mapped	Granulocyte	mismatch	yes	2
+0	S4_floor_and_crosswalk	yes	0	corneal epithelial cell	2	same_cl	mapped	Granulocyte	mismatch	yes	2
+0	S5_crosswalk_row_failopen	yes	0	corneal epithelial cell	2	same_cl	mapped	Granulocyte	mismatch	yes	2
+0	S6_floor_or_crosswalk_failopen	yes	0	corneal epithelial cell	2	same_cl	mapped	Granulocyte	mismatch	yes	2
+1	shipped	yes	0	corneal epithelial cell	3	same_cl	mapped	corneal epithelial cell	same_cl	no	1
+1	S1_scope_covered_incumbent	yes	0	corneal epithelial cell	3	same_cl	mapped	corneal epithelial cell	same_cl	no	1
+1	S2_incumbent_floor	yes	0	corneal epithelial cell	3	same_cl	mapped	corneal epithelial cell	same_cl	no	1
+1	S3_crosswalk_row	yes	0	corneal epithelial cell	3	same_cl	mapped	corneal epithelial cell	same_cl	no	1
+1	S4_floor_and_crosswalk	yes	0	corneal epithelial cell	3	same_cl	mapped	corneal epithelial cell	same_cl	no	1
+1	S5_crosswalk_row_failopen	yes	0	corneal epithelial cell	3	same_cl	mapped	corneal epithelial cell	same_cl	no	1
+1	S6_floor_or_crosswalk_failopen	yes	0	corneal epithelial cell	3	same_cl	mapped	corneal epithelial cell	same_cl	no	1
+2	shipped	yes	4	Melanocyte	4	same_cl	mapped	Melanocyte	same_cl	no	5
+2	S1_scope_covered_incumbent	yes	0	Melanocyte	4	same_cl	mapped	Melanocyte	same_cl	no	3
+2	S2_incumbent_floor	yes	4	Melanocyte	4	same_cl	mapped	Melanocyte	same_cl	no	5
+2	S3_crosswalk_row	yes	4	Melanocyte	4	same_cl	mapped	Melanocyte	same_cl	no	5
+2	S4_floor_and_crosswalk	yes	4	Melanocyte	4	same_cl	mapped	Melanocyte	same_cl	no	5
+2	S5_crosswalk_row_failopen	yes	4	Melanocyte	4	same_cl	mapped	Melanocyte	same_cl	no	5
+2	S6_floor_or_crosswalk_failopen	yes	4	Melanocyte	4	same_cl	mapped	Melanocyte	same_cl	no	5
+3	shipped	yes	1	Pericyte	1	mismatch	mapped	Pericyte	mismatch	no	4
+3	S1_scope_covered_incumbent	yes	0	basal cell	2	mismatch	mapped	Pericyte	mismatch	no	2
+3	S2_incumbent_floor	yes	0	basal cell	2	mismatch	mapped	Pericyte	mismatch	no	2
+3	S3_crosswalk_row	yes	1	Pericyte	1	mismatch	mapped	Pericyte	mismatch	no	4
+3	S4_floor_and_crosswalk	yes	0	basal cell	2	mismatch	mapped	Pericyte	mismatch	no	2
+3	S5_crosswalk_row_failopen	yes	1	Pericyte	1	mismatch	mapped	Pericyte	mismatch	no	4
+3	S6_floor_or_crosswalk_failopen	yes	1	Pericyte	1	mismatch	mapped	Pericyte	mismatch	no	4
+4	shipped	yes	3	conjunctival epithelial cell	5	unmappable	kept_separate	conjunctival epithelial cell	unmappable	no	3
+4	S1_scope_covered_incumbent	yes	0	conjunctival epithelial cell	5	unmappable	kept_separate	conjunctival epithelial cell	unmappable	no	2
+4	S2_incumbent_floor	yes	3	conjunctival epithelial cell	5	unmappable	kept_separate	conjunctival epithelial cell	unmappable	no	3
+4	S3_crosswalk_row	yes	3	conjunctival epithelial cell	5	unmappable	kept_separate	conjunctival epithelial cell	unmappable	no	3
+4	S4_floor_and_crosswalk	yes	3	conjunctival epithelial cell	5	unmappable	kept_separate	conjunctival epithelial cell	unmappable	no	3
+4	S5_crosswalk_row_failopen	yes	3	conjunctival epithelial cell	5	unmappable	kept_separate	conjunctival epithelial cell	unmappable	no	3
+4	S6_floor_or_crosswalk_failopen	yes	3	conjunctival epithelial cell	5	unmappable	kept_separate	conjunctival epithelial cell	unmappable	no	3
+5	shipped	no_inc_left				abstain				no	
+5	S1_scope_covered_incumbent	no_inc_left				abstain				no	
+5	S2_incumbent_floor	no_inc_left				abstain				no	
+5	S3_crosswalk_row	no_inc_left				abstain				no	
+5	S4_floor_and_crosswalk	no_inc_left				abstain				no	
+5	S5_crosswalk_row_failopen	no_inc_left				abstain				no	
+5	S6_floor_or_crosswalk_failopen	no_inc_left				abstain				no	
+6	shipped	yes	2	Conj_epithelium_basal	2	same_cl	mapped	Conj_epithelium_basal	same_cl	no	4
+6	S1_scope_covered_incumbent	yes	0	conjunctival epithelial cell	3	unmappable	kept_separate	Conj_epithelium_basal	same_cl	yes	3
+6	S2_incumbent_floor	yes	2	Conj_epithelium_basal	2	same_cl	mapped	Conj_epithelium_basal	same_cl	no	4
+6	S3_crosswalk_row	yes	2	Conj_epithelium_basal	2	same_cl	mapped	Conj_epithelium_basal	same_cl	no	4
+6	S4_floor_and_crosswalk	yes	2	Conj_epithelium_basal	2	same_cl	mapped	Conj_epithelium_basal	same_cl	no	4
+6	S5_crosswalk_row_failopen	yes	2	Conj_epithelium_basal	2	same_cl	mapped	Conj_epithelium_basal	same_cl	no	4
+6	S6_floor_or_crosswalk_failopen	yes	2	Conj_epithelium_basal	2	same_cl	mapped	Conj_epithelium_basal	same_cl	no	4
+7	shipped	yes	3	Conj_epithelium_basal	3	same_cl	mapped	Conj_epithelium_basal	same_cl	no	5
+7	S1_scope_covered_incumbent	yes	0	conjunctival epithelial cell	4	unmappable	kept_separate	Conj_epithelium_basal	same_cl	yes	1
+7	S2_incumbent_floor	yes	3	Conj_epithelium_basal	3	same_cl	mapped	Conj_epithelium_basal	same_cl	no	5
+7	S3_crosswalk_row	yes	3	Conj_epithelium_basal	3	same_cl	mapped	Conj_epithelium_basal	same_cl	no	5
+7	S4_floor_and_crosswalk	yes	3	Conj_epithelium_basal	3	same_cl	mapped	Conj_epithelium_basal	same_cl	no	5
+7	S5_crosswalk_row_failopen	yes	3	Conj_epithelium_basal	3	same_cl	mapped	Conj_epithelium_basal	same_cl	no	5
+7	S6_floor_or_crosswalk_failopen	yes	3	Conj_epithelium_basal	3	same_cl	mapped	Conj_epithelium_basal	same_cl	no	5
+8	shipped	yes	1	Conj_epithelium_basal	1	same_cl	mapped	Conj_epithelium_basal	same_cl	no	3
+8	S1_scope_covered_incumbent	yes	0	conjunctival epithelial cell	2	unmappable	kept_separate	Conj_epithelium_basal	same_cl	yes	2
+8	S2_incumbent_floor	yes	0	conjunctival epithelial cell	2	unmappable	kept_separate	Conj_epithelium_basal	same_cl	yes	2
+8	S3_crosswalk_row	yes	1	Conj_epithelium_basal	1	same_cl	mapped	Conj_epithelium_basal	same_cl	no	3
+8	S4_floor_and_crosswalk	yes	0	conjunctival epithelial cell	2	unmappable	kept_separate	Conj_epithelium_basal	same_cl	yes	2
+8	S5_crosswalk_row_failopen	yes	1	Conj_epithelium_basal	1	same_cl	mapped	Conj_epithelium_basal	same_cl	no	3
+8	S6_floor_or_crosswalk_failopen	yes	1	Conj_epithelium_basal	1	same_cl	mapped	Conj_epithelium_basal	same_cl	no	3
+9	shipped	yes	1	conjunctival epithelial cell	3	unmappable	kept_separate	conjunctival epithelial cell	unmappable	no	4
+9	S1_scope_covered_incumbent	yes	0	conjunctival epithelial cell	3	unmappable	kept_separate	conjunctival epithelial cell	unmappable	no	4
+9	S2_incumbent_floor	yes	0	conjunctival epithelial cell	3	unmappable	kept_separate	conjunctival epithelial cell	unmappable	no	4
+9	S3_crosswalk_row	yes	1	conjunctival epithelial cell	3	unmappable	kept_separate	conjunctival epithelial cell	unmappable	no	4
+9	S4_floor_and_crosswalk	yes	0	conjunctival epithelial cell	3	unmappable	kept_separate	conjunctival epithelial cell	unmappable	no	4
+9	S5_crosswalk_row_failopen	yes	1	conjunctival epithelial cell	3	unmappable	kept_separate	conjunctival epithelial cell	unmappable	no	4
+9	S6_floor_or_crosswalk_failopen	yes	1	conjunctival epithelial cell	3	unmappable	kept_separate	conjunctival epithelial cell	unmappable	no	4
+10	shipped	yes	2	Conj_epithelium_suprabasal	2	unmappable	mapped	Conj_epithelium_suprabasal	unmappable	no	4
+10	S1_scope_covered_incumbent	yes	0	progenitor cell	3	unmappable	mapped	Conj_epithelium_suprabasal	unmappable	no	1
+10	S2_incumbent_floor	yes	2	Conj_epithelium_suprabasal	2	unmappable	mapped	Conj_epithelium_suprabasal	unmappable	no	4
+10	S3_crosswalk_row	yes	2	Conj_epithelium_suprabasal	2	unmappable	mapped	Conj_epithelium_suprabasal	unmappable	no	4
+10	S4_floor_and_crosswalk	yes	2	Conj_epithelium_suprabasal	2	unmappable	mapped	Conj_epithelium_suprabasal	unmappable	no	4
+10	S5_crosswalk_row_failopen	yes	2	Conj_epithelium_suprabasal	2	unmappable	mapped	Conj_epithelium_suprabasal	unmappable	no	4
+10	S6_floor_or_crosswalk_failopen	yes	2	Conj_epithelium_suprabasal	2	unmappable	mapped	Conj_epithelium_suprabasal	unmappable	no	4
+11	shipped	yes	1	Granulocyte	1	mismatch	mapped	Granulocyte	mismatch	no	4
+11	S1_scope_covered_incumbent	yes	0	basal cell	2	mismatch	mapped	Granulocyte	mismatch	no	2
+11	S2_incumbent_floor	yes	0	basal cell	2	mismatch	mapped	Granulocyte	mismatch	no	2
+11	S3_crosswalk_row	yes	0	basal cell	2	mismatch	mapped	Granulocyte	mismatch	no	2
+11	S4_floor_and_crosswalk	yes	0	basal cell	2	mismatch	mapped	Granulocyte	mismatch	no	2
+11	S5_crosswalk_row_failopen	yes	0	basal cell	2	mismatch	mapped	Granulocyte	mismatch	no	2
+11	S6_floor_or_crosswalk_failopen	yes	0	basal cell	2	mismatch	mapped	Granulocyte	mismatch	no	2
+12	shipped	yes	2	progenitor cell	4	unmappable	mapped	progenitor cell	unmappable	no	5
+12	S1_scope_covered_incumbent	yes	0	progenitor cell	4	unmappable	mapped	progenitor cell	unmappable	no	1
+12	S2_incumbent_floor	yes	2	progenitor cell	4	unmappable	mapped	progenitor cell	unmappable	no	5
+12	S3_crosswalk_row	yes	2	progenitor cell	4	unmappable	mapped	progenitor cell	unmappable	no	5
+12	S4_floor_and_crosswalk	yes	2	progenitor cell	4	unmappable	mapped	progenitor cell	unmappable	no	5
+12	S5_crosswalk_row_failopen	yes	2	progenitor cell	4	unmappable	mapped	progenitor cell	unmappable	no	5
+12	S6_floor_or_crosswalk_failopen	yes	2	progenitor cell	4	unmappable	mapped	progenitor cell	unmappable	no	5
+13	shipped	yes	2	Conj_epithelium_suprabasal	2	same_cl	mapped	Conj_epithelium_suprabasal	same_cl	no	3
+13	S1_scope_covered_incumbent	yes	0	Conj_epithelium_suprabasal	2	same_cl	mapped	Conj_epithelium_suprabasal	same_cl	no	2
+13	S2_incumbent_floor	yes	2	Conj_epithelium_suprabasal	2	same_cl	mapped	Conj_epithelium_suprabasal	same_cl	no	3
+13	S3_crosswalk_row	yes	2	Conj_epithelium_suprabasal	2	same_cl	mapped	Conj_epithelium_suprabasal	same_cl	no	3
+13	S4_floor_and_crosswalk	yes	2	Conj_epithelium_suprabasal	2	same_cl	mapped	Conj_epithelium_suprabasal	same_cl	no	3
+13	S5_crosswalk_row_failopen	yes	2	Conj_epithelium_suprabasal	2	same_cl	mapped	Conj_epithelium_suprabasal	same_cl	no	3
+13	S6_floor_or_crosswalk_failopen	yes	2	Conj_epithelium_suprabasal	2	same_cl	mapped	Conj_epithelium_suprabasal	same_cl	no	3
+14	shipped	no_inc_left				abstain				no	
+14	S1_scope_covered_incumbent	no_inc_left				abstain				no	
+14	S2_incumbent_floor	no_inc_left				abstain				no	
+14	S3_crosswalk_row	no_inc_left				abstain				no	
+14	S4_floor_and_crosswalk	no_inc_left				abstain				no	
+14	S5_crosswalk_row_failopen	no_inc_left				abstain				no	
+14	S6_floor_or_crosswalk_failopen	no_inc_left				abstain				no	
+15	shipped	yes	1	Pericyte	1	mismatch	mapped	Pericyte	mismatch	no	3
+15	S1_scope_covered_incumbent	yes	0	progenitor cell	2	mismatch	mapped	Pericyte	mismatch	no	2
+15	S2_incumbent_floor	yes	0	progenitor cell	2	mismatch	mapped	Pericyte	mismatch	no	2
+15	S3_crosswalk_row	yes	1	Pericyte	1	mismatch	mapped	Pericyte	mismatch	no	3
+15	S4_floor_and_crosswalk	yes	0	progenitor cell	2	mismatch	mapped	Pericyte	mismatch	no	2
+15	S5_crosswalk_row_failopen	yes	1	Pericyte	1	mismatch	mapped	Pericyte	mismatch	no	3
+15	S6_floor_or_crosswalk_failopen	yes	1	Pericyte	1	mismatch	mapped	Pericyte	mismatch	no	3
+16	shipped	yes				abstain			abstain	no	0
+16	S1_scope_covered_incumbent	yes				abstain			abstain	no	0
+16	S2_incumbent_floor	yes				abstain			abstain	no	0
+16	S3_crosswalk_row	yes				abstain			abstain	no	0
+16	S4_floor_and_crosswalk	yes				abstain			abstain	no	0
+16	S5_crosswalk_row_failopen	yes				abstain			abstain	no	0
+16	S6_floor_or_crosswalk_failopen	yes				abstain			abstain	no	0
+17	shipped	yes	0	goblet cell	2	same_cl	mapped	goblet cell	same_cl	no	2
+17	S1_scope_covered_incumbent	yes	0	goblet cell	2	same_cl	mapped	goblet cell	same_cl	no	2
+17	S2_incumbent_floor	yes	0	goblet cell	2	same_cl	mapped	goblet cell	same_cl	no	2
+17	S3_crosswalk_row	yes	0	goblet cell	2	same_cl	mapped	goblet cell	same_cl	no	2
+17	S4_floor_and_crosswalk	yes	0	goblet cell	2	same_cl	mapped	goblet cell	same_cl	no	2
+17	S5_crosswalk_row_failopen	yes	0	goblet cell	2	same_cl	mapped	goblet cell	same_cl	no	2
+17	S6_floor_or_crosswalk_failopen	yes	0	goblet cell	2	same_cl	mapped	goblet cell	same_cl	no	2

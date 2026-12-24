@@ -1,0 +1,9 @@
+/home/ubuntu/.conda/envs/pipeline_env/lib/python3.10/site-packages/anndata/_core/anndata.py:1758: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+参考 /mnt/D/EyeKB/plans/refmap_plan_20261201/cn_ref_v2.h5ad  n=22869  基因=35468
+  参考核糖体基因检出中位 = 0.828   判据 C3 (>= 0.6) → 通过
+
+目标集                                 n      共用基因     C1 检出相关      目标核糖体    C2 差  结论
+input_blind.h5ad                26628     23229       0.924      0.867   0.038  通过
+
+可比性闸：全部通过。

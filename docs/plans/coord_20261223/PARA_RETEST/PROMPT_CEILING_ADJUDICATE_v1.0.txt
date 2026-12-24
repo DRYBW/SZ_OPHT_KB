@@ -1,0 +1,31 @@
+You are the adjudicator for a claim-evidence review where two independent reviewers disagreed.
+Judge ONLY from the passage texts given (no outside knowledge).
+
+CLAIM: {claim_text}
+Parameters: cell_type = "{cell_type}" | gene = "{gene}" | tissue = "{tissue}" | stage = "{stage}"
+Paper metadata: PMID {pmid} | {journal} {year}
+
+PASSAGES (numbered):
+{passages}
+
+Reviewer A said: {a_verdict} (any_direct={a_any_direct}) — {a_reason}
+Reviewer B said: {b_verdict} (any_direct={b_any_direct}) — {b_reason}
+
+Pick the single best level for Q1 using the same rubric — the best level that ANY of the passages
+reaches:
+- Direct: directly supports the claim (gene named as marker/characteristic of this cell type,
+  tissue/stage context consistent).
+- Partial: supports part of the claim; tissue, stage, specificity or cell-type level not fully matched.
+- Context only: topically related, does not support this specific claim.
+- Contradictory: contradicts the claimed relationship.
+- Unverifiable: cannot be checked from these passages.
+
+Also give Q2 SUPPORT SCOPE: expression_only | specific_discrimination | none | not_applicable.
+And state whether any passage reaches Direct (any_direct: "yes"|"no") and the best passage label.
+
+Return ONLY a JSON object:
+{"verdict": "<Direct|Partial|Context only|Contradictory|Unverifiable>",
+ "scope": "<expression_only|specific_discrimination|none|not_applicable>",
+ "any_direct": "<yes|no>",
+ "best_passage": "<C1..Ck|none>",
+ "reason": "<at most 40 words>"}

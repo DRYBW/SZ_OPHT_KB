@@ -1,0 +1,42 @@
+R13 KB-EVALMAP-LAND · acceptance assertions (executed against files on disk)
+generated: 2026-12-22T17:52:16+0800
+PASS 38/38
+
+PASS  S1 coverage: candidate rows = 91 — 91
+PASS  S2 coverage: truth rows = 10 — 10
+PASS  S3 production_label_key unique (91)
+PASS  S4 keys == candidate worklist keys
+PASS  S5 truth keys == LABEL_MAP_A4_v1 labels
+PASS  S6 7 required columns present, in order — ['production_label_key', 'production_cl_id', 'evaluation_cl_id', 'mapping_status', 'mapping_evidence', 'ontology_version', 'reviewer_status']
+PASS  S7 no pending_review rows
+PASS  S8 no reviewer_status=pending rows
+PASS  S9 mapping_status in vocab — ['no_acceptable_cl_mapping', 'resolved_by_review', 'same_as_production']
+PASS  S10 reviewer_status in vocab — ['confirmed_2of2', 'confirmed_tiebreak']
+PASS  S11 derivation_rule in vocab — {'identity_carry': 79, 'none': 5, 'parent_term_review': 5, 'name_exact': 2}
+PASS  S12 ontology_version single value & correct
+PASS  S13 ontology_version single value in truth map
+PASS  S14 every mapping_evidence non-empty
+PASS  S15 no A4 score token inside mapping_evidence / truth evidence
+PASS  S16 every non-empty evaluation_cl_id resolves in frozen OBO — []
+PASS  S17 truth-side non-empty evaluation_cl_id resolves — []
+PASS  S18 unresolved rows = 0 (else must be listed in limitations) — 0
+PASS  S19 vote-type counts sum to 91
+PASS  S20 mapping_status no_acceptable_cl_mapping <=> empty evaluation_cl_id
+PASS  S21 mapping_status same_as_production <=> eval==prod (non-empty)
+PASS  S22 both raw vote tables complete (91+10 each) and A4-free
+PASS  S23 R3 decisions = 3 rows, adjudicator_id R3, evidence non-empty
+PASS  S24 adjudication_log rows == tiebreak rows (3)
+PASS  S25 unreviewed-pending-free: blind pack manifest still verifies (pre-dispatch hash)
+PASS  S26 truth-side evaluation_cl_id == frozen LABEL_MAP_A4_v1 for all 10 rows — []
+PASS  S27 readings table = 4 arms x 2 weights x 2 readings = 16 rows — 16
+PASS  S28 post-hoc readings reproduce R11 §05 sensitivity values exactly (8 cells) — []
+PASS  S29 frozen readings reproduced exactly (8 cells) — []
+PASS  S30 is_main_track=YES only on FROZEN_MAIN rows
+PASS  S31 post_hoc=YES only on POSTHOC_EVALMAP_V1 rows
+PASS  S32 denominators unchanged (cluster 18 / cell 22042)
+PASS  S33 coarseness guard blocks/deepens 0 pairs on A4 (guard has zero effect here) — 0
+PASS  S34 pure-is_a parallel readout column present on every row
+PASS  S35 guard hop check: 4 subsumed pairs, all 2 hops, all PASS — [('tree_cnv2', '0', '2'), ('tree_cnv2', '16', '2'), ('tree_cnv2', '3', '2'), ('tree_cnv3', '16', '2')]
+PASS  S36 touched labels (eval != prod) = 7, all resolved_by_review — ['SMC_choroid', 'conjunctival epithelial cell', 'fibroblast_choroid', 'melanocyte_choroid', 'microglial cell', 'oligodendrocyte precursor cell', 'pericyte_choroid']
+PASS  S37 kept_separate row resolved to CL:1000432 in v1
+PASS  S38 frozen artifacts byte-identical pre vs post (zero rewrite) — []

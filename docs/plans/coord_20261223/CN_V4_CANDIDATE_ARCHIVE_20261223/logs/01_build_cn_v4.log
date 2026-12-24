@@ -1,0 +1,39 @@
+[base] cn_ref_v2 (22869, 35468) leaves=19 sha256=9bfe746744dcc2c31710d52405207ceb26db6174bd1aab49a0207d91bbd10522
+[base] epithelial cell leaf in v2 = 1500 cells; other 18 leaves = 21369 cells
+[src] D002 577,857 cells; fetal removed 1,485
+[src] chen donors=28 dev20=20 pool=284,645
+[src] dev-20 pool cell_type='epithelial cell' = 97,295
+[src] dev-20 epithelial author breakdown: {"Corneal_superficial_TDC": 34927, "Corneal_suprabasal_PMC": 29325, "Limbus_basal_LSC/LPC": 14171, "Limbus_suprabasal_eTAC_ConjFate": 11076, "Limbus_superficial_TDC_like": 4896, "Limbus_suprabasal_eTAC_CorFate": 1729, "Corneal_basal_lTAC": 1171}
+[sample] Corneal_superficial_TDC    available= 34,927 sampled= 1500 donors=19 studies=4
+[sample] Corneal_suprabasal_PMC     available= 29,325 sampled= 1500 donors=20 studies=3
+[sample] Corneal_basal_lTAC         available=  1,171 sampled= 1171 donors=20 studies=3
+[sample] epithelial cell            available= 31,872 sampled= 1500 donors=20 studies=3
+[src] reading raw counts for 5,671 cells ...
+[norm] log2(1+CPM) max=17.701
+[genes] dedupe -9 -> 35,468
+[align] mapped 35,468/35,468 genes; v2-only zero-filled=0
+>> /mnt/D/EyeKB/plans/coord_20261222/cn_v4_dev/cn_ref_v4.h5ad (27040, 35468) leaves=22 major=9 donors=45
+[leaf] per-leaf table -> T01_CN_V4_PER_LEAF.tsv
+[leaf]                                 leaf  n_cells  n_donors  n_studies
+                                Schwann cell     1500        17          3
+                  capillary endothelial cell     1500        18          3
+                conjunctival epithelial cell     1500        17          4
+                    corneal endothelial cell     1500        25          3
+        endothelial cell of lymphatic vessel     1500        19          4
+                  endothelial cell of venule     1500        19          4
+                                  fibroblast     1500        19          4
+                                  keratocyte     1500        16          3
+                                  lymphocyte     1500        20          4
+                                  macrophage     1500        20          4
+                                  melanocyte     1500        17          4
+                                    pericyte     1500        17          3
+                          smooth muscle cell     1500         2          3
+                  endothelial cell of artery      809        17          3
+                                   mast cell      433        16          3
+                    myelinating Schwann cell      348        17          3
+                                    monocyte      142         8          3
+                                      B cell      137        13          4
+                     Corneal_superficial_TDC     1500        19          4
+                      Corneal_suprabasal_PMC     1500        20          3
+                             epithelial cell     1500        20          3
+                          Corneal_basal_lTAC     1171        20          3

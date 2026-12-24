@@ -1,0 +1,287 @@
+{
+ "tree_id": "CN-v4",
+ "generated": "2026-12-23",
+ "card": "t_10e03e68",
+ "release_status": "NOT a release artifact: CN-v4 只是不可变开发候选归档（未登记 ALT）；本件是遗留读法的机器可读补件（归档缺口补件），不进 TREE_REGISTRY、不改 kb/、不改生产。",
+ "ref_h5ad_sha256": "5545ae1c9660cb7ccd10e41fbf78ee32bbc971e6c5c980fd13916f0e299faea3",
+ "n_leaves": 22,
+ "ontology": {
+  "cl_version": "releases/2026-06-08",
+  "name_resolution_file": "/mnt/D/EyeKB/plans/devline_ont_20261002/downloads/cl.obo",
+  "name_resolution_file_sha256": "7e19b4aef8e7fe7720b0c4474c6a5b8713c904ea9ab7b7d5d96f2cb28b8fc51f",
+  "name_resolution_file_n_terms": 18914,
+  "eval_base_cross_check_file": "/mnt/D/EyeKB/plans/all_trees_all_volumes_20261208/bundle/stage/ontology/cl-base.obo",
+  "eval_base_cross_check_file_sha256": "c6274fb65cdf740b983a06b74cb678814249d7f8e580c2ec9de54bf204a2b1c7",
+  "eval_base_cross_check_file_n_terms": 3540,
+  "note": "R1 名字解析沿用 W7 建 CN-v2__leaf_to_cl.json 时用的 cl.obo（18914 Term）；cl-base.obo（3540 Term，评测基底）逐叶交叉核对，22/22 结论一致。"
+ },
+ "procedure": {
+  "name_resolution": "叶名（去 tissue:: 前缀）→ norm(lower, '_'→' ', 压缩空白, 去 (sensu x)) → 与 CL 首选名 / EXACT 同义名逐字比对；唯一命中 → cl_id，0 命中 → unresolved，>1 命中 → 报歧义不猜（本树 0 例）。",
+  "script": "CL_SEMANTICS_R3/scripts/10_build_r1_r2_maps.py（同 sha 副本已随本补件落盘）",
+  "source_of_cn_v2_program": "/mnt/D/EyeKB/plans/w7_leaf_cl_20261206/tools/build_sidecars.py + cl_lookup.py"
+ },
+ "mapping_id": "CN-v4__leaf_to_cl.R2_concept_fallback",
+ "reading": "R2",
+ "reading_definition": "R1 + 三新叶 dev 概念回退 CL:0000575（corneal epithelial cell）。post-hoc、非预注册。",
+ "reading_role": "概念投影敏感性读法（REVIEWER_LLM 12-23 T2）：不能写作细分参考叶获得精确验证；必须标明 post-hoc。",
+ "fallback_cl": {
+  "cl_id": "CL:0000575",
+  "label": "corneal epithelial cell",
+  "applies_to": [
+   "Corneal_superficial_TDC",
+   "Corneal_suprabasal_PMC",
+   "Corneal_basal_lTAC"
+  ],
+  "is_posthoc": true
+ },
+ "map": {
+  "Schwann cell": {
+   "cl_id": "CL:0002573",
+   "label": "Schwann cell",
+   "confidence": "high",
+   "evidence": "cl_lexicon_name_resolution",
+   "note": "叶名与 CL 首选名/EXACT 同义名逐字匹配（W7 同程序）。",
+   "cross_check_cl_base_obo": {
+    "status": "unique_hit",
+    "cl_id": "CL:0002573"
+   }
+  },
+  "capillary endothelial cell": {
+   "cl_id": "CL:0002144",
+   "label": "capillary endothelial cell",
+   "confidence": "high",
+   "evidence": "cl_lexicon_name_resolution",
+   "note": "叶名与 CL 首选名/EXACT 同义名逐字匹配（W7 同程序）。",
+   "cross_check_cl_base_obo": {
+    "status": "unique_hit",
+    "cl_id": "CL:0002144"
+   }
+  },
+  "conjunctival epithelial cell": {
+   "cl_id": "CL:1000432",
+   "label": "conjunctival epithelial cell",
+   "confidence": "high",
+   "evidence": "cl_lexicon_name_resolution",
+   "note": "叶名与 CL 首选名/EXACT 同义名逐字匹配（W7 同程序）。",
+   "cross_check_cl_base_obo": {
+    "status": "unique_hit",
+    "cl_id": "CL:1000432"
+   }
+  },
+  "corneal endothelial cell": {
+   "cl_id": "CL:0000132",
+   "label": "corneal endothelial cell",
+   "confidence": "high",
+   "evidence": "cl_lexicon_name_resolution",
+   "note": "叶名与 CL 首选名/EXACT 同义名逐字匹配（W7 同程序）。",
+   "cross_check_cl_base_obo": {
+    "status": "unique_hit",
+    "cl_id": "CL:0000132"
+   }
+  },
+  "endothelial cell of lymphatic vessel": {
+   "cl_id": "CL:0002138",
+   "label": "endothelial cell of lymphatic vessel",
+   "confidence": "high",
+   "evidence": "cl_lexicon_name_resolution",
+   "note": "叶名与 CL 首选名/EXACT 同义名逐字匹配（W7 同程序）。",
+   "cross_check_cl_base_obo": {
+    "status": "unique_hit",
+    "cl_id": "CL:0002138"
+   }
+  },
+  "endothelial cell of venule": {
+   "cl_id": "CL:1000414",
+   "label": "endothelial cell of venule",
+   "confidence": "high",
+   "evidence": "cl_lexicon_name_resolution",
+   "note": "叶名与 CL 首选名/EXACT 同义名逐字匹配（W7 同程序）。",
+   "cross_check_cl_base_obo": {
+    "status": "unique_hit",
+    "cl_id": "CL:1000414"
+   }
+  },
+  "fibroblast": {
+   "cl_id": "CL:0000057",
+   "label": "fibroblast",
+   "confidence": "high",
+   "evidence": "cl_lexicon_name_resolution",
+   "note": "叶名与 CL 首选名/EXACT 同义名逐字匹配（W7 同程序）。",
+   "cross_check_cl_base_obo": {
+    "status": "unique_hit",
+    "cl_id": "CL:0000057"
+   }
+  },
+  "keratocyte": {
+   "cl_id": "CL:0002363",
+   "label": "keratocyte",
+   "confidence": "high",
+   "evidence": "cl_lexicon_name_resolution",
+   "note": "叶名与 CL 首选名/EXACT 同义名逐字匹配（W7 同程序）。",
+   "cross_check_cl_base_obo": {
+    "status": "unique_hit",
+    "cl_id": "CL:0002363"
+   }
+  },
+  "lymphocyte": {
+   "cl_id": "CL:0000542",
+   "label": "lymphocyte",
+   "confidence": "high",
+   "evidence": "cl_lexicon_name_resolution",
+   "note": "叶名与 CL 首选名/EXACT 同义名逐字匹配（W7 同程序）。",
+   "cross_check_cl_base_obo": {
+    "status": "unique_hit",
+    "cl_id": "CL:0000542"
+   }
+  },
+  "macrophage": {
+   "cl_id": "CL:0000235",
+   "label": "macrophage",
+   "confidence": "high",
+   "evidence": "cl_lexicon_name_resolution",
+   "note": "叶名与 CL 首选名/EXACT 同义名逐字匹配（W7 同程序）。",
+   "cross_check_cl_base_obo": {
+    "status": "unique_hit",
+    "cl_id": "CL:0000235"
+   }
+  },
+  "melanocyte": {
+   "cl_id": "CL:0000148",
+   "label": "melanocyte",
+   "confidence": "high",
+   "evidence": "cl_lexicon_name_resolution",
+   "note": "叶名与 CL 首选名/EXACT 同义名逐字匹配（W7 同程序）。",
+   "cross_check_cl_base_obo": {
+    "status": "unique_hit",
+    "cl_id": "CL:0000148"
+   }
+  },
+  "pericyte": {
+   "cl_id": "CL:0000669",
+   "label": "pericyte",
+   "confidence": "high",
+   "evidence": "cl_lexicon_name_resolution",
+   "note": "叶名与 CL 首选名/EXACT 同义名逐字匹配（W7 同程序）。",
+   "cross_check_cl_base_obo": {
+    "status": "unique_hit",
+    "cl_id": "CL:0000669"
+   }
+  },
+  "smooth muscle cell": {
+   "cl_id": "CL:0000192",
+   "label": "smooth muscle cell",
+   "confidence": "high",
+   "evidence": "cl_lexicon_name_resolution",
+   "note": "叶名与 CL 首选名/EXACT 同义名逐字匹配（W7 同程序）。",
+   "cross_check_cl_base_obo": {
+    "status": "unique_hit",
+    "cl_id": "CL:0000192"
+   }
+  },
+  "endothelial cell of artery": {
+   "cl_id": "CL:1000413",
+   "label": "endothelial cell of artery",
+   "confidence": "high",
+   "evidence": "cl_lexicon_name_resolution",
+   "note": "叶名与 CL 首选名/EXACT 同义名逐字匹配（W7 同程序）。",
+   "cross_check_cl_base_obo": {
+    "status": "unique_hit",
+    "cl_id": "CL:1000413"
+   }
+  },
+  "mast cell": {
+   "cl_id": "CL:0000097",
+   "label": "mast cell",
+   "confidence": "high",
+   "evidence": "cl_lexicon_name_resolution",
+   "note": "叶名与 CL 首选名/EXACT 同义名逐字匹配（W7 同程序）。",
+   "cross_check_cl_base_obo": {
+    "status": "unique_hit",
+    "cl_id": "CL:0000097"
+   }
+  },
+  "myelinating Schwann cell": {
+   "cl_id": "CL:0000218",
+   "label": "myelinating Schwann cell",
+   "confidence": "high",
+   "evidence": "cl_lexicon_name_resolution",
+   "note": "叶名与 CL 首选名/EXACT 同义名逐字匹配（W7 同程序）。",
+   "cross_check_cl_base_obo": {
+    "status": "unique_hit",
+    "cl_id": "CL:0000218"
+   }
+  },
+  "monocyte": {
+   "cl_id": "CL:0000576",
+   "label": "monocyte",
+   "confidence": "high",
+   "evidence": "cl_lexicon_name_resolution",
+   "note": "叶名与 CL 首选名/EXACT 同义名逐字匹配（W7 同程序）。",
+   "cross_check_cl_base_obo": {
+    "status": "unique_hit",
+    "cl_id": "CL:0000576"
+   }
+  },
+  "B cell": {
+   "cl_id": "CL:0000236",
+   "label": "B cell",
+   "confidence": "high",
+   "evidence": "cl_lexicon_name_resolution",
+   "note": "叶名与 CL 首选名/EXACT 同义名逐字匹配（W7 同程序）。",
+   "cross_check_cl_base_obo": {
+    "status": "unique_hit",
+    "cl_id": "CL:0000236"
+   }
+  },
+  "Corneal_superficial_TDC": {
+   "cl_id": "CL:0000575",
+   "label": "corneal epithelial cell",
+   "confidence": "medium",
+   "evidence": "dev_concept_fallback_posthoc",
+   "note": "开发期声明的概念回退：该局部角膜上皮亚型叶是 corneal epithelial cell 的细分，投影至 CL:0000575。post-hoc、非预注册；仅作概念投影敏感性读法。",
+   "cross_check_cl_base_obo": {
+    "status": "unique_hit",
+    "cl_id": "CL:0000575"
+   }
+  },
+  "Corneal_suprabasal_PMC": {
+   "cl_id": "CL:0000575",
+   "label": "corneal epithelial cell",
+   "confidence": "medium",
+   "evidence": "dev_concept_fallback_posthoc",
+   "note": "开发期声明的概念回退：该局部角膜上皮亚型叶是 corneal epithelial cell 的细分，投影至 CL:0000575。post-hoc、非预注册；仅作概念投影敏感性读法。",
+   "cross_check_cl_base_obo": {
+    "status": "unique_hit",
+    "cl_id": "CL:0000575"
+   }
+  },
+  "epithelial cell": {
+   "cl_id": "CL:0000066",
+   "label": "epithelial cell",
+   "confidence": "high",
+   "evidence": "cl_lexicon_name_resolution",
+   "note": "叶名与 CL 首选名/EXACT 同义名逐字匹配（W7 同程序）。",
+   "cross_check_cl_base_obo": {
+    "status": "unique_hit",
+    "cl_id": "CL:0000066"
+   }
+  },
+  "Corneal_basal_lTAC": {
+   "cl_id": "CL:0000575",
+   "label": "corneal epithelial cell",
+   "confidence": "medium",
+   "evidence": "dev_concept_fallback_posthoc",
+   "note": "开发期声明的概念回退：该局部角膜上皮亚型叶是 corneal epithelial cell 的细分，投影至 CL:0000575。post-hoc、非预注册；仅作概念投影敏感性读法。",
+   "cross_check_cl_base_obo": {
+    "status": "unique_hit",
+    "cl_id": "CL:0000575"
+   }
+  }
+ },
+ "summary": {
+  "n_leaves": 22,
+  "mapped_name_resolved": 19,
+  "mapped_by_fallback": 3,
+  "unresolved": 0
+ }
+}

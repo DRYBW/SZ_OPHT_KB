@@ -1,0 +1,143 @@
+/mnt/D/EyeKB/plans/coord_20261223/B1_PRESCREEN/scripts/audit_b1_struct.py:22: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  res["donors_with_multiple_samples"] = int((sd.groupby("donor_id").size() > 1).sum())
+/mnt/D/EyeKB/plans/coord_20261223/B1_PRESCREEN/scripts/audit_b1_struct.py:23: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  res["donors_with_multiple_samples_list"] = sd.groupby("donor_id").size()[lambda s: s > 1].to_dict()
+/mnt/D/EyeKB/plans/coord_20261223/B1_PRESCREEN/scripts/audit_b1_struct.py:24: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  res["samples_with_multiple_donors"] = int((sd.groupby("sample").size() > 1).sum())
+{
+  "n_sample": 36,
+  "n_donor": 30,
+  "n_sample_donor_pairs": 36,
+  "donors_with_multiple_samples": 6,
+  "donors_with_multiple_samples_list": {
+    "EH4251": 2,
+    "EH4252": 2,
+    "EH4333": 2,
+    "EH4452": 2,
+    "EH4469": 2,
+    "EH4477": 2
+  },
+  "samples_with_multiple_donors": 0,
+  "n_clusters": 43,
+  "clusters_per_author_class": {
+    "Amacrine & Horizontal Cells": 6,
+    "Bipolar Cells": 1,
+    "Glial Cells": 2,
+    "Lens": 2,
+    "Mesenchymal Cells": 4,
+    "Photoreceptors": 4,
+    "Retinal Ganglion Cells": 14,
+    "Retinal Pigment Epithelium": 1,
+    "Retinal Progenitor Cells": 8,
+    "Vascular Endothelial Cells": 1
+  },
+  "clusters_purity_ge_0.8": 43,
+  "clusters_purity_lt_0.8": 0,
+  "author_vs_cxg_celltype_is_1to1": true,
+  "retina_region_counts": {
+    "whole retina": 268346,
+    "temporal retina": 79360,
+    "nasal retina": 55287
+  },
+  "var_columns": [
+    "gene_symbols",
+    "feature_is_filtered",
+    "feature_name",
+    "feature_reference",
+    "feature_biotype",
+    "feature_length",
+    "feature_type"
+  ],
+  "var_feature_type_counts": {
+    "protein_coding": 19253,
+    "lncRNA": 15487,
+    "IG_V_pseudogene": 187,
+    "IG_V_gene": 146,
+    "TR_V_gene": 106,
+    "TR_J_gene": 79,
+    "IG_D_gene": 37,
+    "TR_V_pseudogene": 33,
+    "transcribed_unprocessed_pseudogene": 29,
+    "transcribed_unitary_pseudogene": 19,
+    "IG_J_gene": 18,
+    "artifact": 17,
+    "IG_C_gene": 14,
+    "IG_C_pseudogene": 9,
+    "TR_C_gene": 6,
+    "TR_D_gene": 4,
+    "TR_J_pseudogene": 4,
+    "processed_pseudogene": 3,
+    "IG_J_pseudogene": 3,
+    "transcribed_processed_pseudogene": 2,
+    "unprocessed_pseudogene": 1,
+    "TEC": 1
+  },
+  "var_feature_biotype_counts": {
+    "gene": 35458
+  },
+  "var_feature_is_filtered_counts": {
+    "False": 35458
+  },
+  "var_gene_symbols_first10": [
+    "MIR1302-2HG",
+    "FAM138A",
+    "OR4F5",
+    "AL627309.3",
+    "AL627309.2",
+    "AL627309.5",
+    "AL627309.4",
+    "AP006222.2",
+    "AL732372.1",
+    "OR4F29"
+  ],
+  "var_gene_ids_first5": null,
+  "var_index_equals_gene_ids": false,
+  "var_feature_name_first5": [
+    "MIR1302-2HG",
+    "FAM138A",
+    "OR4F5",
+    "ENSG00000239945",
+    "ENSG00000239906"
+  ],
+  "raw_var_equal_var_index": true,
+  "raw_var_shape": [
+    35458,
+    6
+  ],
+  "raw_rows_total_counts_median": 1404.5,
+  "raw_rows_total_counts_min": 496.0,
+  "raw_rows_total_counts_max": 54129.0,
+  "raw_rows_genes_detected_median": 1040.0,
+  "raw_rows_zero_fraction": 0.9626311833718766,
+  "raw_max": 3015.0,
+  "raw_is_integer": true,
+  "raw_min_nonzero": 1.0,
+  "X_rows_max": 7.821051701875773,
+  "X_rows_nonzero_min_lt1_fraction": 0.004544263635850866,
+  "X_is_log1p_of_raw_check": null,
+  "X_vs_log1p_cp10k_maxabs": 0.0044527039914603606,
+  "donors_per_class_ge100cells": {
+    "interneuron": 27,
+    "glial cell": 17,
+    "eye photoreceptor cell": 25,
+    "retinal ganglion cell": 29,
+    "retinal bipolar neuron": 8,
+    "lens epithelial cell": 1,
+    "retinal blood vessel endothelial cell": 3,
+    "retinal pigment epithelial cell": 16,
+    "retinal progenitor cell": 30,
+    "mesenchymal cell": 6
+  },
+  "donors_per_class_ge10cells": {
+    "interneuron": 30,
+    "glial cell": 30,
+    "eye photoreceptor cell": 29,
+    "retinal ganglion cell": 30,
+    "retinal bipolar neuron": 20,
+    "lens epithelial cell": 3,
+    "retinal blood vessel endothelial cell": 23,
+    "retinal pigment epithelial cell": 29,
+    "retinal progenitor cell": 30,
+    "mesenchymal cell": 21
+  }
+}

@@ -1,0 +1,37 @@
+{
+ "N_clusters": 18,
+ "n_cells_qc": 26329,
+ "cluster_sizes_csv": "/mnt/D/EyeKB/plans/p0_4_external_run/05_kb/A4_run1/stage_a/cluster_sizes.csv",
+ "cluster_sizes_sha256": "2f9ed0d8f9d058c9722d5159c4c3338660109d08066be58ce5253c81c3372744",
+ "processed_h5ad": "/mnt/D/EyeKB/plans/p0_4_external_run/05_kb/A4_run1/stage_a/processed.h5ad",
+ "processed_sha256": "b3c7d43342772bca6850b1e1fc55c16f98ee2827b3cf4e47977827b7805b97ed",
+ "cluster_sizes": {
+  "0": 2369,
+  "1": 757,
+  "2": 139,
+  "3": 1198,
+  "4": 3600,
+  "5": 914,
+  "6": 1247,
+  "7": 3385,
+  "8": 2453,
+  "9": 4826,
+  "10": 1587,
+  "11": 1007,
+  "12": 815,
+  "13": 387,
+  "14": 1220,
+  "15": 200,
+  "16": 125,
+  "17": 100
+ },
+ "frozen_params": {
+  "resolution": 1.0,
+  "min_genes": 200,
+  "max_pct_mt": 20.0,
+  "seed": 20260929,
+  "top_genes_n": 10,
+  "llm_assist": false
+ },
+ "note": "N = Leiden cluster count from run_pipeline default (zero-LLM) path; frozen before scoring"
+}

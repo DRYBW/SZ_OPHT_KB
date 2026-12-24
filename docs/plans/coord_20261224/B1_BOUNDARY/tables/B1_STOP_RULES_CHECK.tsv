@@ -1,0 +1,4 @@
+rule	definition	observed	triggered	action
+ST-B1-1	主卷 n_obs != 402993 超过 ±0.5%	n_obs=402993 (dev=0.0000%)	False	停在 QC 前报 PI
+ST-B1-2	全卷内存不可承受（Stage A 跑不动）	本卡未跑 Stage A；闸的检出率分块算完全卷（402,993 核）完成	False	记计算不可行缺口、报 PI、本版不降采样
+ST-B1-3	三卷被当成三个独立队列 / 另两卷被并表	B1 下载目录 h5ad 件数=1: ['97fc8fab-39b6-4a99-b1e2-2c9bf260cc96.h5ad']	False	停：三卷同 collection 同 30 供者，只准主卷进 N

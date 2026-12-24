@@ -1,0 +1,90 @@
+/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree.py:255: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  a = ad.read_h5ad(adata, backed="r")
+/home/ubuntu/EYEKB_REPO/pipeline/choroid_tree_engine/run_tree.py:257: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  sub = a[:n_take].to_memory()
+{
+ "status": "ok",
+ "mode": "adata",
+ "tree_id": "CN-v4",
+ "rng_seed": 20261201,
+ "n_cells": 26628,
+ "top1": "conjunctival epithelial cell",
+ "runner_up": "Corneal_superficial_TDC",
+ "raw": {
+  "p_top1": 0.9557127835361274,
+  "p_top1_mean_aggregate": 0.952001821391017,
+  "p_major": 0.9958378398678083,
+  "off_tree_p": 0.004162160132191728,
+  "mean_avg_correlation": 0.59798849719304,
+  "p_top1_min": 0.29,
+  "p_top1_max": 1.0,
+  "sum_p_top1": 25448.72,
+  "sum_p_major": 26517.17
+ },
+ "cell_top1_counts": {
+  "B cell": 5,
+  "Corneal_basal_lTAC": 104,
+  "Corneal_superficial_TDC": 3466,
+  "Corneal_suprabasal_PMC": 922,
+  "Schwann cell": 5,
+  "capillary endothelial cell": 3,
+  "conjunctival epithelial cell": 20348,
+  "corneal endothelial cell": 3,
+  "endothelial cell of artery": 5,
+  "endothelial cell of lymphatic vessel": 28,
+  "endothelial cell of venule": 56,
+  "epithelial cell": 1335,
+  "fibroblast": 80,
+  "keratocyte": 13,
+  "lymphocyte": 26,
+  "macrophage": 81,
+  "melanocyte": 138,
+  "monocyte": 2,
+  "myelinating Schwann cell": 1,
+  "pericyte": 2,
+  "smooth muscle cell": 5
+ },
+ "tree_levels": [
+  "majorclass",
+  "cell_type"
+ ],
+ "input_digest": "348b5e1c975b46693528ee38bd61cc362f5f26c2009de34eabd5396ceeba7717",
+ "p_top1": 0.9557,
+ "p_top1_def": "mean bootstrapping_probability at this level across cells (a single cell gives that cell's probability)",
+ "off_tree_p": 0.0042,
+ "off_tree_p_def": "1 - mean majorclass bootstrapping_probability (same definition as the adata channel of the routing layer)",
+ "runner_up_def": "modal runner_up_assignment[0] among cells whose top1 is the call (ties broken alphabetically)",
+ "result_hash": "6921afa545a4c67210baf36269cf0b9b1e03c3bab925ae01f900eb1f6a32be90",
+ "engine": {
+  "rng_seed": 20261201,
+  "params": {
+   "normalization": "raw",
+   "bootstrap_iteration": 100,
+   "bootstrap_factor": 0.5,
+   "min_markers": 10,
+   "n_runners_up": 5,
+   "algorithm": "hierarchical",
+   "n_per_utility": 30
+  },
+  "n_processors": 8,
+  "precomp": "/mnt/D/EyeKB/plans/coord_20261222/cn_v4_dev/precomp_cn_v4.h5",
+  "markers": "/mnt/D/EyeKB/plans/coord_20261222/cn_v4_dev/cn_ref_markers_v4/reference_markers.h5",
+  "markers_declared_stats": "/mnt/D/EyeKB/plans/coord_20261222/cn_v4_dev/precomp_cn_v4.h5"
+ },
+ "input": {
+  "n_cells": 26628,
+  "n_genes": 36601,
+  "input_max": 15492.0,
+  "input_norm": "input_max>30 -> converted from counts to log2CPM",
+  "input_digest": "348b5e1c975b46693528ee38bd61cc362f5f26c2009de34eabd5396ceeba7717"
+ },
+ "timings": {
+  "query_markers_s": 2.9956,
+  "from_specified_markers_s": 16.0736,
+  "engine_s": 19.0692,
+  "total_s": 36.1696
+ },
+ "workdir": "/mnt/D/EyeKB/plans/coord_20261222/cn_v4_dev/05_a4_tree/a4_CN-v4/work",
+ "map_json": "/mnt/D/EyeKB/plans/coord_20261222/cn_v4_dev/05_a4_tree/a4_CN-v4/work/map.json",
+ "id_match": "exact"
+}

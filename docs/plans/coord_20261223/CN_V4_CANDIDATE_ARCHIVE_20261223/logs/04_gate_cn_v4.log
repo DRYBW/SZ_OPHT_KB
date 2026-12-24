@@ -1,0 +1,12 @@
+参考 cn_ref_v4.h5ad  n=27040  基因=35468
+  参考核糖体基因检出中位 = 0.851   判据 C3 (>= 0.6) → 通过
+
+目标集                                 n      共用基因     C1 检出相关      目标核糖体    C2 差  结论
+/mnt/D/EyeKB/plans/refmap_plan_20261201/gate_comparability.py:74: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  q = ad.read_h5ad(qp, backed="r")
+input_blind.h5ad                26628     23229       0.940      0.867   0.015  通过
+cn_qry_cal_v2.h5ad               2025     35468       0.968      0.876   0.024  通过
+cn_qry_internal_v2.h5ad          2270     35468       0.967      0.767   0.085  通过
+cn_qry_ext_v2.h5ad               5279     35468       0.984      0.871   0.020  通过
+
+可比性闸：全部通过。

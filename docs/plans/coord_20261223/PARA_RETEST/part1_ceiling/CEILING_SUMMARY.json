@@ -1,0 +1,97 @@
+{
+ "panel": "Part 1 ceiling diagnosis (n=25, stratified by tissue from the 70 v1.0 returned-text units)",
+ "n": 25,
+ "verdict_distribution": {
+  "Contradictory": 1,
+  "Unverifiable": 11,
+  "Partial": 8,
+  "Context only": 4,
+  "Direct": 1
+ },
+ "bottleneck_distribution": {
+  "B3_claim_source_no_correspondence": 12,
+  "B2b_partial_other": 3,
+  "B2_expression_only_or_partial": 5,
+  "B2c_context_only": 4,
+  "B1a_source_has_direct_but_not_detected": 1
+ },
+ "n_gene_absent_structural": 11,
+ "ceiling_estimate_direct_exists": {
+  "numerator": 1,
+  "denominator": 25,
+  "unweighted": 0.04,
+  "cp_two_sided_95": [
+   0.001012,
+   0.203517
+  ],
+  "cp_upper_one_sided_95": 0.176121,
+  "weighted_v1_weights": 0.039
+ },
+ "ceiling_obj": "P(the linked paper's full text contains a passage meeting the frozen Direct rubric) on the diagnostic subset; larger interval width because n=25",
+ "detail_by_tissue": {
+  "ciliary_body": {
+   "n": 2,
+   "verdicts": {
+    "Unverifiable": 1,
+    "Partial": 1
+   }
+  },
+  "conjunctiva": {
+   "n": 2,
+   "verdicts": {
+    "Direct": 1,
+    "Unverifiable": 1
+   }
+  },
+  "cornea": {
+   "n": 2,
+   "verdicts": {
+    "Partial": 2
+   }
+  },
+  "fibrovascular_membrane": {
+   "n": 2,
+   "verdicts": {
+    "Unverifiable": 1,
+    "Partial": 1
+   }
+  },
+  "iris": {
+   "n": 2,
+   "verdicts": {
+    "Context only": 1,
+    "Unverifiable": 1
+   }
+  },
+  "lens": {
+   "n": 2,
+   "verdicts": {
+    "Unverifiable": 1,
+    "Partial": 1
+   }
+  },
+  "optic_nerve": {
+   "n": 2,
+   "verdicts": {
+    "Partial": 1,
+    "Context only": 1
+   }
+  },
+  "retina": {
+   "n": 9,
+   "verdicts": {
+    "Contradictory": 1,
+    "Unverifiable": 5,
+    "Partial": 2,
+    "Context only": 1
+   }
+  },
+  "trabecular_meshwork": {
+   "n": 2,
+   "verdicts": {
+    "Context only": 1,
+    "Unverifiable": 1
+   }
+  }
+ }
+}

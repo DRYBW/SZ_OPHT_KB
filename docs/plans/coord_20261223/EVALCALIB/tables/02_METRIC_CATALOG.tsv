@@ -1,0 +1,6 @@
+metric_name	status	atomic_components	notes	forbidden
+wide_v1	carrying (主轨)	exact + predicted_ancestor + predicted_descendant	IDENTICAL in all three places historically ('宽' = same+subsumed / same+anc+desc). Safe to combine across corpora only when the 8-tuple is otherwise identical.	calling it plain 'accuracy'
+strict_exact_only_v1	parallel only (并列；不得承重/不得判阴性)	exact	the A4 and 28-volume historical '严'	'strict accuracy' without qualifier
+strict_same_plus_pred_ancestor_v1	parallel only (并列；不得承重/不得判阴性)	exact + predicted_ancestor	the 8-volume historical '严'; asymmetric (predicted_descendant excluded)	comparing it to strict_exact_only_v1 as if they were the same metric
+coverage_v1	mandatory companion	exact + predicted_ancestor + predicted_descendant + incompatible_branch = N - abstain - unmappable	from EVAL_PROTOCOL §3.2 Coverage	
+conditional_concordance_v1	optional companion	wide_v1 / coverage_v1	must always be reported together with the raw five/six-way breakdown and the full-input denominator N	reporting it alone as the main number

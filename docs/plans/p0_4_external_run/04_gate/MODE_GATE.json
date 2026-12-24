@@ -1,0 +1,99 @@
+{
+ "generated_at": "2026-12-22 14:01:21",
+ "prereg": "PREREG_EXTERNAL_A4_GSE299152_v1.0.md",
+ "arms": [
+  {
+   "arm": "A4_CN-v2",
+   "channel": "tree",
+   "tree_id": "CN-v2",
+   "role": "PRIMARY",
+   "gate_script": "/mnt/D/EyeKB/plans/refmap_plan_20261201/gate_comparability.py",
+   "gate_script_sha256": "d76bff1819f06bcdb3edfc7ab720289763a7faa31d83902fd0afae0702a15df6",
+   "thresholds": {
+    "C1_spearman_min": 0.9,
+    "C2_ribo_diff_max": 0.25,
+    "C3_ref_ribo_min": 0.6
+   },
+   "ref": {
+    "path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/cn_ref_v2.h5ad",
+    "sha256": "9bfe746744dcc2c31710d52405207ceb26db6174bd1aab49a0207d91bbd10522",
+    "n_obs": 22869,
+    "n_genes": 35468,
+    "ribo_detection_median": 0.828,
+    "C3_pass": true
+   },
+   "query": {
+    "path": "/mnt/D/EyeKB/plans/p0_4_external_run/03_blind/A4/input_blind.h5ad",
+    "sha256": "835a9002770161a2c1c11fb91792cd642cd560672f775cd1c3c689a6b661fe69",
+    "n_obs": 26628,
+    "shared_genes": 23229,
+    "C1": 0.924,
+    "C2": 0.038,
+    "ribo_query": 0.867,
+    "rule_C1_pass": true,
+    "rule_C2_pass": true
+   },
+   "gate_decision_formula": "C1 and C2",
+   "gate_state": "COMPATIBLE",
+   "gate_applicable": "APPLICABLE",
+   "script_rc": 0,
+   "script_verdict_row": "通过",
+   "log": "/mnt/D/EyeKB/plans/p0_4_external_run/04_gate/A4_CN-v2.log",
+   "log_sha256": "2112a7e8e267d650acae3689de1ea540cda921283c4a1a343d751a36811620e2"
+  },
+  {
+   "arm": "A4_CN-v3",
+   "channel": "tree",
+   "tree_id": "CN-v3",
+   "role": "ALT_diagnostic",
+   "gate_script": "/mnt/D/EyeKB/plans/refmap_plan_20261201/gate_comparability.py",
+   "gate_script_sha256": "d76bff1819f06bcdb3edfc7ab720289763a7faa31d83902fd0afae0702a15df6",
+   "thresholds": {
+    "C1_spearman_min": 0.9,
+    "C2_ribo_diff_max": 0.25,
+    "C3_ref_ribo_min": 0.6
+   },
+   "ref": {
+    "path": "/mnt/D/EyeKB/plans/cornea_on_gap_20261207/ref_CN-v3_raw.h5ad",
+    "sha256": "b5ec2ed5dcdd9f0cee1df6164e9b7df6f42432b23ac8abf6311a62abcade6d80",
+    "n_obs": 9158,
+    "n_genes": 35468,
+    "ribo_detection_median": 0.155,
+    "C3_pass": false
+   },
+   "query": {
+    "path": "/mnt/D/EyeKB/plans/p0_4_external_run/03_blind/A4/input_blind.h5ad",
+    "sha256": "835a9002770161a2c1c11fb91792cd642cd560672f775cd1c3c689a6b661fe69",
+    "n_obs": 26628,
+    "shared_genes": 23229,
+    "C1": 0.837,
+    "C2": 0.712,
+    "ribo_query": 0.867,
+    "rule_C1_pass": false,
+    "rule_C2_pass": false
+   },
+   "gate_decision_formula": "C1 and C2",
+   "gate_state": "OUT_OF_DOMAIN",
+   "gate_applicable": "APPLICABLE",
+   "script_rc": 9,
+   "script_verdict_row": "阻断",
+   "log": "/mnt/D/EyeKB/plans/p0_4_external_run/04_gate/A4_CN-v3.log",
+   "log_sha256": "548182d97919f134a91fa9534b99e17e41ee7e88b51d7be111d147c69b4f6489"
+  }
+ ],
+ "kb_arm": {
+  "arm": "A4_KB",
+  "channel": "kb",
+  "gate_applicable": "NOT_APPLICABLE_MARKER_ONLY",
+  "gate_state": "NOT_APPLICABLE",
+  "gate_inputs": {
+   "ref_sha256": null,
+   "query_sha256": "835a9002770161a2c1c11fb91792cd642cd560672f775cd1c3c689a6b661fe69"
+  },
+  "gate_metrics": null,
+  "shared_input_attribute": "input_blind.h5ad 的闸读数见 tree 臂（这是共享输入的属性，不是对该注释器本身的适用域判定）",
+  "reason_code": "NO_QUERY_MATRIX_REQUIRED_MARKER_ONLY"
+ },
+ "primary_arm": "A4_CN-v2",
+ "primary_gate_state": "COMPATIBLE"
+}

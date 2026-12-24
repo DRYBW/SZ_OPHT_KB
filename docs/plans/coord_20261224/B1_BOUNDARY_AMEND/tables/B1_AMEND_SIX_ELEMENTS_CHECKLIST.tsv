@@ -1,0 +1,7 @@
+element	requirement_qwen4max	prior_report_state	prior_draft_state	status	amend_section
+a	闸的输入值与阈值	B1_BOUNDARY/REPORT_KB_B1_BOUNDARY_20261224.md §1 逐闸读数（C1 0.960080 / C2 0.448842 / C3 0.583582 主臂；副臂 0.753141 / 0.824948 / 0.961819）+ 阈值 + shared_genes	BOUNDARY_PARAGRAPH_DRAFT.md §5 必带数字表（同上）	已齐	REPORT_KB_B1_BOUNDARY_AMEND_20261224.md §1.6（复述，不改数）
+b	拒判率 / 覆盖率 / reason codes	未写；B1_DOMAIN_GATE.json reason_code 为空串（EVAL_PROTOCOL §4 行 334 只对 UNASSESSABLE 必填）	未写	缺	§1.5.1（卷级拒注 402,993/402,993 核=100%；获注释 0/402,993=0%；主臂 C2_FAIL；副臂 C1_FAIL ∧ C2_FAIL；逐请求拒判率 NOT_DEFINED_BY_PROTOCOL）
+c	n=1 数据集案例研究，不构成对胎视网膜的一般性结论	未显式声明	未显式声明	缺	§1.1
+d	两轴共变、判决不可归因，且既有臂悬液类型（已核实为 whole-cell）	只写「发育期与核悬液输入不同」（§0）；whole-cell 三证据在 b1_boundary_protocol.md §0.3；未写死「不可归因」	§1 写「differs in developmental stage and nuclear-suspension input」；未写不可归因	部分（本卡补死）	§1.2
+e	化学同族（10x 3′ v3）⇒ 域外不能归因于平台化学	§0 写「同属 10x 3′ v3 家族」；未写「不能归因于化学」	§1 写「same 10x 3′ v3 family」；未写「不能归因于化学」	部分（本卡补死）	§1.4
+f	kb/lit 覆盖 = 0 ⇒ 未检验连接主张	披露 #9 只写「无 DOI/PMID ⇒ 有限独立+披露」；未写 kb/lit=0 / 未检验连接主张	未写	缺	§1.3

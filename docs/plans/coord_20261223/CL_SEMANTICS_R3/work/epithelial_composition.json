@@ -1,0 +1,167 @@
+{
+ "ref4_sha256": "5545ae1c9660cb7ccd10e41fbf78ee32bbc971e6c5c980fd13916f0e299faea3",
+ "cl_base_sha256": "c6274fb65cdf740b983a06b74cb678814249d7f8e580c2ec9de54bf204a2b1c7",
+ "cl_obo_sha256": "7e19b4aef8e7fe7720b0c4474c6a5b8713c904ea9ab7b7d5d96f2cb28b8fc51f",
+ "leaves": 22,
+ "epithelial_residual": {
+  "sampled_n": 1500,
+  "sampled_donors": 20,
+  "sampled_author_counts": {
+   "Limbus_basal_LSC/LPC": 618,
+   "Limbus_suprabasal_eTAC_ConjFate": 568,
+   "Limbus_superficial_TDC_like": 238,
+   "Limbus_suprabasal_eTAC_CorFate": 76
+  },
+  "sampled_study_counts": {
+   "chen_limbus": 1173,
+   "chen_cornea": 164,
+   "chen_pub_GSE153515": 163
+  },
+  "sampled_tissue_counts": {
+   "corneo-scleral junction": 1173,
+   "cornea": 164,
+   "tunica fibrosa of eyeball": 163
+  },
+  "pool_epithelial_n": 97295,
+  "pool_epithelial_author_counts": {
+   "Corneal_superficial_TDC": 34927,
+   "Corneal_suprabasal_PMC": 29325,
+   "Limbus_basal_LSC/LPC": 14171,
+   "Limbus_suprabasal_eTAC_ConjFate": 11076,
+   "Limbus_superficial_TDC_like": 4896,
+   "Limbus_suprabasal_eTAC_CorFate": 1729,
+   "Corneal_basal_lTAC": 1171
+  },
+  "pool_residual_n": 31872,
+  "pool_residual_donors": 20,
+  "pool_residual_author_counts": {
+   "Limbus_basal_LSC/LPC": 14171,
+   "Limbus_suprabasal_eTAC_ConjFate": 11076,
+   "Limbus_superficial_TDC_like": 4896,
+   "Limbus_suprabasal_eTAC_CorFate": 1729
+  },
+  "pool_residual_study_counts": {
+   "chen_limbus": 24710,
+   "chen_pub_GSE153515": 3570,
+   "chen_cornea": 3551,
+   "chen_sclera": 41
+  },
+  "pool_residual_tissue_counts": {
+   "corneo-scleral junction": 24710,
+   "tunica fibrosa of eyeball": 3570,
+   "cornea": 3551,
+   "sclera": 41
+  },
+  "note": "池口径 = 01_build_cn_v4.py 的同一 dev-20 donor 抽样（seed 2026, N_DEV=20）；残差 = author 不在三条角膜分支者（全部为 Limbus_* 四个标签）。"
+ },
+ "cl_facts": {
+  "CL:4033093": {
+   "name": "limbal epithelial stem cell of cornea",
+   "parents": [
+    "CL:0000036"
+   ],
+   "children_in_base": [],
+   "synonyms": [
+    "limbal epithelial stem cell",
+    "limbal stem cell"
+   ]
+  },
+  "lca_of_three_specific_terms": [
+   [
+    "CL:0000255",
+    "eukaryotic cell"
+   ]
+  ],
+  "CL:0000066_parents": [
+   "CL:0000255"
+  ],
+  "conjunctival_goblet_children": [
+   "CL:0000067",
+   "CL:0000068",
+   "CL:0000075",
+   "CL:0000076",
+   "CL:0000079",
+   "CL:0000098",
+   "CL:0000182",
+   "CL:0000244",
+   "CL:0000411",
+   "CL:0000418",
+   "CL:0000420",
+   "CL:0000500",
+   "CL:0000658",
+   "CL:0000730",
+   "CL:0000846",
+   "CL:0002076",
+   "CL:0002077",
+   "CL:0002078",
+   "CL:0002174",
+   "CL:0002204",
+   "CL:0002222",
+   "CL:0002327",
+   "CL:0002518",
+   "CL:0002536",
+   "CL:0002565",
+   "CL:0002577",
+   "CL:0002586",
+   "CL:0005006",
+   "CL:0008026",
+   "CL:0010002",
+   "CL:0010015",
+   "CL:1000296",
+   "CL:1000415",
+   "CL:1000432",
+   "CL:1000433",
+   "CL:1000434",
+   "CL:1000441",
+   "CL:1100001",
+   "CL:4030024",
+   "CL:4033023",
+   "CL:4052018",
+   "CL:7770004"
+  ],
+  "CL:0000066_children_in_base": [
+   "CL:0000067",
+   "CL:0000068",
+   "CL:0000075",
+   "CL:0000076",
+   "CL:0000079",
+   "CL:0000098",
+   "CL:0000182",
+   "CL:0000244",
+   "CL:0000411",
+   "CL:0000418",
+   "CL:0000420",
+   "CL:0000500",
+   "CL:0000658",
+   "CL:0000730",
+   "CL:0000846",
+   "CL:0002076",
+   "CL:0002077",
+   "CL:0002078",
+   "CL:0002174",
+   "CL:0002204",
+   "CL:0002222",
+   "CL:0002327",
+   "CL:0002518",
+   "CL:0002536",
+   "CL:0002565",
+   "CL:0002577",
+   "CL:0002586",
+   "CL:0005006",
+   "CL:0008026",
+   "CL:0010002",
+   "CL:0010015",
+   "CL:1000296",
+   "CL:1000415",
+   "CL:1000432",
+   "CL:1000433",
+   "CL:1000434",
+   "CL:1000441",
+   "CL:1100001",
+   "CL:4030024",
+   "CL:4033023",
+   "CL:4052018",
+   "CL:7770004"
+  ]
+ }
+}

@@ -1,0 +1,535 @@
+{
+ "panel": "H-panel (independent re-test sample, n=100 units, paired OLD vs NEW arms)",
+ "sampling": {
+  "seed": 20261223,
+  "n_target": 100,
+  "frame_units": 2025,
+  "frame_claims": 406,
+  "eligible_v1_claims_by_key": 89,
+  "excluded_units_v1_claim": 444,
+  "excluded_units_v1_claim_pct": 21.93,
+  "hot_pmids_ge3_in_v1_returned": [
+   "34445064",
+   "36277849",
+   "36645183",
+   "39117640",
+   "39952952",
+   "41595581"
+  ],
+  "excluded_units_hot_pmid": 243,
+  "excluded_units_hot_pmid_pct_of_rest": 15.37,
+  "pool_units": 1338,
+  "pool_claims": 317,
+  "n_strata": 28,
+  "allocation_rule": "1 per non-empty stratum + 72 by largest-remainder proportional to N_h (pool)",
+  "sum_weights": 279.1,
+  "strata": [
+   {
+    "stratum": "choroid|adequate|adult|rare",
+    "N_h_pool": 22,
+    "n_h": 2,
+    "weight": 11.0,
+    "N_h_frame": 25,
+    "excluded": 3
+   },
+   {
+    "stratum": "choroid|little|adult|rare",
+    "N_h_pool": 30,
+    "n_h": 3,
+    "weight": 10.0,
+    "N_h_frame": 40,
+    "excluded": 10
+   },
+   {
+    "stratum": "choroid|none|adult|rare",
+    "N_h_pool": 91,
+    "n_h": 6,
+    "weight": 15.1667,
+    "N_h_frame": 110,
+    "excluded": 19
+   },
+   {
+    "stratum": "ciliary_body|adequate|adult|rare",
+    "N_h_pool": 40,
+    "n_h": 3,
+    "weight": 13.3333,
+    "N_h_frame": 65,
+    "excluded": 25
+   },
+   {
+    "stratum": "ciliary_body|little|adult|rare",
+    "N_h_pool": 5,
+    "n_h": 1,
+    "weight": 5.0,
+    "N_h_frame": 10,
+    "excluded": 5
+   },
+   {
+    "stratum": "conjunctiva|adequate|adult|rare",
+    "N_h_pool": 25,
+    "n_h": 3,
+    "weight": 8.3333,
+    "N_h_frame": 45,
+    "excluded": 20
+   },
+   {
+    "stratum": "cornea|adequate|adult|rare",
+    "N_h_pool": 40,
+    "n_h": 3,
+    "weight": 13.3333,
+    "N_h_frame": 50,
+    "excluded": 10
+   },
+   {
+    "stratum": "fibrovascular_membrane|adequate|adult|rare",
+    "N_h_pool": 302,
+    "n_h": 17,
+    "weight": 17.7647,
+    "N_h_frame": 400,
+    "excluded": 98
+   },
+   {
+    "stratum": "fibrovascular_membrane|little|adult|rare",
+    "N_h_pool": 82,
+    "n_h": 6,
+    "weight": 13.6667,
+    "N_h_frame": 120,
+    "excluded": 38
+   },
+   {
+    "stratum": "fibrovascular_membrane|none|adult|rare",
+    "N_h_pool": 42,
+    "n_h": 3,
+    "weight": 14.0,
+    "N_h_frame": 60,
+    "excluded": 18
+   },
+   {
+    "stratum": "iris|adequate|adult|rare",
+    "N_h_pool": 5,
+    "n_h": 1,
+    "weight": 5.0,
+    "N_h_frame": 10,
+    "excluded": 5
+   },
+   {
+    "stratum": "iris|little|adult|rare",
+    "N_h_pool": 5,
+    "n_h": 1,
+    "weight": 5.0,
+    "N_h_frame": 15,
+    "excluded": 10
+   },
+   {
+    "stratum": "lens|adequate|adult|rare",
+    "N_h_pool": 10,
+    "n_h": 2,
+    "weight": 5.0,
+    "N_h_frame": 20,
+    "excluded": 10
+   },
+   {
+    "stratum": "lens|none|adult|rare",
+    "N_h_pool": 15,
+    "n_h": 2,
+    "weight": 7.5,
+    "N_h_frame": 30,
+    "excluded": 15
+   },
+   {
+    "stratum": "optic_nerve|adequate|adult|common",
+    "N_h_pool": 5,
+    "n_h": 1,
+    "weight": 5.0,
+    "N_h_frame": 15,
+    "excluded": 10
+   },
+   {
+    "stratum": "optic_nerve|adequate|adult|rare",
+    "N_h_pool": 15,
+    "n_h": 2,
+    "weight": 7.5,
+    "N_h_frame": 15,
+    "excluded": 0
+   },
+   {
+    "stratum": "optic_nerve|little|adult|common",
+    "N_h_pool": 8,
+    "n_h": 2,
+    "weight": 4.0,
+    "N_h_frame": 17,
+    "excluded": 9
+   },
+   {
+    "stratum": "optic_nerve|little|adult|rare",
+    "N_h_pool": 5,
+    "n_h": 1,
+    "weight": 5.0,
+    "N_h_frame": 5,
+    "excluded": 0
+   },
+   {
+    "stratum": "optic_nerve|none|adult|common",
+    "N_h_pool": 13,
+    "n_h": 2,
+    "weight": 6.5,
+    "N_h_frame": 13,
+    "excluded": 0
+   },
+   {
+    "stratum": "retina|adequate|adult|common",
+    "N_h_pool": 207,
+    "n_h": 12,
+    "weight": 17.25,
+    "N_h_frame": 380,
+    "excluded": 173
+   },
+   {
+    "stratum": "retina|adequate|adult|rare",
+    "N_h_pool": 99,
+    "n_h": 6,
+    "weight": 16.5,
+    "N_h_frame": 150,
+    "excluded": 51
+   },
+   {
+    "stratum": "retina|adequate|fetal_developing|rare",
+    "N_h_pool": 134,
+    "n_h": 8,
+    "weight": 16.75,
+    "N_h_frame": 175,
+    "excluded": 41
+   },
+   {
+    "stratum": "retina|little|adult|common",
+    "N_h_pool": 26,
+    "n_h": 3,
+    "weight": 8.6667,
+    "N_h_frame": 45,
+    "excluded": 19
+   },
+   {
+    "stratum": "retina|little|fetal_developing|rare",
+    "N_h_pool": 36,
+    "n_h": 3,
+    "weight": 12.0,
+    "N_h_frame": 45,
+    "excluded": 9
+   },
+   {
+    "stratum": "retina|none|adult|common",
+    "N_h_pool": 43,
+    "n_h": 3,
+    "weight": 14.3333,
+    "N_h_frame": 85,
+    "excluded": 42
+   },
+   {
+    "stratum": "retina|none|fetal_developing|rare",
+    "N_h_pool": 23,
+    "n_h": 2,
+    "weight": 11.5,
+    "N_h_frame": 40,
+    "excluded": 17
+   },
+   {
+    "stratum": "trabecular_meshwork|adequate|adult|rare",
+    "N_h_pool": 5,
+    "n_h": 1,
+    "weight": 5.0,
+    "N_h_frame": 10,
+    "excluded": 5
+   },
+   {
+    "stratum": "trabecular_meshwork|little|adult|rare",
+    "N_h_pool": 5,
+    "n_h": 1,
+    "weight": 5.0,
+    "N_h_frame": 15,
+    "excluded": 10
+   }
+  ]
+ },
+ "pre_mechanical": {
+  "n_units": 100,
+  "n_review_items": 200,
+  "old_found": 73,
+  "old_has_paragraph": 51,
+  "old_has_citation": 70,
+  "new_has_paragraph": 100,
+  "same_pmid_units": 40,
+  "same_snippet_units": 21,
+  "old_rank_ge1_missing": 30
+ },
+ "new": {
+  "arm": "new",
+  "n": 100,
+  "n_returned_text": 100,
+  "text_return_rate": {
+   "numerator": 100,
+   "denominator": 100,
+   "unweighted": 1.0,
+   "cp_two_sided_95": [
+    0.963783,
+    1.0
+   ],
+   "weighted": 1.0,
+   "weighted_boot": {
+    "point": 1.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0,
+    "method": "stratified bootstrap over design weights (B=2000, seed=20261223); NOT design-based"
+   }
+  },
+  "locatability_detail_raw_vs_norm": {
+   "n": 100,
+   "raw_hit": 88,
+   "norm_hit": 100,
+   "rule": "snippet head (120 chars) found in a chunk of the same PMID in v3.1_2026-12; primary = whitespace-normalised (P-1 folds whitespace to single spaces), raw as secondary"
+  },
+  "locatability_rate_given_text": {
+   "numerator": 100,
+   "denominator": 100,
+   "unweighted": 1.0,
+   "cp_two_sided_95": [
+    0.963783,
+    1.0
+   ],
+   "weighted": 1.0,
+   "weighted_boot": {
+    "point": 1.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0,
+    "method": "stratified bootstrap over design weights (B=2000, seed=20261223); NOT design-based"
+   }
+  },
+  "conditional_direct_support_rate_given_text": {
+   "numerator": 0,
+   "denominator": 100,
+   "unweighted": 0.0,
+   "cp_two_sided_95": [
+    0.0,
+    0.036217
+   ],
+   "weighted": 0.0,
+   "weighted_boot": {
+    "point": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "method": "stratified bootstrap over design weights (B=2000, seed=20261223); NOT design-based"
+   }
+  },
+  "end_to_end_direct_support_rate": {
+   "numerator": 0,
+   "denominator": 100,
+   "unweighted": 0.0,
+   "cp_two_sided_95": [
+    0.0,
+    0.036217
+   ],
+   "cp_upper_one_sided_95": 0.029513,
+   "weighted": 0.0,
+   "weighted_boot": {
+    "point": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "method": "stratified bootstrap over design weights (B=2000, seed=20261223); NOT design-based"
+   }
+  },
+  "contradictory_rate_all": {
+   "numerator": 0,
+   "denominator": 100,
+   "unweighted": 0.0,
+   "cp_two_sided_95": [
+    0.0,
+    0.036217
+   ],
+   "weighted": 0.0
+  },
+  "contradictory_rate_given_text": {
+   "numerator": 0,
+   "denominator": 100,
+   "unweighted": 0.0
+  },
+  "verdict_distribution": {
+   "Direct": 0,
+   "Partial": 3,
+   "Context only": 58,
+   "Contradictory": 0,
+   "Unverifiable": 39
+  },
+  "verdict_distribution_weighted": {
+   "Direct": 0.0,
+   "Partial": 0.0389,
+   "Context only": 0.5848,
+   "Contradictory": 0.0,
+   "Unverifiable": 0.3763
+  },
+  "scope_distribution": {
+   "not_applicable": 57,
+   "none": 40,
+   "specific_discrimination": 1,
+   "expression_only": 2
+  },
+  "agreement": {
+   "raw_agreement_verdict": 0.59,
+   "cohen_kappa_verdict": 0.2311,
+   "adjudicated": 41,
+   "adjudication_rate": 0.41
+  },
+  "with_at_least_partial": {
+   "numerator": 3,
+   "denominator": 100,
+   "unweighted": 0.03
+  }
+ },
+ "old": {
+  "arm": "old",
+  "n": 100,
+  "n_returned_text": 51,
+  "text_return_rate": {
+   "numerator": 51,
+   "denominator": 100,
+   "unweighted": 0.51,
+   "cp_two_sided_95": [
+    0.408036,
+    0.611356
+   ],
+   "weighted": 0.4948,
+   "weighted_boot": {
+    "point": 0.494834,
+    "ci_low": 0.441726,
+    "ci_high": 0.5528,
+    "method": "stratified bootstrap over design weights (B=2000, seed=20261223); NOT design-based"
+   }
+  },
+  "locatability_detail_raw_vs_norm": {
+   "n": 51,
+   "raw_hit": 51,
+   "norm_hit": 51,
+   "rule": "snippet head (120 chars) found in a chunk of the same PMID in v3.1_2026-12; primary = whitespace-normalised (P-1 folds whitespace to single spaces), raw as secondary"
+  },
+  "locatability_rate_given_text": {
+   "numerator": 51,
+   "denominator": 51,
+   "unweighted": 1.0,
+   "cp_two_sided_95": [
+    0.930223,
+    1.0
+   ],
+   "weighted": 1.0,
+   "weighted_boot": {
+    "point": 1.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0,
+    "method": "stratified bootstrap over design weights (B=2000, seed=20261223); NOT design-based"
+   }
+  },
+  "conditional_direct_support_rate_given_text": {
+   "numerator": 0,
+   "denominator": 51,
+   "unweighted": 0.0,
+   "cp_two_sided_95": [
+    0.0,
+    0.069777
+   ],
+   "weighted": 0.0,
+   "weighted_boot": {
+    "point": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "method": "stratified bootstrap over design weights (B=2000, seed=20261223); NOT design-based"
+   }
+  },
+  "end_to_end_direct_support_rate": {
+   "numerator": 0,
+   "denominator": 100,
+   "unweighted": 0.0,
+   "cp_two_sided_95": [
+    0.0,
+    0.036217
+   ],
+   "cp_upper_one_sided_95": 0.029513,
+   "weighted": 0.0,
+   "weighted_boot": {
+    "point": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "method": "stratified bootstrap over design weights (B=2000, seed=20261223); NOT design-based"
+   }
+  },
+  "contradictory_rate_all": {
+   "numerator": 0,
+   "denominator": 100,
+   "unweighted": 0.0,
+   "cp_two_sided_95": [
+    0.0,
+    0.036217
+   ],
+   "weighted": 0.0
+  },
+  "contradictory_rate_given_text": {
+   "numerator": 0,
+   "denominator": 51,
+   "unweighted": 0.0
+  },
+  "verdict_distribution": {
+   "Direct": 0,
+   "Partial": 2,
+   "Context only": 28,
+   "Contradictory": 0,
+   "Unverifiable": 70
+  },
+  "verdict_distribution_weighted": {
+   "Direct": 0.0,
+   "Partial": 0.017,
+   "Context only": 0.2607,
+   "Contradictory": 0.0,
+   "Unverifiable": 0.7222
+  },
+  "scope_distribution": {
+   "none": 17,
+   "not_applicable": 81,
+   "specific_discrimination": 1,
+   "expression_only": 1
+  },
+  "agreement": {
+   "raw_agreement_verdict": 0.81,
+   "cohen_kappa_verdict": 0.4845,
+   "adjudicated": 19,
+   "adjudication_rate": 0.19
+  },
+  "with_at_least_partial": {
+   "numerator": 2,
+   "denominator": 100,
+   "unweighted": 0.02
+  }
+ },
+ "paired_direct": {
+  "new_direct_old_not": 0,
+  "both_direct": 0,
+  "old_direct_new_not": 0,
+  "both_not_direct": 100
+ },
+ "paired_direct_mcnemar_exact_p": 1.0,
+ "paired_at_least_partial": {
+  "new_pos_old_neg": 2,
+  "new_neg_old_pos": 1,
+  "both_pos": 1,
+  "both_neg": 96
+ },
+ "paired_at_least_partial_mcnemar_exact_p": 1.0,
+ "transition_old_to_new": {
+  "Unverifiable -> Context only": 40,
+  "Unverifiable -> Unverifiable": 28,
+  "Partial -> Unverifiable": 1,
+  "Context only -> Context only": 18,
+  "Context only -> Unverifiable": 10,
+  "Partial -> Partial": 1,
+  "Unverifiable -> Partial": 2
+ },
+ "snippet_identity": {
+  "same_snippet_units": 21,
+  "same_pmid_units": 40
+ }
+}

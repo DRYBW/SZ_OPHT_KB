@@ -1,0 +1,386 @@
+{
+ "variants": [
+  "K0",
+  "K1a",
+  "K1b",
+  "K1ab",
+  "K1a_permissive"
+ ],
+ "n_clusters": 721,
+ "n_volumes": 28,
+ "overall": [
+  {
+   "variant": "K0",
+   "n_clusters": 721,
+   "denom_cells": 1495330,
+   "same_cl": 258,
+   "subsumed": 168,
+   "mismatch": 150,
+   "abstain": 127,
+   "unmappable": 18,
+   "same_cl_pct": 35.78,
+   "wide_pct": 59.08,
+   "strict_pct": 35.78,
+   "coverage_pct": 79.89,
+   "same_cl_pct_cell": 41.05,
+   "wide_pct_cell": 66.03,
+   "delta_same_cl_pp_vs_K0": 0.0,
+   "delta_wide_pp_vs_K0": 0.0,
+   "delta_abstain_pp_vs_K0": 0.0,
+   "delta_coverage_pp_vs_K0": 0.0,
+   "n_top1_changed_vs_K0": 0,
+   "n_scoring_changed_vs_K0": 0,
+   "K0_correct_to_new_wrong": 0,
+   "K0_wrong_to_new_correct": 0,
+   "K0_strict_correct_to_new_wide_only": 0,
+   "K0_not_wide_to_new_subsumed": 0,
+   "harm_cells": 0,
+   "gain_cells": 0
+  },
+  {
+   "variant": "K1a",
+   "n_clusters": 721,
+   "denom_cells": 1495330,
+   "same_cl": 256,
+   "subsumed": 163,
+   "mismatch": 155,
+   "abstain": 127,
+   "unmappable": 20,
+   "same_cl_pct": 35.51,
+   "wide_pct": 58.11,
+   "strict_pct": 35.51,
+   "coverage_pct": 79.61,
+   "same_cl_pct_cell": 40.89,
+   "wide_pct_cell": 64.61,
+   "delta_same_cl_pp_vs_K0": -0.28,
+   "delta_wide_pp_vs_K0": -0.97,
+   "delta_abstain_pp_vs_K0": 0.0,
+   "delta_coverage_pp_vs_K0": 0.28,
+   "n_top1_changed_vs_K0": 19,
+   "n_scoring_changed_vs_K0": 12,
+   "K0_correct_to_new_wrong": 4,
+   "K0_wrong_to_new_correct": 2,
+   "K0_strict_correct_to_new_wide_only": 0,
+   "K0_not_wide_to_new_subsumed": 1,
+   "harm_cells": 10192,
+   "gain_cells": 7913
+  },
+  {
+   "variant": "K1b",
+   "n_clusters": 721,
+   "denom_cells": 1495330,
+   "same_cl": 259,
+   "subsumed": 165,
+   "mismatch": 152,
+   "abstain": 127,
+   "unmappable": 18,
+   "same_cl_pct": 35.92,
+   "wide_pct": 58.81,
+   "strict_pct": 35.92,
+   "coverage_pct": 79.89,
+   "same_cl_pct_cell": 41.52,
+   "wide_pct_cell": 65.54,
+   "delta_same_cl_pp_vs_K0": 0.14,
+   "delta_wide_pp_vs_K0": -0.28,
+   "delta_abstain_pp_vs_K0": 0.0,
+   "delta_coverage_pp_vs_K0": 0.0,
+   "n_top1_changed_vs_K0": 12,
+   "n_scoring_changed_vs_K0": 7,
+   "K0_correct_to_new_wrong": 1,
+   "K0_wrong_to_new_correct": 2,
+   "K0_strict_correct_to_new_wide_only": 0,
+   "K0_not_wide_to_new_subsumed": 1,
+   "harm_cells": 840,
+   "gain_cells": 7913
+  },
+  {
+   "variant": "K1ab",
+   "n_clusters": 721,
+   "denom_cells": 1495330,
+   "same_cl": 256,
+   "subsumed": 163,
+   "mismatch": 155,
+   "abstain": 127,
+   "unmappable": 20,
+   "same_cl_pct": 35.51,
+   "wide_pct": 58.11,
+   "strict_pct": 35.51,
+   "coverage_pct": 79.61,
+   "same_cl_pct_cell": 40.89,
+   "wide_pct_cell": 64.61,
+   "delta_same_cl_pp_vs_K0": -0.28,
+   "delta_wide_pp_vs_K0": -0.97,
+   "delta_abstain_pp_vs_K0": 0.0,
+   "delta_coverage_pp_vs_K0": 0.28,
+   "n_top1_changed_vs_K0": 20,
+   "n_scoring_changed_vs_K0": 12,
+   "K0_correct_to_new_wrong": 4,
+   "K0_wrong_to_new_correct": 2,
+   "K0_strict_correct_to_new_wide_only": 0,
+   "K0_not_wide_to_new_subsumed": 1,
+   "harm_cells": 10192,
+   "gain_cells": 7913
+  },
+  {
+   "variant": "K1a_permissive",
+   "n_clusters": 721,
+   "denom_cells": 1495330,
+   "same_cl": 258,
+   "subsumed": 168,
+   "mismatch": 150,
+   "abstain": 127,
+   "unmappable": 18,
+   "same_cl_pct": 35.78,
+   "wide_pct": 59.08,
+   "strict_pct": 35.78,
+   "coverage_pct": 79.89,
+   "same_cl_pct_cell": 41.05,
+   "wide_pct_cell": 66.03,
+   "delta_same_cl_pp_vs_K0": 0.0,
+   "delta_wide_pp_vs_K0": 0.0,
+   "delta_abstain_pp_vs_K0": 0.0,
+   "delta_coverage_pp_vs_K0": 0.0,
+   "n_top1_changed_vs_K0": 0,
+   "n_scoring_changed_vs_K0": 0,
+   "K0_correct_to_new_wrong": 0,
+   "K0_wrong_to_new_correct": 0,
+   "K0_strict_correct_to_new_wide_only": 0,
+   "K0_not_wide_to_new_subsumed": 0,
+   "harm_cells": 0,
+   "gain_cells": 0
+  }
+ ],
+ "byte_identity": {
+  "K0|A_byte_identical|changed=False": 721,
+  "K1a|A_byte_identical|changed=False": 631,
+  "K1b|A_byte_identical|changed=False": 674,
+  "K1ab|A_byte_identical|changed=False": 627,
+  "K1a_permissive|A_byte_identical|changed=False": 721,
+  "K1a|B_ranking_identical_audit_fields_only|changed=False": 58,
+  "K1b|B_ranking_identical_audit_fields_only|changed=False": 29,
+  "K1ab|B_ranking_identical_audit_fields_only|changed=False": 60,
+  "K1a|C_ranking_changed|changed=False": 13,
+  "K1ab|C_ranking_changed|changed=False": 14,
+  "K1a|C_ranking_changed|changed=True": 19,
+  "K1ab|C_ranking_changed|changed=True": 20,
+  "K1b|C_ranking_changed|changed=True": 12,
+  "K1b|C_ranking_changed|changed=False": 6
+ },
+ "exposure": {
+  "CX01_retina_snRNA": {
+   "n_clusters": 37,
+   "guard_ran": 0,
+   "bar_raised": 0,
+   "bar_raised_by_ge2": 0,
+   "demoted_below_elig_K0": 0
+  },
+  "CX02_adult_retina": {
+   "n_clusters": 48,
+   "guard_ran": 0,
+   "bar_raised": 0,
+   "bar_raised_by_ge2": 0,
+   "demoted_below_elig_K0": 0
+  },
+  "CX03_retina_multiome": {
+   "n_clusters": 31,
+   "guard_ran": 0,
+   "bar_raised": 0,
+   "bar_raised_by_ge2": 0,
+   "demoted_below_elig_K0": 0
+  },
+  "CX04_cowan_fovea": {
+   "n_clusters": 25,
+   "guard_ran": 0,
+   "bar_raised": 0,
+   "bar_raised_by_ge2": 0,
+   "demoted_below_elig_K0": 0
+  },
+  "CX04_cowan_organoid": {
+   "n_clusters": 15,
+   "guard_ran": 0,
+   "bar_raised": 0,
+   "bar_raised_by_ge2": 0,
+   "demoted_below_elig_K0": 0
+  },
+  "CX04_cowan_periphery": {
+   "n_clusters": 33,
+   "guard_ran": 0,
+   "bar_raised": 0,
+   "bar_raised_by_ge2": 0,
+   "demoted_below_elig_K0": 0
+  },
+  "CX07_iPSC_organoid_POAG": {
+   "n_clusters": 21,
+   "guard_ran": 0,
+   "bar_raised": 0,
+   "bar_raised_by_ge2": 0,
+   "demoted_below_elig_K0": 0
+  },
+  "CX08_RPE_choroid_scRNA": {
+   "n_clusters": 20,
+   "guard_ran": 0,
+   "bar_raised": 0,
+   "bar_raised_by_ge2": 0,
+   "demoted_below_elig_K0": 0
+  },
+  "CX08_RPE_choroid_snRNA": {
+   "n_clusters": 18,
+   "guard_ran": 0,
+   "bar_raised": 0,
+   "bar_raised_by_ge2": 0,
+   "demoted_below_elig_K0": 0
+  },
+  "CX09_voigt_RPE_choroid": {
+   "n_clusters": 16,
+   "guard_ran": 0,
+   "bar_raised": 0,
+   "bar_raised_by_ge2": 0,
+   "demoted_below_elig_K0": 0
+  },
+  "CX10_hiPSC_RPE": {
+   "n_clusters": 25,
+   "guard_ran": 0,
+   "bar_raised": 0,
+   "bar_raised_by_ge2": 0,
+   "demoted_below_elig_K0": 0
+  },
+  "CX11_posterior_eye_atlas": {
+   "n_clusters": 20,
+   "guard_ran": 0,
+   "bar_raised": 0,
+   "bar_raised_by_ge2": 0,
+   "demoted_below_elig_K0": 0
+  },
+  "CX12_ocular_surface_snRNA": {
+   "n_clusters": 21,
+   "guard_ran": 14,
+   "bar_raised": 11,
+   "bar_raised_by_ge2": 6,
+   "demoted_below_elig_K0": 37
+  },
+  "CX13_TM_corneal_scleral": {
+   "n_clusters": 29,
+   "guard_ran": 22,
+   "bar_raised": 15,
+   "bar_raised_by_ge2": 6,
+   "demoted_below_elig_K0": 51
+  },
+  "CX13_central_cornea": {
+   "n_clusters": 16,
+   "guard_ran": 12,
+   "bar_raised": 5,
+   "bar_raised_by_ge2": 1,
+   "demoted_below_elig_K0": 31
+  },
+  "CX13_ciliary_body": {
+   "n_clusters": 17,
+   "guard_ran": 13,
+   "bar_raised": 6,
+   "bar_raised_by_ge2": 2,
+   "demoted_below_elig_K0": 15
+  },
+  "CX13_iris": {
+   "n_clusters": 17,
+   "guard_ran": 13,
+   "bar_raised": 7,
+   "bar_raised_by_ge2": 3,
+   "demoted_below_elig_K0": 25
+  },
+  "CX13_lens": {
+   "n_clusters": 11,
+   "guard_ran": 7,
+   "bar_raised": 3,
+   "bar_raised_by_ge2": 0,
+   "demoted_below_elig_K0": 13
+  },
+  "CX14_TM_ciliary_snRNA": {
+   "n_clusters": 17,
+   "guard_ran": 11,
+   "bar_raised": 6,
+   "bar_raised_by_ge2": 3,
+   "demoted_below_elig_K0": 19
+  },
+  "CX15_optic_nerve_all": {
+   "n_clusters": 46,
+   "guard_ran": 0,
+   "bar_raised": 0,
+   "bar_raised_by_ge2": 0,
+   "demoted_below_elig_K0": 0
+  },
+  "CX16_tabula_sapiens_eye": {
+   "n_clusters": 36,
+   "guard_ran": 0,
+   "bar_raised": 0,
+   "bar_raised_by_ge2": 0,
+   "demoted_below_elig_K0": 0
+  },
+  "CX17_mouse_retina_all": {
+   "n_clusters": 36,
+   "guard_ran": 0,
+   "bar_raised": 0,
+   "bar_raised_by_ge2": 0,
+   "demoted_below_elig_K0": 0
+  },
+  "PRE_GSE199013": {
+   "n_clusters": 38,
+   "guard_ran": 31,
+   "bar_raised": 20,
+   "bar_raised_by_ge2": 8,
+   "demoted_below_elig_K0": 65
+  },
+  "PRE_GSE268630": {
+   "n_clusters": 36,
+   "guard_ran": 0,
+   "bar_raised": 0,
+   "bar_raised_by_ge2": 0,
+   "demoted_below_elig_K0": 0
+  },
+  "PRE_OA-D001": {
+   "n_clusters": 32,
+   "guard_ran": 0,
+   "bar_raised": 0,
+   "bar_raised_by_ge2": 0,
+   "demoted_below_elig_K0": 0
+  },
+  "PRE_OA-D002": {
+   "n_clusters": 19,
+   "guard_ran": 17,
+   "bar_raised": 15,
+   "bar_raised_by_ge2": 13,
+   "demoted_below_elig_K0": 49
+  },
+  "PRE_OA-D004": {
+   "n_clusters": 21,
+   "guard_ran": 16,
+   "bar_raised": 15,
+   "bar_raised_by_ge2": 9,
+   "demoted_below_elig_K0": 35
+  },
+  "PRE_OA-D068": {
+   "n_clusters": 20,
+   "guard_ran": 0,
+   "bar_raised": 0,
+   "bar_raised_by_ge2": 0,
+   "demoted_below_elig_K0": 0
+  }
+ },
+ "harm_gain_rows": {
+  "K1a|K0_correct_to_new_wrong": 4,
+  "K1ab|K0_correct_to_new_wrong": 4,
+  "K1a|K0_wrong_to_new_correct": 2,
+  "K1b|K0_wrong_to_new_correct": 2,
+  "K1ab|K0_wrong_to_new_correct": 2,
+  "K1b|K0_correct_to_new_wrong": 1
+ },
+ "new_fp_cornea_conj_non_antseg": {},
+ "immune_vascular_stromal_changed": {
+  "K1a": 11,
+  "K1b": 10,
+  "K1ab": 12
+ },
+ "inputs": {
+  "core_sha256": "21418c65f2ce25c5e2df9c49f909da514a7e5e5065187bdb4de158a325f753d8",
+  "align_sha256": "cd05ad71ae779e24e38dfa5074c3517e47baead0ea10c16d6c41eda240d0c93f",
+  "joint28_sha256": "51964291321854bbb065168424a1c4d34feaa660a3fc499eb4a3a47fffedb8b6"
+ }
+}

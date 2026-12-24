@@ -1,0 +1,63 @@
+{
+ "denominator": 18,
+ "cn_v2_frozen": {
+  "wide": 14,
+  "strict": 11,
+  "wide_pct": 77.78,
+  "strict_pct": 61.11
+ },
+ "cn_v4_R2_conceptfallback": {
+  "wide": 15,
+  "strict": 14,
+  "wide_pct": 83.33,
+  "strict_pct": 77.78
+ },
+ "cn_v4_R1_namemap": {
+  "wide": 12,
+  "strict": 11
+ },
+ "verdict_counts_cn_v4_R2": {
+  "same_cl": 14,
+  "unmappable": 2,
+  "subsumed": 1,
+  "mismatch": 1
+ },
+ "verdict_counts_cn_v2": {
+  "subsumed": 3,
+  "mismatch": 2,
+  "same_cl": 11,
+  "unmappable": 2
+ },
+ "n_top1_changed": 5,
+ "n_verdict_changed_R2": 3,
+ "changed_clusters": [
+  {
+   "cluster": "0",
+   "modal_author_label": "Cornea ep.",
+   "truth_cl": "CL:0000575",
+   "cnv2_leaf": "epithelial cell",
+   "cnv2_verdict": "subsumed",
+   "cnv4_leaf": "Corneal_superficial_TDC",
+   "cnv4_verdict_R2_conceptfallback": "same_cl"
+  },
+  {
+   "cluster": "1",
+   "modal_author_label": "Cornea ep.",
+   "truth_cl": "CL:0000575",
+   "cnv2_leaf": "conjunctival epithelial cell",
+   "cnv2_verdict": "mismatch",
+   "cnv4_leaf": "Corneal_superficial_TDC",
+   "cnv4_verdict_R2_conceptfallback": "same_cl"
+  },
+  {
+   "cluster": "3",
+   "modal_author_label": "Cornea ep.",
+   "truth_cl": "CL:0000575",
+   "cnv2_leaf": "epithelial cell",
+   "cnv2_verdict": "subsumed",
+   "cnv4_leaf": "Corneal_suprabasal_PMC",
+   "cnv4_verdict_R2_conceptfallback": "same_cl"
+  }
+ ],
+ "upper_bound_note": "宽口径上限：CN-v2 现 14/18=77.78；加叶最多到 15/18（簇 1）或 16/18（若簇 17 也变对；本轮不建 goblet 叶，17 不可能变对）"
+}

@@ -1,0 +1,155 @@
+{
+ "panel": "D-panel (v1.0's 100 sampled units replayed on NEW release)",
+ "n_units": 100,
+ "mechanical": {
+  "n_units": 100,
+  "n_v1_found_and_citations": 92,
+  "n_v1_rank0": 8,
+  "n_new_found": 100,
+  "n_new_has_citation": 100,
+  "n_new_has_paragraph": 100,
+  "n_new_empty_paragraph": 0,
+  "n_pmid_same_as_v1": 49,
+  "n_rank_ge1_total": 92,
+  "n_r0_promoted": 8,
+  "n_new_citations_lt_rank": 0,
+  "empty_rate_new_among_citation": 0.0,
+  "v1_empty_rate_among_citation": 0.2391,
+  "v1_n_has_paragraph_text": 70,
+  "v1_direct_units": 0
+ },
+ "end_to_end_direct_support_rate": {
+  "numerator": 0,
+  "denominator": 100,
+  "unweighted": 0.0,
+  "cp_two_sided_95": [
+   0.0,
+   0.036217
+  ],
+  "cp_upper_one_sided_95": 0.029513,
+  "weighted": 0.0,
+  "weighted_boot": {
+   "point": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0,
+   "method": "stratified bootstrap over design weights (B=2000, seed=20261223); NOT design-based"
+  }
+ },
+ "conditional_direct_support_rate_given_returned_text": {
+  "numerator": 0,
+  "denominator": 100,
+  "unweighted": 0.0,
+  "cp_two_sided_95": [
+   0.0,
+   0.036217
+  ],
+  "cp_upper_one_sided_95": 0.029513,
+  "weighted": 0.0,
+  "weighted_boot": {
+   "point": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0,
+   "method": "stratified bootstrap over design weights (B=2000, seed=20261223); NOT design-based"
+  }
+ },
+ "contradictory_rate_all": {
+  "numerator": 0,
+  "denominator": 100,
+  "unweighted": 0.0
+ },
+ "verdict_distribution_new": {
+  "Unverifiable": 52,
+  "Context only": 45,
+  "Partial": 3
+ },
+ "verdict_distribution_v1": {
+  "Unverifiable": 74,
+  "Context only": 21,
+  "Partial": 5
+ },
+ "v1_end_to_end_direct_support_rate": {
+  "numerator": 0,
+  "denominator": 100,
+  "unweighted": 0.0,
+  "cp_two_sided_95": [
+   0.0,
+   0.036217
+  ]
+ },
+ "v1_conditional_direct_support_rate": {
+  "numerator": 0,
+  "denominator": 70,
+  "unweighted": 0.0
+ },
+ "unit_level_change_v1_to_new": {
+  "n_changed_verdict": 37,
+  "n_direct_new": 0,
+  "n_direct_v1": 0,
+  "n_direct_gain": 0,
+  "n_direct_loss": 0
+ },
+ "transition_matrix_v1_to_new": {
+  "Unverifiable -> Unverifiable": 46,
+  "Context only -> Unverifiable": 6,
+  "Unverifiable -> Context only": 27,
+  "Context only -> Context only": 15,
+  "Unverifiable -> Partial": 1,
+  "Partial -> Partial": 2,
+  "Partial -> Context only": 3
+ },
+ "agreement": {
+  "raw_agreement_verdict": 0.69,
+  "cohen_kappa_verdict": 0.3935,
+  "n_disagreements": 33,
+  "adjudication_rate": 0.33,
+  "verdict_distribution_A": {
+   "Unverifiable": 55,
+   "Context only": 42,
+   "Partial": 3
+  },
+  "verdict_distribution_B": {
+   "Unverifiable": 62,
+   "Context only": 35,
+   "Partial": 3
+  }
+ },
+ "subsets": {
+  "rank0_promoted": {
+   "n": 8,
+   "verdicts": {
+    "Context only": 6,
+    "Unverifiable": 2
+   }
+  },
+  "rank_ge1_pmid_same": {
+   "n": 49,
+   "verdicts": {
+    "Unverifiable": 31,
+    "Context only": 15,
+    "Partial": 3
+   }
+  },
+  "rank_ge1_pmid_changed": {
+   "n": 43,
+   "verdicts": {
+    "Unverifiable": 19,
+    "Context only": 24
+   }
+  }
+ },
+ "locatability_rate_given_text": {
+  "numerator": 100,
+  "denominator": 100,
+  "unweighted": 1.0,
+  "cp_two_sided_95": [
+   0.963783,
+   1.0
+  ],
+  "detail_raw_vs_norm": {
+   "n": 100,
+   "raw_hit": 87,
+   "norm_hit": 100
+  },
+  "weighted": 1.0
+ }
+}

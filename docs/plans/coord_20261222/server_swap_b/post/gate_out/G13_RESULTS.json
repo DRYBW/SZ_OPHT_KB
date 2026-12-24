@@ -1,0 +1,39 @@
+{
+ "repo": "/home/ubuntu/EYEKB_REPO",
+ "declared_default_library": "v2.4.2_2026-09",
+ "chain_members": [
+  "tests/gate_change_control.py",
+  "tests/gate_cittitle_meta.py",
+  "tests/gate_library_pin_consistency.py",
+  "tests/gate_mcpdesc_corpus.py",
+  "tests/gate_ontlayer_portability.py",
+  "tests/gate_ontology_layer.py",
+  "tests/gate_preimage_ref_immutable.py",
+  "tests/gate_registry.py",
+  "tests/gate_state_layer_two_channels.py",
+  "tests/gate_switch_coverage.py",
+  "tests/verify_pipeline.py",
+  "tests/verify_repro.py"
+ ],
+ "scanned": 41,
+ "fail": [],
+ "warn": [
+  {
+   "script": "evals/regression_kb1v2d_20260923.py",
+   "why": "references 2 libraries (v2.1_2026-09, v2.2_2026-09) -- confirm the comparison between them is intentional"
+  },
+  {
+   "script": "evals/regression_mcp_vs_direct_20260923.py",
+   "why": "pins v2.0_2026-09 but the declared default is v2.4.2_2026-09 (stale pin; historical audit files may be fine)"
+  },
+  {
+   "script": "evals/regression_mcp_vs_direct_v2_20260923.py",
+   "why": "pins v2.0_2026-09 but the declared default is v2.4.2_2026-09 (stale pin; historical audit files may be fine)"
+  },
+  {
+   "script": "evals/regression_run4w_golden41_t_d07ab64f.py",
+   "why": "pins v2.0_2026-09 but the declared default is v2.4.2_2026-09 (stale pin; historical audit files may be fine)"
+  }
+ ],
+ "verdict": "PASS"
+}

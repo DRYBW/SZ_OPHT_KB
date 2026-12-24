@@ -1,0 +1,5 @@
+item	evidence	verdict
+做：所有主要数字能从同一套原子关系记录重构	02_ATOMIC_RECONCILIATION.tsv: 38 headline numbers in 4 corpora (A4 frozen cluster+cell 4 arms, A4 EVAL_MAPPING_v1 posthoc, A4 CN-v4 R1/R2, reg8 3 arms, reg28 3 arms) all recomputed from the six-way atomic records; non-match = 0	GO
+No-Go 条件：排名是否仍随未解决的映射选择反转 — (a) KB vs marker baseline on A4	frozen: KB 7/18 38.89 vs baseline 5/18 27.78 (KB>baseline); EVAL_MAPPING_v1: KB 9/18 50.00 vs baseline 10/18 55.56 (KB<baseline); cell: frozen 34.55 vs 14.07 (KB>), posthoc 69.98 vs 77.44 (KB<)	REVERSES (No-Go condition met)
+No-Go 条件：排名是否仍随未解决的映射选择反转 — (b) CN-v4 vs CN-v2	28卷 wide: R1 net -16,126 (29.29% vs 30.35%), R2 net +8,111 (30.89% vs 30.35%); A4: R1 12/18 < 14/18, R2 15/18 > 14/18; sign flips with R1/R2. Also under hop caps 0/1/2 on 28卷, R1 stays negative and R2 positive.	REVERSES (No-Go condition met)
+结论用句（依 REVIEWER_LLM 12-23 T3 原句）	No-Go 触发 ⇒ 论文不得把 KB 相对基线优势作为主要结论；评价映射与映射读法未裁定前，比较结论只能写成「随映射选择而反转」。	No-Go (as stated by the review)

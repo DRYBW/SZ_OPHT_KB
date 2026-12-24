@@ -1,0 +1,77 @@
+{
+ "totals": {
+  "CN-v2": {
+   "incompatible_branch": 1052597,
+   "predicted_ancestor": 111215,
+   "n_cells": 1511831,
+   "unmappable_pred": 0,
+   "unmappable_truth": 352,
+   "unmappable_both": 0,
+   "predicted_descendant": 50346,
+   "exact": 297321,
+   "unmappable": 352
+  },
+  "CN-v4_R1": {
+   "incompatible_branch": 1006773,
+   "unmappable": 62302,
+   "predicted_ancestor": 96795,
+   "n_cells": 1511831,
+   "unmappable_pred": 61950,
+   "unmappable_truth": 311,
+   "unmappable_both": 41,
+   "predicted_descendant": 50688,
+   "exact": 295273
+  },
+  "CN-v4_R2": {
+   "incompatible_branch": 1044486,
+   "predicted_ancestor": 96795,
+   "n_cells": 1511831,
+   "unmappable_pred": 0,
+   "unmappable_truth": 352,
+   "unmappable_both": 0,
+   "predicted_descendant": 58191,
+   "exact": 312007,
+   "unmappable": 352
+  }
+ },
+ "hop_hist": {
+  "CN-v2": {
+   "-1": 1052949,
+   "3": 29529,
+   "1": 74903,
+   "2": 46785,
+   "0": 297321,
+   "4": 10344
+  },
+  "CN-v4_R1": {
+   "-1": 1069075,
+   "3": 29005,
+   "1": 75086,
+   "2": 33054,
+   "0": 295273,
+   "4": 10338
+  },
+  "CN-v4_R2": {
+   "-1": 1044838,
+   "3": 29005,
+   "1": 75086,
+   "2": 40557,
+   "0": 312007,
+   "4": 10338
+  }
+ },
+ "unmappable_side": {
+  "CN-v2": {
+   "truth": 352
+  },
+  "CN-v4_R1": {
+   "pred": 61950,
+   "truth": 311,
+   "both": 41
+  },
+  "CN-v4_R2": {
+   "truth": 352
+  }
+ },
+ "n_unique_pairs": 1562
+}

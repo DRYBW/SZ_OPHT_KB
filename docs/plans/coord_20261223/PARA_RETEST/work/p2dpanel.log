@@ -1,0 +1,31 @@
+/home/ubuntu/training-venv/lib/python3.14/site-packages/torch/jit/_script.py:1485: FutureWarning: `torch.jit.script` is not supported in Python 3.14+ and may break. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/ubuntu/training-venv/lib/python3.14/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 7862.67it/s]
+DB: /mnt/D/OcularKB/ocularkb/rag/literature_db/v3.1_2026-12 | 256495 chunks, 7 species
+15/89 elapsed 23s
+30/89 elapsed 29s
+45/89 elapsed 35s
+60/89 elapsed 42s
+75/89 elapsed 52s
+dev_stage=fetal_developing hard-filtered pool=77191 (sidecar=dev_stage_meta_v2.2_2026-09.jsonl+scope3921)
+dev_stage=fetal_developing hard-filtered pool=77191 (sidecar=dev_stage_meta_v2.2_2026-09.jsonl+scope3921)
+dev_stage=fetal_developing hard-filtered pool=77191 (sidecar=dev_stage_meta_v2.2_2026-09.jsonl+scope3921)
+{
+ "panel": "D-panel distinct claims (n=89 of 100 units); DESCRIPTIVE only, not a primary metric",
+ "default_arm_v1_frozen": {
+  "claims_with_any_mention": 5,
+  "mean_n_mention": 0.0674,
+  "adequate": 1
+ },
+ "gene_arm_new": {
+  "claims_with_any_mention": 14,
+  "mean_n_mention": 0.236,
+  "adequate": 5,
+  "echo_query": 89,
+  "retrieval_modes": [
+   "dense_bge"
+  ]
+ }
+}

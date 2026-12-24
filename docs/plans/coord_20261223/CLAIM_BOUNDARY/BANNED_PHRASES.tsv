@@ -1,0 +1,52 @@
+phrase_id	verdict	lang	pattern	match	reason	allowed_alternative	anchor
+B01	BANNED	en	evidence-backed annotation	literal	R4 审计 Direct 0/70，尚无直接支持证据	candidate annotations with traceable literature provenance; no directly supporting passage observed	R23 §4.5
+B02	BANNED	en	literature-validated annotation	literal	同上；文献支持未验证	literature provenance is attached; semantic support remains to be audited	R23 §4.5
+B03	BANNED	en	citation accuracy of 100%	literal	可定位率 70/70 是定位，不是引用正确率	all 70 returned passages were located verbatim in the frozen corpus	R23 §4.5
+B04	BANNED	en	100% citation accuracy	literal	同上	verbatim locatability (70/70), not citation correctness	R23 §4.5
+B05	BANNED	en	100% evidence-chain accuracy	literal	证据链正确性未评估	no direct support observed under the pre-defined criterion (0/70)	R23 §4.5
+B06	BANNED	en	literature proves the marker annotation	literal	文献只提供上下文/表达观察，不证明完整主张	the retrieved literature mentions the gene in a related context	R23 §4.5
+B07	BANNED	en	true biological accuracy	literal	真值本身是作者标注，非无误差真值	agreement with author annotations	R23 §6.1; R21 §5.2
+B08	BANNED	en	real biological accuracy	literal	同上	agreement with author annotations	R23 §6.1
+B09	BANNED	en	errata	literal	EVAL_MAPPING_v1 是评测体系修订，不是勘误	evaluation-mapping revision; post hoc sensitivity analysis	EV §5; R23 §2.1
+B10	BANNED	en	bug fix	literal	同上	evaluation-mapping revision	EV §5; R23 §2.1
+B11	BANNED	en	universally improved	literal	11/28 卷宽降、16/19 非眼表卷受影响	mixed and mapping-dependent; 11 of 28 datasets decline under R2	R23 §T1; CN4 §6
+B12	BANNED	en	no degradation across domains	literal	跨域副作用已明确	classification boundaries shift also outside the target tissue	R23 §T1(3)
+B13	BANNED	en	independently validated subtypes	literal	三新叶无独立验证，且无 CL 规范词条	three local sub-leaves representing a reference-data stratification, not independently validated CL classes	R23 §T1 限定句
+B14	BANNED	en	state-of-the-art	literal	无逐功能对照，首创性未核	compare each specific function against existing systems	R21 §5.1
+B15	BANNED	en	first and only	literal	同上	to our knowledge, an integrated workflow (avoid priority claims)	R21 §5.1
+B16	BANNED	en	CN-v4 is registered as an alternative reference tree	literal	T1 裁决 (a)：暂缓登记，仅归档候选件	CN-v4 is an archived research candidate, explicitly opt-in only	R23 §T1 最终裁决清单
+B17	BANNED	en	cross-study generalization has been established	literal	只有一对研究双向转移 + 有限跨供者	bidirectional transfer between one pair of human retinal studies	R21 §5.1
+B20	BANNED	zh	修复后准确率提高	literal	EVAL_MAPPING_v1 不是能力提高	修订评测映射后的事后读数（post hoc）	EV §5
+B21	BANNED	zh	泛化性能提高	literal	同一原因	评测映射政策改变导致比较结论变化	EV §5; R23 §T3
+B22	BANNED	zh	重新对齐 CL 后模型识别了更多细胞	literal	同一原因	同一批预测在新评分规则下得到不同计分	EV §5
+B23	BANNED	zh	28 卷回归不降证明普适	literal	11/28 卷宽降，且 721 簇单位不可复算	12 个数据集未见净下降，但方向依赖映射读法	CN4 §7; R23 §T1(3)
+B24	BANNED	zh	没有训练模型所以不存在调参	literal	事后看 A4 错误做修订即暴露	该修订是在检查 A4 错误案例之后做出的（post hoc）	CN4 §7
+B25	BANNED	zh	已证明解释真实可靠	literal	Direct 0/70	候选注释带可追溯文献出处，系统支持段落检索	R21 §5.1
+B26	BANNED	zh	文献证明了系统给出的 marker 注释	literal	直接支持未观察到	未观察到直接支持完整主张的返回段落	R23 §4.5
+B27	BANNED	zh	引用正确率 100%	literal	可定位率 ≠ 引用正确率	70/70 可逐字定位至冻结语料	R23 §4.5
+B28	BANNED	zh	证据链正确率 100%	literal	未评估	按预定义判据未观察到直接支持	R23 §4.5
+B29	BANNED	zh	已证明跨研究	literal	一对研究双向评价，非两次独立复现	在两项人视网膜研究之间完成双向评估	R21 §5.1
+B30	BANNED	zh	首个	literal	首创性未逐篇核对	我们将知识身份、可追溯注释与适用性管理整合进眼科专用工作流	R21 §5.1
+B31	BANNED	zh	非劣效	literal	无预设容忍界值	在该固定重放集上未观察到二元判定损失（1 项增益）	R23 §5.4 ①
+B32	BANNED	zh	EyeKB 的外部准确率为 70	literal	GSE142449 域外描述性结果	在预先冻结的 GSE142449 查询中未达可比性条件，仅作域外描述性报告	R21 §5.3
+B33	BANNED	zh	独立外部验证达到	literal	A4 对后续版本资格已消耗	开发性/敏感性证据，不构成独立外部验证	R23 §6.1
+B34	BANNED	zh	跨组织泛化已验证	literal	跨组织仅功能覆盖与有限内部验证	覆盖多组织、发育阶段与疾病相关查询能力（功能覆盖）	R21 §5.1
+B35	BANNED	zh	唯一	literal	同上（首创性未核）	逐项对照既有系统的具体功能差异	R21 §5.1
+Q01	QUALIFY	en	strict accuracy	literal	三处「严」定义不同（same+anc / same / same_cl）	strict_exact_only_v1 or strict_same_plus_pred_ancestor_v1, with the atomic relation counts	CAL §2; R23 §T3 ②
+Q02	QUALIFY	en	wide accuracy	literal	宽口径 = exact + predicted_ancestor + predicted_descendant，abstain/unmappable 留分母	wide_v1 agreement (exact + ancestor/descendant; abstain and unmappable retained in the denominator)	CAL §2
+Q03	QUALIFY	en	8 volumes, 150 clusters	literal	实为 7 个人卷 150 簇；CX17 小鼠卷未被 tree 臂评分	7 human volumes / 150 clusters (CX17 mouse, 35 clusters, not scored by the tree arm)	VOL8 §4
+Q04	QUALIFY	en	1,511,831 cells	literal	细胞不是独立重复	1,511,831 cells across 28 datasets, reported with per-dataset and donor-level breakdowns	R23 §5.4 ②
+Q05	QUALIFY	en	no loss and one gain	literal	非劣效需预设容忍界值	on the fixed replay set no binary-verdict loss and one gain were observed (not a non-inferiority test)	R23 §5.4 ①
+Q06	QUALIFY	en	100% locatability	literal	定位 ≠ 语义支持	verbatim locatability of returned text (70/70), not semantic support	R23 §4.5
+Q07	QUALIFY	en	5.1%	literal	双侧 Clopper–Pearson 上端，且分层加权抽样	two-sided 95% exact upper bound 5.1% (one-sided 4.19%), not a design-based interval under stratified sampling	R23 §4.4
+Q08	QUALIFY	en	83.33%	literal	CN-v4 R2 post-hoc 开发性读数	15/18 under R2 (post hoc conceptual projection) in an exploratory experiment on A4	R23 §2.1; CN4 §4
+Q09	QUALIFY	en	77.78%	literal	需注明是 CN-v2 冻结主臂簇级宽口径（14/18）	77.78% (14/18) for the frozen CN-v2 arm, wide criterion, cluster level	A4T
+Q10	QUALIFY	en	50.00%	literal	EVAL_MAPPING_v1 后的事后读数，不是能力提高	9/18 = 50.00% post hoc under EVAL_MAPPING_v1 (is_main_track = NO)	EV §4
+Q11	QUALIFY	en	accuracy	regex	全书统一用一致性措辞	agreement with author annotations	R23 §6.1
+Q12	QUALIFY	en	mutually independent	literal	8/28/A4 重叠，不得相加	overlapping evaluation surfaces; the three faces are not additive independent evidence	R23 §5.4 ②
+Q13	QUALIFY	zh	严格口径	literal	必须给出机器可读定义名	strict_exact_only_v1 / strict_same_plus_pred_ancestor_v1 + 原子六分类计数	CAL §2
+Q14	QUALIFY	zh	准确率	regex	与作者标注的一致性	与作者标注的一致率（agreement with author annotations）	R23 §6.1
+Q15	QUALIFY	zh	外部验证	regex	须说明对哪个版本、哪三臂	对原冻结三臂保留独立外部评价身份；对后续版本为开发/敏感性证据	R23 §6.1
+Q16	QUALIFY	zh	83.33	literal	CN-v4 R2 事后读数	15/18（R2 概念投影，探索性、事后分析）与 12/18（R1 名称解析）并列	R23 §2.1; CN4 §4
+Q17	QUALIFY	zh	泛化	regex	只限一对研究与有限跨供者	在限定的参考、可评估标签空间与研究组合内的跨研究转移	R21 §5.2
+Q18	QUALIFY	zh	5.1%	literal	双侧上端 + 分层加权抽样	双侧 95% 精确上端 5.1%（单侧 4.19%），且非设计型区间	R23 §4.4

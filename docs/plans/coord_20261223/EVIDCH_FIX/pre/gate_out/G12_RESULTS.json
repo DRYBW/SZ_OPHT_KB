@@ -1,0 +1,60 @@
+{
+ "gate": "G12",
+ "script": "tests/gate_cittitle_meta.py",
+ "final": "PASS",
+ "ok": true,
+ "registry_under_test": "docs/plans/cittitle_20261025/out/LINK_REGISTRY_v2_cittitle.jsonl",
+ "checks": [
+  {
+   "id": "G12-C01",
+   "name": "SOURCE-FIX",
+   "verdict": "PASS",
+   "detail": "builder carries the fix: corpus_meta_index() present, citation_field(..., \"title\") at 3 sites, neither pre-fix literal present"
+  },
+  {
+   "id": "G12-C02",
+   "name": "META-PRESENT",
+   "verdict": "PASS",
+   "detail": "all 3993 citation records carry title_full, doi, pmcid [registry under test: delivered anchor twin (the live registry does not carry the three keys yet — the frozen file is not rewritten by this card)]"
+  },
+  {
+   "id": "G12-C03",
+   "name": "META-FROM-CORPUS",
+   "verdict": "PASS",
+   "detail": "corpus v2.4.2_2026-09_slim: 3993 citation records checked; title_full mismatches=0 empty=0 doi mismatches=0 pmcid mismatches=0 unresolved ids=0",
+   "extra": {
+    "corpus": "/home/ubuntu/EYEKB_REPO/literature_db/v2.4.2_2026-09_slim/papers.jsonl",
+    "n": 3993,
+    "title_mismatch": 0,
+    "empty_title": 0,
+    "doi_mismatch": 0,
+    "pmcid_mismatch": 0,
+    "unresolved": 0
+   }
+  },
+  {
+   "id": "G12-C04",
+   "name": "COVERAGE",
+   "verdict": "PASS",
+   "detail": "165 rows and 3993 (entry_id, pmid) pairs identical to the pre-image"
+  },
+  {
+   "id": "G12-C05",
+   "name": "ANCHOR",
+   "verdict": "PASS",
+   "detail": "165 lines: anchor twin inverts to the pre-image byte-for-byte and the drop-in is the anchor twin derived by title := title_full; pre-image sha a04be77111312251 matches BACKFILL_META"
+  },
+  {
+   "id": "G12-C06",
+   "name": "BUILDER-PARITY",
+   "verdict": "PASS",
+   "detail": "builder reader vs this gate's reader: 3993 ids compared, 0 disagreements; builder sources=2"
+  },
+  {
+   "id": "G12-C07",
+   "name": "SELF-TEST",
+   "verdict": "PASS",
+   "detail": "planted pre-fix source literal / dropped metadata key / broken inversion all flagged"
+  }
+ ]
+}

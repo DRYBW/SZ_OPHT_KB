@@ -1,0 +1,147 @@
+{
+ "gate": "G10 switch coverage and arm hygiene",
+ "repo": "/home/ubuntu/EYEKB_REPO",
+ "harness_switches": [
+  "EYEKB_TISSUE_SCOPE",
+  "EYEKB_ACT_V6",
+  "EYEKB_ACT_K9",
+  "EYEKB_ACT_ANTSEG",
+  "EYEKB_KB_ANTIUNION",
+  "EYEKB_STATE_GUARD",
+  "EYEKB_S0_ENFORCE",
+  "EYEKB_FALLBACK_WIDEN",
+  "EYEKB_FALLBACK_WIDEN_DENY_TISSUES"
+ ],
+ "must_be_set_in_every_arm": [
+  "EYEKB_ACT_CHOROID",
+  "EYEKB_ACT_CL56",
+  "EYEKB_ACT_ONFIBRO",
+  "EYEKB_ACT_OPTIC",
+  "EYEKB_ACT_SUBTYPE",
+  "EYEKB_ADJUDICATE",
+  "EYEKB_ADJUDICATE_MAX_TOKENS",
+  "EYEKB_ADJUDICATE_RUNS",
+  "EYEKB_ANNOTATE_MATRIX",
+  "EYEKB_CL_KEY",
+  "EYEKB_CN_BRIDGE_TSV",
+  "EYEKB_CN_REWRITE",
+  "EYEKB_DEFAULT_DETAIL",
+  "EYEKB_FALLBACK_WIDEN_MIN_SHARED",
+  "EYEKB_GENE_EVIDENCE_SCOPE",
+  "EYEKB_KB9_CONSUME_GUARD",
+  "EYEKB_KBGOV_B5",
+  "EYEKB_ORG_GENE_DEMOTE",
+  "EYEKB_REFMARKERS_INDEX",
+  "EYEKB_S0_GATE",
+  "EYEKB_SPECIES_ROUTE",
+  "EYEKB_SPECIFICITY_RANK",
+  "EYEKB_STATES_FILE",
+  "EYEKB_STATES_V2_FILE",
+  "EYEKB_TISSUE_ALIAS",
+  "EYEKB_TREE_HOME",
+  "EYEKB_TREE_PYTHON",
+  "EYEKB_TREE_REGISTRY_JSON",
+  "EYEKB_TREE_REGISTRY_TSV"
+ ],
+ "self_test": {
+  "rule": "self-test on synthetic inputs",
+  "ok": true,
+  "cases": [
+   {
+    "case": "planted one-arm switch (must be caught)",
+    "expected_ok": false,
+    "got_ok": false,
+    "pass": true,
+    "detail": "1 report(s) compare arms that the frozen harness does not separate on at least one switch"
+   },
+   {
+    "case": "both arms name the switch (must be accepted)",
+    "expected_ok": true,
+    "got_ok": true,
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "case": "harness-cleared switch set in one arm (must be accepted)",
+    "expected_ok": true,
+    "got_ok": true,
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "case": "registry drifted by one name (must be caught)",
+    "expected_ok": false,
+    "got_ok": false,
+    "pass": true,
+    "detail": "registry drifted from the source; regenerate it"
+   }
+  ]
+ },
+ "R1": {
+  "rule": "R1 registry in sync with the source",
+  "registry": "/home/ubuntu/EYEKB_REPO/docs/SWITCH_COVERAGE_REGISTRY.tsv",
+  "ok": false,
+  "detail": "registry drifted from the source; regenerate it",
+  "switches_in_source": 43,
+  "drift": [
+   {
+    "line": 10,
+    "on_disk": "EYEKB_ACT_CL56\tyes\tno\tyes\tNOT cleared by the frozen harness -- any arm that sets it must set it in every arm of the comparison, or the two arms collapse into a ",
+    "expected": "EYEKB_ACT_CHOROID\tyes\tno\tyes\tNOT cleared by the frozen harness -- any arm that sets it must set it in every arm of the comparison, or the two arms collapse into"
+   },
+   {
+    "line": 11,
+    "on_disk": "EYEKB_ACT_K9\tyes\tyes\tno\tcleared by the frozen harness before each arm; a before-arm setting cannot leak",
+    "expected": "EYEKB_ACT_CL56\tyes\tno\tyes\tNOT cleared by the frozen harness -- any arm that sets it must set it in every arm of the comparison, or the two arms collapse into a "
+   },
+   {
+    "line": 12,
+    "on_disk": "EYEKB_ACT_ONFIBRO\tyes\tno\tyes\tNOT cleared by the frozen harness -- any arm that sets it must set it in every arm of the comparison, or the two arms collapse into",
+    "expected": "EYEKB_ACT_K9\tyes\tyes\tno\tcleared by the frozen harness before each arm; a before-arm setting cannot leak"
+   },
+   {
+    "line": 13,
+    "on_disk": "EYEKB_ACT_SUBTYPE\tyes\tno\tyes\tNOT cleared by the frozen harness -- any arm that sets it must set it in every arm of the comparison, or the two arms collapse into",
+    "expected": "EYEKB_ACT_ONFIBRO\tyes\tno\tyes\tNOT cleared by the frozen harness -- any arm that sets it must set it in every arm of the comparison, or the two arms collapse into"
+   },
+   {
+    "line": 14,
+    "on_disk": "EYEKB_ACT_V6\tyes\tyes\tno\tcleared by the frozen harness before each arm; a before-arm setting cannot leak",
+    "expected": "EYEKB_ACT_OPTIC\tyes\tno\tyes\tNOT cleared by the frozen harness -- any arm that sets it must set it in every arm of the comparison, or the two arms collapse into a"
+   },
+   {
+    "line": 15,
+    "on_disk": "EYEKB_ADJUDICATE\tyes\tno\tyes\tNOT cleared by the frozen harness -- any arm that sets it must set it in every arm of the comparison, or the two arms collapse into ",
+    "expected": "EYEKB_ACT_SUBTYPE\tyes\tno\tyes\tNOT cleared by the frozen harness -- any arm that sets it must set it in every arm of the comparison, or the two arms collapse into"
+   },
+   {
+    "line": 16,
+    "on_disk": "EYEKB_ADJUDICATE_MAX_TOKENS\tyes\tno\tyes\tNOT cleared by the frozen harness -- any arm that sets it must set it in every arm of the comparison, or the two arms col",
+    "expected": "EYEKB_ACT_V6\tyes\tyes\tno\tcleared by the frozen harness before each arm; a before-arm setting cannot leak"
+   },
+   {
+    "line": 17,
+    "on_disk": "EYEKB_ADJUDICATE_RUNS\tyes\tno\tyes\tNOT cleared by the frozen harness -- any arm that sets it must set it in every arm of the comparison, or the two arms collapse ",
+    "expected": "EYEKB_ADJUDICATE\tyes\tno\tyes\tNOT cleared by the frozen harness -- any arm that sets it must set it in every arm of the comparison, or the two arms collapse into "
+   },
+   {
+    "line": 18,
+    "on_disk": "EYEKB_CL_KEY\tyes\tno\tyes\tNOT cleared by the frozen harness -- any arm that sets it must set it in every arm of the comparison, or the two arms collapse into a se",
+    "expected": "EYEKB_ADJUDICATE_MAX_TOKENS\tyes\tno\tyes\tNOT cleared by the frozen harness -- any arm that sets it must set it in every arm of the comparison, or the two arms col"
+   },
+   {
+    "line": 19,
+    "on_disk": "EYEKB_CN_BRIDGE_TSV\tyes\tno\tyes\tNOT cleared by the frozen harness -- any arm that sets it must set it in every arm of the comparison, or the two arms collapse in",
+    "expected": "EYEKB_ADJUDICATE_RUNS\tyes\tno\tyes\tNOT cleared by the frozen harness -- any arm that sets it must set it in every arm of the comparison, or the two arms collapse "
+   }
+  ],
+  "n_drift_lines": 41
+ },
+ "R2": {
+  "rule": "R2 arm hygiene (no switch set in one arm only, unless the harness clears it)",
+  "scanned": 18,
+  "violations": [],
+  "ok": true
+ },
+ "ok": false
+}

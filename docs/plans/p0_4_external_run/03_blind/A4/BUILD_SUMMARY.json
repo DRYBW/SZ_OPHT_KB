@@ -1,0 +1,58 @@
+{
+ "n_obs_blind": 26628,
+ "n_var_blind": 36601,
+ "obs_columns": [
+  "sample",
+  "donor"
+ ],
+ "author_label_columns_in_obs": 0,
+ "input_representation": "raw integer counts (10x filtered_feature_bc_matrix), Gene Expression only (antigen/lectin Antibody Capture dropped)",
+ "d2_counting_definition": "unknown (10x h5 is gene-level counts; no exon/intron layer; paper Methods not machine-readable here)",
+ "barcode_alignment": {
+  "n_rds_cells": 22042,
+  "n_matched_in_blind": 22042,
+  "rate": 1.0,
+  "n_dup_keys": 0
+ },
+ "barcode_alignment_per_donor": {
+  "Donor2046": {
+   "n_rds_cells": 5692,
+   "n_matched_in_blind": 5692,
+   "rate": 1.0,
+   "n_in_processed": 5692
+  },
+  "Donor2206": {
+   "n_rds_cells": 10037,
+   "n_matched_in_blind": 10037,
+   "rate": 1.0,
+   "n_in_processed": 10037
+  },
+  "Donor3748": {
+   "n_rds_cells": 6313,
+   "n_matched_in_blind": 6313,
+   "rate": 1.0,
+   "n_in_processed": 6313
+  }
+ },
+ "st5_pass": true,
+ "n_truth_cells": 22042,
+ "n_processed_qc_cells": 26329,
+ "n_processed_cells_without_author_label": 4287,
+ "author_label_counts": {
+  "Conj. ep.": 15464,
+  "Cornea ep.": 3666,
+  "LPC": 1169,
+  "Limb.supra": 1123,
+  "Mela": 143,
+  "Goblet": 116,
+  "Immune": 105,
+  "Cor.TAC": 87,
+  "Fibro": 85,
+  "Vasc.": 84
+ },
+ "n_author_labels": 10,
+ "sha256_input_blind_h5ad": "835a9002770161a2c1c11fb91792cd642cd560672f775cd1c3c689a6b661fe69",
+ "sha256_truth_per_cell_tsv": "e42918895f92cf38b6422d8ee303020f51e28f21fd4d755c55503bf5b8ac0e04",
+ "rds_meta_cols_tsv": "/mnt/D/EyeKB/plans/p0_4_external_run/02_audit/A4_rds_meta_cols.tsv",
+ "rds_meta_cols_sha256": "6b5d437143b9d91124b047c10cf80980be9f5d44a3262070b3526605253822b9"
+}

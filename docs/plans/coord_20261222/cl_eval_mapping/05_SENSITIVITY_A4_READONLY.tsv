@@ -1,0 +1,17 @@
+arm	arm_role	weight	reading_id	reading_label	denom	n_same_cl	n_subsumed	n_mismatch	n_abstain	n_unmappable	wide_n	wide_pct	strict_n	strict_pct	coverage_pct	delta_wide_n_vs_frozen	delta_wide_pct_pts_vs_frozen	changed_clusters	changed_labelled_cells	is_main_track	post_hoc	note
+kb	primary_kb_arm	cluster	FROZEN_MAIN	frozen main track (reference; unchanged)	18	7	0	4	3	4	7	38.89	7	38.89	61.11	0	0.0			YES	NO	冻结主表读数，永久保留；本卡不改
+kb	primary_kb_arm	cluster	POSTHOC_EVALMAP	post-hoc only: eval mapping resolves kept_separate -> CL:1000432	18	9	0	4	3	2	9	50.0	9	50.0	72.22	2	11.11	4,9		NO	YES	探索性 post-hoc 敏感性读数（检查 A4 错误案例之后的再分析，非独立外部验证；不进主表）
+kb	primary_kb_arm	cell	FROZEN_MAIN	frozen main track (reference; unchanged)	22042	7615	0	3673	8532	2222	7615	34.55	7615	34.55	51.21	0	0.0			YES	NO	冻结主表读数，永久保留；本卡不改
+kb	primary_kb_arm	cell	POSTHOC_EVALMAP	post-hoc only: eval mapping resolves kept_separate -> CL:1000432	22042	15424	0	3693	648	2277	15424	69.98	15424	69.98	86.73	7809	35.43		7884	NO	YES	探索性 post-hoc 敏感性读数（检查 A4 错误案例之后的再分析，非独立外部验证；不进主表）
+tree_cnv2	primary_tree_arm	cluster	FROZEN_MAIN	frozen main track (reference; unchanged)	18	11	3	2	0	2	14	77.78	11	61.11	88.89	0	0.0			YES	NO	冻结主表读数，永久保留；本卡不改
+tree_cnv2	primary_tree_arm	cluster	POSTHOC_EVALMAP	post-hoc only: eval mapping resolves kept_separate -> CL:1000432	18	11	3	2	0	2	14	77.78	11	61.11	88.89	0	0.0			NO	YES	探索性 post-hoc 敏感性读数（检查 A4 错误案例之后的再分析，非独立外部验证；不进主表）
+tree_cnv2	primary_tree_arm	cell	FROZEN_MAIN	frozen main track (reference; unchanged)	22042	15639	3238	873	0	2292	18877	85.64	15639	70.95	89.6	0	0.0			YES	NO	冻结主表读数，永久保留；本卡不改
+tree_cnv2	primary_tree_arm	cell	POSTHOC_EVALMAP	post-hoc only: eval mapping resolves kept_separate -> CL:1000432	22042	15639	3238	873	0	2292	18877	85.64	15639	70.95	89.6	0	0.0		0	NO	YES	探索性 post-hoc 敏感性读数（检查 A4 错误案例之后的再分析，非独立外部验证；不进主表）
+baseline	fair_marker_baseline	cluster	FROZEN_MAIN	frozen main track (reference; unchanged)	18	5	0	4	2	7	5	27.78	5	27.78	50.0	0	0.0			YES	NO	冻结主表读数，永久保留；本卡不改
+baseline	fair_marker_baseline	cluster	POSTHOC_EVALMAP	post-hoc only: eval mapping resolves kept_separate -> CL:1000432	18	10	0	4	2	2	10	55.56	10	55.56	77.78	5	27.78	4,6,7,8,9		NO	YES	探索性 post-hoc 敏感性读数（检查 A4 错误案例之后的再分析，非独立外部验证；不进主表）
+baseline	fair_marker_baseline	cell	FROZEN_MAIN	frozen main track (reference; unchanged)	22042	3102	0	2106	14641	2193	3102	14.07	3102	14.07	23.63	0	0.0			YES	NO	冻结主表读数，永久保留；本卡不改
+baseline	fair_marker_baseline	cell	POSTHOC_EVALMAP	post-hoc only: eval mapping resolves kept_separate -> CL:1000432	22042	17070	0	2151	544	2277	17070	77.44	17070	77.44	87.2	13968	63.37		14097	NO	YES	探索性 post-hoc 敏感性读数（检查 A4 错误案例之后的再分析，非独立外部验证；不进主表）
+tree_cnv3	diagnostic_only_out_of_domain	cluster	FROZEN_MAIN	frozen main track (reference; unchanged)	18	12	1	3	0	2	13	72.22	12	66.67	88.89	0	0.0			YES	NO	冻结主表读数，永久保留；本卡不改
+tree_cnv3	diagnostic_only_out_of_domain	cluster	POSTHOC_EVALMAP	post-hoc only: eval mapping resolves kept_separate -> CL:1000432	18	12	1	3	0	2	13	72.22	12	66.67	88.89	0	0.0			NO	YES	探索性 post-hoc 敏感性读数（检查 A4 错误案例之后的再分析，非独立外部验证；不进主表）
+tree_cnv3	diagnostic_only_out_of_domain	cell	FROZEN_MAIN	frozen main track (reference; unchanged)	22042	18647	585	518	0	2292	19232	87.25	18647	84.6	89.6	0	0.0			YES	NO	冻结主表读数，永久保留；本卡不改
+tree_cnv3	diagnostic_only_out_of_domain	cell	POSTHOC_EVALMAP	post-hoc only: eval mapping resolves kept_separate -> CL:1000432	22042	18647	585	518	0	2292	19232	87.25	18647	84.6	89.6	0	0.0		0	NO	YES	探索性 post-hoc 敏感性读数（检查 A4 错误案例之后的再分析，非独立外部验证；不进主表）

@@ -1,0 +1,109 @@
+{
+ "repro": {
+  "n": 18,
+  "all_same_ranking_names": true,
+  "all_same_n_shared": true,
+  "all_same_antseg_guard": true,
+  "all_same_antseg_demoted": true
+ },
+ "counterfactual_cluster_level_N18": {
+  "shipped": {
+   "verdicts": {
+    "mismatch": 4,
+    "same_cl": 7,
+    "unmappable": 4,
+    "abstain": 3
+   },
+   "same_cl": 7,
+   "wide_pct": 38.89,
+   "strict_pct": 38.89,
+   "coverage_pct": 61.11
+  },
+  "S1_scope_covered_incumbent": {
+   "verdicts": {
+    "same_cl": 5,
+    "mismatch": 3,
+    "unmappable": 7,
+    "abstain": 3
+   },
+   "same_cl": 5,
+   "wide_pct": 27.78,
+   "strict_pct": 27.78,
+   "coverage_pct": 44.44
+  },
+  "S2_incumbent_floor": {
+   "verdicts": {
+    "same_cl": 7,
+    "mismatch": 3,
+    "unmappable": 5,
+    "abstain": 3
+   },
+   "same_cl": 7,
+   "wide_pct": 38.89,
+   "strict_pct": 38.89,
+   "coverage_pct": 55.56
+  },
+  "S3_crosswalk_row": {
+   "verdicts": {
+    "same_cl": 8,
+    "mismatch": 3,
+    "unmappable": 4,
+    "abstain": 3
+   },
+   "same_cl": 8,
+   "wide_pct": 44.44,
+   "strict_pct": 44.44,
+   "coverage_pct": 61.11
+  },
+  "S4_floor_and_crosswalk": {
+   "verdicts": {
+    "same_cl": 7,
+    "mismatch": 3,
+    "unmappable": 5,
+    "abstain": 3
+   },
+   "same_cl": 7,
+   "wide_pct": 38.89,
+   "strict_pct": 38.89,
+   "coverage_pct": 55.56
+  },
+  "S5_crosswalk_row_failopen": {
+   "verdicts": {
+    "same_cl": 8,
+    "mismatch": 3,
+    "unmappable": 4,
+    "abstain": 3
+   },
+   "same_cl": 8,
+   "wide_pct": 44.44,
+   "strict_pct": 44.44,
+   "coverage_pct": 61.11
+  },
+  "S6_floor_or_crosswalk_failopen": {
+   "verdicts": {
+    "same_cl": 8,
+    "mismatch": 3,
+    "unmappable": 4,
+    "abstain": 3
+   },
+   "same_cl": 8,
+   "wide_pct": 44.44,
+   "strict_pct": 44.44,
+   "coverage_pct": 61.11
+  }
+ }
+}
+{'cluster': '0', 'variant': 'S1_scope_covered_incumbent', 'guard_ran': 'yes', 'best_incumbent_n_shared': 0, 'new_top1': 'corneal epithelial cell', 'new_top1_n_shared': 2, 'new_top1_verdict': 'same_cl', 'align_status': 'mapped', 'shipped_top1': 'Granulocyte', 'shipped_verdict': 'mismatch', 'verdict_changed': 'yes', 'n_demoted_below': 2}
+{'cluster': '0', 'variant': 'S2_incumbent_floor', 'guard_ran': 'yes', 'best_incumbent_n_shared': 0, 'new_top1': 'corneal epithelial cell', 'new_top1_n_shared': 2, 'new_top1_verdict': 'same_cl', 'align_status': 'mapped', 'shipped_top1': 'Granulocyte', 'shipped_verdict': 'mismatch', 'verdict_changed': 'yes', 'n_demoted_below': 2}
+{'cluster': '0', 'variant': 'S3_crosswalk_row', 'guard_ran': 'yes', 'best_incumbent_n_shared': 0, 'new_top1': 'corneal epithelial cell', 'new_top1_n_shared': 2, 'new_top1_verdict': 'same_cl', 'align_status': 'mapped', 'shipped_top1': 'Granulocyte', 'shipped_verdict': 'mismatch', 'verdict_changed': 'yes', 'n_demoted_below': 2}
+{'cluster': '0', 'variant': 'S4_floor_and_crosswalk', 'guard_ran': 'yes', 'best_incumbent_n_shared': 0, 'new_top1': 'corneal epithelial cell', 'new_top1_n_shared': 2, 'new_top1_verdict': 'same_cl', 'align_status': 'mapped', 'shipped_top1': 'Granulocyte', 'shipped_verdict': 'mismatch', 'verdict_changed': 'yes', 'n_demoted_below': 2}
+{'cluster': '0', 'variant': 'S5_crosswalk_row_failopen', 'guard_ran': 'yes', 'best_incumbent_n_shared': 0, 'new_top1': 'corneal epithelial cell', 'new_top1_n_shared': 2, 'new_top1_verdict': 'same_cl', 'align_status': 'mapped', 'shipped_top1': 'Granulocyte', 'shipped_verdict': 'mismatch', 'verdict_changed': 'yes', 'n_demoted_below': 2}
+{'cluster': '0', 'variant': 'S6_floor_or_crosswalk_failopen', 'guard_ran': 'yes', 'best_incumbent_n_shared': 0, 'new_top1': 'corneal epithelial cell', 'new_top1_n_shared': 2, 'new_top1_verdict': 'same_cl', 'align_status': 'mapped', 'shipped_top1': 'Granulocyte', 'shipped_verdict': 'mismatch', 'verdict_changed': 'yes', 'n_demoted_below': 2}
+{'cluster': '3', 'variant': 'S2_incumbent_floor', 'guard_ran': 'yes', 'best_incumbent_n_shared': 0, 'new_top1': 'basal cell', 'new_top1_n_shared': 2, 'new_top1_verdict': 'mismatch', 'align_status': 'mapped', 'shipped_top1': 'Pericyte', 'shipped_verdict': 'mismatch', 'verdict_changed': 'no', 'n_demoted_below': 2}
+{'cluster': '6', 'variant': 'S1_scope_covered_incumbent', 'guard_ran': 'yes', 'best_incumbent_n_shared': 0, 'new_top1': 'conjunctival epithelial cell', 'new_top1_n_shared': 3, 'new_top1_verdict': 'unmappable', 'align_status': 'kept_separate', 'shipped_top1': 'Conj_epithelium_basal', 'shipped_verdict': 'same_cl', 'verdict_changed': 'yes', 'n_demoted_below': 3}
+{'cluster': '7', 'variant': 'S1_scope_covered_incumbent', 'guard_ran': 'yes', 'best_incumbent_n_shared': 0, 'new_top1': 'conjunctival epithelial cell', 'new_top1_n_shared': 4, 'new_top1_verdict': 'unmappable', 'align_status': 'kept_separate', 'shipped_top1': 'Conj_epithelium_basal', 'shipped_verdict': 'same_cl', 'verdict_changed': 'yes', 'n_demoted_below': 1}
+{'cluster': '8', 'variant': 'S1_scope_covered_incumbent', 'guard_ran': 'yes', 'best_incumbent_n_shared': 0, 'new_top1': 'conjunctival epithelial cell', 'new_top1_n_shared': 2, 'new_top1_verdict': 'unmappable', 'align_status': 'kept_separate', 'shipped_top1': 'Conj_epithelium_basal', 'shipped_verdict': 'same_cl', 'verdict_changed': 'yes', 'n_demoted_below': 2}
+{'cluster': '8', 'variant': 'S2_incumbent_floor', 'guard_ran': 'yes', 'best_incumbent_n_shared': 0, 'new_top1': 'conjunctival epithelial cell', 'new_top1_n_shared': 2, 'new_top1_verdict': 'unmappable', 'align_status': 'kept_separate', 'shipped_top1': 'Conj_epithelium_basal', 'shipped_verdict': 'same_cl', 'verdict_changed': 'yes', 'n_demoted_below': 2}
+{'cluster': '8', 'variant': 'S4_floor_and_crosswalk', 'guard_ran': 'yes', 'best_incumbent_n_shared': 0, 'new_top1': 'conjunctival epithelial cell', 'new_top1_n_shared': 2, 'new_top1_verdict': 'unmappable', 'align_status': 'kept_separate', 'shipped_top1': 'Conj_epithelium_basal', 'shipped_verdict': 'same_cl', 'verdict_changed': 'yes', 'n_demoted_below': 2}
+{'cluster': '11', 'variant': 'S2_incumbent_floor', 'guard_ran': 'yes', 'best_incumbent_n_shared': 0, 'new_top1': 'basal cell', 'new_top1_n_shared': 2, 'new_top1_verdict': 'mismatch', 'align_status': 'mapped', 'shipped_top1': 'Granulocyte', 'shipped_verdict': 'mismatch', 'verdict_changed': 'no', 'n_demoted_below': 2}
+{'cluster': '15', 'variant': 'S2_incumbent_floor', 'guard_ran': 'yes', 'best_incumbent_n_shared': 0, 'new_top1': 'progenitor cell', 'new_top1_n_shared': 2, 'new_top1_verdict': 'mismatch', 'align_status': 'mapped', 'shipped_top1': 'Pericyte', 'shipped_verdict': 'mismatch', 'verdict_changed': 'no', 'n_demoted_below': 2}

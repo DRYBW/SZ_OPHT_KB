@@ -1,0 +1,317 @@
+[vols] 28
+[ok] CX01_retina_snRNA            n= 97319 changed=  6138 wide 2332->2287 strict 0->0 c2w=89 w2c=44
+[ok] CX02_adult_retina            n= 85641 changed=  5299 wide 2100->2718 strict 0->0 c2w=424 w2c=1042
+[ok] CX03_retina_multiome         n= 51645 changed=  4899 wide 95->98 strict 0->0 c2w=6 w2c=9
+[ok] CX04_cowan_fovea             n= 19768 changed=  5428 wide 1215->1261 strict 293->337 c2w=12 w2c=58
+[ok] CX04_cowan_organoid          n= 43857 changed= 17439 wide 2->0 strict 0->0 c2w=2 w2c=0
+[ok] CX04_cowan_periphery         n= 34723 changed= 12121 wide 2133->2150 strict 1574->1595 c2w=14 w2c=31
+[ok] CX07_iPSC_organoid_POAG      n= 47041 changed= 18011 wide 482->135 strict 0->0 c2w=434 w2c=87
+[ok] CX08_RPE_choroid_scRNA       n= 73805 changed=  2874 wide 45172->45119 strict 29641->29630 c2w=525 w2c=472
+[ok] CX08_RPE_choroid_snRNA       n= 70688 changed=  3254 wide 37167->37621 strict 18158->18534 c2w=715 w2c=1169
+[ok] CX09_voigt_RPE_choroid       n=  4335 changed=   269 wide 3748->3754 strict 2918->2935 c2w=64 w2c=70
+[ok] CX10_hiPSC_RPE               n= 56136 changed= 13563 wide 851->177 strict 0->0 c2w=777 w2c=103
+[ok] CX11_posterior_eye_atlas     n= 55271 changed=  4824 wide 25196->26029 strict 13423->14259 c2w=389 w2c=1222
+[ok] CX12_ocular_surface_snRNA    n= 37423 changed=  7496 wide 24789->26893 strict 19914->18006 c2w=757 w2c=2861
+[ok] CX13_TM_corneal_scleral      n= 52309 changed=  6679 wide 35404->35865 strict 15455->16979 c2w=946 w2c=1407
+[ok] CX13_central_cornea          n= 37485 changed= 17900 wide 14137->15653 strict 5301->14692 c2w=1409 w2c=2925
+[ok] CX13_ciliary_body            n= 34132 changed=  1180 wide 10099->10253 strict 5635->5770 c2w=232 w2c=386
+[ok] CX13_iris                    n= 57422 changed=  3195 wide 19756->20086 strict 18794->19070 c2w=439 w2c=769
+[ok] CX13_lens                    n= 13900 changed=   269 wide 1->0 strict 0->0 c2w=1 w2c=0
+[ok] CX14_TM_ciliary_snRNA        n= 78584 changed=  4981 wide 45935->47343 strict 32452->33832 c2w=723 w2c=2131
+[ok] CX15_optic_nerve_all         n= 72266 changed=  5624 wide 14123->14689 strict 7976->8450 c2w=220 w2c=786
+[ok] CX16_tabula_sapiens_eye      n= 34273 changed=  7211 wide 25056->24922 strict 14928->17575 c2w=458 w2c=324
+[ok] CX17_mouse_retina_all        n= 72455 changed=  8316 wide 140->85 strict 0->0 c2w=140 w2c=85
+[ok] PRE_GSE199013                n= 42901 changed=  7380 wide 22812->24586 strict 15153->17776 c2w=518 w2c=2292
+[ok] PRE_GSE268630                n= 59947 changed=  8007 wide 0->0 strict 0->0 c2w=0 w2c=0
+[ok] PRE_OA-D001                  n= 62824 changed= 17195 wide 2227->2197 strict 0->0 c2w=82 w2c=52
+[ok] PRE_OA-D002                  n= 69708 changed=  6553 wide 63320->62938 strict 50248->46967 c2w=600 w2c=218
+[ok] PRE_OA-D004                  n= 82000 changed=  5492 wide 60428->59972 strict 45458->45600 c2w=955 w2c=499
+[ok] PRE_OA-D068                  n= 63973 changed= 31897 wide 162->162 strict 0->0 c2w=2 w2c=2
+{
+ "n_volumes": 28,
+ "totals": {
+  "is_anterior_segment": 9,
+  "n_cells": 1511831,
+  "n_leaf_changed": 233494,
+  "cnv2_wide": 458882,
+  "cnv2_strict": 297321,
+  "cnv4_wide_R2": 466993,
+  "cnv4_strict_R2": 312007,
+  "cnv4_wide_R1": 442756,
+  "cnv4_strict_R1": 295273,
+  "c2w_wide_R2": 10933,
+  "w2c_wide_R2": 19044,
+  "c2w_strict_R2": 11659,
+  "w2c_strict_R2": 26345,
+  "c2w_wide_R1": 28771,
+  "w2c_wide_R1": 12645,
+  "c2w_strict_R1": 11659,
+  "w2c_strict_R1": 9611
+ },
+ "new_corneal_leaf_calls_noncorneal_truth": [
+  {
+   "vol": "CX01_retina_snRNA",
+   "tissue": "retina",
+   "is_anterior_segment": 0,
+   "n_cells_new_corneal_leaf_non_corneal_truth": 1,
+   "n_of_them_cnv2_wide_correct": 0,
+   "truth_ct_top": {
+    "astrocyte": 1
+   }
+  },
+  {
+   "vol": "CX03_retina_multiome",
+   "tissue": "retina",
+   "is_anterior_segment": 0,
+   "n_cells_new_corneal_leaf_non_corneal_truth": 2,
+   "n_of_them_cnv2_wide_correct": 0,
+   "truth_ct_top": {
+    "retinal cone cell": 1,
+    "retinal rod cell": 1
+   }
+  },
+  {
+   "vol": "CX04_cowan_fovea",
+   "tissue": "retina",
+   "is_anterior_segment": 0,
+   "n_cells_new_corneal_leaf_non_corneal_truth": 580,
+   "n_of_them_cnv2_wide_correct": 0,
+   "truth_ct_top": {
+    "retinal cone cell": 173,
+    "OFF-bipolar cell": 151,
+    "retina horizontal cell": 85
+   }
+  },
+  {
+   "vol": "CX04_cowan_organoid",
+   "tissue": "retina",
+   "is_anterior_segment": 0,
+   "n_cells_new_corneal_leaf_non_corneal_truth": 3411,
+   "n_of_them_cnv2_wide_correct": 1,
+   "truth_ct_top": {
+    "retinal cone cell": 1384,
+    "retinal rod cell": 1305,
+    "Mueller cell": 220
+   }
+  },
+  {
+   "vol": "CX04_cowan_periphery",
+   "tissue": "retina",
+   "is_anterior_segment": 0,
+   "n_cells_new_corneal_leaf_non_corneal_truth": 1130,
+   "n_of_them_cnv2_wide_correct": 3,
+   "truth_ct_top": {
+    "retinal rod cell": 541,
+    "rod bipolar cell": 191,
+    "OFF-bipolar cell": 131
+   }
+  },
+  {
+   "vol": "CX07_iPSC_organoid_POAG",
+   "tissue": "retina",
+   "is_anterior_segment": 0,
+   "n_cells_new_corneal_leaf_non_corneal_truth": 6742,
+   "n_of_them_cnv2_wide_correct": 252,
+   "truth_ct_top": {
+    "retinal ganglion cell": 2325,
+    "retinal progenitor cell": 2190,
+    "retinal cone cell": 1046
+   }
+  },
+  {
+   "vol": "CX08_RPE_choroid_scRNA",
+   "tissue": "RPE",
+   "is_anterior_segment": 0,
+   "n_cells_new_corneal_leaf_non_corneal_truth": 36,
+   "n_of_them_cnv2_wide_correct": 13,
+   "truth_ct_top": {
+    "retinal pigment epithelial cell": 36
+   }
+  },
+  {
+   "vol": "CX09_voigt_RPE_choroid",
+   "tissue": "RPE",
+   "is_anterior_segment": 0,
+   "n_cells_new_corneal_leaf_non_corneal_truth": 6,
+   "n_of_them_cnv2_wide_correct": 2,
+   "truth_ct_top": {
+    "melanocyte": 3,
+    "retinal pigment epithelial cell": 3
+   }
+  },
+  {
+   "vol": "CX10_hiPSC_RPE",
+   "tissue": "RPE",
+   "is_anterior_segment": 0,
+   "n_cells_new_corneal_leaf_non_corneal_truth": 477,
+   "n_of_them_cnv2_wide_correct": 155,
+   "truth_ct_top": {
+    "retinal pigment epithelial cell": 361,
+    "retinal progenitor cell": 116
+   }
+  },
+  {
+   "vol": "CX12_ocular_surface_snRNA",
+   "tissue": "ocular_surface",
+   "is_anterior_segment": 1,
+   "n_cells_new_corneal_leaf_non_corneal_truth": 4847,
+   "n_of_them_cnv2_wide_correct": 2218,
+   "truth_ct_top": {
+    "epithelial cell": 3958,
+    "corneal endothelial cell": 483,
+    "progenitor cell": 271
+   }
+  },
+  {
+   "vol": "CX13_TM_corneal_scleral",
+   "tissue": "trabecular_meshwork",
+   "is_anterior_segment": 1,
+   "n_cells_new_corneal_leaf_non_corneal_truth": 2289,
+   "n_of_them_cnv2_wide_correct": 265,
+   "truth_ct_top": {
+    "basal cell": 1977,
+    "conjunctival epithelial cell": 301,
+    "goblet cell": 9
+   }
+  },
+  {
+   "vol": "CX13_central_cornea",
+   "tissue": "ocular_surface",
+   "is_anterior_segment": 1,
+   "n_cells_new_corneal_leaf_non_corneal_truth": 6702,
+   "n_of_them_cnv2_wide_correct": 1,
+   "truth_ct_top": {
+    "basal cell": 6379,
+    "transit amplifying cell": 268,
+    "fibroblast": 51
+   }
+  },
+  {
+   "vol": "CX13_ciliary_body",
+   "tissue": "ciliary_body",
+   "is_anterior_segment": 1,
+   "n_cells_new_corneal_leaf_non_corneal_truth": 1,
+   "n_of_them_cnv2_wide_correct": 0,
+   "truth_ct_top": {
+    "pigmented ciliary epithelial cell": 1
+   }
+  },
+  {
+   "vol": "CX14_TM_ciliary_snRNA",
+   "tissue": "auto",
+   "is_anterior_segment": 0,
+   "n_cells_new_corneal_leaf_non_corneal_truth": 2,
+   "n_of_them_cnv2_wide_correct": 0,
+   "truth_ct_top": {
+    "blood vessel endothelial cell": 1,
+    "B cell": 1
+   }
+  },
+  {
+   "vol": "CX15_optic_nerve_all",
+   "tissue": "optic_nerve",
+   "is_anterior_segment": 0,
+   "n_cells_new_corneal_leaf_non_corneal_truth": 2,
+   "n_of_them_cnv2_wide_correct": 0,
+   "truth_ct_top": {
+    "vascular associated smooth muscle cell": 1,
+    "macrophage": 1
+   }
+  },
+  {
+   "vol": "CX16_tabula_sapiens_eye",
+   "tissue": "retina",
+   "is_anterior_segment": 0,
+   "n_cells_new_corneal_leaf_non_corneal_truth": 411,
+   "n_of_them_cnv2_wide_correct": 363,
+   "truth_ct_top": {
+    "conjunctival epithelial cell": 369,
+    "eye photoreceptor cell": 15,
+    "acinar cell": 8
+   }
+  },
+  {
+   "vol": "CX17_mouse_retina_all",
+   "tissue": "retina",
+   "is_anterior_segment": 0,
+   "n_cells_new_corneal_leaf_non_corneal_truth": 593,
+   "n_of_them_cnv2_wide_correct": 1,
+   "truth_ct_top": {
+    "Mueller cell": 443,
+    "astrocyte": 114,
+    "microglial cell": 20
+   }
+  },
+  {
+   "vol": "PRE_GSE199013",
+   "tissue": "ocular_surface",
+   "is_anterior_segment": 1,
+   "n_cells_new_corneal_leaf_non_corneal_truth": 2674,
+   "n_of_them_cnv2_wide_correct": 97,
+   "truth_ct_top": {
+    "basal cell": 2187,
+    "transit amplifying cell": 285,
+    "conjunctival epithelial cell": 147
+   }
+  },
+  {
+   "vol": "PRE_GSE268630",
+   "tissue": "retina",
+   "is_anterior_segment": 0,
+   "n_cells_new_corneal_leaf_non_corneal_truth": 2,
+   "n_of_them_cnv2_wide_correct": 0,
+   "truth_ct_top": {
+    "retinal cone cell": 2
+   }
+  },
+  {
+   "vol": "PRE_OA-D001",
+   "tissue": "retina",
+   "is_anterior_segment": 0,
+   "n_cells_new_corneal_leaf_non_corneal_truth": 60,
+   "n_of_them_cnv2_wide_correct": 1,
+   "truth_ct_top": {
+    "retinal cone cell": 23,
+    "retinal pigment epithelial cell": 11,
+    "retinal rod cell": 7
+   }
+  },
+  {
+   "vol": "PRE_OA-D002",
+   "tissue": "ocular_surface",
+   "is_anterior_segment": 1,
+   "n_cells_new_corneal_leaf_non_corneal_truth": 4772,
+   "n_of_them_cnv2_wide_correct": 3951,
+   "truth_ct_top": {
+    "epithelial cell": 3545,
+    "progenitor cell": 760,
+    "conjunctival epithelial cell": 418
+   }
+  },
+  {
+   "vol": "PRE_OA-D004",
+   "tissue": "trabecular_meshwork",
+   "is_anterior_segment": 1,
+   "n_cells_new_corneal_leaf_non_corneal_truth": 258,
+   "n_of_them_cnv2_wide_correct": 191,
+   "truth_ct_top": {
+    "non-pigmented ciliary epithelial cell": 246,
+    "pigmented ciliary epithelial cell": 11,
+    "Schwann cell": 1
+   }
+  },
+  {
+   "vol": "PRE_OA-D068",
+   "tissue": "retina",
+   "is_anterior_segment": 0,
+   "n_cells_new_corneal_leaf_non_corneal_truth": 10259,
+   "n_of_them_cnv2_wide_correct": 0,
+   "truth_ct_top": {
+    "retinal rod cell": 3033,
+    "retina horizontal cell": 1771,
+    "amacrine cell": 1572
+   }
+  }
+ ],
+ "note": "unit = cell (721-cluster unit not reconstructible: no cell->cluster table in the corpus)"
+}

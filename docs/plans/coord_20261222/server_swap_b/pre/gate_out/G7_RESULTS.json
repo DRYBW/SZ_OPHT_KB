@@ -1,0 +1,109 @@
+{
+ "gate": "G7",
+ "label": "read-only Cell Ontology explanation layer",
+ "script": "tests/gate_ontology_layer.py",
+ "checks": [
+  {
+   "code": "G7-C01",
+   "label": "ANCHORS",
+   "mandatory": true,
+   "should_run": true,
+   "did_run": true,
+   "status": "FAIL",
+   "detail": "3 logical address(es), 1 unresolved",
+   "offenders": [
+    "repo://kb/markers/markers_cl_alignment_v2_unified.json: ANCHOR_HASH_MISMATCH"
+   ]
+  },
+  {
+   "code": "G7-C02",
+   "label": "SNAPSHOT",
+   "mandatory": true,
+   "should_run": true,
+   "did_run": true,
+   "status": "PASS",
+   "detail": "terms=3531 active=3335 obsolete=196 cycles=0 release='cl/releases/2026-06-08/cl-base.owl' summary_sha256=310d2235dab6c87a",
+   "offenders": []
+  },
+  {
+   "code": "G7-C03",
+   "label": "SEMANTICS",
+   "mandatory": true,
+   "should_run": true,
+   "did_run": true,
+   "status": "PASS",
+   "detail": "same_term=same_term; coarser=ours_broader; finer=ours_narrower; unrelated=not_supported_by_is_a shared_ancestors=7; alt_id=CL:0000031/alt_id; obsolete=obsolete_unique_id/True; ambiguous_synonym=ambiguous; multi_inheritance_parents=2 ancestors=16; blanket=ours_broader/resolution_limited/False; restriction_target_is_ancestor=False (restrictions on the term=1)",
+   "offenders": []
+  },
+  {
+   "code": "G7-C04",
+   "label": "UNIT-CASES (synthetic, not evidence about the snapshot)",
+   "mandatory": true,
+   "should_run": true,
+   "did_run": true,
+   "status": "PASS",
+   "detail": "ambiguous replacement / duplicate label / restriction target / planted cycle exercised",
+   "offenders": []
+  },
+  {
+   "code": "G7-C05",
+   "label": "TWO-LAYER",
+   "mandatory": true,
+   "should_run": true,
+   "did_run": true,
+   "status": "PASS",
+   "detail": "verdict=not_supported_by_is_a is_a_relation=no_ancestor_relation assessment=evidence_insufficient (evidence path -> confirmed_incompatible)",
+   "offenders": []
+  },
+  {
+   "code": "G7-C06",
+   "label": "REGISTRATION",
+   "mandatory": true,
+   "should_run": true,
+   "did_run": true,
+   "status": "PASS",
+   "detail": "default: 10 tools, ontology imported=False; routed: +2 tools",
+   "offenders": []
+  },
+  {
+   "code": "G7-C07",
+   "label": "DEFAULT-ROUTE",
+   "mandatory": true,
+   "should_run": true,
+   "did_run": true,
+   "status": "PASS",
+   "detail": "calls=55 moved=1 identity_only=1 others=0",
+   "offenders": []
+  },
+  {
+   "code": "G7-C08",
+   "label": "TABLES",
+   "mandatory": true,
+   "should_run": true,
+   "did_run": true,
+   "status": "PASS",
+   "detail": "fixed denominator=['721'] rows=721; buckets={'same_term': 212, 'ours_broader': 150, 'ours_narrower': 15, 'confirmed_incompatible': 0, 'not_supported_by_is_a': 344}",
+   "offenders": []
+  },
+  {
+   "code": "G7-C09",
+   "label": "STOP-LINE",
+   "mandatory": true,
+   "should_run": true,
+   "did_run": true,
+   "status": "PASS",
+   "detail": "blanket_threshold=200 blanket_ancestors=27; ambiguity kept as review, candidates=2; stop_line items=4",
+   "offenders": []
+  }
+ ],
+ "n_checks": 9,
+ "should_run": 9,
+ "did_run": 9,
+ "pass": 8,
+ "fail": 1,
+ "not_run": 0,
+ "env_error": 0,
+ "mandatory_not_run": [],
+ "verdict": "FAIL",
+ "rule": "a gate does not pass while any mandatory check did not execute; a missing shipped asset is a FAIL, never an ENV_ERROR"
+}

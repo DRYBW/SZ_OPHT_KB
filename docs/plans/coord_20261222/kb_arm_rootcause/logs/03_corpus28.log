@@ -1,0 +1,299 @@
+{
+ "tissues": {
+  "ciliary_body": {
+   "clusters": 17,
+   "cells": 32282,
+   "guard_ran": 13,
+   "bar_raised": 6,
+   "bar_raised_by_scope_less_lib": 5,
+   "bar_raised_by_out_of_tissue_lib": 0,
+   "bar_raised_by_in_tissue_lib": 1,
+   "bar_raised_by_unenumerated_class": 1,
+   "demoted_below_incr": 15,
+   "shipped_abstain": 1,
+   "shipped_same_cl": 11,
+   "shipped_mismatch": 3,
+   "shipped_subsumed": 2
+  },
+  "iris": {
+   "clusters": 17,
+   "cells": 55990,
+   "guard_ran": 13,
+   "bar_raised": 7,
+   "bar_raised_by_scope_less_lib": 6,
+   "bar_raised_by_out_of_tissue_lib": 0,
+   "bar_raised_by_in_tissue_lib": 0,
+   "bar_raised_by_unenumerated_class": 7,
+   "demoted_below_incr": 25,
+   "shipped_abstain": 8,
+   "shipped_same_cl": 4,
+   "shipped_subsumed": 1,
+   "shipped_mismatch": 4
+  },
+  "lens": {
+   "clusters": 11,
+   "cells": 13538,
+   "guard_ran": 7,
+   "bar_raised": 3,
+   "bar_raised_by_scope_less_lib": 2,
+   "bar_raised_by_out_of_tissue_lib": 0,
+   "bar_raised_by_in_tissue_lib": 0,
+   "bar_raised_by_unenumerated_class": 3,
+   "demoted_below_incr": 13,
+   "shipped_mismatch": 3,
+   "shipped_abstain": 7,
+   "shipped_same_cl": 1
+  },
+  "ocular_surface": {
+   "clusters": 94,
+   "cells": 185038,
+   "guard_ran": 74,
+   "bar_raised": 51,
+   "bar_raised_by_scope_less_lib": 44,
+   "bar_raised_by_out_of_tissue_lib": 0,
+   "bar_raised_by_in_tissue_lib": 4,
+   "bar_raised_by_unenumerated_class": 4,
+   "demoted_below_incr": 182,
+   "shipped_same_cl": 44,
+   "shipped_abstain": 17,
+   "shipped_subsumed": 15,
+   "shipped_mismatch": 17,
+   "shipped_unmappable": 1
+  },
+  "optic_nerve": {
+   "clusters": 66,
+   "cells": 126694,
+   "guard_ran": 0,
+   "bar_raised": 0,
+   "bar_raised_by_scope_less_lib": 0,
+   "bar_raised_by_out_of_tissue_lib": 0,
+   "bar_raised_by_in_tissue_lib": 0,
+   "bar_raised_by_unenumerated_class": 0,
+   "demoted_below_incr": 0,
+   "shipped_mismatch": 11,
+   "shipped_abstain": 13,
+   "shipped_same_cl": 14,
+   "shipped_subsumed": 26,
+   "shipped_unmappable": 2
+  },
+  "retina": {
+   "clusters": 370,
+   "cells": 667892,
+   "guard_ran": 0,
+   "bar_raised": 0,
+   "bar_raised_by_scope_less_lib": 0,
+   "bar_raised_by_out_of_tissue_lib": 0,
+   "bar_raised_by_in_tissue_lib": 0,
+   "bar_raised_by_unenumerated_class": 0,
+   "demoted_below_incr": 0,
+   "shipped_subsumed": 83,
+   "shipped_same_cl": 116,
+   "shipped_mismatch": 67,
+   "shipped_abstain": 95,
+   "shipped_unmappable": 9
+  },
+  "rpe": {
+   "clusters": 79,
+   "cells": 202505,
+   "guard_ran": 0,
+   "bar_raised": 0,
+   "bar_raised_by_scope_less_lib": 0,
+   "bar_raised_by_out_of_tissue_lib": 0,
+   "bar_raised_by_in_tissue_lib": 0,
+   "bar_raised_by_unenumerated_class": 0,
+   "demoted_below_incr": 0,
+   "shipped_mismatch": 28,
+   "shipped_subsumed": 14,
+   "shipped_same_cl": 20,
+   "shipped_abstain": 15,
+   "shipped_unmappable": 2
+  },
+  "trabecular_meshwork": {
+   "clusters": 67,
+   "cells": 211391,
+   "guard_ran": 49,
+   "bar_raised": 36,
+   "bar_raised_by_scope_less_lib": 31,
+   "bar_raised_by_out_of_tissue_lib": 0,
+   "bar_raised_by_in_tissue_lib": 2,
+   "bar_raised_by_unenumerated_class": 12,
+   "demoted_below_incr": 105,
+   "shipped_mismatch": 13,
+   "shipped_unmappable": 4,
+   "shipped_same_cl": 37,
+   "shipped_abstain": 3,
+   "shipped_subsumed": 10
+  }
+ },
+ "overall": {
+  "shipped": {
+   "clusters": 721,
+   "verdicts": {
+    "subsumed": 151,
+    "same_cl": 247,
+    "mismatch": 146,
+    "abstain": 159,
+    "unmappable": 18
+   },
+   "n_changed_top1": 0,
+   "n_changed_verdict": 0,
+   "same_cl_pct_cluster": 34.26,
+   "wide_pct_cluster": 55.2,
+   "same_cl_pct_cell": 39.69,
+   "wide_pct_cell": 62.16,
+   "changed_by_tissue": {},
+   "harm_clusters": 0,
+   "gain_clusters": 0,
+   "harm_cells": 0,
+   "gain_cells": 0
+  },
+  "S1_scope_covered_incumbent": {
+   "clusters": 721,
+   "verdicts": {
+    "subsumed": 146,
+    "same_cl": 245,
+    "mismatch": 151,
+    "abstain": 159,
+    "unmappable": 20
+   },
+   "n_changed_top1": 19,
+   "n_changed_verdict": 12,
+   "same_cl_pct_cluster": 33.98,
+   "wide_pct_cluster": 54.23,
+   "same_cl_pct_cell": 39.54,
+   "wide_pct_cell": 60.74,
+   "changed_by_tissue": {
+    "ocular_surface": 11,
+    "trabecular_meshwork": 6,
+    "iris": 2
+   },
+   "harm_clusters": 4,
+   "gain_clusters": 2,
+   "harm_cells": 10192,
+   "gain_cells": 7913
+  },
+  "S2_incumbent_floor": {
+   "clusters": 721,
+   "verdicts": {
+    "subsumed": 148,
+    "same_cl": 248,
+    "mismatch": 148,
+    "abstain": 159,
+    "unmappable": 18
+   },
+   "n_changed_top1": 12,
+   "n_changed_verdict": 7,
+   "same_cl_pct_cluster": 34.4,
+   "wide_pct_cluster": 54.92,
+   "same_cl_pct_cell": 40.17,
+   "wide_pct_cell": 61.67,
+   "changed_by_tissue": {
+    "trabecular_meshwork": 7,
+    "ocular_surface": 4,
+    "iris": 1
+   },
+   "harm_clusters": 1,
+   "gain_clusters": 2,
+   "harm_cells": 840,
+   "gain_cells": 7913
+  },
+  "S3_crosswalk_row": {
+   "clusters": 721,
+   "verdicts": {
+    "subsumed": 147,
+    "same_cl": 249,
+    "mismatch": 148,
+    "abstain": 159,
+    "unmappable": 18
+   },
+   "n_changed_top1": 9,
+   "n_changed_verdict": 5,
+   "same_cl_pct_cluster": 34.54,
+   "wide_pct_cluster": 54.92,
+   "same_cl_pct_cell": 40.22,
+   "wide_pct_cell": 61.65,
+   "changed_by_tissue": {
+    "trabecular_meshwork": 5,
+    "ocular_surface": 2,
+    "iris": 2
+   },
+   "harm_clusters": 0,
+   "gain_clusters": 2,
+   "harm_cells": 0,
+   "gain_cells": 7913
+  },
+  "S4_floor_and_crosswalk": {
+   "clusters": 721,
+   "verdicts": {
+    "subsumed": 148,
+    "same_cl": 248,
+    "mismatch": 148,
+    "abstain": 159,
+    "unmappable": 18
+   },
+   "n_changed_top1": 13,
+   "n_changed_verdict": 7,
+   "same_cl_pct_cluster": 34.4,
+   "wide_pct_cluster": 54.92,
+   "same_cl_pct_cell": 40.17,
+   "wide_pct_cell": 61.67,
+   "changed_by_tissue": {
+    "trabecular_meshwork": 7,
+    "ocular_surface": 4,
+    "iris": 2
+   },
+   "harm_clusters": 1,
+   "gain_clusters": 2,
+   "harm_cells": 840,
+   "gain_cells": 7913
+  },
+  "S5_crosswalk_row_failopen": {
+   "clusters": 721,
+   "verdicts": {
+    "subsumed": 148,
+    "same_cl": 249,
+    "mismatch": 147,
+    "abstain": 159,
+    "unmappable": 18
+   },
+   "n_changed_top1": 7,
+   "n_changed_verdict": 4,
+   "same_cl_pct_cluster": 34.54,
+   "wide_pct_cluster": 55.06,
+   "same_cl_pct_cell": 40.22,
+   "wide_pct_cell": 61.73,
+   "changed_by_tissue": {
+    "trabecular_meshwork": 5,
+    "ocular_surface": 2
+   },
+   "harm_clusters": 0,
+   "gain_clusters": 2,
+   "harm_cells": 0,
+   "gain_cells": 7913
+  },
+  "S6_floor_or_crosswalk_failopen": {
+   "clusters": 721,
+   "verdicts": {
+    "subsumed": 148,
+    "same_cl": 249,
+    "mismatch": 147,
+    "abstain": 159,
+    "unmappable": 18
+   },
+   "n_changed_top1": 7,
+   "n_changed_verdict": 4,
+   "same_cl_pct_cluster": 34.54,
+   "wide_pct_cluster": 55.06,
+   "same_cl_pct_cell": 40.22,
+   "wide_pct_cell": 61.73,
+   "changed_by_tissue": {
+    "trabecular_meshwork": 5,
+    "ocular_surface": 2
+   },
+   "harm_clusters": 0,
+   "gain_clusters": 2,
+   "harm_cells": 0,
+   "gain_cells": 7913
+  }
+ }
+}

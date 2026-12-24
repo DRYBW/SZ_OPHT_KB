@@ -1,0 +1,7 @@
+condition_id	condition_text	source	status_now	evidence_now	note
+U1	闸判 IN_DOMAIN（预注册规范词 COMPATIBLE：C1 ≥ 0.90 ∧ C2 ≤ 0.25）	qwen4-max §Q2 反证条件 ①；预注册 §3.2/§3.3	NOT_MET	主臂 C1 0.960080 PASS / C2 0.448842 FAIL → OUT_OF_DOMAIN	本卷已 OUT_OF_DOMAIN；只作「若将来条件」登记
+U2	运行前冻结的 strict crosswalk 有 ≥ 8/10 类以 exact 或 broader 命中参考叶	qwen4-max §Q2 反证条件 ①	NOT_TRIGGERED	本卷未建 crosswalk（已停在 OUT_OF_DOMAIN，预注册 §3.5）	若将来触发，须运行前落盘冻结并登记 relation（exact/broader/narrower/unmappable）
+U3	≥ 5 个类各有 ≥ 20 供者支撑（统计单位 = 30 供者，非核非 36 样本）	qwen4-max §Q2 反证条件 ①	NOT_TRIGGERED	预筛实测逐类供者数：Lens 11；Bipolar 28；Endothelial 29；其余 7 类 30（B1_PRESCREEN 02_meta/obs_detail donors_per_cell_type）	仅作条件登记，不据此产生任何准确率读数
+U4	宽严双政策并列（不得单报一个数字）	qwen4-max §Q2 硬约束	NOT_TRIGGERED	本卷未报准确率	若将来升级为次要臂，须并列
+U5	仍为次要（secondary）臂、永不 headline、不进主表主口径；须先有预注册修正案（新 sha）+ 停车报协调者	qwen4-max §Q2；前卡协议 §0.4	NOT_TRIGGERED	—	「判 COMPATIBLE 也不自动进主表」
+U6	若 N/T 实为 normal/tumor（tumor）⇒ disease 门与独立性重算、本裁定作废重审	qwen4-max §Q2 反证条件 ②	NOT_TRIGGERED	本卡只读核实：N/T = nasal/temporal；disease = normal 402,993/402,993（tables/B1_AMEND_NT_SEMANTICS_CHECK.json）	已核实，未触发

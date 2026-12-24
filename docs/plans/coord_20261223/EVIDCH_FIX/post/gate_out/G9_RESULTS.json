@@ -1,0 +1,21 @@
+{
+ "gate": "G9",
+ "rule": "pre/post-image references must be immutable",
+ "scanned_files": 205,
+ "violations": [],
+ "self_test": {
+  "ok": true,
+  "n_files": 7,
+  "flagged": [
+   "bad.py",
+   "bad2.py",
+   "bad_argv.py"
+  ],
+  "expected": [
+   "bad.py",
+   "bad2.py",
+   "bad_argv.py"
+  ]
+ },
+ "verdict": "PASS"
+}

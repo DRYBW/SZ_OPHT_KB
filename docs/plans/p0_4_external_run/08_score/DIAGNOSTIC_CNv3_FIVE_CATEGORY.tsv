@@ -1,0 +1,3 @@
+arm	weight	denom	n_same_cl	pct_same_cl	n_subsumed	pct_subsumed	n_mismatch	pct_mismatch	n_abstain	pct_abstain	n_unmappable	pct_unmappable	wide_n	wide_pct	strict_n	strict_pct	coverage_pct	n_kb_lacks_class	n_off_scope	n_subsumed_we_finer_cluster	n_subsumed_we_coarser_cluster	denom_rule
+tree_cnv3	cluster	18	12	66.67	1	5.56	3	16.67	0	0.0	2	11.11	13	72.22	12	66.67	88.89		0	1		N = frozen Leiden clusters (18) of blind input; abstain/unmappable kept in denominator
+tree_cnv3	cell	22042	18647	84.6	585	2.65	518	2.35	0	0.0	2292	10.4	19232	87.25	18647	84.6	89.6		0			N_cells = QC-passed cells with author label (22,042 of 26,329 processed; 4,287 h5 cells dropped by authors' QC have no truth); cluster-level prediction, per-cell truth

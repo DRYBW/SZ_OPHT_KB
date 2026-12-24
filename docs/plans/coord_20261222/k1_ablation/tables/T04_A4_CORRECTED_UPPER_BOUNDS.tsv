@@ -1,0 +1,7 @@
+arm	quantity	observed	corrected_ceiling	derivation
+tree_cnv2	wide_pct	14/18 = 77.78%	15/18 = 83.33%	簇 0/3 在 CN-v2 臂当前已是 subsumed（宽口径已命中）→ 修 KB 守卫不增加该臂宽口径命中；宽口径只剩簇 17 一格可涨（14→15）；不得重复计分
+tree_cnv2	strict_pct	11/18 = 61.11%	14/18 = 77.78%	严格档只认 same_cl：簇 0/3 当前 subsumed（we_coarser）→ 修好后最多转 same_cl（+2），簇 17 再 +1 = 14
+tree_cnv2	wide_pct (theoretical ceiling)	14/18 = 77.78%	16/18 = 88.89%	LPC(簇10)/Limb.supra(簇12) 真值无 CL 术语留在分母 → 天花板 = 18 - 2 = 16
+tree_cnv2	wide_pct (WITHDRAWN v0.1 value)	94.4% = 17/18	DELETED — 不得再出现	v0.1 的 94.4% 是把簇 0/3 重复计分的算术错误（外审 §0.1）；已作废
+kb	wide_pct	7/18 = 38.89% (frozen, K0)	不予调整（K1 消融实测 7/18 K1b；5/18 K1a/K1ab）	冻结主表读数不因事后消融而改动；修订版读数按外审判为「探索性事后再分析」
+baseline	wide_pct	5/18 = 27.78% (frozen)	不受 K1 影响（基线臂不使用 antseg 守卫）	marker 基线臂为独立实现，K1 四版本对其零作用

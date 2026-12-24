@@ -1,0 +1,132 @@
+{
+ "prereg": "/mnt/D/EyeKB/plans/coord_20261221/p0_4_prereg_20261221/PREREG_EXTERNAL_B1_CXG_c8cba7d2_v1.0.md",
+ "gate_script": "/mnt/D/EyeKB/plans/refmap_plan_20261201/gate_comparability.py",
+ "thresholds": {
+  "C1_spearman_min": 0.9,
+  "C2_ribo_diff_max": 0.25,
+  "C3_ref_ribo_min": 0.6,
+  "C3_role": "record_only_not_in_verdict"
+ },
+ "overall_decision": "OUT_OF_DOMAIN",
+ "overall_decision_rule": "由主臂 DEV-RET-v1 的 C1∧C2 决定（预注册 §3.3：闸不过→OUT_OF_DOMAIN 并停；副臂不替代主臂）",
+ "arms": [
+  {
+   "arm": "B1_x_DEV-RET-v1",
+   "role": "PRIMARY",
+   "ref": "DEV-RET-v1",
+   "ref_path": "/mnt/D/EyeKB/plans/refmap_plan_20261201/ref_dev_ret_v1_lab.h5ad",
+   "ref_n_obs": 10062,
+   "ref_n_var": 35460,
+   "query_path": "/mnt/D/EyeKB/plans/p0_4_external_run/01_download/B1/97fc8fab-39b6-4a99-b1e2-2c9bf260cc96.h5ad",
+   "query_n_obs": 402993,
+   "query_n_var": 35458,
+   "gene_align_column": "feature_name",
+   "shared_genes_both_names": {
+    "feature_name": 35443,
+    "gene_symbols": 23199
+   },
+   "shared_genes": 35443,
+   "gene_space_thin": false,
+   "duplicate_query_gene_names_collapsed": 7,
+   "C1_spearman": 0.96007963248063,
+   "C2_ribo_diff": 0.44884247979431297,
+   "C3_ref_ribo_median": 0.5835817928841185,
+   "ribo_query_median": 0.13473931308980552,
+   "n_ribo_ref": 109,
+   "n_ribo_query": 109,
+   "rule_C1_pass": true,
+   "rule_C2_pass": false,
+   "rule_C3_pass": false,
+   "gate_decision_formula": "C1 and C2",
+   "gate_state": "OUT_OF_DOMAIN",
+   "reason_code": "",
+   "detection_X_vs_rawX_max_abs_diff": 0.0
+  },
+  {
+   "arm": "B1_x_DEV-EYE-v1",
+   "role": "SECONDARY",
+   "ref": "DEV-EYE-v1",
+   "ref_path": "/mnt/D/EyeKB/plans/tree_expand_20261203/ref_DEV-EYE-v1_raw.h5ad",
+   "ref_n_obs": 45494,
+   "ref_n_var": 17590,
+   "query_path": "/mnt/D/EyeKB/plans/p0_4_external_run/01_download/B1/97fc8fab-39b6-4a99-b1e2-2c9bf260cc96.h5ad",
+   "query_n_obs": 402993,
+   "query_n_var": 35458,
+   "gene_align_column": "gene_symbols",
+   "shared_genes_both_names": {
+    "feature_name": 16947,
+    "gene_symbols": 17582
+   },
+   "shared_genes": 17582,
+   "gene_space_thin": false,
+   "duplicate_query_gene_names_collapsed": 0,
+   "C1_spearman": 0.7531414395041408,
+   "C2_ribo_diff": 0.8249482772237229,
+   "C3_ref_ribo_median": 0.9618191409856245,
+   "ribo_query_median": 0.13687086376190158,
+   "n_ribo_ref": 99,
+   "n_ribo_query": 103,
+   "rule_C1_pass": false,
+   "rule_C2_pass": false,
+   "rule_C3_pass": true,
+   "gate_decision_formula": "C1 and C2",
+   "gate_state": "OUT_OF_DOMAIN",
+   "reason_code": "",
+   "detection_X_vs_rawX_max_abs_diff": 0.0
+  }
+ ],
+ "qc_subset_sensitivity": [
+  {
+   "arm": "B1_QCsubset_x_DEV-RET-v1",
+   "role": "DEV-RET-v1 (sensitivity, not primary)",
+   "keep_cells": 402993,
+   "shared_genes": 35443,
+   "C1_spearman": 0.96007963248063,
+   "ribo_query_median": 0.13473931308980552,
+   "C2_ribo_diff": 0.44884247979431297
+  },
+  {
+   "arm": "B1_QCsubset_x_DEV-EYE-v1",
+   "role": "DEV-EYE-v1 (sensitivity, not primary)",
+   "keep_cells": 402993,
+   "shared_genes": 17582,
+   "C1_spearman": 0.7531414395041408,
+   "ribo_query_median": 0.13687086376190158,
+   "C2_ribo_diff": 0.8249482772237229
+  }
+ ],
+ "stop_rules": [
+  {
+   "rule": "ST-B1-1",
+   "definition": "主卷 n_obs != 402993 超过 ±0.5%",
+   "observed": "n_obs=402993 (dev=0.0000%)",
+   "triggered": false,
+   "action": "停在 QC 前报 PI"
+  },
+  {
+   "rule": "ST-B1-2",
+   "definition": "全卷内存不可承受（Stage A 跑不动）",
+   "observed": "本卡未跑 Stage A；闸的检出率分块算完全卷（402,993 核）完成",
+   "triggered": false,
+   "action": "记计算不可行缺口、报 PI、本版不降采样"
+  },
+  {
+   "rule": "ST-B1-3",
+   "definition": "三卷被当成三个独立队列 / 另两卷被并表",
+   "observed": "B1 下载目录 h5ad 件数=1: ['97fc8fab-39b6-4a99-b1e2-2c9bf260cc96.h5ad']",
+   "triggered": false,
+   "action": "停：三卷同 collection 同 30 供者，只准主卷进 N"
+  }
+ ],
+ "detection_layer_equivalence": {
+  "max_abs_diff_X_vs_rawX": 0.0,
+  "explicit_zeros_X": 0,
+  "explicit_zeros_rawX": 0
+ },
+ "qc_approx": {
+  "min_genes": 200,
+  "max_pct_mt": 20.0,
+  "keep_cells": 402993,
+  "total_cells": 402993
+ }
+}

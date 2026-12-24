@@ -1,0 +1,250 @@
+{
+ "seed": 20261223,
+ "n_target": 100,
+ "frame_units": 2025,
+ "frame_claims": 406,
+ "eligible_v1_claims_by_key": 89,
+ "excluded_units_v1_claim": 444,
+ "excluded_units_v1_claim_pct": 21.93,
+ "hot_pmids_ge3_in_v1_returned": [
+  "34445064",
+  "36277849",
+  "36645183",
+  "39117640",
+  "39952952",
+  "41595581"
+ ],
+ "excluded_units_hot_pmid": 243,
+ "excluded_units_hot_pmid_pct_of_rest": 15.37,
+ "pool_units": 1338,
+ "pool_claims": 317,
+ "n_strata": 28,
+ "allocation_rule": "1 per non-empty stratum + 72 by largest-remainder proportional to N_h (pool)",
+ "sum_weights": 279.1,
+ "strata": [
+  {
+   "stratum": "choroid|adequate|adult|rare",
+   "N_h_pool": 22,
+   "n_h": 2,
+   "weight": 11.0,
+   "N_h_frame": 25,
+   "excluded": 3
+  },
+  {
+   "stratum": "choroid|little|adult|rare",
+   "N_h_pool": 30,
+   "n_h": 3,
+   "weight": 10.0,
+   "N_h_frame": 40,
+   "excluded": 10
+  },
+  {
+   "stratum": "choroid|none|adult|rare",
+   "N_h_pool": 91,
+   "n_h": 6,
+   "weight": 15.1667,
+   "N_h_frame": 110,
+   "excluded": 19
+  },
+  {
+   "stratum": "ciliary_body|adequate|adult|rare",
+   "N_h_pool": 40,
+   "n_h": 3,
+   "weight": 13.3333,
+   "N_h_frame": 65,
+   "excluded": 25
+  },
+  {
+   "stratum": "ciliary_body|little|adult|rare",
+   "N_h_pool": 5,
+   "n_h": 1,
+   "weight": 5.0,
+   "N_h_frame": 10,
+   "excluded": 5
+  },
+  {
+   "stratum": "conjunctiva|adequate|adult|rare",
+   "N_h_pool": 25,
+   "n_h": 3,
+   "weight": 8.3333,
+   "N_h_frame": 45,
+   "excluded": 20
+  },
+  {
+   "stratum": "cornea|adequate|adult|rare",
+   "N_h_pool": 40,
+   "n_h": 3,
+   "weight": 13.3333,
+   "N_h_frame": 50,
+   "excluded": 10
+  },
+  {
+   "stratum": "fibrovascular_membrane|adequate|adult|rare",
+   "N_h_pool": 302,
+   "n_h": 17,
+   "weight": 17.7647,
+   "N_h_frame": 400,
+   "excluded": 98
+  },
+  {
+   "stratum": "fibrovascular_membrane|little|adult|rare",
+   "N_h_pool": 82,
+   "n_h": 6,
+   "weight": 13.6667,
+   "N_h_frame": 120,
+   "excluded": 38
+  },
+  {
+   "stratum": "fibrovascular_membrane|none|adult|rare",
+   "N_h_pool": 42,
+   "n_h": 3,
+   "weight": 14.0,
+   "N_h_frame": 60,
+   "excluded": 18
+  },
+  {
+   "stratum": "iris|adequate|adult|rare",
+   "N_h_pool": 5,
+   "n_h": 1,
+   "weight": 5.0,
+   "N_h_frame": 10,
+   "excluded": 5
+  },
+  {
+   "stratum": "iris|little|adult|rare",
+   "N_h_pool": 5,
+   "n_h": 1,
+   "weight": 5.0,
+   "N_h_frame": 15,
+   "excluded": 10
+  },
+  {
+   "stratum": "lens|adequate|adult|rare",
+   "N_h_pool": 10,
+   "n_h": 2,
+   "weight": 5.0,
+   "N_h_frame": 20,
+   "excluded": 10
+  },
+  {
+   "stratum": "lens|none|adult|rare",
+   "N_h_pool": 15,
+   "n_h": 2,
+   "weight": 7.5,
+   "N_h_frame": 30,
+   "excluded": 15
+  },
+  {
+   "stratum": "optic_nerve|adequate|adult|common",
+   "N_h_pool": 5,
+   "n_h": 1,
+   "weight": 5.0,
+   "N_h_frame": 15,
+   "excluded": 10
+  },
+  {
+   "stratum": "optic_nerve|adequate|adult|rare",
+   "N_h_pool": 15,
+   "n_h": 2,
+   "weight": 7.5,
+   "N_h_frame": 15,
+   "excluded": 0
+  },
+  {
+   "stratum": "optic_nerve|little|adult|common",
+   "N_h_pool": 8,
+   "n_h": 2,
+   "weight": 4.0,
+   "N_h_frame": 17,
+   "excluded": 9
+  },
+  {
+   "stratum": "optic_nerve|little|adult|rare",
+   "N_h_pool": 5,
+   "n_h": 1,
+   "weight": 5.0,
+   "N_h_frame": 5,
+   "excluded": 0
+  },
+  {
+   "stratum": "optic_nerve|none|adult|common",
+   "N_h_pool": 13,
+   "n_h": 2,
+   "weight": 6.5,
+   "N_h_frame": 13,
+   "excluded": 0
+  },
+  {
+   "stratum": "retina|adequate|adult|common",
+   "N_h_pool": 207,
+   "n_h": 12,
+   "weight": 17.25,
+   "N_h_frame": 380,
+   "excluded": 173
+  },
+  {
+   "stratum": "retina|adequate|adult|rare",
+   "N_h_pool": 99,
+   "n_h": 6,
+   "weight": 16.5,
+   "N_h_frame": 150,
+   "excluded": 51
+  },
+  {
+   "stratum": "retina|adequate|fetal_developing|rare",
+   "N_h_pool": 134,
+   "n_h": 8,
+   "weight": 16.75,
+   "N_h_frame": 175,
+   "excluded": 41
+  },
+  {
+   "stratum": "retina|little|adult|common",
+   "N_h_pool": 26,
+   "n_h": 3,
+   "weight": 8.6667,
+   "N_h_frame": 45,
+   "excluded": 19
+  },
+  {
+   "stratum": "retina|little|fetal_developing|rare",
+   "N_h_pool": 36,
+   "n_h": 3,
+   "weight": 12.0,
+   "N_h_frame": 45,
+   "excluded": 9
+  },
+  {
+   "stratum": "retina|none|adult|common",
+   "N_h_pool": 43,
+   "n_h": 3,
+   "weight": 14.3333,
+   "N_h_frame": 85,
+   "excluded": 42
+  },
+  {
+   "stratum": "retina|none|fetal_developing|rare",
+   "N_h_pool": 23,
+   "n_h": 2,
+   "weight": 11.5,
+   "N_h_frame": 40,
+   "excluded": 17
+  },
+  {
+   "stratum": "trabecular_meshwork|adequate|adult|rare",
+   "N_h_pool": 5,
+   "n_h": 1,
+   "weight": 5.0,
+   "N_h_frame": 10,
+   "excluded": 5
+  },
+  {
+   "stratum": "trabecular_meshwork|little|adult|rare",
+   "N_h_pool": 5,
+   "n_h": 1,
+   "weight": 5.0,
+   "N_h_frame": 15,
+   "excluded": 10
+  }
+ ]
+}

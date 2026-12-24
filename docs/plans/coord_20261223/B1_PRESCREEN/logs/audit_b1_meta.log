@@ -1,0 +1,14 @@
+== sha256 ==
+bytes 2472259098 sha256 2adadce0a8e8737ff4e53943be9b7cd3628a87380db8357dfa6d036000af512b
+root keys: ['X', 'layers', 'obs', 'obsm', 'obsp', 'raw', 'uns', 'var', 'varm', 'varp']
+X: {'kind': 'group', 'subkeys': ['data', 'indices', 'indptr'], 'attrs': {'encoding-type': 'csr_matrix', 'encoding-version': '0.1.0', 'shape': array([402993,  35458])}, 'shape': [np.int64(402993), np.int64(35458)], 'dtype': 'float64'}
+raw keys: ['X', 'var', 'varm'] {'kind': 'group', 'subkeys': ['data', 'indices', 'indptr'], 'attrs': {'encoding-type': 'csr_matrix', 'encoding-version': '0.1.0', 'shape': array([402993,  35458])}, 'shape': [np.int64(402993), np.int64(35458)], 'dtype': 'float32'}
+uns keys: ['citation', 'cluster_colors', 'default_embedding', 'is_pre_analysis', 'organism', 'organism_ontology_term_id', 'schema_reference', 'schema_version', 'title']
+n_obs 402993 n_vars 35458
+obs shape (402993, 23) cols ['sample', 'cluster', 'donor_id', 'development_stage_ontology_term_id', 'sex_ontology_term_id', 'self_reported_ethnicity_ontology_term_id', 'disease_ontology_term_id', 'tissue_type', 'tissue_ontology_term_id', 'retina_region', 'cell_type_ontology_term_id', 'assay_ontology_term_id', 'suspension_type', 'author_cell_type', 'is_primary_data', 'cell_type', 'assay', 'disease', 'sex', 'tissue', 'self_reported_ethnicity', 'development_stage', 'observation_joinid']
+label_like ['cluster', 'cell_type_ontology_term_id', 'author_cell_type', 'cell_type'] donor_like ['donor_id'] sample_like ['sample']
+donor col donor_id unique 30 min 1199 max 48204
+X type <class 'anndata._core.sparse_dataset._CSRDataset'>
+X max 8.487840367959606 intfrac 0.9627049748998816 sum/row median 2308.720611023821
+raw X max 3015.0 intfrac 1.0
+DONE

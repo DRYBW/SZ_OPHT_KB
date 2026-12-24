@@ -1,0 +1,66 @@
+{
+ "old": {
+  "core_eyekb_core_py": {
+   "path": "/mnt/D/EyeKB/plans/coord_20261223/PARA_RETEST/frozen_old/mcp_server/eyekb_core.py",
+   "sha256": "21418c65f2ce25c5e2df9c49f909da514a7e5e5065187bdb4de158a325f753d8"
+  },
+  "server_py": {
+   "path": "/mnt/D/EyeKB/plans/coord_20261223/PARA_RETEST/frozen_old/mcp_server/server.py",
+   "sha256": "1618b98e4add0f5c1ef3aa1a3601e37773dbf128af10ace050d13f94fd3fa822"
+  },
+  "link_registry": {
+   "path": "/mnt/D/EyeKB/kb/link_registry/LINK_REGISTRY_v1.jsonl",
+   "sha256": "184f2dee570dc92e873efca4f80b47bcd463a7217fccd5b4f6887ffe5a1cbf4e"
+  },
+  "gene_paper_index_tsv": {
+   "path": "/mnt/D/EyeKB/plans/coord_20261223/EVIDCH_FIX/rollback/pre_live/kb/link_registry/out/GENE_PAPER_INDEX_v1.tsv",
+   "sha256": "e5b04b94b2abedc68003217766e604c49298e4c493013806b353eb735688d94f"
+  },
+  "db_pointer": {
+   "path": "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+   "sha256": "d904099c5a9d486ba068d9123e2963e1b0e8935e69d42a8ee61a033a877c78f0"
+  }
+ },
+ "new": {
+  "core_eyekb_core_py": {
+   "path": "/mnt/D/EyeKB/mcp_server/eyekb_core.py",
+   "sha256": "35213e4bb012320f309a11f711dd1dc8f9e6397cfd5edd3eaae090e2284076a6"
+  },
+  "server_py": {
+   "path": "/mnt/D/EyeKB/mcp_server/server.py",
+   "sha256": "5b3169a32dee77c802db8df3c66fd7b7aa782cc893713f62e2b31e97578d5f92"
+  },
+  "link_registry": {
+   "path": "/mnt/D/EyeKB/kb/link_registry/LINK_REGISTRY_v2.jsonl",
+   "sha256": "d6b25bad5ab1117c8d5efe86c44afed0edca43b50c75535097aff338b010e9bd"
+  },
+  "gene_paper_index_tsv": {
+   "path": "/mnt/D/EyeKB/kb/link_registry/out/GENE_PAPER_INDEX_v1.tsv",
+   "sha256": "c83bb06d032196846759149196d22a297eb77b00ff4b571e106bb83086de2c34"
+  },
+  "db_pointer": {
+   "path": "/mnt/D/EyeKB/kb/literature_db/EYEKB_DB_POINTER.yaml",
+   "sha256": "d904099c5a9d486ba068d9123e2963e1b0e8935e69d42a8ee61a033a877c78f0"
+  }
+ },
+ "corpus_v3_1_build_stats": {
+  "path": "/mnt/D/OcularKB/ocularkb/rag/literature_db/v3.1_2026-12/build_stats.json",
+  "sha256": "fe49cf62aa2985902d1201d4be5233dfd61d1f700b26acf9bd4a64572f8b4ddb",
+  "n_chunks": 256495,
+  "raw_keys": [
+   "n_chunks",
+   "n_chunks_inherited",
+   "n_chunks_wave",
+   "n_papers",
+   "n_papers_fulltext_absent",
+   "n_papers_new",
+   "wave"
+  ]
+ },
+ "v1_0_audit_identity": {
+  "core_sha256": "21418c65f2ce25c5e2df9c49f909da514a7e5e5065187bdb4de158a325f753d8",
+  "registry_sha256_2026_10_21_live_v1": "184f2dee570dc92e873efca4f80b47bcd463a7217fccd5b4f6887ffe5a1cbf4e"
+ },
+ "old_repro_check": "see OLD_REPRO_CHECK.json",
+ "old_repro_check_path": "/mnt/D/EyeKB/plans/coord_20261223/PARA_RETEST/OLD_REPRO_CHECK.json"
+}

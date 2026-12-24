@@ -1,0 +1,30 @@
+# G0-1 批准记录 — 【KB-B1-PRESCREEN】B1 胎视网膜（CXG c8cba7d2）条件性下载 + 六道预筛门
+
+date: 2026-12-23
+approver: PI（2026-12-23「okokok」批；协调者 AGENT_ROLE 转达；BRIEF=plans/coord_20261223/BRIEF_KB_B1_PRESCREEN_20261223.md）
+task: t_17b480bd (AGENT_ROLE, board=pi-briefing)
+
+approved (逐件写):
+  B1 主卷 97fc8fab（CELLxGENE collection c8cba7d2，dataset_id 97fc8fab-39b6-4a99-b1e2-2c9bf260cc96，
+    dataset_version_id 4fdc4108-e945-4b49-bcc9-c31b669cc748）
+    url: https://datasets.cellxgene.cziscience.com/4fdc4108-e945-4b49-bcc9-c31b669cc748.h5ad
+    bytes_expected: 2,472,259,098 (= 2.47 GB / 2.302 GiB)
+    sha256: 记录于 01_download/DOWNLOAD_RECORD.tsv（下载后现算）
+
+not approved（本卡不下、不进 N）:
+  72d789d6-4fde-452e-9599-5e021daa4404（2.27 GB）—— 等预筛结论再定
+  02c49c0f-af9e-4e68-aeed-4567ede7b200（0.57 GB）—— 等预筛结论再定
+  （三卷同 collection、同 30 供者，不是三个独立队列；预注册 §1.2 冻结规则 R1 已唯一决出主卷=97fc8fab）
+
+download discipline（PI 2026-10-10 / 本卡 BRIEF）:
+  - 单流 + --limit-rate 2M + 串行 + 断点续传（curl -C -），卷间冷却（本卡只 1 卷 → 无卷间）
+  - 落盘目录：/mnt/D/EyeKB/plans/p0_4_external_run/01_download/B1/（为 B1 预留的空槽位）
+  - 下载后：字节数对照 content-length + sha256 现算落盘
+
+条件性许可（首次读取范围）:
+  - 首次读取【只限输入与元数据检查】：obs 列名 / 供者列 / 样本数≠供者数 / 标签层级 /
+    counts 层 / 基因标识 / 预处理记录
+  - 【不做】真值评分、不跑注释、不碰准确率
+  - 【不做】不改任何判据、不建新树、不动 kb/
+
+预注册（冻结）: plans/coord_20261221/p0_4_prereg_20261221/PREREG_EXTERNAL_B1_CXG_c8cba7d2_v1.0.md

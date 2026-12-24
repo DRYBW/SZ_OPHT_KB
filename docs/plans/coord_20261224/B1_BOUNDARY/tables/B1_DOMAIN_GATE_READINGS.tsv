@@ -1,0 +1,18 @@
+arm	role	item	definition	measured	threshold	verdict	note
+B1_x_DEV-RET-v1	PRIMARY	gate_applicable	该臂是否适用域适配闸（需有表达矩阵算逐基因检出率）	APPLICABLE（有矩阵：402,993×35,458）	—	APPLICABLE	KB 通道 marker-only 不适用（本卡不跑 KB 通道）
+B1_x_DEV-RET-v1	PRIMARY	gene_space_alignment	基因空间对齐：B1 var_names=Ensembl，参考 var_names=符号名；用 B1 的 feature_name/gene_symbols 中与参考共用基因更多者	feature_name 35443 | gene_symbols 23199 → 取 feature_name	共用基因 ≥ 100	shared_genes=35443	重复基因名折叠 7 个（取 max 检出率）
+B1_x_DEV-RET-v1	PRIMARY	C1	共用基因上「基因检出率」的 Spearman 相关（det = 该基因在核子集中的非零比例）	0.960080	>= 0.9	PASS	shared_genes=35443
+B1_x_DEV-RET-v1	PRIMARY	C2	|参考核糖体基因检出中位 − 查询核糖体基因检出中位|；核糖体基因 = ^RP[LS]\d / ^RPLP\d / ^RPSA$，需 ≥10 个	0.448842 (ref 0.583582 / query 0.134739；n_ref 109 / n_q 109)	<= 0.25	FAIL	
+B1_x_DEV-RET-v1	PRIMARY	C3	参考侧核糖体基因检出率中位数（参考侧体检，只记录不参与判决）	0.583582	>= 0.6	BELOW (record only)	EVAL_PROTOCOL §4.2 / A4 §3.2：判决式 = C1 ∧ C2
+B1_x_DEV-RET-v1	PRIMARY	gate_state	判决式 C1 ∧ C2	OUT_OF_DOMAIN	—	OUT_OF_DOMAIN	
+B1_x_DEV-EYE-v1	SECONDARY	gate_applicable	该臂是否适用域适配闸（需有表达矩阵算逐基因检出率）	APPLICABLE（有矩阵：402,993×35,458）	—	APPLICABLE	KB 通道 marker-only 不适用（本卡不跑 KB 通道）
+B1_x_DEV-EYE-v1	SECONDARY	gene_space_alignment	基因空间对齐：B1 var_names=Ensembl，参考 var_names=符号名；用 B1 的 feature_name/gene_symbols 中与参考共用基因更多者	feature_name 16947 | gene_symbols 17582 → 取 gene_symbols	共用基因 ≥ 100	shared_genes=17582	重复基因名折叠 0 个（取 max 检出率）
+B1_x_DEV-EYE-v1	SECONDARY	C1	共用基因上「基因检出率」的 Spearman 相关（det = 该基因在核子集中的非零比例）	0.753141	>= 0.9	FAIL	shared_genes=17582
+B1_x_DEV-EYE-v1	SECONDARY	C2	|参考核糖体基因检出中位 − 查询核糖体基因检出中位|；核糖体基因 = ^RP[LS]\d / ^RPLP\d / ^RPSA$，需 ≥10 个	0.824948 (ref 0.961819 / query 0.136871；n_ref 99 / n_q 103)	<= 0.25	FAIL	
+B1_x_DEV-EYE-v1	SECONDARY	C3	参考侧核糖体基因检出率中位数（参考侧体检，只记录不参与判决）	0.961819	>= 0.6	PASS (record only)	EVAL_PROTOCOL §4.2 / A4 §3.2：判决式 = C1 ∧ C2
+B1_x_DEV-EYE-v1	SECONDARY	gate_state	判决式 C1 ∧ C2	OUT_OF_DOMAIN	—	OUT_OF_DOMAIN	
+B1_QCsubset_x_DEV-RET-v1	SENSITIVITY_NOT_PRIMARY	C1 / C2 (QC 近似子集)	QC 子集近似（n_genes>=200 且 MT%<=20.0，keep 402993 核）上的同口径读数	C1=0.960080 C2=0.448842	C1>= 0.9 / C2<= 0.25	披露（不作判决）	
+B1_QCsubset_x_DEV-EYE-v1	SENSITIVITY_NOT_PRIMARY	C1 / C2 (QC 近似子集)	QC 子集近似（n_genes>=200 且 MT%<=20.0，keep 402993 核）上的同口径读数	C1=0.753141 C2=0.824948	C1>= 0.9 / C2<= 0.25	披露（不作判决）	
+B1_stop_rules	—	ST-B1-1	主卷 n_obs != 402993 超过 ±0.5%	n_obs=402993 (dev=0.0000%)	触发即停	NOT_TRIGGERED	停在 QC 前报 PI
+B1_stop_rules	—	ST-B1-2	全卷内存不可承受（Stage A 跑不动）	本卡未跑 Stage A；闸的检出率分块算完全卷（402,993 核）完成	触发即停	NOT_TRIGGERED	记计算不可行缺口、报 PI、本版不降采样
+B1_stop_rules	—	ST-B1-3	三卷被当成三个独立队列 / 另两卷被并表	B1 下载目录 h5ad 件数=1: ['97fc8fab-39b6-4a99-b1e2-2c9bf260cc96.h5ad']	触发即停	NOT_TRIGGERED	停：三卷同 collection 同 30 供者，只准主卷进 N

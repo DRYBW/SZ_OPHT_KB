@@ -1,0 +1,42 @@
+{
+ "note": "SUPPLEMENTARY (not pre-registered primary): remaining 45 of the 70 v1.0 returned-text units",
+ "n": 45,
+ "verdict_distribution": {
+  "Unverifiable": 28,
+  "Partial": 16,
+  "Context only": 1
+ },
+ "bottleneck_distribution": {
+  "B3_claim_source_no_correspondence": 28,
+  "B2_expression_only_or_partial": 8,
+  "B2b_partial_other": 8,
+  "B2c_context_only": 1
+ },
+ "combined70": {
+  "n": 70,
+  "verdict_distribution": {
+   "Contradictory": 1,
+   "Unverifiable": 39,
+   "Partial": 24,
+   "Context only": 5,
+   "Direct": 1
+  },
+  "bottleneck_distribution": {
+   "B3_claim_source_no_correspondence": 40,
+   "B2b_partial_other": 11,
+   "B2_expression_only_or_partial": 13,
+   "B2c_context_only": 5,
+   "B1a_source_has_direct_but_not_detected": 1
+  },
+  "ceiling_estimate_direct_exists": {
+   "numerator": 1,
+   "denominator": 70,
+   "unweighted": 0.0143,
+   "cp_two_sided_95": [
+    0.000362,
+    0.077044
+   ],
+   "weighted_v1_weights": 0.0125
+  }
+ }
+}

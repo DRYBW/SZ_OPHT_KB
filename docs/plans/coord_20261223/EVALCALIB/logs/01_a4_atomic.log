@@ -1,0 +1,10 @@
+[A4] verdict cross-check mismatches: 0 []
+kb {'exact': 7, 'predicted_ancestor': 0, 'predicted_descendant': 0, 'incompatible_branch': 4, 'abstain': 3, 'unmappable': 4} wide 7 strict_exact 7 strict_same+anc 7 side 5 2 0
+tree_cnv2 {'exact': 11, 'predicted_ancestor': 2, 'predicted_descendant': 1, 'incompatible_branch': 2, 'abstain': 0, 'unmappable': 2} wide 14 strict_exact 11 strict_same+anc 13 side 0 2 0
+baseline {'exact': 5, 'predicted_ancestor': 0, 'predicted_descendant': 0, 'incompatible_branch': 4, 'abstain': 2, 'unmappable': 7} wide 5 strict_exact 5 strict_same+anc 5 side 7 2 0
+tree_cnv3 {'exact': 12, 'predicted_ancestor': 0, 'predicted_descendant': 1, 'incompatible_branch': 3, 'abstain': 0, 'unmappable': 2} wide 13 strict_exact 12 strict_same+anc 12 side 0 2 0
+[A4] subsumed pairs: 4
+   0 tree_cnv2 CL:0000575 <-> CL:0000066 predicted_ancestor hops= 2 we_coarser
+   16 tree_cnv2 CL:0000738 <-> CL:0000235 predicted_descendant hops= 2 we_finer
+   16 tree_cnv3 CL:0000738 <-> CL:0000235 predicted_descendant hops= 2 we_finer
+   3 tree_cnv2 CL:0000575 <-> CL:0000066 predicted_ancestor hops= 2 we_coarser

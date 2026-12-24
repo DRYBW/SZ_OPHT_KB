@@ -1,0 +1,73 @@
+corpus	unit	cluster	n_cells	truth_cl	arm	pred_label	pred_cl	frozen_verdict	atomic_relation	isa_hops	direction	unmappable_side
+A4	cluster	0	2261	CL:0000575	kb	Granulocyte	CL:0000094	mismatch	incompatible_branch			
+A4	cluster	0	2261	CL:0000575	tree_cnv2	epithelial cell	CL:0000066	subsumed	predicted_ancestor	2	we_coarser	
+A4	cluster	0	2261	CL:0000575	baseline	corneal epithelial cell	CL:0000575	same_cl	exact	0		
+A4	cluster	0	2261	CL:0000575	tree_cnv3	corneal epithelial cell	CL:0000575	same_cl	exact	0		
+A4	cluster	1	550	CL:0000575	kb	corneal epithelial cell	CL:0000575	same_cl	exact	0		
+A4	cluster	1	550	CL:0000575	tree_cnv2	conjunctival epithelial cell	CL:1000432	mismatch	incompatible_branch			
+A4	cluster	1	550	CL:0000575	baseline	corneal epithelial cell	CL:0000575	same_cl	exact	0		
+A4	cluster	1	550	CL:0000575	tree_cnv3	corneal epithelial cell	CL:0000575	same_cl	exact	0		
+A4	cluster	10	1541		kb	Conj_epithelium_suprabasal	CL:1000432	unmappable	unmappable			truth
+A4	cluster	10	1541		tree_cnv2	conjunctival epithelial cell	CL:1000432	unmappable	unmappable			truth
+A4	cluster	10	1541		baseline	progenitor cell	CL:0011026	unmappable	unmappable			truth
+A4	cluster	10	1541		tree_cnv3	epithelial cell	CL:0000066	unmappable	unmappable			truth
+A4	cluster	11	312	CL:1000432	kb	Granulocyte	CL:0000094	mismatch	incompatible_branch			
+A4	cluster	11	312	CL:1000432	tree_cnv2	conjunctival epithelial cell	CL:1000432	same_cl	exact	0		
+A4	cluster	11	312	CL:1000432	baseline	basal cell	CL:0000646	mismatch	incompatible_branch			
+A4	cluster	11	312	CL:1000432	tree_cnv3	corneal epithelial cell	CL:0000575	mismatch	incompatible_branch			
+A4	cluster	12	772		kb	progenitor cell	CL:0011026	unmappable	unmappable			truth
+A4	cluster	12	772		tree_cnv2	epithelial cell	CL:0000066	unmappable	unmappable			truth
+A4	cluster	12	772		baseline	progenitor cell	CL:0011026	unmappable	unmappable			truth
+A4	cluster	12	772		tree_cnv3	corneal epithelial cell	CL:0000575	unmappable	unmappable			truth
+A4	cluster	13	367	CL:1000432	kb	Conj_epithelium_suprabasal	CL:1000432	same_cl	exact	0		
+A4	cluster	13	367	CL:1000432	tree_cnv2	conjunctival epithelial cell	CL:1000432	same_cl	exact	0		
+A4	cluster	13	367	CL:1000432	baseline	Conj_epithelium_suprabasal	CL:1000432	same_cl	exact	0		
+A4	cluster	13	367	CL:1000432	tree_cnv3	conjunctival epithelial cell	CL:1000432	same_cl	exact	0		
+A4	cluster	14	45	CL:1000432	kb			abstain	abstain			pred
+A4	cluster	14	45	CL:1000432	tree_cnv2	conjunctival epithelial cell	CL:1000432	same_cl	exact	0		
+A4	cluster	14	45	CL:1000432	baseline	abstain		abstain	abstain			pred
+A4	cluster	14	45	CL:1000432	tree_cnv3	conjunctival epithelial cell	CL:1000432	same_cl	exact	0		
+A4	cluster	15	154	CL:0000057	kb	Pericyte	CL:0000669	mismatch	incompatible_branch			
+A4	cluster	15	154	CL:0000057	tree_cnv2	fibroblast	CL:0000057	same_cl	exact	0		
+A4	cluster	15	154	CL:0000057	baseline	progenitor cell	CL:0011026	mismatch	incompatible_branch			
+A4	cluster	15	154	CL:0000057	tree_cnv3	endothelial cell	CL:0000115	mismatch	incompatible_branch			
+A4	cluster	16	104	CL:0000738	kb			abstain	abstain			pred
+A4	cluster	16	104	CL:0000738	tree_cnv2	macrophage	CL:0000235	subsumed	predicted_descendant	2	we_finer	
+A4	cluster	16	104	CL:0000738	baseline	Astro	CL:0000127	mismatch	incompatible_branch			
+A4	cluster	16	104	CL:0000738	tree_cnv3	macrophage	CL:0000235	subsumed	predicted_descendant	2	we_finer	
+A4	cluster	17	79	CL:0000160	kb	goblet cell	CL:0000160	same_cl	exact	0		
+A4	cluster	17	79	CL:0000160	tree_cnv2	conjunctival epithelial cell	CL:1000432	mismatch	incompatible_branch			
+A4	cluster	17	79	CL:0000160	baseline	goblet cell	CL:0000160	same_cl	exact	0		
+A4	cluster	17	79	CL:0000160	tree_cnv3	conjunctival epithelial cell	CL:1000432	mismatch	incompatible_branch			
+A4	cluster	2	134	CL:0000148	kb	Melanocyte	CL:0000148	same_cl	exact	0		
+A4	cluster	2	134	CL:0000148	tree_cnv2	melanocyte	CL:0000148	same_cl	exact	0		
+A4	cluster	2	134	CL:0000148	baseline	Melanocyte	CL:0000148	same_cl	exact	0		
+A4	cluster	2	134	CL:0000148	tree_cnv3	melanocyte	CL:0000148	same_cl	exact	0		
+A4	cluster	3	1127	CL:0000575	kb	Pericyte	CL:0000669	mismatch	incompatible_branch			
+A4	cluster	3	1127	CL:0000575	tree_cnv2	epithelial cell	CL:0000066	subsumed	predicted_ancestor	2	we_coarser	
+A4	cluster	3	1127	CL:0000575	baseline	basal cell	CL:0000646	mismatch	incompatible_branch			
+A4	cluster	3	1127	CL:0000575	tree_cnv3	corneal epithelial cell	CL:0000575	same_cl	exact	0		
+A4	cluster	4	3343	CL:1000432	kb	conjunctival epithelial cell		unmappable	unmappable			pred
+A4	cluster	4	3343	CL:1000432	tree_cnv2	conjunctival epithelial cell	CL:1000432	same_cl	exact	0		
+A4	cluster	4	3343	CL:1000432	baseline	conjunctival epithelial cell		unmappable	unmappable			pred
+A4	cluster	4	3343	CL:1000432	tree_cnv3	conjunctival epithelial cell	CL:1000432	same_cl	exact	0		
+A4	cluster	5	499	CL:1000432	kb			abstain	abstain			pred
+A4	cluster	5	499	CL:1000432	tree_cnv2	conjunctival epithelial cell	CL:1000432	same_cl	exact	0		
+A4	cluster	5	499	CL:1000432	baseline	abstain		abstain	abstain			pred
+A4	cluster	5	499	CL:1000432	tree_cnv3	conjunctival epithelial cell	CL:1000432	same_cl	exact	0		
+A4	cluster	6	1169	CL:1000432	kb	Conj_epithelium_basal	CL:1000432	same_cl	exact	0		
+A4	cluster	6	1169	CL:1000432	tree_cnv2	conjunctival epithelial cell	CL:1000432	same_cl	exact	0		
+A4	cluster	6	1169	CL:1000432	baseline	conjunctival epithelial cell		unmappable	unmappable			pred
+A4	cluster	6	1169	CL:1000432	tree_cnv3	conjunctival epithelial cell	CL:1000432	same_cl	exact	0		
+A4	cluster	7	2911	CL:1000432	kb	Conj_epithelium_basal	CL:1000432	same_cl	exact	0		
+A4	cluster	7	2911	CL:1000432	tree_cnv2	conjunctival epithelial cell	CL:1000432	same_cl	exact	0		
+A4	cluster	7	2911	CL:1000432	baseline	conjunctival epithelial cell		unmappable	unmappable			pred
+A4	cluster	7	2911	CL:1000432	tree_cnv3	conjunctival epithelial cell	CL:1000432	same_cl	exact	0		
+A4	cluster	8	2133	CL:1000432	kb	Conj_epithelium_basal	CL:1000432	same_cl	exact	0		
+A4	cluster	8	2133	CL:1000432	tree_cnv2	conjunctival epithelial cell	CL:1000432	same_cl	exact	0		
+A4	cluster	8	2133	CL:1000432	baseline	conjunctival epithelial cell		unmappable	unmappable			pred
+A4	cluster	8	2133	CL:1000432	tree_cnv3	conjunctival epithelial cell	CL:1000432	same_cl	exact	0		
+A4	cluster	9	4541	CL:1000432	kb	conjunctival epithelial cell		unmappable	unmappable			pred
+A4	cluster	9	4541	CL:1000432	tree_cnv2	conjunctival epithelial cell	CL:1000432	same_cl	exact	0		
+A4	cluster	9	4541	CL:1000432	baseline	conjunctival epithelial cell		unmappable	unmappable			pred
+A4	cluster	9	4541	CL:1000432	tree_cnv3	conjunctival epithelial cell	CL:1000432	same_cl	exact	0		

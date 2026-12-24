@@ -1,0 +1,10 @@
+/home/ubuntu/.conda/envs/pipeline_env/lib/python3.10/site-packages/anndata/_core/anndata.py:1758: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+参考 /mnt/D/EyeKB/plans/cornea_on_gap_20261207/ref_CN-v3_raw.h5ad  n=9158  基因=35468
+  参考核糖体基因检出中位 = 0.155   判据 C3 (>= 0.6) → 不通过
+
+目标集                                 n      共用基因     C1 检出相关      目标核糖体    C2 差  结论
+input_blind.h5ad                26628     23229       0.837      0.867   0.712  阻断
+
+可比性闸：不通过，禁止用这套参考对上述目标集做映射。
+  - /mnt/D/EyeKB/plans/p0_4_external_run/03_blind/A4/input_blind.h5ad  未过判据: C1 C2

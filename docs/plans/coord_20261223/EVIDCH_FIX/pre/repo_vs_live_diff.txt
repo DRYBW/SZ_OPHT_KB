@@ -1,0 +1,40 @@
+# repo vs live diff — 2026-12-23T17:41:03+08:00
+## repo HEAD: e50c0e3952889e46dac1f033fb9899cd1acab3eb KB-SERVER-SWAP-B/1 — port the live-only tree channel into the repo: eyekb_tree_matrix.py + tree_matrix_helper.py (verbatim from live) + annotate_matrix wiring in server.py (card t_8e7488c9)
+
+== kb/link_registry ==
+文件 /home/ubuntu/EYEKB_REPO/kb/link_registry/LINK_REGISTRY_v1.jsonl 和 /mnt/D/EyeKB/kb/link_registry/LINK_REGISTRY_v1.jsonl 不同
+文件 /home/ubuntu/EYEKB_REPO/kb/link_registry/out/ANNOTATION_EVIDENCE_APPENDIX_v1.md 和 /mnt/D/EyeKB/kb/link_registry/out/ANNOTATION_EVIDENCE_APPENDIX_v1.md 不同
+文件 /home/ubuntu/EYEKB_REPO/kb/link_registry/out/ANNOTATION_EVIDENCE_APPENDIX_v1.tsv 和 /mnt/D/EyeKB/kb/link_registry/out/ANNOTATION_EVIDENCE_APPENDIX_v1.tsv 不同
+文件 /home/ubuntu/EYEKB_REPO/kb/link_registry/out/ANNOTATION_EVIDENCE_SUMMARY_v1.md 和 /mnt/D/EyeKB/kb/link_registry/out/ANNOTATION_EVIDENCE_SUMMARY_v1.md 不同
+文件 /home/ubuntu/EYEKB_REPO/kb/link_registry/out/GENE_PAPER_INDEX_v1.json 和 /mnt/D/EyeKB/kb/link_registry/out/GENE_PAPER_INDEX_v1.json 不同
+文件 /home/ubuntu/EYEKB_REPO/kb/link_registry/out/GENE_PAPER_INDEX_v1.tsv 和 /mnt/D/EyeKB/kb/link_registry/out/GENE_PAPER_INDEX_v1.tsv 不同
+只在 /mnt/D/EyeKB/kb/link_registry/out 中存在：INCLUSIONS_RECENT.tsv
+只在 /mnt/D/EyeKB/kb/link_registry 中存在：_probe_dir
+文件 /home/ubuntu/EYEKB_REPO/kb/link_registry/README.md 和 /mnt/D/EyeKB/kb/link_registry/README.md 不同
+文件 /home/ubuntu/EYEKB_REPO/kb/link_registry/scripts/build_citation_appendix.py 和 /mnt/D/EyeKB/kb/link_registry/scripts/build_citation_appendix.py 不同
+文件 /home/ubuntu/EYEKB_REPO/kb/link_registry/scripts/build_link_registry.py 和 /mnt/D/EyeKB/kb/link_registry/scripts/build_link_registry.py 不同
+
+== mcp_server ==
+只在 /home/ubuntu/EYEKB_REPO/mcp_server 中存在：__init__.py
+只在 /home/ubuntu/EYEKB_REPO/mcp_server 中存在：__main__.py
+只在 /mnt/D/EyeKB/mcp_server 中存在：verify_db_path_guard.py
+
+== sha256 of the files that differ (both sides) ==
+kb/link_registry/LINK_REGISTRY_v1.jsonl                      repo=a04be77111312251 live=184f2dee570dc92e DIFF
+kb/link_registry/README.md                                   repo=c0ed572bf5f68335 live=bf1542353ce23156 DIFF
+kb/link_registry/scripts/build_link_registry.py              repo=304317cc2402308a live=7960e982c28bcf87 DIFF
+kb/link_registry/scripts/build_citation_appendix.py          repo=d7c079bfd2ffd087 live=37aa77ac8e64f0e0 DIFF
+kb/link_registry/scripts/build_gene_paper_index.py           repo=7110bc810a59a28f live=7110bc810a59a28f SAME
+kb/link_registry/scripts/validate_linkage.py                 repo=3ec713d17df95e94 live=3ec713d17df95e94 SAME
+kb/link_registry/out/GENE_PAPER_INDEX_v1.tsv                 repo=afbcba432ad87fe7 live=e5b04b94b2abedc6 DIFF
+kb/link_registry/out/GENE_PAPER_INDEX_v1.json                repo=2b10aad7ccf2c7b1 live=574d574ca1e1b482 DIFF
+mcp_server/eyekb_core.py                                     repo=21418c65f2ce25c5 live=21418c65f2ce25c5 SAME
+mcp_server/server.py                                         repo=1618b98e4add0f5c live=1618b98e4add0f5c SAME
+
+== row counts ==
+repo registry lines: 165
+live registry lines: 161
+
+== pointer default corpus (role: default) ==
+repo: 65:    role: default   # the EyeKB MCP search_literature corpus (switched from v2.0 on 2026-10-01; historical role latest-ragfix3; = v2.4.1 fully inherited with zero recomputation + ragfix3_backup104_scan 103 papers 11,221 chunks; card t_b94d0999; switch basis = gate ① golden 41/41 + gate ② 8/10 case-level 10/10 gate-level + gate ③ 87/92 = 94.6%, all PASS with zero monotonicity regressions; same library as the G2/G3 reproduction corpus = homogeneous default state on internal and external machines)
+live: 181:    role: default   # EyeKB MCP search_literature 缺省库（2026-12-11 PI 拍板「切」，依据 = 41 条冻结查询逐位全等 41/41 + 按组织过滤缺陷修复实测，见 plans/membrane_lit_wave_20261211/SWITCH_JUDGE.json）

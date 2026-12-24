@@ -1,0 +1,70 @@
+{
+  "schema": "eyekb-atomic-cl-relation/1.0",
+  "created": "2026-12-23",
+  "card": "t_711dffd2",
+  "precedence": [
+    "if pred has no CL -> abstain (no prediction) or unmappable(side=pred) if a prediction exists",
+    "elif truth has no CL -> unmappable (side=truth; both if also pred missing)",
+    "elif truth_cl == pred_cl -> exact",
+    "elif pred_cl is an is_a ancestor of truth_cl -> predicted_ancestor (hops = shortest is_a distance)",
+    "elif pred_cl is an is_a descendant of truth_cl -> predicted_descendant (hops)",
+    "else incompatible_branch"
+  ],
+  "atomic_relations": [
+    {
+      "name": "exact",
+      "definition": "truth_cl == pred_cl (identical Cell Ontology term)",
+      "metric_role": "counts in wide_v1 and in strict_exact_only_v1"
+    },
+    {
+      "name": "predicted_ancestor",
+      "definition": "pred_cl is an is_a ancestor of truth_cl (prediction is the coarser term)",
+      "metric_role": "counts in wide_v1; counts in strict_same_plus_pred_ancestor_v1; NOT in strict_exact_only_v1"
+    },
+    {
+      "name": "predicted_descendant",
+      "definition": "pred_cl is an is_a descendant of truth_cl (prediction is the finer term)",
+      "metric_role": "counts in wide_v1 only"
+    },
+    {
+      "name": "incompatible_branch",
+      "definition": "both sides carry a CL term but no is_a relationship either way",
+      "metric_role": "not counted in any concordance metric"
+    },
+    {
+      "name": "abstain",
+      "definition": "the system returned no prediction at all (no candidate / no leaf)",
+      "metric_role": "kept in the denominator N; not counted in wide/strict"
+    },
+    {
+      "name": "unmappable",
+      "definition": "a prediction exists but cannot be resolved to a CL id, and/or the truth label has no CL id (side recorded separately: pred / truth / both)",
+      "metric_role": "kept in the denominator N; not counted in wide/strict"
+    }
+  ],
+  "crosswalk": {
+    "A4_5bucket": {
+      "same_cl": "exact",
+      "subsumed": "predicted_ancestor|predicted_descendant",
+      "mismatch": "incompatible_branch",
+      "abstain": "abstain",
+      "unmappable": "unmappable (side=truth or pred)"
+    },
+    "28vol_relate": {
+      "same_cl": "exact",
+      "subsumed": "predicted_ancestor|predicted_descendant",
+      "mismatch": "incompatible_branch",
+      "abstain (relate: pred CL missing)": "unmappable (side=pred) [note: NOT no-prediction]",
+      "unmappable (truth missing)": "unmappable (side=truth)"
+    },
+    "reg8_kind": {
+      "same": "exact",
+      "pred_ancestor": "predicted_ancestor",
+      "pred_descendant": "predicted_descendant",
+      "off_branch": "incompatible_branch",
+      "no_answer (leaf has no CL)": "unmappable (side=pred)",
+      "unmappable_truth": "unmappable (side=truth)"
+    }
+  },
+  "naming_fix": "the three historical vocabularies disagreed on whether a prediction-carrying-no-CL is called 'abstain'/'no_answer'/'unmappable'; the new taxonomy calls it unmappable(side=pred) and reserves abstain for 'no prediction at all'"
+}

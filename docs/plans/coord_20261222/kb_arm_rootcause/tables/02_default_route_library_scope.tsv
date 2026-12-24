@@ -1,0 +1,11 @@
+lib_name	file	library_id	n_classes	declares_scope_tissues	declared_scope_tissues	scope_covers_ocular_surface	in_production_incumbent_set	policed_by_antseg_guard
+retina	markers_v4.1_clean.json	eyekb.markers.retina_core	10	no		n/a(no declaration)	yes	no
+membrane	markers_membrane_v1.json	eyekb.markers.membrane	23	no		n/a(no declaration)	yes	no
+retina_interneuron	markers_v5_retina_interneuron.json	eyekb.markers.retina_interneuron	10	no		n/a(no declaration)	yes	no
+retina_v6	markers_v6_retina_repair.json	eyekb.markers.retina_repair	10	no		n/a(no declaration)	yes	no
+face_v6	markers_v6_face_increment.json	eyekb.markers.face_increment	7	no		n/a(no declaration)	yes	no
+k9_ocs	markers_k9_ocs_increment.json	eyekb.markers.k9_ocs_increment	4	no		n/a(no declaration)	yes	no
+antseg_v10	markers_v10_antseg_increment.json	eyekb.markers.antseg_increment	16	yes	cornea,conjunctiv,ocular_surface,lens,iris,ciliary,trabecular	yes	yes	yes
+optic_nerve_v12	markers_v12_optic_nerve_increment.json	eyekb.markers.optic_nerve_increment	3	yes	optic_nerve,optic_disc	no	yes	no
+choroid_v16	markers_v16_choroid_increment.json	eyekb.markers.choroid_increment	7	yes	choroid,vascular_layer_of_eyeball,uvea,choriocapillaris	no	yes	yes
+onfibro_v13	markers_v13_onfibro_increment.json	eyekb.markers.onfibro_increment	1	yes	optic_nerve,retina,choroid,sclera,iris,ciliary_body,trabecular_meshwork,ocular_surface,conjunctiva,lens,rpe,lacrimal_gland	yes	yes	no

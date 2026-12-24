@@ -1,0 +1,169 @@
+{
+ "card": "t_10e03e68",
+ "checks": {
+  "R1_19_mapped_3_unresolved": {
+   "detail": [
+    "Corneal_basal_lTAC",
+    "Corneal_superficial_TDC",
+    "Corneal_suprabasal_PMC"
+   ],
+   "pass": true
+  },
+  "R1_22_leaves": {
+   "detail": 22,
+   "pass": true
+  },
+  "R1_R2_match_scorer_semantics": {
+   "detail": null,
+   "pass": true
+  },
+  "R1_reproduces_cn_v2_19_of_19": {
+   "detail": [],
+   "pass": true
+  },
+  "R1_sha_recorded": {
+   "detail": "28f2b3c3b5c73aaad3a6d4b569a9885e247d6e9f11642a6d674f2ca634d0f930",
+   "pass": true
+  },
+  "R2_3_fallback": {
+   "detail": [
+    "Corneal_basal_lTAC",
+    "Corneal_superficial_TDC",
+    "Corneal_suprabasal_PMC"
+   ],
+   "pass": true
+  },
+  "R2_sha_recorded": {
+   "detail": "9624eb40d611db6b8efa7c10f6255af9476183c8d11c4b4199dc4098b04aaf68",
+   "pass": true
+  },
+  "archive_freeze_ok": {
+   "detail": "ARCHIVE_README.md: OK\nMANIFEST.sha256: OK",
+   "pass": true
+  },
+  "archive_manifest_117_ok": {
+   "detail": {
+    "bad": [],
+    "n_lines": 117,
+    "ok": 117,
+    "rc": 0,
+    "stderr": ""
+   },
+   "pass": true
+  },
+  "archive_manifest_sha_unchanged": {
+   "detail": "a5c78c19e4ddb85e8f6e883f956c88c22af671d70d85a433b866b5e4466b85bd",
+   "pass": true
+  },
+  "archive_supplement_dir_present": {
+   "detail": [
+    "05_a4_tree",
+    "06_reg8",
+    "07_reg28",
+    "ARCHIVE_FREEZE.sha256",
+    "ARCHIVE_README.md",
+    "MANIFEST.sha256",
+    "R1_R2_MAPS_20261223",
+    "README.md",
+    "REPORT_CN_V4_DEV_20261222.md",
+    "cn_ref_markers_v4",
+    "cn_ref_v4.h5ad",
+    "logs",
+    "precomp_cn_v4.h5",
+    "registry",
+    "scripts",
+    "tables",
+    "work"
+   ],
+   "pass": true
+  },
+  "cn_ref_v4_sha_unchanged": {
+   "detail": "5545ae1c9660cb7ccd10e41fbf78ee32bbc971e6c5c980fd13916f0e299faea3",
+   "pass": true
+  },
+  "dossier_22_rows": {
+   "detail": 22,
+   "pass": true
+  },
+  "dossier_ids": {
+   "detail": null,
+   "pass": true
+  },
+  "dossier_no_score_columns": {
+   "detail": {
+    "badcols": [],
+    "columns": [
+     "local_leaf_id",
+     "display_name",
+     "majorclass",
+     "is_new_leaf_in_cn_v4",
+     "n_cells_ref",
+     "n_donors",
+     "n_studies",
+     "authors_labels_top",
+     "author_label_n_distinct",
+     "studies",
+     "leaf_definition_short"
+    ]
+   },
+   "pass": true
+  },
+  "dossier_no_score_tokens": {
+   "detail": [],
+   "pass": true
+  },
+  "exists_nonempty:00_README.md": {
+   "detail": 4275,
+   "pass": true
+  },
+  "exists_nonempty:01_R3_SEMANTIC_PROJECTION_CONTRACT_v1.md": {
+   "detail": 15423,
+   "pass": true
+  },
+  "exists_nonempty:01b_R3_CONTRACT_SCHEMA_v1.json": {
+   "detail": 9730,
+   "pass": true
+  },
+  "exists_nonempty:02_R1_R2_MAPPING_SUPPLEMENT.md": {
+   "detail": 4387,
+   "pass": true
+  },
+  "exists_nonempty:03_EPITHELIAL_CELL_RENAME_PROPOSAL.md": {
+   "detail": 7912,
+   "pass": true
+  },
+  "exists_nonempty:04_INDEPENDENT_ADJUDICATION_PLAN_v0.1.md": {
+   "detail": 10776,
+   "pass": true
+  },
+  "exists_nonempty:tables/T02_EPITHELIAL_RESIDUAL_COMPOSITION.tsv": {
+   "detail": 1500,
+   "pass": true
+  },
+  "exists_nonempty:tables/T03_LIMBAL_CL_ANCHOR_CANDIDATES.tsv": {
+   "detail": 2189,
+   "pass": true
+  },
+  "exists_nonempty:work/epithelial_composition.json": {
+   "detail": 3723,
+   "pass": true
+  },
+  "exists_nonempty:work/r1_r2_build.json": {
+   "detail": 3275,
+   "pass": true
+  },
+  "supplement_manifest_ok": {
+   "detail": {
+    "bad": [],
+    "n_lines": 4,
+    "ok": 4,
+    "rc": 0,
+    "stderr": ""
+   },
+   "pass": true
+  }
+ },
+ "fails": [],
+ "n_checks": 27,
+ "n_fail": 0
+}

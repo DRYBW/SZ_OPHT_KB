@@ -1,0 +1,25 @@
+[12/23/26 18:16:43] INFO     JAX version 0.10.2 available.         config.py:125
+/home/ubuntu/training-venv/lib/python3.14/site-packages/torch/jit/_script.py:1485: FutureWarning: `torch.jit.script` is not supported in Python 3.14+ and may break. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/ubuntu/training-venv/lib/python3.14/site-packages/torch/jit/_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+[12/23/26 18:16:44] INFO     Loading SentenceTransformer model     model.py:1080
+                             from                                               
+                             /mnt/D/OcularKB/models/bge-large-en-v              
+                             1.5.                                               
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 8917.16it/s]
+DB: /mnt/D/OcularKB/ocularkb/rag/literature_db/v2.4.2_2026-09 | 242928 chunks, 6 species
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  7.32it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  7.30it/s]
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  6.00it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  5.99it/s]
+{
+ "legacy_panel": "3aaae218d6c2e42398ad88435bd7ae5c",
+ "full_panel": "9725653d1d75be84e22578d88461bf8b",
+ "n_legacy_calls": 10,
+ "n_calls": 12
+}
+tools advertised: annotate_disease_state, annotate_matrix, explain_annotation, get_disease_prior, get_kb_page, get_release_identity, get_tissue_composition, query_cell_state, query_disease_state, query_marker, search_literature
+interpreter: /home/ubuntu/training-venv/bin/python3 (python 3.14.4, pydantic 2.12.5)
+IDENTITY FAIL: full_panel moved.
+  different: explain_annotation:{"cell_type": "Mueller cell"}
+  different: explain_annotation:{"cell_type": "Rod"}
+If the change was intended, re-record the baseline in the same commit and say so in the change record (docs/CHANGE_CONTROL_G6_INSTANCE.tsv).

@@ -1,0 +1,72 @@
+{
+ "n_obs": 26628,
+ "n_var": 36601,
+ "obs_columns": [
+  "sample",
+  "donor"
+ ],
+ "author_label_columns_in_obs": 0,
+ "per_file": [
+  {
+   "file": "GSE299152_Donor2046_filtered_feature_bc_matrix.h5",
+   "donor": "Donor2046",
+   "n_cells": 6930,
+   "n_genes_gex": 36601,
+   "feature_types": {
+    "Gene Expression": 36601,
+    "Antibody Capture": 9
+   },
+   "X_dtype": "float32",
+   "X_max": 7480.0,
+   "integer_fraction": 1.0,
+   "barcode_first3": [
+    "AAACCCACACAAAGCG-1",
+    "AAACCCACACTCCGGA-1",
+    "AAACCCACATAACCCA-1"
+   ]
+  },
+  {
+   "file": "GSE299152_Donor2206_filtered_feature_bc_matrix.h5",
+   "donor": "Donor2206",
+   "n_cells": 12203,
+   "n_genes_gex": 36601,
+   "feature_types": {
+    "Gene Expression": 36601,
+    "Antibody Capture": 9
+   },
+   "X_dtype": "float32",
+   "X_max": 7887.0,
+   "integer_fraction": 1.0,
+   "barcode_first3": [
+    "AAACCCAAGTGATGGC-1",
+    "AAACCCAAGTGCCTCG-1",
+    "AAACCCACAAGCGCAA-1"
+   ]
+  },
+  {
+   "file": "GSE299152_Donor3748_filtered_feature_bc_matrix.h5",
+   "donor": "Donor3748",
+   "n_cells": 7495,
+   "n_genes_gex": 36601,
+   "feature_types": {
+    "Gene Expression": 36601,
+    "Antibody Capture": 9
+   },
+   "X_dtype": "float32",
+   "X_max": 15492.0,
+   "integer_fraction": 1.0,
+   "barcode_first3": [
+    "AAACCCAAGGTAGCAC-1",
+    "AAACCCACAACCCTAA-1",
+    "AAACCCAGTGGTCCGT-1"
+   ]
+  }
+ ],
+ "sha256_input_blind_h5ad": "835a9002770161a2c1c11fb91792cd642cd560672f775cd1c3c689a6b661fe69",
+ "cells_per_donor": {
+  "Donor2206": 12203,
+  "Donor3748": 7495,
+  "Donor2046": 6930
+ },
+ "n_duplicated_gene_names": 10
+}

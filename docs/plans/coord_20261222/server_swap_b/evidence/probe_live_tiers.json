@@ -1,0 +1,189 @@
+{
+ "server": "/mnt/D/EyeKB/mcp_server/server.py",
+ "calls": {
+  "get_kb_page:default_topic": {
+   "tool": "get_kb_page",
+   "args": {
+    "scope": "topic",
+    "name": "vascular"
+   },
+   "len": 1830,
+   "is_error": false,
+   "keys": [
+    "scope",
+    "name",
+    "view",
+    "chars",
+    "lines",
+    "front_matter",
+    "sections",
+    "papers",
+    "headings_unique",
+    "chars_taken_as",
+    "read_it",
+    "detail_applied"
+   ],
+   "view": "outline",
+   "chars": 38687,
+   "lines": 234
+  },
+  "get_kb_page:index_default": {
+   "tool": "get_kb_page",
+   "args": {
+    "scope": "index"
+   },
+   "len": 4158,
+   "is_error": false,
+   "keys": [
+    "scope",
+    "n_pages",
+    "pages",
+    "detail_applied",
+    "detail_note"
+   ]
+  },
+  "get_kb_page:detail_full": {
+   "tool": "get_kb_page",
+   "args": {
+    "scope": "topic",
+    "name": "vascular",
+    "detail": "full"
+   },
+   "len": 39044,
+   "is_error": false,
+   "keys": [
+    "scope",
+    "name",
+    "file",
+    "content"
+   ]
+  },
+  "get_kb_page:detail_slice": {
+   "tool": "get_kb_page",
+   "args": {
+    "scope": "topic",
+    "name": "vascular",
+    "detail": "slice",
+    "offset": 0,
+    "limit": 20
+   },
+   "len": 1464,
+   "is_error": false,
+   "keys": [
+    "scope",
+    "name",
+    "view",
+    "total_lines",
+    "offset",
+    "limit",
+    "returned",
+    "next_offset",
+    "eof",
+    "join",
+    "lines"
+   ],
+   "view": "slice",
+   "lines": [
+    "list",
+    20
+   ]
+  },
+  "get_kb_page:detail_outline": {
+   "tool": "get_kb_page",
+   "args": {
+    "scope": "topic",
+    "name": "vascular",
+    "detail": "outline"
+   },
+   "len": 1396,
+   "is_error": false,
+   "keys": [
+    "scope",
+    "name",
+    "view",
+    "chars",
+    "lines",
+    "front_matter",
+    "sections",
+    "papers",
+    "headings_unique",
+    "chars_taken_as",
+    "read_it"
+   ],
+   "view": "outline",
+   "chars": 38687,
+   "lines": 234
+  },
+  "get_tissue_composition:default_human_retina": {
+   "tool": "get_tissue_composition",
+   "args": {
+    "species": "human",
+    "tissue": "retina"
+   },
+   "len": 21584,
+   "is_error": false,
+   "keys": [
+    "entry_id",
+    "title",
+    "species",
+    "tissue",
+    "disease",
+    "organism_stage",
+    "development_stage",
+    "rows",
+    "states",
+    "fine_types",
+    "flags",
+    "caveats"
+   ],
+   "detail": "answer",
+   "rows": [
+    "list",
+    10
+   ]
+  },
+  "get_tissue_composition:detail_full_human_retina": {
+   "tool": "get_tissue_composition",
+   "args": {
+    "species": "human",
+    "tissue": "retina",
+    "detail": "full"
+   },
+   "len": 84245,
+   "is_error": false,
+   "keys": [
+    "entry_id",
+    "title",
+    "species",
+    "tissue",
+    "disease",
+    "frozen_date",
+    "organism_stage",
+    "development_stage",
+    "evidence_grades",
+    "rows",
+    "states",
+    "fine_types"
+   ],
+   "rows": [
+    "list",
+    10
+   ]
+  },
+  "get_tissue_composition:default_mouse_retina": {
+   "tool": "get_tissue_composition",
+   "args": {
+    "species": "mouse",
+    "tissue": "retina"
+   },
+   "len": 2886,
+   "is_error": false,
+   "keys": [
+    "error",
+    "available",
+    "detail_applied",
+    "detail_note"
+   ]
+  }
+ }
+}

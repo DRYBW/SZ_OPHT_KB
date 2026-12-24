@@ -1,0 +1,142 @@
+{
+  "artifact": "markers_cl_eval_mapping_v1.0",
+  "schema": "eyekb-cl-eval-mapping/0.1",
+  "status": "LANDED",
+  "card": "R13 t_b140830b (KB-EVALMAP-LAND, 2026-12-22); approved by PI 2026-12-22 (「其他的都可以」)",
+  "caliber_line": "口径：与同类/已发表文章相同的统一标准（生信通用），不设更严门槛；严格档只作并列，不得用于承重或判阴性。",
+  "nature": "evaluation system revision (评测体系修订) — NOT errata, NOT a bug fix, NOT a KB capability improvement",
+  "path_tsv": "/mnt/D/EyeKB/plans/coord_20261222/evalmap_land/markers_cl_eval_mapping_v1.0.tsv",
+  "path_tsv_sha256": "e73b1ec681febafd43e722d6ab7243ef5ad68d2d1f7dc88127a148dbda00bf8f",
+  "path_truth_tsv": "/mnt/D/EyeKB/plans/coord_20261222/evalmap_land/eval_truth_map_A4_v1.0.tsv",
+  "path_truth_tsv_sha256": "2061e86fc5a4c4870832153a6f4f9a015759b2d396e41ad53d2925e0928811e7",
+  "path_adjudication_log": "/mnt/D/EyeKB/plans/coord_20261222/evalmap_land/adjudication_log.tsv",
+  "supersedes": "none",
+  "ontology_version": "cl/releases/2026-06-08|cl-base.obo|c6274fb65cdf740b983a06b74cb678814249d7f8e580c2ec9de54bf204a2b1c7",
+  "ontology": {
+    "release": "cl/releases/2026-06-08",
+    "file": "/mnt/D/OcularKB/ocularkb/rag/ontology/cl-base.obo",
+    "sha256": "c6274fb65cdf740b983a06b74cb678814249d7f8e580c2ec9de54bf204a2b1c7",
+    "terms_loaded": 3335
+  },
+  "columns_required": [
+    {
+      "name": "production_label_key",
+      "definition": "str; unique; = candidate class_name (91 unique keys)"
+    },
+    {
+      "name": "production_cl_id",
+      "definition": "str; frozen production alignment cl_id, '' when kept_separate/no_match/not_in_alignment"
+    },
+    {
+      "name": "evaluation_cl_id",
+      "definition": "str; CL term used for scoring; '' = no acceptable mapping (scored unmappable)"
+    },
+    {
+      "name": "mapping_status",
+      "definition": "enum: same_as_production|resolved_by_review|no_acceptable_cl_mapping|pending_review|unresolved_disagreement"
+    },
+    {
+      "name": "mapping_evidence",
+      "definition": "str; evidence type + source + ontology_version + review record ids; no A4 outcome"
+    },
+    {
+      "name": "ontology_version",
+      "definition": "str; fixed for the whole table"
+    },
+    {
+      "name": "reviewer_status",
+      "definition": "enum: pending|confirmed_2of2|confirmed_tiebreak|unresolved"
+    }
+  ],
+  "columns_optional": [
+    "plain_label_key",
+    "production_alignment_status",
+    "evaluation_cl_name",
+    "derivation_rule",
+    "isa_path",
+    "source_library",
+    "adjudication_note_id",
+    "supersedes"
+  ],
+  "production_label_key_definition": "candidate class_name as in CANDIDATE_SET (91 unique keys); plain_label_key kept as an audit column because 5 plain keys recur across libraries (spec §3.1 'unique per row')",
+  "coverage": {
+    "candidate_rows": 91,
+    "truth_rows": 10,
+    "candidate_rows_with_evaluation_cl_id": 86,
+    "candidate_rows_empty": 5,
+    "truth_rows_with_evaluation_cl_id": 8,
+    "mapping_status_counts": {
+      "same_as_production": 79,
+      "no_acceptable_cl_mapping": 5,
+      "resolved_by_review": 7
+    },
+    "reviewer_status_counts": {
+      "confirmed_2of2": 88,
+      "confirmed_tiebreak": 3
+    },
+    "derivation_rule_counts": {
+      "identity_carry": 79,
+      "none": 5,
+      "parent_term_review": 5,
+      "name_exact": 2
+    },
+    "production_alignment_status_counts": {
+      "mapped": 79,
+      "no_match": 2,
+      "NOT_IN_UNIFIED_ALIGNMENT": 9,
+      "kept_separate": 1
+    }
+  },
+  "agreement_statistics": {
+    "candidate_rows": 91,
+    "raw_agreement_rows": 88,
+    "raw_agreement": 0.967,
+    "kappa_3class": 0.8607,
+    "kappa_categories": [
+      "same_as_production",
+      "resolved_by_review",
+      "no_acceptable_cl_mapping"
+    ],
+    "kappa_po": 0.967,
+    "kappa_pe": 0.7633,
+    "note": "descriptive only; NO kappa pass threshold (口径令: 不自设更严门)",
+    "disagreement_rows": 3,
+    "disagreement_keys": [
+      "artery_choroid",
+      "choriocapillaris",
+      "vein_choroid"
+    ],
+    "tiebreak_rows": 3,
+    "unresolved_rows": 0,
+    "truth_side_rows": 10,
+    "truth_side_raw_agreement": 1.0,
+    "truth_side_disagreement_rows": 0
+  },
+  "blind_package": {
+    "dir": "/mnt/D/EyeKB/plans/coord_20261222/evalmap_land/blind_pack",
+    "manifest": "/mnt/D/EyeKB/plans/coord_20261222/evalmap_land/blind_pack/MANIFEST_BLIND_PACK.sha256",
+    "manifest_sha256": "9dba7574f1b9bfba15586989c8900d3d608c4e0947acf9e1c09a53be90756610",
+    "frozen_before_dispatch": true,
+    "r3_package_manifest_sha256": "de67889ec039256453cd730b3c7c4704e6d4068f9b4d5b8378f53a4debc32ef5"
+  },
+  "reviewers": {
+    "R1": "independent reviewer, blind package only (attestation in blind_pack/votes/attestation_R1.md)",
+    "R2": "independent reviewer, blind package only (attestation in blind_pack/votes/attestation_R2.md)",
+    "R3": "anonymous tiebreak adjudicator, option A/B only (attestation in r3_pack/attestation_R3.md)"
+  },
+  "wording": {
+    "this_is": "evaluation system revision (评测体系修订)",
+    "this_is_not": [
+      "KB capability improvement",
+      "errata",
+      "bug fix"
+    ],
+    "a4_reuse": "post-hoc exploratory only; not independent external validation (review §4.1)"
+  },
+  "frozen_sources_sha256": {
+    "/mnt/D/EyeKB/kb/markers/markers_cl_alignment_v2_unified.json": "cd05ad71ae779e24e38dfa5074c3517e47baead0ea10c16d6c41eda240d0c93f",
+    "/mnt/D/OcularKB/ocularkb/rag/ontology/cl-base.obo": "c6274fb65cdf740b983a06b74cb678814249d7f8e580c2ec9de54bf204a2b1c7",
+    "/mnt/D/EyeKB/plans/p0_4_external_run/08_score/LABEL_MAP_A4_v1.tsv": "e4e443092f3c3039e656dae75a305fbd0af772cf0ace4a2264aa4fc9d1d080f6",
+    "/mnt/D/EyeKB/plans/p0_4_external_run/08_score/CANDIDATE_SET.tsv": "3fd46cfe4b0d8cf38d5e48f99af22f16b78f41332e7f5942615d9a401dbf5583"
+  }
+}

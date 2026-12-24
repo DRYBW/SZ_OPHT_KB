@@ -1,0 +1,88 @@
+/home/ubuntu/.conda/envs/pipeline_env/lib/python3.10/site-packages/anndata/_core/anndata.py:1758: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+/home/ubuntu/.conda/envs/pipeline_env/lib/python3.10/site-packages/anndata/_core/anndata.py:1758: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+{
+ "status": "ok",
+ "mode": "adata",
+ "tree_id": "CN-v2",
+ "rng_seed": 20261201,
+ "n_cells": 26628,
+ "top1": "conjunctival epithelial cell",
+ "runner_up": "epithelial cell",
+ "raw": {
+  "p_top1": 0.9543187622051975,
+  "p_top1_mean_aggregate": 0.9482682026438336,
+  "p_major": 0.9936198738170348,
+  "off_tree_p": 0.00638012618296524,
+  "mean_avg_correlation": 0.5760332800647069,
+  "p_top1_min": 0.41,
+  "p_top1_max": 1.0,
+  "sum_p_top1": 25411.6,
+  "sum_p_major": 26458.11
+ },
+ "cell_top1_counts": {
+  "B cell": 4,
+  "Schwann cell": 3,
+  "capillary endothelial cell": 3,
+  "conjunctival epithelial cell": 22157,
+  "corneal endothelial cell": 6,
+  "endothelial cell of artery": 5,
+  "endothelial cell of lymphatic vessel": 30,
+  "endothelial cell of venule": 59,
+  "epithelial cell": 3979,
+  "fibroblast": 81,
+  "keratocyte": 16,
+  "lymphocyte": 27,
+  "macrophage": 92,
+  "mast cell": 4,
+  "melanocyte": 143,
+  "monocyte": 5,
+  "myelinating Schwann cell": 1,
+  "pericyte": 3,
+  "smooth muscle cell": 10
+ },
+ "tree_levels": [
+  "majorclass",
+  "cell_type"
+ ],
+ "input_digest": "348b5e1c975b46693528ee38bd61cc362f5f26c2009de34eabd5396ceeba7717",
+ "p_top1": 0.9543,
+ "p_top1_def": "mean bootstrapping_probability at this level across cells (a single cell gives that cell's probability)",
+ "off_tree_p": 0.0064,
+ "off_tree_p_def": "1 - mean majorclass bootstrapping_probability (same definition as the adata channel of the routing layer)",
+ "runner_up_def": "modal runner_up_assignment[0] among cells whose top1 is the call (ties broken alphabetically)",
+ "result_hash": "3d185f5b492a4a8980a1c6a8fc006246d6c9b91f6797eeca61ae2120d9b10356",
+ "engine": {
+  "rng_seed": 20261201,
+  "params": {
+   "normalization": "raw",
+   "bootstrap_iteration": 100,
+   "bootstrap_factor": 0.5,
+   "min_markers": 10,
+   "n_runners_up": 5,
+   "algorithm": "hierarchical",
+   "n_per_utility": 30
+  },
+  "n_processors": 8,
+  "precomp": "/mnt/D/EyeKB/plans/refmap_plan_20261201/precomp_cn_v2.h5",
+  "markers": "/mnt/D/EyeKB/plans/refmap_plan_20261201/cn_ref_markers_v2/reference_markers.h5",
+  "markers_declared_stats": "/mnt/D/EyeKB/plans/refmap_plan_20261201/precomp_cn_v2.h5"
+ },
+ "input": {
+  "n_cells": 26628,
+  "n_genes": 36601,
+  "input_max": 15492.0,
+  "input_norm": "input_max>30 -> converted from counts to log2CPM",
+  "input_digest": "348b5e1c975b46693528ee38bd61cc362f5f26c2009de34eabd5396ceeba7717"
+ },
+ "timings": {
+  "query_markers_s": 15.2617,
+  "from_specified_markers_s": 17.7078,
+  "engine_s": 32.9695,
+  "total_s": 67.7752
+ },
+ "workdir": "/mnt/D/EyeKB/plans/p0_4_external_run/06_tree/A4_CN-v2/work",
+ "map_json": "/mnt/D/EyeKB/plans/p0_4_external_run/06_tree/A4_CN-v2/work/map.json",
+ "id_match": "exact"
+}

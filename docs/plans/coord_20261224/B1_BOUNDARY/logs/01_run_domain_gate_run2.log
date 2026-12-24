@@ -1,0 +1,20 @@
+[11:51:12] gate thresholds from module: C1>=0.9 C2<=0.25 C3>=0.6
+[11:51:15] sha256 B1_QUERY 2472259098B 2adadce0a8e8737f…
+[11:51:15] sha256 REF_DEV_RET_V1 241897744B d9d318743d83ff20…
+[11:51:15] sha256 REF_DEV_EYE_V1 231686108B 8ab8c628ff678a27…
+[11:51:15] sha256 GATE_SCRIPT 4167B d76bff1819f06bcd…
+[11:51:16] ref DEV-RET-v1: n=10062 var=35460 ribo_med=0.583582 n_ribo=109 (0.4s)
+[11:51:20] ref DEV-EYE-v1: n=45494 var=17590 ribo_med=0.961819 n_ribo=99 (4.3s)
+[11:51:21] align DEV-RET-v1: feature_name 35443 / gene_symbols 23199 -> pick feature_name
+[11:51:21] align DEV-EYE-v1: feature_name 16947 / gene_symbols 17582 -> pick gene_symbols
+[11:51:49] B1 detection X: 28.2s  explicit_zeros=0
+[11:52:13] B1 detection rawX: 24.2s  explicit_zeros=0
+[11:52:13] detection X vs raw/X max|Δ| = 0
+[11:52:13] arm B1 x DEV-RET-v1: shared=35443 C1=0.9601 C2=0.4488 C3(ref)=0.5836 ribo_q=0.1347 -> OUT_OF_DOMAIN
+[11:52:14] arm B1 x DEV-EYE-v1: shared=17582 C1=0.7531 C2=0.8249 C3(ref)=0.9618 ribo_q=0.1369 -> OUT_OF_DOMAIN
+[11:52:35] QC approx: keep 402993/402993 (100.00%) n_genes<200=0 mt>20%=0 (21.8s)
+[11:53:00] B1 QC-subset detection pass: 25.1s keep=402993
+[11:53:01] QC-sens DEV-RET-v1: C1=0.9601 C2=0.4488
+[11:53:01] QC-sens DEV-EYE-v1: C1=0.7531 C2=0.8249
+[11:53:01] OVERALL = OUT_OF_DOMAIN  (primary C1=0.9601 C2=0.4488; secondary OUT_OF_DOMAIN C1=0.7531 C2=0.8249)
+[11:53:01] done in 108.5s

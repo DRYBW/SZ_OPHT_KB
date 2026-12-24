@@ -1,0 +1,80 @@
+plain_label_key	status	cl_id	cl_label	reason	qualifier	libraries	merge_decision	cl_id_observed
+Rod	mapped	CL:0000604	retinal rod cell			retina,retina_interneuron,retina_v6		
+Cone	mapped	CL:0000573	retinal cone cell			retina,retina_interneuron,retina_v6		
+BC	mapped	CL:0000748	retinal bipolar neuron			retina,retina_interneuron,retina_v6		
+AC	mapped	CL:0000561	amacrine cell			retina,retina_interneuron,retina_v6		
+HC	mapped	CL:0000745	retina horizontal cell			retina,retina_interneuron,retina_v6		
+RGC	mapped	CL:0000740	retinal ganglion cell			retina,retina_interneuron,retina_v6		
+MG	mapped	CL:0000636	Mueller cell			retina,retina_interneuron,retina_v6		
+Astro	mapped	CL:0000127	astrocyte			retina,retina_interneuron,retina_v6		
+Micro	mapped	CL:0000129	microglial cell			retina,retina_interneuron,retina_v6		
+RPE	mapped	CL:0002586	retinal pigment epithelial cell			retina,retina_interneuron,retina_v6		
+Endo	mapped	CL:0000115	endothelial cell			membrane,retina_v7		
+Endo_Patho	mapped	CL:0000115	endothelial cell		pathological state of endothelial cell	membrane,retina_v7		
+Pericyte	mapped	CL:0000669	pericyte			face_v6,membrane,retina_v7		
+SMC	mapped	CL:0000192	smooth muscle cell			face_v6,membrane,retina_v7		
+Fibroblast	mapped	CL:0000057	fibroblast			face_v6,membrane		
+Myofibroblast	mapped	CL:0000186	myofibroblast cell			face_v6,membrane		
+Mono_Classical	mapped	CL:0000860	classical monocyte			membrane		
+Mono_Nonclassical	mapped	CL:0000875	non-classical monocyte			membrane		
+Mac_Tissue	mapped	CL:0000235	macrophage			membrane		
+Mac_DAM_LAM	mapped	CL:0000235	macrophage		lipid-associated (DAM/LAM) state of macrophage	membrane,retina_v7		
+Microglia	mapped	CL:0000129	microglial cell			membrane,retina_v7		
+APC_MHCII_high	no_match			marker-defined antigen-presenting phenotype, not a CL cell type	phenotype qualifier	membrane		
+cDC1	mapped	CL:0000990	conventional dendritic cell			membrane		
+cDC2	mapped	CL:0000990	conventional dendritic cell			membrane		
+pDC	mapped	CL:0000784	plasmacytoid dendritic cell			membrane		
+T	mapped	CL:0000084	T cell			membrane		
+NK	mapped	CL:0000623	natural killer cell			membrane		
+B	mapped	CL:0000236	B cell			membrane		
+Plasma	mapped	CL:0000786	plasma cell			membrane		
+Granulocyte	mapped	CL:0000094	granulocyte			membrane		
+Proliferating	no_match			cell-cycle state, not a CL cell type		membrane		
+Keratocytes	mapped	CL:0002363	keratocyte			face_v6,membrane		
+Corneal Endothelium	mapped	CL:0000132	corneal endothelial cell			membrane		
+Conj_epithelium_basal	mapped	CL:1000432	conjunctival epithelial cell		basal layer descriptor	face_v6		
+Conj_epithelium_superficial	mapped	CL:1000432	conjunctival epithelial cell		superficial layer descriptor	face_v6		
+Melanocyte	mapped	CL:0000148	melanocyte			k9_ocs		
+Schwann	mapped	CL:0002573	Schwann cell			k9_ocs		
+Conj_epithelium_suprabasal	mapped	CL:1000432	conjunctival epithelial cell		suprabasal layer descriptor	k9_ocs		
+Limbus_Sclera_fibroblast_C1	mapped	CL:0000057	fibroblast		site-specific cluster, mapped to fibroblast	k9_ocs		
+Lacrimal_secretory_tearcell	mapped	CL:0000315	tear secreting cell			lacrimal_v6		
+Lacrimal_duct_epithelial	no_match			CL has no lacrimal duct epithelial term in this release		lacrimal_v6		
+Lacrimal_myoepithelial	mapped	CL:0000185	myoepithelial cell			lacrimal_v6		
+Endo_Arterial	mapped	CL:0000115	endothelial cell		CL release has no artery endothelial term; mapped to endothelial cell	retina_v7		
+Endo_Capillary	mapped	CL:0002144	capillary endothelial cell			retina_v7		
+Endo_Venous	mapped	CL:0002543	vein endothelial cell			retina_v7		
+Macrophage	mapped	CL:0000235	macrophage			retina_v7		
+RPC_early	mapped	CL:0002672	retinal progenitor cell		early temporal state	retina_dev		
+RPC_late	mapped	CL:0002672	retinal progenitor cell		late temporal state	retina_dev		
+NRPC_early	no_match			CL has no neurogenic retinal progenitor term in this release		retina_dev		
+NRPC_late	no_match			CL has no neurogenic retinal progenitor term in this release		retina_dev		
+TAC_proliferating	no_match			transit-amplifying state within the retinal progenitor lineage		retina_dev		
+Rod_precursor	no_match			CL has no rod photoreceptor precursor term in this release		retina_dev		
+Cone_precursor	no_match			CL has no cone photoreceptor precursor term in this release		retina_dev		
+BC_precursor	no_match			CL has no bipolar precursor term in this release		retina_dev		
+AC_precursor	no_match			CL has no amacrine precursor term in this release		retina_dev		
+HC_precursor	no_match			CL has no horizontal precursor term in this release		retina_dev		
+RGC_precursor	no_match			CL has no ganglion precursor term in this release		retina_dev		
+glia_precursor	no_match			CL has no retinal glia precursor term in this release		retina_dev		
+RPE_fetal	mapped	CL:0002586	retinal pigment epithelial cell		fetal stage qualifier	retina_dev		
+Retinal_Proliferating	no_match			cell-cycle state, not a CL cell type		retina_dev		
+lens epithelial cell	mapped	CL:0002224	lens epithelial cell			antseg_v10		
+lens fiber cell	mapped	CL:0011004	lens fiber cell			antseg_v10		
+corneal epithelial cell	mapped	CL:0000575	corneal epithelial cell			antseg_v10		
+corneal endothelial cell	mapped	CL:0000132	corneal endothelial cell		merged with production label 'Corneal Endothelium' (same CL term, same level; one scoring key)	antseg_v10	merge	
+conjunctival epithelial cell	kept_separate			CL:1000432 conjunctival epithelial cell is the parent of the production layer labels (Conj_epithelium_basal, Conj_epithelium_superficial, Conj_epithelium_suprabasal); mapping it to the same key would collapse the layer granularity, so it is kept as a separate candidate and never used as a CL key	parent term	antseg_v10	keep_separate	CL:1000432
+goblet cell	mapped	CL:0000160	goblet cell			antseg_v10		
+trabecular meshwork cell	mapped	CL:0002367	trabecular meshwork cell			antseg_v10		
+pigmented ciliary epithelial cell	mapped	CL:0002303	pigmented ciliary epithelial cell			antseg_v10		
+non-pigmented ciliary epithelial cell	mapped	CL:0002304	non-pigmented ciliary epithelial cell			antseg_v10		
+ciliary muscle cell	mapped	CL:1000443	ciliary muscle cell			antseg_v10		
+iris pigment epithelial cell	mapped	CL:0002565	iris pigment epithelial cell			antseg_v10		
+basal cell	mapped	CL:0000646	basal cell			antseg_v10		
+transit amplifying cell	mapped	CL:0009010	transit amplifying cell			antseg_v10		
+progenitor cell	mapped	CL:0011026	progenitor cell			antseg_v10		
+mast cell	mapped	CL:0000097	mast cell			antseg_v10		
+oligodendrocyte	mapped	CL:0000128	oligodendrocyte			antseg_v10		
+rod bipolar cell	mapped	CL:0000751	rod bipolar cell			cl56_v15		
+keratocyte	mapped	CL:0002363	keratocyte			cl56_v15		
+S cone cell	mapped	CL:0003050	S cone cell			cl56_v15		
